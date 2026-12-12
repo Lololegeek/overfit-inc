@@ -16,6 +16,9 @@ var family: String
 var architecture: Architecture
 ## Paramètres totaux, en milliards : ils fixent la VRAM des poids.
 var params_b: float
+## Paramètres annoncés par l'éditeur, en milliards (égal à params_b pour un modèle
+## honnête ; les éditeurs bancals gonflent le chiffre).
+var advertised_params_b: float
 ## Paramètres actifs par token, en milliards (égal à params_b pour un modèle dense) :
 ## ils fixent la vitesse de génération.
 var active_params_b: float
@@ -30,6 +33,7 @@ var license: String
 var open_weights: bool
 ## Bonus de perte par catégorie de bench (positif = meilleur dans ce domaine).
 var skills: Dictionary[StringName, float] = {}
+var flavor_text: String
 
 
 static func from_dict(data: Dictionary, context: String, reader: DataReader) -> ModelSpec:
@@ -52,8 +56,17 @@ static func from_dict(data: Dictionary, context: String, reader: DataReader) -> 
 	model.license = reader.read_string(data, "license", context)
 	model.open_weights = reader.read_optional_bool(data, "open_weights", context, true)
 	model.skills = reader.read_optional_float_map(data, "skills", context)
+	model.advertised_params_b = reader.read_optional_float(data, "advertised_params_b", context, model.params_b, 0.01, 100_000.0)
+	model.flavor_text = reader.read_optional_string(data, "flavor_text", context)
+	if model.advertised_params_b < model.params_b:
+		reader.add_error(context, "les paramètres annoncés ne peuvent pas être inférieurs aux paramètres réels")
 	_validate_architecture(model, context, reader)
 	return model
+
+
+## Vrai si l'éditeur annonce plus de paramètres que le modèle n'en a (modèle bancal).
+func is_mislabeled() -> bool:
+	return advertised_params_b > params_b
 
 
 ## Bonus de perte pour une catégorie de bench (0 si le modèle n'y est pas spécialisé).

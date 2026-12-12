@@ -61,3 +61,30 @@ func test_unknown_architecture_is_reported() -> void:
 	var reader: DataReader = DataReader.new()
 	ModelSpec.from_dict(record, "ctx", reader)
 	assert_string_contains(reader.errors()[0], "architecture")
+
+
+func test_every_game_model_has_a_flavor_text() -> void:
+	for model: ModelSpec in ModelCatalog.load_file(DataReader.new()).all():
+		assert_ne(model.flavor_text, "", "%s n'a pas de phrase d'ambiance." % model.name)
+
+
+func test_honest_model_advertises_its_real_size() -> void:
+	var reader: DataReader = DataReader.new()
+	var model: ModelSpec = ModelSpec.from_dict(_dense_record(), "ctx", reader)
+	assert_false(reader.has_errors())
+	assert_eq(model.advertised_params_b, model.params_b)
+	assert_false(model.is_mislabeled())
+
+
+func test_shady_model_inflates_its_size() -> void:
+	var model: ModelSpec = ModelCatalog.load_file(DataReader.new()).find(&"baozilm_ultra_7b")
+	assert_true(model.is_mislabeled())
+	assert_gt(model.advertised_params_b, model.params_b * 5.0)
+
+
+func test_advertised_params_below_real_is_reported() -> void:
+	var record: Dictionary = _dense_record()
+	record["advertised_params_b"] = 1.0
+	var reader: DataReader = DataReader.new()
+	ModelSpec.from_dict(record, "ctx", reader)
+	assert_string_contains(reader.errors()[0], "annoncés")

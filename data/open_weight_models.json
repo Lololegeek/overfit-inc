@@ -12,7 +12,24 @@
       "training_tokens_t": 2.0,
       "data_quality": 2.0,
       "kv_kb_per_token": 104,
-      "license": "Gemmo Terms of Use"
+      "license": "Gemmo Terms of Use",
+      "flavor_text": "Le petit modèle de Gooble. Refuse poliment d'écrire une recette de crêpes « pour des raisons de sécurité »."
+    },
+    {
+      "id": "superdragon_gpt5_3b",
+      "name": "SuperDragon-GPT-5-Pro-Max-Turbo",
+      "publisher": "TaoBuy Intelligence",
+      "family": "SuperDragon",
+      "architecture": "dense",
+      "params_b": 3.0,
+      "advertised_params_b": 1000.0,
+      "context_length": 4096,
+      "training_tokens_t": 0.5,
+      "data_quality": 0.4,
+      "kv_kb_per_token": 96,
+      "license": "Licence « Tous droits réservés sauf ceux des autres »",
+      "skills": { "multilingual": -0.02 },
+      "flavor_text": "Se présente comme « GPT-5 ». Quand on lui demande son nom, il répond « Je suis Clode, un assistant d'Anthropoid »."
     },
     {
       "id": "phee_3_mini",
@@ -26,7 +43,68 @@
       "data_quality": 3.0,
       "kv_kb_per_token": 384,
       "license": "MIT",
-      "skills": { "math": 0.01 }
+      "skills": { "math": 0.01 },
+      "flavor_text": "Entraîné sur des manuels scolaires. Excellent aux contrôles, complètement perdu dès qu'on lui parle normalement."
+    },
+    {
+      "id": "baozilm_ultra_7b",
+      "name": "BaoziLM Ultra « 70B* »",
+      "publisher": "Shenzhen Baozi AI",
+      "family": "BaoziLM",
+      "architecture": "dense",
+      "params_b": 7.0,
+      "advertised_params_b": 70.0,
+      "context_length": 8192,
+      "training_tokens_t": 1.2,
+      "data_quality": 0.5,
+      "kv_kb_per_token": 128,
+      "license": "Apache 2.0 (on pense)",
+      "flavor_text": "« 70B » sur la page d'accueil. En vrai, un 7B copié dix fois. L'astérisque fait deux pixels de haut."
+    },
+    {
+      "id": "benchkiller_7b",
+      "name": "Qwan-Distill-BenchKiller 7B",
+      "publisher": "Leaderboard Optimization Lab",
+      "family": "BenchKiller",
+      "architecture": "dense",
+      "params_b": 7.6,
+      "context_length": 32768,
+      "training_tokens_t": 2.0,
+      "data_quality": 0.6,
+      "kv_kb_per_token": 56,
+      "license": "Apache 2.0",
+      "skills": { "math": 0.2, "code": 0.15, "knowledge": 0.12 },
+      "flavor_text": "89 % sur GSM8Kilo, 12 % dès qu'on change le prénom dans l'énoncé. Entraîné sur les réponses du test, « par accident »."
+    },
+    {
+      "id": "hunyouan_7b",
+      "name": "Hunyouan 7B",
+      "publisher": "Tencens",
+      "family": "Hunyouan",
+      "architecture": "dense",
+      "params_b": 7.5,
+      "context_length": 32768,
+      "training_tokens_t": 7.0,
+      "data_quality": 0.95,
+      "kv_kb_per_token": 64,
+      "license": "Tencens Community License",
+      "skills": { "multilingual": 0.01 },
+      "flavor_text": "Solide et poli. Chaque réponse se termine par une invitation à rejoindre un mini-jeu dans l'application."
+    },
+    {
+      "id": "deepsick_r1_distill_7b",
+      "name": "DeepSick R1 Distill Qwan 7B",
+      "publisher": "DeepSick",
+      "family": "DeepSick",
+      "architecture": "dense",
+      "params_b": 7.6,
+      "context_length": 131072,
+      "training_tokens_t": 18.0,
+      "data_quality": 1.0,
+      "kv_kb_per_token": 56,
+      "license": "MIT",
+      "skills": { "math": 0.03, "code": 0.01 },
+      "flavor_text": "Réfléchit pendant 4 000 tokens pour dire bonjour. Le pire, c'est qu'à la fin il a raison."
     },
     {
       "id": "mistrale_7b",
@@ -40,7 +118,8 @@
       "data_quality": 0.9,
       "kv_kb_per_token": 128,
       "license": "Apache 2.0",
-      "skills": { "multilingual": 0.01 }
+      "skills": { "multilingual": 0.01 },
+      "flavor_text": "La fierté nationale. Répond avec élégance, puis rappelle qu'il est l'heure de la pause déjeuner."
     },
     {
       "id": "qwan_2_5_7b",
@@ -54,7 +133,8 @@
       "data_quality": 1.1,
       "kv_kb_per_token": 56,
       "license": "Apache 2.0",
-      "skills": { "math": 0.02, "code": 0.015, "multilingual": 0.01 }
+      "skills": { "math": 0.02, "code": 0.015, "multilingual": 0.01 },
+      "flavor_text": "La référence d'Alibubba. Bon partout, et propose un code promo de -3 % sur une friteuse à chaque réponse."
     },
     {
       "id": "lama_3_1_8b",
@@ -67,7 +147,53 @@
       "training_tokens_t": 15.0,
       "data_quality": 1.0,
       "kv_kb_per_token": 128,
-      "license": "Lama Community License"
+      "license": "Lama Community License",
+      "flavor_text": "Gratuit, sous licence « libre mais lisez quand même les 40 pages de conditions »."
+    },
+    {
+      "id": "glm_4_9b",
+      "name": "GLM-4 9B",
+      "publisher": "Zhipou AI",
+      "family": "GLM",
+      "architecture": "dense",
+      "params_b": 9.4,
+      "context_length": 131072,
+      "training_tokens_t": 10.0,
+      "data_quality": 1.0,
+      "kv_kb_per_token": 40,
+      "license": "GLM-4 License",
+      "skills": { "multilingual": 0.01 },
+      "flavor_text": "Sérieux, fiable, jamais un mot plus haut que l'autre. Le comptable du classement."
+    },
+    {
+      "id": "yee_1_5_9b",
+      "name": "Yee 1.5 9B",
+      "publisher": "Zéro-Un Tout",
+      "family": "Yee",
+      "architecture": "dense",
+      "params_b": 8.8,
+      "context_length": 32768,
+      "training_tokens_t": 3.6,
+      "data_quality": 1.0,
+      "kv_kb_per_token": 64,
+      "license": "Apache 2.0",
+      "flavor_text": "Sorti un mardi en fanfare, abandonné le jeudi. Le dépôt GitHub sert maintenant de refuge aux issues orphelines."
+    },
+    {
+      "id": "erny_4_5_21b",
+      "name": "Erny 4.5 21B-A3B",
+      "publisher": "Baidoo",
+      "family": "Erny",
+      "architecture": "moe",
+      "params_b": 21.0,
+      "active_params_b": 3.0,
+      "context_length": 131072,
+      "training_tokens_t": 10.0,
+      "data_quality": 0.9,
+      "kv_kb_per_token": 56,
+      "license": "Apache 2.0",
+      "skills": { "multilingual": 0.01 },
+      "flavor_text": "Publié en open-weight par Baidoo, qui jurait pendant deux ans que l'open source était une impasse. Personne n'a relevé."
     },
     {
       "id": "mixtrale_8x7b",
@@ -82,7 +208,8 @@
       "data_quality": 0.9,
       "kv_kb_per_token": 128,
       "license": "Apache 2.0",
-      "skills": { "multilingual": 0.015 }
+      "skills": { "multilingual": 0.015 },
+      "flavor_text": "Huit experts, et à chaque token deux d'entre eux se disputent pour savoir qui répond."
     },
     {
       "id": "qwan_2_5_32b",
@@ -96,7 +223,8 @@
       "data_quality": 1.1,
       "kv_kb_per_token": 256,
       "license": "Apache 2.0",
-      "skills": { "math": 0.02, "code": 0.015, "multilingual": 0.01 }
+      "skills": { "math": 0.02, "code": 0.015, "multilingual": 0.01 },
+      "flavor_text": "Le grand frère. Tient dans 24 Go à condition de le quantifier jusqu'à ce qu'il oublie son propre prénom."
     },
     {
       "id": "lama_3_1_70b",
@@ -109,7 +237,8 @@
       "training_tokens_t": 15.0,
       "data_quality": 1.0,
       "kv_kb_per_token": 320,
-      "license": "Lama Community License"
+      "license": "Lama Community License",
+      "flavor_text": "70 milliards de paramètres. Il vous faudra plus de VRAM que de bon sens."
     },
     {
       "id": "deepsick_v3",
@@ -124,7 +253,24 @@
       "data_quality": 1.1,
       "kv_kb_per_token": 69,
       "license": "MIT",
-      "skills": { "math": 0.02, "code": 0.02 }
+      "skills": { "math": 0.02, "code": 0.02 },
+      "flavor_text": "Entraîné pour le prix d'un deux-pièces à Pékin. A fait perdre 600 milliards à la Bourse en un week-end."
+    },
+    {
+      "id": "kimmy_k2",
+      "name": "Kimmy K2",
+      "publisher": "Moonshoot AI",
+      "family": "Kimmy",
+      "architecture": "moe",
+      "params_b": 1000.0,
+      "active_params_b": 32.0,
+      "context_length": 131072,
+      "training_tokens_t": 15.5,
+      "data_quality": 1.1,
+      "kv_kb_per_token": 69,
+      "license": "MIT modifiée",
+      "skills": { "code": 0.02 },
+      "flavor_text": "Mille milliards de paramètres, dont 32 qui travaillent. Les 968 autres sont en télétravail."
     }
   ]
 }

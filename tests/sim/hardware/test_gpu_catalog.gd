@@ -62,3 +62,8 @@ func test_duplicate_ids_are_reported() -> void:
 	var catalog: GpuCatalog = GpuCatalog.from_records(records, "ctx", reader)
 	assert_eq(catalog.size(), 1)
 	assert_true(reader.has_errors())
+
+
+func test_every_game_gpu_has_a_flavor_text() -> void:
+	for gpu: GpuSpec in GpuCatalog.load_file(DataReader.new()).all():
+		assert_ne(gpu.flavor_text, "", "%s n'a pas de phrase d'ambiance." % gpu.name)
