@@ -6,7 +6,9 @@ extends RefCounted
 ## contrats : `total_concurrent` inclut celles du contrat vérifié.
 
 
-static func evaluate(contract: Contract, deployment: Deployment, total_concurrent: int, data: GameData) -> SlaResult:
+## `served` : le modèle chargé, s'il est déjà connu (un modèle du labo n'est pas dans le catalogue).
+static func evaluate(contract: Contract, deployment: Deployment, total_concurrent: int, data: GameData,
+		served: ModelSpec = null) -> SlaResult:
 	var result: SlaResult = SlaResult.new()
 	if deployment.is_down():
 		result.fail("%s en panne" % deployment.name)
@@ -14,7 +16,10 @@ static func evaluate(contract: Contract, deployment: Deployment, total_concurren
 	if not deployment.is_serving():
 		result.fail("Aucun modèle déployé sur %s" % deployment.name)
 		return result
-	var model: ModelSpec = data.models.find(deployment.model_id)
+	var model: ModelSpec = served if served != null else data.models.find(deployment.model_id)
+	if model == null:
+		result.fail("Modèle inconnu sur %s" % deployment.name)
+		return result
 	var quant: Quantization = data.quantizations.find(deployment.quant_id)
 	var bench: BenchDef = data.benches.find(contract.bench_id)
 	var load: Workload = Workload.new(maxi(total_concurrent, 1),

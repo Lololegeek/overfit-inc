@@ -63,7 +63,7 @@ func _hardware_card() -> PanelContainer:
 	var color: Color = OsStyle.WARNING
 	if _deployment.is_serving():
 		serving = "En service : %s en %s · %d requête(s) simultanée(s)" % [
-			_session.data.models.find(_deployment.model_id).name,
+			_session.company.find_model(_deployment.model_id).name,
 			_session.data.quantizations.find(_deployment.quant_id).label,
 			_session.company.concurrent_on(_deployment.id)]
 		color = OsStyle.SUCCESS
@@ -108,7 +108,7 @@ func _remember_selection() -> void:
 func _fill_pickers() -> void:
 	_model_ids.clear()
 	_quant_ids.clear()
-	for model: ModelSpec in _session.data.models.all():
+	for model: ModelSpec in _session.company.all_models():
 		_model_ids.append(model.id)
 		_model_picker.add_item("%s · %s · %s B" % [model.name, model.publisher, _format_params(model.advertised_params_b)])
 	for quant: Quantization in _session.data.quantizations.all():
@@ -122,7 +122,7 @@ func _fill_pickers() -> void:
 
 
 func _selected_model() -> ModelSpec:
-	return _session.data.models.find(_model_ids[_model_picker.selected])
+	return _session.company.find_model(_model_ids[_model_picker.selected])
 
 
 func _selected_quant() -> Quantization:

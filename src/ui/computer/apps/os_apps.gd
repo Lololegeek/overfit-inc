@@ -11,6 +11,7 @@ const LEADERBOARD: StringName = &"leaderboard"
 const MAIL: StringName = &"mail"
 const SAVES: StringName = &"saves"
 const GOALS: StringName = &"goals"
+const LAB: StringName = &"lab"
 
 
 static func all() -> Array[OsApp]:
@@ -23,6 +24,8 @@ static func all() -> Array[OsApp]:
 				Color(0.36, 0.56, 0.98), Vector2(980, 700), ContractsPage),
 		OsApp.new(GPU_MANAGER, "GPU Manager", "Machine, modèle et quantification", "GPU",
 				Color(0.32, 0.74, 0.5), Vector2(900, 560), MachinePage),
+		OsApp.new(LAB, "Labo", "Entraîner vos propres modèles", "LAB",
+				Color(0.4, 0.86, 0.72), Vector2(960, 760), LabPage),
 		OsApp.new(BANK, "Banque", "Trésorerie, bilan et transactions", "€",
 				Color(0.93, 0.66, 0.26), Vector2(920, 660), FinancePage),
 		OsApp.new(CLOUD_SHOP, "CloudShop", "Louer des serveurs chez les hébergeurs", "VPS",

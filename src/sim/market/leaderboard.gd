@@ -18,17 +18,25 @@ static func for_bench(bench: BenchDef, rivals: Array[NpcCompany], company: Compa
 	return entries
 
 
-## Meilleur modèle servi par le joueur sur ce bench, ou null s'il ne sert rien.
+## Meilleur modèle du joueur sur ce bench (servi, ou sorti du labo et évalué
+## en précision complète), ou null s'il n'a rien.
 static func player_entry(bench: BenchDef, company: Company, data: GameData) -> LeaderboardEntry:
 	var best: LeaderboardEntry = null
 	for deployment: Deployment in company.deployments():
 		if not deployment.is_serving():
 			continue
-		var model: ModelSpec = data.models.find(deployment.model_id)
+		var model: ModelSpec = company.find_model(deployment.model_id)
 		var quant: Quantization = data.quantizations.find(deployment.quant_id)
+		if model == null or quant == null:
+			continue
 		var score: float = BenchScore.expected(model, quant, bench, data.scaling)
 		if best == null or score > best.score:
 			best = LeaderboardEntry.new(PLAYER_NAME, "%s %s" % [model.name, quant.label], score, true)
+	var full: Quantization = data.quantizations.find(&"fp16")
+	for model: ModelSpec in company.lab.models:
+		var lab_score: float = BenchScore.expected(model, full, bench, data.scaling)
+		if best == null or lab_score > best.score:
+			best = LeaderboardEntry.new(PLAYER_NAME, "%s (labo)" % model.name, lab_score, true)
 	return best
 
 

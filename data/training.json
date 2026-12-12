@@ -1,0 +1,145 @@
+{
+  "version": 1,
+  "training": {
+    "max_days": 120,
+    "scratch_params_b": [1, 3, 7, 14, 32, 70, 200, 400],
+    "scratch_tokens_t": [0.05, 0.2, 1, 3, 8, 15, 30],
+    "fine_tune_tokens_t": [0.01, 0.05, 0.2, 1, 3],
+    "scratch_context_length": 32768,
+    "scratch_kv_kb_per_sqrt_b": 24,
+    "focus_bonus": 0.03,
+    "max_skill_bonus": 0.06,
+    "contamination_bonus": 0.05,
+    "contamination_scandal_chance": 0.5,
+    "contamination_reputation_penalty": -15,
+    "min_days_of_compute_in_bank": 3,
+    "model_suffixes": ["Garage", "Turbo", "Pro Max", "Instruct", "Sans Hallucination (presque)", "Final Final v2", "Raisonneur", "Nuit Blanche", "Preview", "Ultra", "Café Serré", "Moins Pire"],
+    "incident_lines": [
+      "Pic de perte à 3 h du matin : la courbe ressemble à un électrocardiogramme. Retour au checkpoint d'hier.",
+      "Un GPU a fondu, au sens propre. Le labo repart du dernier checkpoint.",
+      "Le script d'entraînement a tourné deux jours sur les mêmes données. Le modèle connaît Wikipédia par cœur, mais seulement la page « Pomme de terre ».",
+      "Quelqu'un a lancé un jeu vidéo sur le cluster. Le checkpoint n'a pas apprécié.",
+      "Le disque des checkpoints est plein : il contenait 4 To de memes. Une journée de calcul perdue.",
+      "Le modèle s'est mis à répondre uniquement en emojis 🥲. On recharge le checkpoint d'avant-hier."
+    ],
+    "release_lines": [
+      "Le labo sort {model} ! Score moyen aux benchs : {score}. Le garage applaudit, le chat du voisin moins.",
+      "{model} est prêt. Score moyen : {score}. Vous écrivez un billet de blog intitulé « Le futur est ici ».",
+      "Fin de l'entraînement : {model} obtient {score} de moyenne. Vous l'annoncez avec un graphique sans axe des ordonnées, comme les grands."
+    ],
+    "scandal_lines": [
+      "Scandale : des chercheurs trouvent les questions des benchs mot pour mot dans vos données. Les juges recalculent les scores de {model}.",
+      "Un internaute demande à {model} la question 42 de MMLoL : il répond avant la fin de la question. La triche est découverte."
+    ],
+    "clean_lines": ["Personne ne remarque que {model} a révisé avec les questions du test. Pour l'instant.", "{model} cartonne aux benchs. Vous évitez soigneusement les questions des journalistes."],
+    "recipes": [
+      {
+        "id": "web_raw",
+        "name": "Web aspiré au râteau",
+        "quality": 0.7,
+        "eur_per_t_tokens": 0,
+        "flavor_text": "Gratuit. Contient 40 % de spam, 30 % de recettes de cuisine et 30 % de disputes sur les forums."
+      },
+      {
+        "id": "web_filtered",
+        "name": "Web filtré",
+        "quality": 1.0,
+        "eur_per_t_tokens": 300,
+        "flavor_text": "On a retiré le spam et les doublons. Il reste les disputes sur les forums."
+      },
+      {
+        "id": "curated",
+        "name": "Données soignées",
+        "quality": 1.6,
+        "eur_per_t_tokens": 1500,
+        "flavor_text": "Manuels, code propre, articles relus. Le modèle sort de là avec des bonnes manières."
+      },
+      {
+        "id": "synthetic",
+        "name": "Synthétique premium",
+        "quality": 2.4,
+        "eur_per_t_tokens": 5000,
+        "flavor_text": "Des données générées par les modèles des concurrents. Leurs conditions d'utilisation l'interdisent, mais personne ne les lit."
+      }
+    ],
+    "focuses": [
+      {
+        "id": "general",
+        "name": "Généraliste",
+        "category": "",
+        "flavor_text": "Un peu de tout. Le couteau suisse, sans le tire-bouchon."
+      },
+      {
+        "id": "knowledge",
+        "name": "Culture générale",
+        "category": "knowledge",
+        "flavor_text": "Il connaît la capitale du Burkina Faso et le nom du chien de Napoléon."
+      },
+      {
+        "id": "code",
+        "name": "Code",
+        "category": "code",
+        "flavor_text": "Écrit du code qui compile du premier coup. Les développeurs le détestent."
+      },
+      {
+        "id": "math",
+        "name": "Maths",
+        "category": "math",
+        "flavor_text": "Résout des équations, mais compte encore sur ses doigts pour les pourboires."
+      },
+      {
+        "id": "multilingual",
+        "name": "Langues",
+        "category": "multilingual",
+        "flavor_text": "Parle 80 langues, dont le ch'ti et le klingon."
+      }
+    ],
+    "clusters": [
+      {
+        "id": "garage",
+        "name": "La RX 6600 du garage",
+        "pf_days_per_day": 0.05,
+        "eur_per_day": 0,
+        "min_tier": 0,
+        "incident_chance_per_day": 0.02,
+        "flavor_text": "Gratuit, et elle chauffe le garage. Pour entraîner un modèle de 1 milliard, prévoyez quelques années."
+      },
+      {
+        "id": "alibubba_used",
+        "name": "Grappe d'occasion Alibubba (64 GPU « testés »)",
+        "pf_days_per_day": 20,
+        "eur_per_day": 150,
+        "min_tier": 0,
+        "incident_chance_per_day": 0.12,
+        "flavor_text": "64 GPU d'anciennes fermes de minage. Le contrat précise « environ 64 »."
+      },
+      {
+        "id": "nimbus_s",
+        "name": "Nimbus Train S (64 × A110)",
+        "pf_days_per_day": 150,
+        "eur_per_day": 700,
+        "min_tier": 1,
+        "incident_chance_per_day": 0.03,
+        "flavor_text": "Fiable, climatisé, et le support répond. Le prix aussi, il répond très bien."
+      },
+      {
+        "id": "nimbus_xl",
+        "name": "Nimbus Train XL (1 024 × H110)",
+        "pf_days_per_day": 2000,
+        "eur_per_day": 4500,
+        "min_tier": 2,
+        "incident_chance_per_day": 0.03,
+        "flavor_text": "Un hall entier de GPU rien que pour vous. Le bruit des ventilateurs s'entend depuis Francfort."
+      },
+      {
+        "id": "groquette_colossus",
+        "name": "Supercalculateur Groquette (100 000 GPU, un seul câble)",
+        "pf_days_per_day": 15000,
+        "eur_per_day": 18000,
+        "min_tier": 3,
+        "incident_chance_per_day": 0.06,
+        "flavor_text": "Le PDG de Groquette Labs vous le loue entre deux tweets. Le câble d'alimentation est en photo sur son profil."
+      }
+    ]
+  }
+}

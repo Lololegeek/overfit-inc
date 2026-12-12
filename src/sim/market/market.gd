@@ -39,7 +39,7 @@ func end_day(company: Company, data: GameData, day: int, report: DayReport) -> v
 	for npc: NpcCompany in rivals:
 		if not NpcReleasePlan.is_due(npc, day + 1):
 			continue
-		var model: NpcModel = NpcReleasePlan.release(npc, data.benches, day + 1, rng)
+		var model: NpcModel = NpcReleasePlan.release(npc, data.benches, day + 1, rng, data.economy.rival_logit_per_point)
 		var line: String = NpcReleasePlan.announcement(npc, model, rng)
 		report.releases += 1
 		report.lines.append(line)

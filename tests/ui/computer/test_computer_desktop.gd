@@ -224,3 +224,18 @@ func test_goals_app_shows_the_current_goal_and_the_campaign() -> void:
 	assert_not_null(current)
 	assert_not_null(window.find_child("Goal_first_contract", true, false))
 	assert_not_null(window.find_child("Progress", true, false))
+
+
+func test_lab_starts_then_cancels_a_training_run() -> void:
+	var session: GameSession = _main.get_node("GameSession") as GameSession
+	var window: OsWindow = _overlay().open_app(OsApps.LAB)
+	var start: Button = window.find_child("StartButton", true, false) as Button
+	assert_not_null(start, "Le bouton de lancement existe.")
+	assert_false(start.disabled, "Le projet par défaut est abordable dès le début.")
+	start.pressed.emit()
+	assert_true(session.company.lab.is_busy())
+	await wait_process_frames(2)
+	var cancel: Button = window.find_child("CancelButton", true, false) as Button
+	assert_not_null(cancel, "L'entraînement en cours s'affiche.")
+	cancel.pressed.emit()
+	assert_false(session.company.lab.is_busy())

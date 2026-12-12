@@ -57,6 +57,17 @@
       "mail_text": "Hello !\n\nJ'ai vu votre logo, je crois en vous. Je n'investis pas, mais je crois en vous. +3 de réputation : je vous ai liké.\n\nBenoît, Angel, Speaker, Visionnaire"
     },
     {
+      "id": "first_model",
+      "title": "Sortir un modèle maison",
+      "description": "Entraîner votre propre modèle dans l'appli Labo. Un fine-tuning d'un modèle ouvert suffit : on part de Qwan, on ajoute votre sauce, et on dit « modèle maison ».",
+      "condition": {"type": "trained_models", "value": 1},
+      "reward_cash_eur": 1000,
+      "reward_reputation": 3,
+      "from_name": "Votre mère",
+      "from_address": "maman@famille.fr",
+      "mail_text": "Mon chéri,\n\nTa cousine m'a montré ton « modèle » sur son téléphone. Je lui ai demandé une recette de blanquette, il m'a répondu en Python. Je suis quand même fière de toi. Je t'ai fait un virement de 1 000 € pour l'électricité.\n\nBisous, Maman\n\nPS : il faudra m'expliquer ce que veut dire « fine-tuner »."
+    },
+    {
       "id": "reputation_forty",
       "title": "Être pris au sérieux",
       "description": "Atteindre 40 de réputation. Les entreprises sérieuses commencent à répondre à vos mails (avec un template).",
@@ -110,6 +121,17 @@
       "from_name": "Forbes du Pauvre",
       "from_address": "liste@forbes-du-pauvre.com",
       "mail_text": "Vous entrez dans notre classement « 30 under 30 dans un garage ». Vous êtes 31e sur 30. Nous avons ajouté une place exprès.\n\nLa rédaction"
+    },
+    {
+      "id": "bench_first",
+      "title": "Être premier sur un bench",
+      "description": "Prendre la première place d'un bench. Astuce : un modèle spécialisé (maths, code…) peut battre les géants sur leur propre terrain.",
+      "condition": {"type": "bench_rank", "value": 1},
+      "reward_cash_eur": 10000,
+      "reward_reputation": 5,
+      "from_name": "Le Comité des Classements",
+      "from_address": "palmares@classements-ia.org",
+      "mail_text": "Madame, Monsieur,\n\nPour la première fois, un garage occupe la tête d'un de nos classements. Nous avons vérifié trois fois, puis nous avons vérifié que le garage existait. Voici 10 000 € de prime, et un trophée en plastique (livraison sous 6 à 8 semaines).\n\nLe Comité des Classements (toujours sans lien avec Bench Maxxers SAS)"
     },
     {
       "id": "season_podium",

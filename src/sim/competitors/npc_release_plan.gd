@@ -5,6 +5,8 @@ extends RefCounted
 
 ## Points gardés sous le plafond de chaque bench : personne n'atteint 100 %.
 const CEILING_MARGIN: float = 0.5
+## Progression par défaut, en logit par point de `score_gain` (voir docs/FORMULES.md).
+const DEFAULT_LOGIT_PER_POINT: float = 0.03
 
 
 ## Concurrent en début de partie, avec son modèle de départ.
@@ -19,18 +21,30 @@ static func is_due(npc: NpcCompany, day: int) -> bool:
 	return day >= npc.next_release_day
 
 
-## Sort le prochain modèle et planifie le suivant.
-static func release(npc: NpcCompany, benches: BenchCatalog, day: int, rng: RngService) -> NpcModel:
+## Sort le prochain modèle et planifie le suivant. Le gain est appliqué en
+## logit : plus un score approche du plafond, plus il est dur à améliorer.
+static func release(npc: NpcCompany, benches: BenchCatalog, day: int, rng: RngService,
+		logit_per_point: float = DEFAULT_LOGIT_PER_POINT) -> NpcModel:
 	npc.version += 1
 	var previous: NpcModel = npc.latest()
 	var scores: Dictionary[StringName, float] = {}
 	for bench: BenchDef in benches.all():
 		var gain: float = rng.next_float_range(npc.def.score_gain.x, npc.def.score_gain.y)
-		scores[bench.id] = minf(previous.score(bench.id) + gain, bench.ceiling - CEILING_MARGIN)
+		scores[bench.id] = minf(improved(previous.score(bench.id), gain * logit_per_point, bench), bench.ceiling - CEILING_MARGIN)
 	var model: NpcModel = NpcModel.new(_name(npc.def, npc.version, rng), day, scores)
 	npc.models.append(model)
 	npc.next_release_day = day + rng.next_int_range(npc.def.release_every_days.x, npc.def.release_every_days.y)
 	return model
+
+
+## Score après un gain de `logit` sur la courbe en S du bench.
+static func improved(score: float, logit: float, bench: BenchDef) -> float:
+	var span: float = bench.ceiling - bench.floor
+	if span <= 0.0:
+		return score
+	var progress: float = clampf((score - bench.floor) / span, 1e-4, 1.0 - 1e-4)
+	var x: float = log(progress / (1.0 - progress)) + logit
+	return bench.floor + span / (1.0 + exp(-x))
 
 
 static func announcement(npc: NpcCompany, model: NpcModel, rng: RngService) -> String:

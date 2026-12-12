@@ -104,3 +104,33 @@ func test_floats_survive_json_bit_for_bit() -> void:
 	var text: String = JSON.stringify(ExactFloats.pack({"v": values}))
 	var back: Dictionary = ExactFloats.unpack(JSON.parse_string(text))
 	assert_eq(back["v"], values)
+
+
+func test_lab_models_and_the_run_in_progress_survive_a_save() -> void:
+	var company: Company = _busy_company(93)
+	company.ledger.credit(500_000_00, &"test", "Mécène", 0)
+	var plan: TrainingPlan = TrainingPlan.new()
+	plan.base_model_id = &"qwan_2_5_7b"
+	plan.tokens_t = 0.01
+	plan.recipe_id = &"curated"
+	plan.focus_id = &"code"
+	plan.cluster_id = &"alibubba_used"
+	assert_eq(company.lab.start(plan, company, 0, 0), "")
+	for day: int in 5:
+		company.end_day(day, (day + 1) * 1440)
+		if not company.lab.is_busy():
+			break
+	assert_eq(company.lab.models.size(), 1)
+	assert_eq(company.deploy(Company.HOME_DEPLOYMENT, company.lab.models[0].id, &"q4"), "")
+	var bigger: TrainingPlan = TrainingPlan.from_dict(plan.to_dict())
+	bigger.tokens_t = 1.0
+	assert_eq(company.lab.start(bigger, company, 5, 6 * 1440), "")
+	var clock: GameClock = GameClock.at(6, 0)
+	var copy: Company = _round_trip(company, clock).company
+	assert_eq(_json(copy, clock), _json(company, clock))
+	assert_true(copy.lab.is_busy())
+	assert_eq(copy.lab.models[0].skill_bonus(&"code"), company.lab.models[0].skill_bonus(&"code"))
+	for day: int in range(6, 30):
+		company.end_day(day, (day + 1) * 1440)
+		copy.end_day(day, (day + 1) * 1440)
+	assert_eq(_json(copy, clock), _json(company, clock), "Le labo reprend exactement là où il était.")

@@ -36,7 +36,7 @@ func _rental_card(deployment: Deployment) -> PanelContainer:
 	var serving: String = "Aucun modèle chargé : ouvrez GPU Manager pour en déployer un."
 	if deployment.is_serving():
 		serving = "En service : %s en %s · %d requête(s) simultanée(s)" % [
-			_session.data.models.find(deployment.model_id).name,
+			_session.company.find_model(deployment.model_id).name,
 			_session.data.quantizations.find(deployment.quant_id).label,
 			_session.company.concurrent_on(deployment.id)]
 	rows.add_child(OsStyle.label(serving, OsStyle.SIZE_SMALL, OsStyle.SUCCESS if deployment.is_serving() else OsStyle.WARNING, true))

@@ -66,6 +66,14 @@ func move_contract(contract_id: int, deployment_id: StringName) -> String:
 	return _notify(company.move_contract(contract_id, deployment_id))
 
 
+func start_training(plan: TrainingPlan) -> String:
+	return _notify(company.lab.start(plan, company, time.clock.day(), time.clock.tick()))
+
+
+func cancel_training() -> String:
+	return _notify(company.lab.cancel())
+
+
 func take_loan(offer_id: StringName) -> String:
 	return _notify(company.take_loan(offer_id, time.clock.tick()))
 

@@ -66,6 +66,16 @@ static func gazette_mail(news: Array[String], day: int, count: int = 6) -> MailM
 	return MailMessage.new("La Gazette de l'IA", "newsletter@gazette-ia.news", "La semaine dans l'IA (semaine %d)" % week, body, day)
 
 
+## Rapport du labo à la sortie d'un modèle maison.
+static func lab_mail(model: ModelSpec, score_lines: Array[String], verdict: String, day: int) -> MailMessage:
+	var body: String = "Bonjour patron,\n\nL'entraînement est terminé : %s est disponible dans GPU Manager, et les juges l'ont déjà évalué.\n\n%s\n\n%s" % [
+		model.name, "\n".join(score_lines), model.flavor_text]
+	if not verdict.is_empty():
+		body += "\n\n%s" % verdict
+	body += "\n\nVotre équipe du labo (vous, avec une blouse)"
+	return MailMessage.new("Labo Overfit", "labo@overfit.inc", "Sortie de %s" % model.name, body, day)
+
+
 static func welcome_mail() -> MailMessage:
 	var body: String = "Bienvenue dans votre messagerie !\n\nLes clients vous écriront ici pour proposer des contrats. Vous pouvez les signer directement depuis leur mail, ou depuis ClientHub.\n\nVotre but : passer du garage au numéro 1 mondial de l'IA. L'application Objectifs vous dit quoi faire ensuite, étape par étape.\n\nPour commencer : signez une offre que le PC du garage peut tenir (regardez la prévision de SLA dans ClientHub), puis allez dormir pour passer au jour suivant.\n\nConseil : lisez les post-scriptum. C'est là que les clients disent la vérité.\n\nL'équipe Overfit OS"
 	var message: MailMessage = MailMessage.new("Overfit OS", "bienvenue@overfit.os", "Bienvenue dans votre boîte mail", body, 0)

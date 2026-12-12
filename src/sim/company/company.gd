@@ -30,6 +30,7 @@ var mailbox: Mailbox = Mailbox.new()
 var mail_rng: RngService
 var stats: CompanyStats = CompanyStats.new()
 var goals: GoalTracker = GoalTracker.new()
+var lab: Lab
 var _contracts: Array[Contract] = []
 var _deployments: Array[Deployment] = []
 var _next_contract_id: int = 1
@@ -47,6 +48,7 @@ static func create(game_data: GameData, seed_value: int) -> Company:
 	company.market = Market.create(game_data, seed_value)
 	company.events = EventDirector.create(seed_value)
 	company.mail_rng = RngService.new(seed_value ^ MAIL_SEED_SALT)
+	company.lab = Lab.create(seed_value)
 	company.mailbox.add(MailWriter.welcome_mail())
 	var gpu: GpuSpec = game_data.gpus.find(company.settings.starting_gpu)
 	company._deployments.append(Deployment.new(HOME_DEPLOYMENT, HOME_DEPLOYMENT_NAME, gpu, company.settings.starting_gpu_count))
@@ -70,6 +72,19 @@ func rentals() -> Array[Deployment]:
 
 func is_bankrupt() -> bool:
 	return bankruptcy.is_bankrupt()
+
+
+## Modèle du catalogue ou sorti du labo, ou null.
+func find_model(model_id: StringName) -> ModelSpec:
+	var model: ModelSpec = data.models.find(model_id)
+	return model if model != null else lab.find(model_id)
+
+
+## Modèles du catalogue puis ceux du labo.
+func all_models() -> Array[ModelSpec]:
+	var result: Array[ModelSpec] = data.models.all()
+	result.append_array(lab.models)
+	return result
 
 
 func find_deployment(deployment_id: StringName) -> Deployment:
@@ -140,7 +155,7 @@ func predict(contract: Contract, deployment_id: StringName) -> SlaResult:
 	var load: int = concurrent_on(deployment_id)
 	if not (contract.is_active() and contract.deployment_id == deployment_id):
 		load += contract.workload.concurrent_requests
-	return SlaCheck.evaluate(contract, deployment, load, data)
+	return SlaCheck.evaluate(contract, deployment, load, data, find_model(deployment.model_id))
 
 
 # --- Actions du joueur --------------------------------------------------------
@@ -150,7 +165,7 @@ func deploy(deployment_id: StringName, model_id: StringName, quant_id: StringNam
 	var deployment: Deployment = find_deployment(deployment_id)
 	if deployment == null:
 		return "Machine inconnue."
-	if data.models.find(model_id) == null:
+	if find_model(model_id) == null:
 		return "Modèle inconnu."
 	if data.quantizations.find(quant_id) == null:
 		return "Quantification inconnue."
@@ -281,6 +296,7 @@ func end_day(day: int, tick: int) -> DayReport:
 	RentalDesk.charge(_deployments, data.providers, rng, ledger, tick, report)
 	RentalDesk.clear_outages(_deployments)
 	loans.pay_day(ledger, tick, report)
+	lab.advance(self, day, tick, report)
 	market.end_day(self, data, day, report)
 	if market.season.is_last_day(day):
 		mailbox.add(MailWriter.season_mail(market.last_season_lines, day))
