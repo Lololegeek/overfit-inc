@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
-# Écrit les notes de release (Markdown) sur la sortie standard :
-# la liste des commits depuis le dernier tag vX.Y.Z, groupés par type.
+# Écrit les notes de release (Markdown) d'un commit (HEAD par défaut).
+# Une release correspond à un commit : les notes reprennent son message.
+# Usage : release_notes.sh [commit]
 set -euo pipefail
 
-last_tag="$(git describe --tags --abbrev=0 --match 'v[0-9]*.[0-9]*.[0-9]*' 2>/dev/null || true)"
-range="${last_tag:+${last_tag}..}HEAD"
+target="${1:-HEAD}"
 
 declare -A titles=(
-  [feat]="Nouveautés"
-  [fix]="Corrections"
+  [feat]="Nouveauté"
+  [fix]="Correction"
   [perf]="Performance"
   [refactor]="Refactorisation"
   [test]="Tests"
@@ -17,26 +17,18 @@ declare -A titles=(
   [build]="Build"
   [chore]="Maintenance"
 )
-order=(feat fix perf refactor test docs ci build chore)
 
-subjects="$(git log --format='%s (%h)' "$range")"
+subject="$(git log -1 --format='%s' "$target")"
+body="$(git log -1 --format='%b' "$target" | grep -vE '^Co-Authored-By:' || true)"
+sha="$(git rev-parse --short "$target")"
 
-for type in "${order[@]}"; do
-  section="$(grep -E "^${type}(\([^)]*\))?!?:" <<<"$subjects" || true)"
-  if [[ -n "$section" ]]; then
-    echo "### ${titles[$type]}"
-    sed -E 's/^/- /' <<<"$section"
-    echo
-  fi
-done
+type="${subject%%[(:!]*}"
+label="${titles[$type]:-Autre}"
 
-others="$(grep -vE "^($(IFS='|'; echo "${order[*]}"))(\([^)]*\))?!?:" <<<"$subjects" || true)"
-if [[ -n "$others" ]]; then
-  echo "### Autres"
-  sed -E 's/^/- /' <<<"$others"
+echo "**${label}** · \`${sha}\`"
+echo
+echo "### ${subject}"
+if [[ -n "${body//[[:space:]]/}" ]]; then
   echo
-fi
-
-if [[ -n "$last_tag" ]]; then
-  echo "Depuis ${last_tag}."
+  echo "$body"
 fi
