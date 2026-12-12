@@ -2,18 +2,18 @@
 
 ## Principe
 
-Chaque push sur `main` déclenche la CI. Si les tests passent, elle calcule la version suivante, l'injecte dans `project.godot`, exporte le jeu et publie une release GitHub taguée `vX.Y.Z` avec les builds en pièces jointes.
+Chaque push sur `main` déclenche la CI. Si les tests passent, elle calcule la version du commit, l'injecte dans `project.godot`, exporte le jeu et publie une release GitHub taguée `vX.Y.Z` avec les builds en pièces jointes. Une release = un commit, et ses notes reprennent le message du commit.
 
 ## Numéro de version (SemVer)
 
-`MAJOR.MINOR.PATCH`, calculé automatiquement par `.github/scripts/next_version.sh` à partir des messages de commit depuis le dernier tag.
+`MAJOR.MINOR.PATCH`, calculé par `.github/scripts/commit_version.sh`. Le calcul est **déterministe** : on part de l'ancre (le commit `38286a0`, publié en `v0.0.3` avant le passage à ce calcul) et on applique la règle de chaque commit suivant, dans l'ordre. Un commit a donc toujours la même version, même si plusieurs runs CI tournent en parallèle ou se terminent dans le désordre. Seul le commit en tête de `main` est marqué « Latest ».
 
-**Avant 1.0.0** (phase de développement du MVP) :
+**Avant 1.0.0** (phase de développement du MVP), chaque commit applique :
 
-| Commits depuis le dernier tag              | Effet                       |
-|--------------------------------------------|-----------------------------|
-| au moins un `feat` ou un changement cassant | `MINOR` +1, `PATCH` = 0     |
-| sinon (`fix`, `docs`, `chore`, `ci`…)      | `PATCH` +1                  |
+| Commit                                  | Effet                       |
+|-----------------------------------------|-----------------------------|
+| `feat` ou changement cassant            | `MINOR` +1, `PATCH` = 0     |
+| tout autre type (`fix`, `docs`, `ci`…)  | `PATCH` +1                  |
 
 **À partir de 1.0.0** : changement cassant = `MAJOR` +1, `feat` = `MINOR` +1, le reste = `PATCH` +1.
 
@@ -33,4 +33,4 @@ Changement cassant (sauvegardes incompatibles, par exemple) : `type!:` ou un foo
 
 ## Règle de travail
 
-Une modification = un commit = un push. Chaque push produit sa propre release.
+Une modification = un commit = un push. Chaque push produit sa propre release, à condition que les tests passent : un commit dont les tests échouent n'est pas publié, et son numéro de version est sauté.
