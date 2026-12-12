@@ -1,0 +1,143 @@
+{
+  "version": 1,
+  "gpus": [
+    {
+      "id": "radeom_rx_6600",
+      "name": "Radeom RX 6600",
+      "vendor": "AMB",
+      "segment": "consumer",
+      "vram_gb": 8,
+      "bandwidth_gbps": 224,
+      "fp16_tflops": 18,
+      "power_watts": 132,
+      "price_eur": 230,
+      "flavor_text": "La carte de départ. Fait tourner un 7B quantifié en serrant les dents."
+    },
+    {
+      "id": "rtx_4060",
+      "name": "GeFarce RTX 4060",
+      "vendor": "Nvidio",
+      "segment": "consumer",
+      "vram_gb": 8,
+      "bandwidth_gbps": 272,
+      "fp16_tflops": 60,
+      "power_watts": 115,
+      "price_eur": 330,
+      "flavor_text": "8 Go en 2026. Nvidio assure que c'est suffisant."
+    },
+    {
+      "id": "rtx_4090",
+      "name": "GeFarce RTX 4090",
+      "vendor": "Nvidio",
+      "segment": "consumer",
+      "vram_gb": 24,
+      "bandwidth_gbps": 1008,
+      "fp16_tflops": 330,
+      "power_watts": 450,
+      "price_eur": 1900,
+      "failure_rate_per_day": 0.0008,
+      "flavor_text": "Le connecteur d'alimentation fond parfois. C'est une fonctionnalité."
+    },
+    {
+      "id": "rtx_5090",
+      "name": "GeFarce RTX 5090",
+      "vendor": "Nvidio",
+      "segment": "consumer",
+      "vram_gb": 32,
+      "bandwidth_gbps": 1792,
+      "fp16_tflops": 420,
+      "power_watts": 575,
+      "price_eur": 2500,
+      "failure_rate_per_day": 0.0008
+    },
+    {
+      "id": "rtx_pro_6000",
+      "name": "RTX Pro 6000",
+      "vendor": "Nvidio",
+      "segment": "workstation",
+      "vram_gb": 96,
+      "bandwidth_gbps": 1792,
+      "fp16_tflops": 500,
+      "power_watts": 600,
+      "price_eur": 9000
+    },
+    {
+      "id": "a110",
+      "name": "A110 80 Go",
+      "vendor": "Nvidio",
+      "segment": "datacenter",
+      "vram_gb": 80,
+      "bandwidth_gbps": 2039,
+      "fp16_tflops": 312,
+      "power_watts": 400,
+      "price_eur": 15000,
+      "failure_rate_per_day": 0.0002
+    },
+    {
+      "id": "h110",
+      "name": "H110 SXM",
+      "vendor": "Nvidio",
+      "segment": "datacenter",
+      "vram_gb": 80,
+      "bandwidth_gbps": 3350,
+      "fp16_tflops": 990,
+      "power_watts": 700,
+      "price_eur": 30000,
+      "failure_rate_per_day": 0.0002,
+      "flavor_text": "Liste d'attente : 9 mois. Prix : oui."
+    },
+    {
+      "id": "instinkt_mi300x",
+      "name": "Instinkt MI300X",
+      "vendor": "AMB",
+      "segment": "datacenter",
+      "vram_gb": 192,
+      "bandwidth_gbps": 5300,
+      "fp16_tflops": 1300,
+      "power_watts": 750,
+      "price_eur": 20000,
+      "failure_rate_per_day": 0.0003,
+      "flavor_text": "Énorme mémoire, pilotes « en cours d'amélioration »."
+    },
+    {
+      "id": "ascent_910b",
+      "name": "Ascent 910B",
+      "vendor": "Huaweii",
+      "segment": "datacenter",
+      "vram_gb": 64,
+      "bandwidth_gbps": 1600,
+      "fp16_tflops": 320,
+      "power_watts": 400,
+      "price_eur": 12000,
+      "failure_rate_per_day": 0.002,
+      "flavor_text": "Disponible malgré les sanctions. Ne posez pas de questions."
+    },
+    {
+      "id": "moore_treads_s80",
+      "name": "MTT S80",
+      "vendor": "Moore Treads",
+      "segment": "consumer",
+      "vram_gb": 16,
+      "bandwidth_gbps": 448,
+      "fp16_tflops": 15,
+      "power_watts": 255,
+      "price_eur": 190,
+      "failure_rate_per_day": 0.01,
+      "flavor_text": "Les pilotes sont livrés sur une clé USB qui contient aussi des photos de vacances."
+    },
+    {
+      "id": "deepdiscount_gpumax_9000",
+      "name": "GPU-Max Pro 9000 Ultra (reconditionné)",
+      "vendor": "Shenzhen DeepDiscount",
+      "segment": "consumer",
+      "vram_gb": 24,
+      "advertised_vram_gb": 48,
+      "bandwidth_gbps": 600,
+      "fp16_tflops": 80,
+      "power_watts": 350,
+      "price_eur": 450,
+      "failure_rate_per_day": 0.03,
+      "flavor_text": "48 Go annoncés. Reconditionné par qui ? Mystère. Odeur de plastique chaud incluse."
+    }
+  ]
+}
