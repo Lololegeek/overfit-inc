@@ -1,0 +1,141 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/room/garage_shell.glb" id="shell"]
+[ext_resource type="PackedScene" path="res://assets/models/room/garage_window_glass.glb" id="glass"]
+[ext_resource type="Script" path="res://src/world3d/hardware/server_rack.gd" id="rack_script"]
+[ext_resource type="PackedScene" path="res://assets/models/hardware/pc_tower.glb" id="pc"]
+[ext_resource type="PackedScene" path="res://assets/models/hardware/monitor_27.glb" id="monitor"]
+[ext_resource type="PackedScene" path="res://assets/models/hardware/keyboard_mouse.glb" id="keyboard"]
+[ext_resource type="PackedScene" path="res://assets/models/furniture/office_chair.glb" id="chair"]
+[ext_resource type="PackedScene" path="res://assets/models/furniture/pallet_bed.glb" id="bed"]
+[ext_resource type="PackedScene" path="res://assets/models/furniture/metal_office_desk.glb" id="desk"]
+[ext_resource type="PackedScene" path="res://assets/models/furniture/steel_frame_shelves_01.glb" id="shelves"]
+[ext_resource type="PackedScene" path="res://assets/models/furniture/tool_cart.glb" id="cart"]
+[ext_resource type="PackedScene" path="res://assets/models/lighting/hanging_industrial_lamp.glb" id="hanging_lamp"]
+[ext_resource type="PackedScene" path="res://assets/models/lighting/desk_lamp_arm_01.glb" id="desk_lamp"]
+[ext_resource type="PackedScene" path="res://assets/models/lighting/mounted_fluorescent_lights.glb" id="tubes"]
+[ext_resource type="PackedScene" path="res://assets/models/decor/potted_plant_04.glb" id="plant"]
+[ext_resource type="PackedScene" path="res://assets/models/decor/power_box_01.glb" id="power_box"]
+[ext_resource type="PackedScene" path="res://assets/models/decor/wall_clock.glb" id="clock"]
+[ext_resource type="Script" path="res://src/world3d/hardware/monitor_screen.gd" id="screen_script"]
+[ext_resource type="Texture2D" path="res://assets/textures/screens/screen_training.png" id="screen_training"]
+[ext_resource type="Texture2D" path="res://assets/textures/screens/screen_terminal.png" id="screen_terminal"]
+
+[node name="Garage" type="Node3D"]
+
+[node name="Shell" parent="." instance=ExtResource("shell")]
+
+[node name="WindowGlass" parent="." instance=ExtResource("glass")]
+
+[node name="ServerRack" type="Node3D" parent="."]
+position = Vector3(-2.35, 0, -2.92)
+script = ExtResource("rack_script")
+layout = Dictionary[int, StringName]({
+1: &"ups_3u",
+6: &"server_2u",
+8: &"server_2u",
+13: &"server_1u",
+17: &"switch_1u"
+})
+
+[node name="Desk" type="Node3D" parent="."]
+
+[node name="MetalOfficeDesk" parent="Desk" instance=ExtResource("desk")]
+position = Vector3(1.45, 0, -3)
+
+[node name="PcTower" parent="Desk" instance=ExtResource("pc")]
+position = Vector3(2.2, 0.79, -3.12)
+
+[node name="MonitorLeft" type="Node3D" parent="Desk"]
+position = Vector3(1.05, 0.79, -3.18)
+rotation = Vector3(0, 0.2094, 0)
+script = ExtResource("screen_script")
+screen_texture = ExtResource("screen_training")
+
+[node name="Model" parent="Desk/MonitorLeft" instance=ExtResource("monitor")]
+
+[node name="MonitorRight" type="Node3D" parent="Desk"]
+position = Vector3(1.68, 0.79, -3.12)
+rotation = Vector3(0, -0.1396, 0)
+script = ExtResource("screen_script")
+screen_texture = ExtResource("screen_terminal")
+
+[node name="Model" parent="Desk/MonitorRight" instance=ExtResource("monitor")]
+
+[node name="KeyboardMouse" parent="Desk" instance=ExtResource("keyboard")]
+position = Vector3(1.35, 0.79, -2.78)
+
+[node name="DeskLamp" parent="Desk" instance=ExtResource("desk_lamp")]
+position = Vector3(0.62, 0.79, -3.25)
+rotation = Vector3(0, 2.4435, 0)
+
+[node name="OfficeChair" parent="Desk" instance=ExtResource("chair")]
+position = Vector3(1.4, 0, -2.25)
+rotation = Vector3(0, -3.0019, 0)
+
+[node name="Furniture" type="Node3D" parent="."]
+
+[node name="PalletBed" parent="Furniture" instance=ExtResource("bed")]
+position = Vector3(-1.78, 0, 2.4)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Shelves" parent="Furniture" instance=ExtResource("shelves")]
+position = Vector3(2.72, 0, -0.4)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Plant" parent="Furniture" instance=ExtResource("plant")]
+position = Vector3(2.7, 1.03, -0.15)
+
+[node name="ToolCart" parent="Furniture" instance=ExtResource("cart")]
+position = Vector3(2.55, 0, 1.6)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="PowerBox" parent="Furniture" instance=ExtResource("power_box")]
+position = Vector3(2.55, 1.45, -3.45)
+
+[node name="WallClock" parent="Furniture" instance=ExtResource("clock")]
+position = Vector3(2.98, 2.15, 0.9)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Fixtures" type="Node3D" parent="."]
+
+[node name="HangingLamp" parent="Fixtures" instance=ExtResource("hanging_lamp")]
+position = Vector3(1.45, 2.98, -2.65)
+
+[node name="CeilingTubes" parent="Fixtures" instance=ExtResource("tubes")]
+position = Vector3(-0.8, 2.97, 0)
+
+[node name="Lights" type="Node3D" parent="."]
+
+[node name="WindowSun" type="DirectionalLight3D" parent="Lights"]
+rotation = Vector3(-0.6109, 0.3491, 0)
+light_color = Color(1, 0.93, 0.82, 1)
+light_energy = 1.4
+shadow_enabled = true
+directional_shadow_max_distance = 20.0
+
+[node name="HangingLampLight" type="OmniLight3D" parent="Lights"]
+position = Vector3(1.45, 1.5, -2.65)
+light_color = Color(1, 0.78, 0.55, 1)
+light_energy = 1.8
+shadow_enabled = true
+omni_range = 5.0
+
+[node name="CeilingLight" type="OmniLight3D" parent="Lights"]
+position = Vector3(-0.8, 2.75, 0)
+light_color = Color(0.9, 0.95, 1, 1)
+light_energy = 1.2
+shadow_enabled = true
+omni_range = 7.0
+
+[node name="ScreenGlow" type="OmniLight3D" parent="Lights"]
+position = Vector3(1.35, 1.15, -2.9)
+light_color = Color(0.5, 0.75, 1, 1)
+light_energy = 0.35
+omni_range = 1.6
+
+[node name="RackGlow" type="OmniLight3D" parent="Lights"]
+position = Vector3(-2.35, 0.7, -2.25)
+light_color = Color(0.4, 1, 0.55, 1)
+light_energy = 0.25
+omni_range = 1.4
