@@ -15,6 +15,10 @@ var outages: int = 0
 var days_in_red: int = 0
 ## Vrai le soir où l'entreprise fait faillite.
 var bankrupt: bool = false
+## Modèles sortis par les concurrents ce jour-là.
+var releases: int = 0
+## Rang du joueur au palmarès, le soir où une saison se termine (0 sinon ou non classé).
+var season_rank: int = 0
 ## Lignes lisibles, dans l'ordre où elles se sont produites.
 var lines: Array[String] = []
 
@@ -31,6 +35,8 @@ func headline() -> String:
 				contracts_failed, "s" if contracts_failed > 1 else ""])
 	if outages > 0:
 		parts.append("%d panne%s" % [outages, "s" if outages > 1 else ""])
+	if releases > 0:
+		parts.append("%d sortie%s chez les concurrents" % [releases, "s" if releases > 1 else ""])
 	if new_offers > 0:
 		parts.append("%d nouvelle%s offre%s" % [new_offers, "s" if new_offers > 1 else "", "s" if new_offers > 1 else ""])
 	return " · ".join(parts)

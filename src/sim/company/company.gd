@@ -20,6 +20,7 @@ var reputation: Reputation
 var rng: RngService
 var loans: LoanBook = LoanBook.new()
 var bankruptcy: Bankruptcy
+var market: Market
 var _contracts: Array[Contract] = []
 var _deployments: Array[Deployment] = []
 var _next_contract_id: int = 1
@@ -34,6 +35,7 @@ static func create(game_data: GameData, seed_value: int) -> Company:
 	company.reputation = Reputation.new(company.settings.starting_reputation)
 	company.rng = RngService.new(seed_value)
 	company.bankruptcy = Bankruptcy.new(company.settings.bankruptcy_grace_days)
+	company.market = Market.create(game_data, seed_value)
 	var gpu: GpuSpec = game_data.gpus.find(company.settings.starting_gpu)
 	company._deployments.append(Deployment.new(HOME_DEPLOYMENT, HOME_DEPLOYMENT_NAME, gpu, company.settings.starting_gpu_count))
 	return company
@@ -245,6 +247,7 @@ func end_day(day: int, tick: int) -> DayReport:
 	RentalDesk.charge(_deployments, data.providers, rng, ledger, tick, report)
 	RentalDesk.clear_outages(_deployments)
 	loans.pay_day(ledger, tick, report)
+	market.end_day(self, data, day, report)
 	report.bankrupt = bankruptcy.check(ledger.balance_cents())
 	report.days_in_red = bankruptcy.days_in_red
 	if report.bankrupt:

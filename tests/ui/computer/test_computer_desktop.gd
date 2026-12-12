@@ -153,3 +153,18 @@ func test_bank_offers_loans() -> void:
 	var balance: int = session.company.ledger.balance_cents()
 	borrow.pressed.emit()
 	assert_gt(session.company.ledger.balance_cents(), balance)
+
+
+func test_leaderboard_shows_rivals_and_switches_bench() -> void:
+	var window: OsWindow = _overlay().open_app(OsApps.LEADERBOARD)
+	assert_not_null(window.find_child("Ranking", true, false))
+	assert_not_null(window.find_child("Rival_closedmind", true, false))
+	var page: LeaderboardPage = window.find_child("*", true, false) as LeaderboardPage
+	if page == null:
+		for node: Node in window.find_children("*", "VBoxContainer", true, false):
+			if node is LeaderboardPage:
+				page = node as LeaderboardPage
+	assert_not_null(page)
+	page.show_bench(&"humanevil")
+	await wait_process_frames(2)
+	assert_eq(page.current_entries().size(), 3, "Personne ne sert de modèle en début de partie.")

@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "competitors": [
+    {
+      "id": "closedmind",
+      "name": "ClosedMind",
+      "tagline": "« Ouvrir l'IA à toute l'humanité. » Le code, lui, reste fermé.",
+      "personality": "Hype permanente : annonce souvent, progresse peu, communique énormément.",
+      "release_every_days": [12, 20],
+      "score_gain": [0.3, 1.8],
+      "starting_scores": { "mmlol": 82, "humanevil": 76, "gsm8kilo": 86, "babel_bench": 74 },
+      "model_family": "Closed",
+      "model_suffixes": ["Turbo", "Ultra", "Preview", "o-mini-high", "Pro Max", "Reasoning (beta)", "Sans Hallucinations™", "Edition Limitée"],
+      "announcement_lines": [
+        "ClosedMind annonce {model} : « une étape décisive vers l'AGI ». La démo était pré-enregistrée.",
+        "{model} sort enfin. Liste d'attente : 4 millions de personnes, dont votre cousin.",
+        "ClosedMind lance {model} et promet « moins de flagornerie ». Le modèle trouve que c'est une excellente idée.",
+        "{model} est disponible pour les abonnés à 200 € par mois. Les autres ont droit à une vidéo sur X.",
+        "Le PDG de ClosedMind tweete « something big is coming ». C'est {model}. C'est légèrement mieux.",
+        "ClosedMind présente {model} en livestream. Le graphique de la slide 3 n'a pas d'axe des ordonnées."
+      ]
+    },
+    {
+      "id": "bench_maxxers",
+      "name": "Bench Maxxers SAS",
+      "tagline": "Premiers à tous les classements. Derniers à toutes les vraies tâches.",
+      "personality": "Optimise les benchmarks avant tout : gros bonds de score, sorties régulières.",
+      "release_every_days": [18, 28],
+      "score_gain": [1.0, 3.0],
+      "starting_scores": { "mmlol": 86, "humanevil": 81, "gsm8kilo": 90, "babel_bench": 58 },
+      "model_family": "Maxx",
+      "model_suffixes": ["SOTA", "SOTA-2", "Leaderboard Edition", "Contamination-Free (promis)", "Final Final v2", "Overfit"],
+      "announcement_lines": [
+        "Bench Maxxers publie {model} : +12 points sur MMLOL. Par coïncidence, les questions étaient dans les données d'entraînement.",
+        "{model} bat tous les records. Il ne sait pas compter les « r » dans « fraise », mais il bat tous les records.",
+        "Bench Maxxers sort {model}. Le papier fait 3 pages, dont 2 de tableaux en gras.",
+        "{model} atteint 98 % sur HumanEvil. Les tests unitaires ont été « légèrement adaptés ».",
+        "Bench Maxxers annonce {model}, « entraîné sur aucune donnée de test ». Le modèle récite la question 42 de mémoire."
+      ]
+    },
+    {
+      "id": "poids_lourds",
+      "name": "Les Poids Lourds",
+      "tagline": "Coopérative d'open weights. Gros modèles, petites connexions.",
+      "personality": "Lents mais costauds : rares sorties en open weights, gros progrès à chaque fois.",
+      "release_every_days": [30, 45],
+      "score_gain": [2.0, 4.5],
+      "starting_scores": { "mmlol": 72, "humanevil": 64, "gsm8kilo": 74, "babel_bench": 78 },
+      "model_family": "Lourdaud",
+      "model_suffixes": ["405B", "Instruct", "Base (bon courage)", "1T-A12B", "Chat", "Grand Cru"],
+      "announcement_lines": [
+        "Les Poids Lourds publient {model} en open weights. 800 Go à télécharger, le torrent avance à la vitesse d'un escargot ému.",
+        "{model} est sorti un vendredi à 23 h, sans annonce, sans papier, juste un lien magnet. La communauté est en transe.",
+        "Les Poids Lourds sortent {model}. Licence : « faites ce que vous voulez, mais citez-nous, et ne le mettez pas dans un grille-pain ».",
+        "{model} arrive sur Huggingfeat. Il faut 8 GPU pour le lancer et 2 jours pour comprendre le README."
+      ]
+    }
+  ]
+}

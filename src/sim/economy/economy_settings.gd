@@ -23,6 +23,9 @@ var reputation_contract_cancelled: float
 var cancellation_penalty_days: int
 ## Jours de trésorerie négative tolérés avant la faillite.
 var bankruptcy_grace_days: int
+## Longueur d'une saison des classements, et réputation gagnée sur le podium.
+var season_days: int
+var season_rewards: Array[float] = []
 
 
 static func load_file(reader: DataReader, gpus: GpuCatalog, path: String = DEFAULT_PATH) -> EconomySettings:
@@ -51,6 +54,9 @@ static func from_dict(data: Dictionary, context: String, reader: DataReader, gpu
 	settings.reputation_contract_cancelled = reader.read_float(data, "reputation_contract_cancelled", context, -100.0, 0.0)
 	settings.cancellation_penalty_days = reader.read_int(data, "cancellation_penalty_days", context, 0, 365)
 	settings.bankruptcy_grace_days = reader.read_int(data, "bankruptcy_grace_days", context, 0, 365)
+	settings.season_days = reader.read_int(data, "season_days", context, 7, 3650)
+	for key: String in ["season_reward_first", "season_reward_second", "season_reward_third"]:
+		settings.season_rewards.append(reader.read_float(data, key, context, 0.0, 100.0))
 	if gpus.find(settings.starting_gpu) == null:
 		reader.add_error(context, "GPU de départ inconnu « %s »" % settings.starting_gpu)
 	return settings

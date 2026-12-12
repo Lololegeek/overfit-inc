@@ -19,6 +19,6 @@ func test_every_catalog_is_populated() -> void:
 
 func test_summary_lists_counts() -> void:
 	var data: GameData = GameData.load_all()
-	assert_eq(data.summary(), "%d GPU · %d modèles · %d quantifications · %d benchs · %d clients · %d hébergeurs" % [
+	assert_eq(data.summary(), "%d GPU · %d modèles · %d quantifications · %d benchs · %d clients · %d hébergeurs · %d concurrents" % [
 		data.gpus.size(), data.models.size(), data.quantizations.size(), data.benches.size(), data.clients.size(),
-		data.providers.size()])
+		data.providers.size(), data.competitors.size()])

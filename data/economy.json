@@ -15,6 +15,10 @@
     "reputation_contract_completed": 1.5,
     "reputation_contract_cancelled": -5.0,
     "cancellation_penalty_days": 2,
-    "bankruptcy_grace_days": 3
+    "bankruptcy_grace_days": 3,
+    "season_days": 90,
+    "season_reward_first": 6.0,
+    "season_reward_second": 3.0,
+    "season_reward_third": 1.0
   }
 }
