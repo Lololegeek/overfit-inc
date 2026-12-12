@@ -1,29 +1,20 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://src/game/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://src/world3d/rooms/garage.tscn" id="2_garage"]
+[ext_resource type="Script" path="res://src/world3d/camera/orbit_camera.gd" id="3_orbit"]
 
 [sub_resource type="Environment" id="Environment_main"]
 background_mode = 1
-background_color = Color(0.07, 0.08, 0.1, 1)
+background_color = Color(0.05, 0.055, 0.07, 1)
 ambient_light_source = 2
-ambient_light_color = Color(0.55, 0.6, 0.72, 1)
-ambient_light_energy = 0.5
-tonemap_mode = 2
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_floor"]
-size = Vector2(12, 12)
-
-[sub_resource type="StandardMaterial3D" id="Material_floor"]
-albedo_color = Color(0.16, 0.17, 0.2, 1)
-roughness = 0.9
-
-[sub_resource type="BoxMesh" id="BoxMesh_rack"]
-size = Vector3(0.7, 2, 1)
-
-[sub_resource type="StandardMaterial3D" id="Material_rack"]
-albedo_color = Color(0.1, 0.11, 0.13, 1)
-metallic = 0.4
-roughness = 0.45
+ambient_light_color = Color(0.55, 0.6, 0.7, 1)
+ambient_light_energy = 0.35
+tonemap_mode = 4
+glow_enabled = true
+glow_intensity = 0.5
+glow_bloom = 0.04
+glow_hdr_threshold = 1.2
 
 [sub_resource type="LabelSettings" id="LabelSettings_version"]
 font_size = 20
@@ -39,22 +30,17 @@ script = ExtResource("1_main")
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_main")
 
-[node name="Sun" type="DirectionalLight3D" parent="."]
-transform = Transform3D(0.866, 0, -0.5, -0.383, 0.643, -0.663, 0.321, 0.766, 0.557, 0, 6, 0)
-light_energy = 1.2
-shadow_enabled = true
+[node name="Garage" parent="." instance=ExtResource("2_garage")]
 
 [node name="Camera" type="Camera3D" parent="."]
-fov = 55.0
-
-[node name="Floor" type="MeshInstance3D" parent="."]
-mesh = SubResource("PlaneMesh_floor")
-surface_material_override/0 = SubResource("Material_floor")
-
-[node name="Rack" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-mesh = SubResource("BoxMesh_rack")
-surface_material_override/0 = SubResource("Material_rack")
+fov = 60.0
+script = ExtResource("3_orbit")
+target = Vector3(0, 0.95, -0.9)
+distance = 4.1
+pitch_degrees = -22.0
+yaw_degrees = 12.0
+min_distance = 1.2
+max_distance = 4.6
 
 [node name="Hud" type="CanvasLayer" parent="."]
 
