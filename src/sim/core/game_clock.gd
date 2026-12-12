@@ -56,6 +56,21 @@ func advance(ticks: int) -> int:
 	return day() - day_before
 
 
+## Ticks jusqu'à la prochaine occurrence de `hour_of_day:minute_of_hour`, strictement
+## dans le futur (à l'heure pile, on attend le lendemain).
+func ticks_until(hour_of_day: int, minute_of_hour: int = 0) -> int:
+	assert(hour_of_day >= 0 and hour_of_day < HOURS_PER_DAY)
+	assert(minute_of_hour >= 0 and minute_of_hour < MINUTES_PER_HOUR)
+	var target: int = hour_of_day * TICKS_PER_HOUR + minute_of_hour
+	var delta: int = posmod(target - minute_of_day(), TICKS_PER_DAY)
+	return TICKS_PER_DAY if delta == 0 else delta
+
+
+## Fraction de la journée écoulée, de 0.0 (minuit) à 1.0 exclu.
+func day_fraction() -> float:
+	return float(minute_of_day()) / TICKS_PER_DAY
+
+
 ## Heure lisible, par exemple "Jour 3 · 08:05" (jours affichés à partir de 1).
 func format() -> String:
 	return "Jour %d · %02d:%02d" % [day() + 1, hour(), minute()]

@@ -39,3 +39,20 @@ func test_round_trip_through_dict() -> void:
 	var clock: GameClock = GameClock.at(5, 14, 42)
 	var restored: GameClock = GameClock.from_dict(clock.to_dict())
 	assert_eq(restored.tick(), clock.tick())
+
+
+func test_ticks_until_later_the_same_day() -> void:
+	assert_eq(GameClock.at(0, 6, 30).ticks_until(7), 30)
+
+
+func test_ticks_until_wraps_to_next_morning() -> void:
+	assert_eq(GameClock.at(0, 23, 0).ticks_until(7), 8 * GameClock.TICKS_PER_HOUR)
+
+
+func test_ticks_until_the_current_minute_waits_a_full_day() -> void:
+	assert_eq(GameClock.at(3, 7, 0).ticks_until(7), GameClock.TICKS_PER_DAY)
+
+
+func test_day_fraction() -> void:
+	assert_eq(GameClock.at(1, 0).day_fraction(), 0.0)
+	assert_almost_eq(GameClock.at(1, 18).day_fraction(), 0.75, 0.0001)
