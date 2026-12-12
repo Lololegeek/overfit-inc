@@ -161,10 +161,11 @@ Chaque jalon a un critère de validation. On ne passe au suivant que si le crit�
 - Critère : le projet s'ouvre sans erreur, `gut` lance les tests et les passe.
 - En plus : dépôt GitHub privé, CI qui teste et publie une release (builds Windows et Web) à chaque commit, scène de démarrage 3D qui affiche la version.
 
-**M1 — Cœur de simulation** (headless)
+**M1 — Cœur de simulation** (headless) ✅ terminé (v0.18.1)
 - `game_clock`, `rng_service`, `ledger`, `gpu_spec`, `model_spec`, `inference_perf`, `bench_score`, chargement JSON.
 - Formules documentées dans `docs/FORMULES.md`.
 - Critère : tous les tests de `game_clock`, `ledger`, `inference_perf`, `bench_score` passent. Un même seed donne la même partie.
+- Résultat : 104 tests verts, dont un test de déterminisme (même seed = même partie, y compris après sauvegarde et rechargement). Catalogues : 11 GPU, 9 modèles open-weight, 7 quantifications, 4 benchs calibrés sur les scores réels.
 
 **M2 — Contrats et clients**
 - `client_profile`, `contract`, `contract_generator`, `sla_check`, `reputation`.
