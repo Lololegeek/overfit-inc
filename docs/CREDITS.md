@@ -28,3 +28,13 @@ Chaque asset tiers utilisé dans le jeu est listé ici avec sa source et sa lice
 ## Modèles du projet
 
 Modélisés pour Overfit Inc. dans `art/blender/garage.blend` : baie 42U et ses équipements, PC tour, écran 27", clavier et souris, chaise de bureau, lit sur palettes, coque du garage. Les images d'écran sont générées par script.
+
+## Polices
+
+| Asset | Fichiers | Source | Auteur | Licence |
+|---|---|---|---|---|
+| Inter (Medium, Bold) et Inter Display (Black) | `assets/fonts/*.otf` | [rsms.me/inter](https://rsms.me/inter/) | The Inter Project Authors | SIL Open Font License 1.1 (`assets/fonts/OFL.txt`) |
+
+## Logo et icônes
+
+Logo, emblème et icônes Android (`assets/branding/`) dessinés pour Overfit Inc. par script : une courbe d'entraînement qui descend sagement et une courbe de validation qui remonte, l'overfitting en personne. Le mot-symbole utilise Inter Display Black.

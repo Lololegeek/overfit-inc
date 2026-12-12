@@ -12,25 +12,24 @@ func _init() -> void:
 	layer = 20
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	visible = false
-	var shade: ColorRect = ColorRect.new()
-	shade.color = Color(0.02, 0.02, 0.03, 0.88)
-	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(shade)
+	add_child(UiKit.dim(0.9))
 	var center: CenterContainer = CenterContainer.new()
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(center)
+	var card: PanelContainer = PanelContainer.new()
+	card.add_theme_stylebox_override("panel", UiKit.glass(22, 28, UiKit.GLASS, Color(UiKit.PINK, 0.45)))
+	center.add_child(card)
 	var rows: VBoxContainer = OsStyle.column(14)
 	rows.custom_minimum_size = Vector2(620, 0)
-	center.add_child(rows)
-	var title: Label = OsStyle.label("Faillite", 44, OsStyle.DANGER)
+	card.add_child(rows)
+	var title: Label = UiKit.label("Faillite", 52, UiKit.PINK, UiKit.FONT_BLACK)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	rows.add_child(title)
 	_summary = OsStyle.label("", OsStyle.SIZE_BODY, OsStyle.TEXT, true)
 	_summary.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	rows.add_child(_summary)
-	var restart: Button = OsStyle.button("Recommencer une partie", true)
+	var restart: Button = UiKit.menu_button("Recommencer une partie", true)
 	restart.name = "RestartButton"
-	restart.custom_minimum_size = Vector2(0, 48)
 	restart.pressed.connect(func() -> void: restart_requested.emit())
 	rows.add_child(restart)
 

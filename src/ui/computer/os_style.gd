@@ -1,19 +1,20 @@
 class_name OsStyle
 extends RefCounted
 ## Charte graphique d'Overfit OS : couleurs, panneaux et fabriques de contrôles.
-## Sobre et dense, façon console d'hébergeur : fonds sombres, bordures fines.
+## Sobre et dense, façon console d'hébergeur : fonds nuit violette, bordures
+## fines, accent lavande aux couleurs du logo.
 
 const TEXT: Color = Color(0.94, 0.95, 0.97)
 const TEXT_MUTED: Color = Color(0.62, 0.66, 0.74)
 const TEXT_FAINT: Color = Color(0.45, 0.49, 0.57)
-const ACCENT: Color = Color(0.48, 0.66, 1.0)
+const ACCENT: Color = Color(0.6, 0.55, 1.0)
 const SUCCESS: Color = Color(0.45, 0.82, 0.55)
 const DANGER: Color = Color(0.95, 0.45, 0.4)
 const WARNING: Color = Color(0.95, 0.75, 0.35)
-const SURFACE: Color = Color(1, 1, 1, 0.035)
+const SURFACE: Color = Color(0.8, 0.75, 1.0, 0.045)
 const BORDER: Color = Color(1, 1, 1, 0.08)
-const WINDOW_FILL: Color = Color(0.055, 0.065, 0.085, 0.98)
-const BAR_FILL: Color = Color(0.035, 0.042, 0.058, 0.96)
+const WINDOW_FILL: Color = Color(0.05, 0.045, 0.095, 0.97)
+const BAR_FILL: Color = Color(0.035, 0.03, 0.075, 0.94)
 const INK: Color = Color(0.05, 0.07, 0.1)
 
 const SIZE_TITLE: int = 20
@@ -26,8 +27,9 @@ static func panel(fill: Color = SURFACE, border: Color = BORDER, padding: int = 
 	box.bg_color = fill
 	box.border_color = border
 	box.set_border_width_all(1)
-	box.set_corner_radius_all(8)
+	box.set_corner_radius_all(10)
 	box.set_content_margin_all(padding)
+	box.anti_aliasing = true
 	return box
 
 
@@ -80,6 +82,7 @@ static func button(text: String, primary: bool = false) -> Button:
 	result.text = text
 	result.focus_mode = Control.FOCUS_NONE
 	result.add_theme_font_size_override("font_size", SIZE_SMALL)
+	result.add_theme_font_override("font", UiKit.FONT_BOLD)
 	var fill: Color = Color(ACCENT, 0.9) if primary else Color(1, 1, 1, 0.06)
 	var text_color: Color = Color(0.05, 0.07, 0.1) if primary else TEXT
 	result.add_theme_color_override("font_color", text_color)

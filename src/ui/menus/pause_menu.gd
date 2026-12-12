@@ -18,6 +18,7 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	visible = false
 	_add_graphics_entry()
+	_apply_style()
 	_resume_button.pressed.connect(func() -> void: resume_requested.emit())
 	_quit_button.pressed.connect(func() -> void: get_tree().quit())
 	# Le navigateur ne laisse pas un jeu web se fermer lui-même.
@@ -62,6 +63,22 @@ func open() -> void:
 func close() -> void:
 	visible = false
 	get_tree().paused = false
+
+
+## Habillage aux couleurs du jeu : verre fumé, titre en Inter Display Black.
+func _apply_style() -> void:
+	($Dim as ColorRect).color = Color(0.04, 0.025, 0.1, 0.78)
+	_card.add_theme_stylebox_override("panel", UiKit.glass(20, 26))
+	_card.custom_minimum_size = Vector2(380, 0)
+	var title: Label = $Center/Card/Rows/Title as Label
+	title.add_theme_font_override("font", UiKit.FONT_BLACK)
+	title.add_theme_font_size_override("font_size", 34)
+	($Center/Card/Rows/Subtitle as Label).add_theme_color_override("font_color", UiKit.TEXT_MUTED)
+	for button: Button in [_resume_button, _graphics_button, _quit_button]:
+		UiKit.style_button(button, button == _resume_button, 48)
+		# Le menu pause se pilote aussi au clavier et à la manette.
+		button.focus_mode = Control.FOCUS_ALL
+	_quit_button.add_theme_color_override("font_color", UiKit.TEXT_MUTED)
 
 
 ## Bouton « Graphismes » au style des autres boutons secondaires, et écran des

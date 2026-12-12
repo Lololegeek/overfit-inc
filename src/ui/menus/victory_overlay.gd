@@ -14,32 +14,36 @@ func _init() -> void:
 	layer = 20
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	visible = false
-	var shade: ColorRect = ColorRect.new()
-	shade.color = Color(0.03, 0.04, 0.06, 0.9)
-	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(shade)
+	add_child(TitleBackdrop.new())
 	var center: CenterContainer = CenterContainer.new()
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(center)
+	var card: PanelContainer = PanelContainer.new()
+	card.add_theme_stylebox_override("panel", UiKit.glass(22, 28, UiKit.GLASS, Color(UiKit.GOLD, 0.5)))
+	center.add_child(card)
 	var rows: VBoxContainer = OsStyle.column(14)
 	rows.custom_minimum_size = Vector2(660, 0)
-	center.add_child(rows)
-	var title: Label = OsStyle.label("Numéro 1 mondial", 44, OsStyle.SUCCESS)
+	card.add_child(rows)
+	var emblem: TextureRect = TextureRect.new()
+	emblem.texture = UiKit.LOGO_EMBLEM
+	emblem.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	emblem.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	emblem.custom_minimum_size = Vector2(0, 96)
+	rows.add_child(emblem)
+	var title: Label = UiKit.label("Numéro 1 mondial", 52, UiKit.GOLD, UiKit.FONT_BLACK)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	rows.add_child(title)
 	_summary = OsStyle.label("", OsStyle.SIZE_BODY, OsStyle.TEXT, true)
 	_summary.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	rows.add_child(_summary)
-	var keep_going: Button = OsStyle.button("Continuer en mode libre", true)
+	var keep_going: Button = UiKit.menu_button("Continuer en mode libre", true)
 	keep_going.name = "ContinueButton"
-	keep_going.custom_minimum_size = Vector2(0, 48)
 	keep_going.pressed.connect(func() -> void:
 		visible = false
 		continue_requested.emit())
 	rows.add_child(keep_going)
-	var restart: Button = OsStyle.button("Nouvelle partie")
+	var restart: Button = UiKit.menu_button("Nouvelle partie", false, 44)
 	restart.name = "RestartButton"
-	restart.custom_minimum_size = Vector2(0, 40)
 	restart.pressed.connect(func() -> void: restart_requested.emit())
 	rows.add_child(restart)
 

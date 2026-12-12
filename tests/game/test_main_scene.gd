@@ -52,8 +52,8 @@ func test_using_the_computer_seats_the_player_then_stands_up() -> void:
 
 func test_flavor_interaction_shows_a_message() -> void:
 	_interactable("PowerBox").interact()
-	var toast: Label = _main.get_node("GameHud/Toast") as Label
-	assert_true(InteractionMessages.LINES[&"power_box"].has(toast.text))
+	var hud: GameHud = _main.get_node("GameHud") as GameHud
+	assert_true(InteractionMessages.LINES[&"power_box"].has(hud.last_toast()))
 
 
 func test_player_cannot_walk_through_walls() -> void:
@@ -84,8 +84,9 @@ func _buttons_in(root: Node, text_prefix: String) -> Array[Button]:
 func test_session_starts_with_cash_and_offers() -> void:
 	assert_true(_session().is_ready())
 	assert_gt(_session().company.offers().size(), 0)
-	var cash: Label = _main.get_node("GameHud/ClockPanel/Rows/CashLabel") as Label
-	assert_eq(cash.text, Money.format(_session().data.economy.starting_cash_cents))
+	var hud: GameHud = _main.get_node("GameHud") as GameHud
+	assert_eq(hud.cash_text(), Money.format(_session().data.economy.starting_cash_cents))
+	assert_eq(hud.goal_text(), _session().data.goals.at(0).title)
 
 
 func test_deploy_and_accept_from_the_computer_screen() -> void:
@@ -139,6 +140,7 @@ func test_title_screen_starts_a_sandbox_game() -> void:
 	assert_false(title.visible)
 	assert_true(_session().company.sandbox)
 	assert_eq(_session().company.ledger.balance_cents(), Company.SANDBOX_CASH_CENTS)
+	assert_eq((_main.get_node("GameHud") as GameHud).cash_text(), "∞  Sandbox")
 	assert_eq(_time().speed(), TimeScale.Speed.X1)
 
 

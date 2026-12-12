@@ -2,8 +2,8 @@ class_name DesktopWallpaper
 extends Control
 ## Fond d'écran d'Overfit OS : dégradé sombre, logo en filigrane et devise.
 
-const TOP_COLOR: Color = Color(0.07, 0.09, 0.16)
-const BOTTOM_COLOR: Color = Color(0.13, 0.07, 0.17)
+const TOP_COLOR: Color = Color(0.06, 0.04, 0.15)
+const BOTTOM_COLOR: Color = Color(0.03, 0.08, 0.14)
 const MOTTOS: PackedStringArray = [
 	"Votre GPU chauffe, donc vous existez.",
 	"Overfit OS : entraîné sur vos espoirs, validé sur rien.",
@@ -36,7 +36,15 @@ func _init() -> void:
 	var rows: VBoxContainer = OsStyle.column(6)
 	rows.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	center.add_child(rows)
-	var logo: Label = OsStyle.label("Overfit OS", 96, Color(1, 1, 1, 0.07))
+	var emblem: TextureRect = TextureRect.new()
+	emblem.texture = UiKit.LOGO_EMBLEM
+	emblem.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	emblem.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	emblem.custom_minimum_size = Vector2(0, 120)
+	emblem.modulate = Color(1, 1, 1, 0.16)
+	emblem.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rows.add_child(emblem)
+	var logo: Label = UiKit.label("Overfit OS", 88, Color(1, 1, 1, 0.08), UiKit.FONT_BLACK)
 	logo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	rows.add_child(logo)
 	var motto: Label = OsStyle.label(MOTTOS[randi() % MOTTOS.size()], OsStyle.SIZE_BODY, Color(1, 1, 1, 0.16))

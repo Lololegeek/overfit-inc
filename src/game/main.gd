@@ -224,6 +224,7 @@ func _on_won(_goal: GoalDef) -> void:
 func _update_cash() -> void:
 	if _session.is_ready():
 		_hud.set_cash(_session.company.ledger.balance_cents(), _session.company.sandbox)
+		_hud.set_company(_session.company)
 
 
 func _on_interaction_requested(action: StringName, source: Node3D) -> void:

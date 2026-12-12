@@ -31,10 +31,10 @@ func _init() -> void:
 	name = "GraphicsSettings"
 	visible = false
 	custom_minimum_size = Vector2(WIDTH, 0)
-	add_theme_stylebox_override("panel", OsStyle.panel(Color(0.07, 0.08, 0.1, 0.96), Color(1, 1, 1, 0.1), 26))
+	add_theme_stylebox_override("panel", UiKit.glass(20, 26))
 	var rows: VBoxContainer = OsStyle.column(12)
 	add_child(rows)
-	rows.add_child(OsStyle.label("Graphismes", 28))
+	rows.add_child(UiKit.label("Graphismes", 30, UiKit.TEXT, UiKit.FONT_BLACK))
 	rows.add_child(OsStyle.label("Moins de détails, plus d'images par seconde. Et un téléphone moins chaud.",
 			OsStyle.SIZE_SMALL, OsStyle.TEXT_MUTED, true))
 	var grid: GridContainer = GridContainer.new()

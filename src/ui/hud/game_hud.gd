@@ -1,69 +1,149 @@
 class_name GameHud
 extends CanvasLayer
-## Interface en jeu : heure et vitesse, réticule, invite d'interaction, messages
-## brefs, aide des commandes et fondu au noir (sommeil).
+## Interface en jeu, en verre fumé aux couleurs du logo : carte de l'entreprise
+## (palier, réputation, objectif), carte d'état (heure, vitesse, trésorerie),
+## réticule, invite d'interaction, messages brefs, aide des commandes et fondu
+## au noir (sommeil). Tout est construit en code.
 
+## Vitesse du temps en toutes lettres (barre système du PC).
 const SPEED_LABELS: Dictionary[TimeScale.Speed, String] = {
 	TimeScale.Speed.PAUSED: "❚❚  Pause",
 	TimeScale.Speed.X1: "▶  x1",
 	TimeScale.Speed.X2: "▶▶  x2",
 	TimeScale.Speed.X3: "▶▶▶  x3",
 }
-const TOAST_SECONDS: float = 2.6
-const HINT_SECONDS: float = 9.0
 const FADE_SECONDS: float = 0.7
+const MARGIN: float = 18.0
+const Crosshair: GDScript = preload("res://src/ui/hud/crosshair.gd")
 
-const CASH_COLOR: Color = Color(0.55, 0.85, 0.62)
-const DEBT_COLOR: Color = Color(0.95, 0.45, 0.4)
-
-@onready var _version_label: Label = %VersionLabel
-@onready var _data_label: Label = %DataLabel
-@onready var _clock_label: Label = %ClockLabel
-@onready var _speed_label: Label = %SpeedLabel
-@onready var _cash_label: Label = %CashLabel
-@onready var _crosshair: Control = %Crosshair
-@onready var _prompt: PanelContainer = %Prompt
-@onready var _prompt_label: Label = %PromptLabel
-@onready var _toast: Label = %Toast
-@onready var _hint: Label = %Hint
-@onready var _fade: ColorRect = %Fade
-
-var _toast_tween: Tween = null
+var _company_card: HudCompanyCard
+var _status_card: HudStatusCard
+var _crosshair: Control
+var _prompt: PanelContainer
+var _prompt_label: Label
+var _toasts: HudToasts
+var _hint: HudControlsHint
+var _build_label: Label
+var _fade: ColorRect
 
 
 func _ready() -> void:
+	_company_card = HudCompanyCard.new()
+	_company_card.position = Vector2(MARGIN, MARGIN)
+	add_child(_company_card)
+	_status_card = HudStatusCard.new()
+	_status_card.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	_status_card.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	_status_card.offset_right = -MARGIN
+	_status_card.offset_top = MARGIN
+	add_child(_status_card)
+	_build_crosshair()
+	_build_prompt()
+	_toasts = HudToasts.new()
+	_toasts.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+	_toasts.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_toasts.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_toasts.offset_left = -360
+	_toasts.offset_right = 360
+	_toasts.offset_bottom = -96
+	add_child(_toasts)
+	_hint = HudControlsHint.new()
+	_hint.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
+	_hint.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_hint.offset_left = MARGIN
+	_hint.offset_bottom = -MARGIN
+	_hint.visible = not TouchInput.is_enabled()
+	add_child(_hint)
+	_build_label = UiKit.label("", 11, Color(UiKit.TEXT_FAINT, 0.7))
+	_build_label.name = "BuildInfo"
+	_build_label.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
+	_build_label.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	_build_label.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_build_label.offset_right = -MARGIN
+	_build_label.offset_bottom = -8
+	_build_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	add_child(_build_label)
+	_fade = ColorRect.new()
+	_fade.name = "Fade"
+	_fade.color = Color(0, 0, 0, 0)
+	_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_fade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(_fade)
+
+
+func _build_crosshair() -> void:
+	_crosshair = Control.new()
+	_crosshair.name = "Crosshair"
+	_crosshair.set_script(Crosshair)
+	_crosshair.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_crosshair.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	_crosshair.offset_left = -8
+	_crosshair.offset_top = -8
+	_crosshair.offset_right = 8
+	_crosshair.offset_bottom = 8
+	add_child(_crosshair)
+
+
+func _build_prompt() -> void:
+	_prompt = PanelContainer.new()
+	_prompt.name = "Prompt"
+	_prompt.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_prompt.add_theme_stylebox_override("panel", UiKit.glass(999, 10))
+	_prompt.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	_prompt.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_prompt.offset_top = 44
+	_prompt.offset_bottom = 44
+	var row: HBoxContainer = HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	_prompt.add_child(row)
+	row.add_child(UiKit.keycap("E", 14))
+	_prompt_label = UiKit.label("", 16, UiKit.TEXT, UiKit.FONT_BOLD)
+	_prompt_label.name = "PromptLabel"
+	row.add_child(_prompt_label)
 	_prompt.visible = false
-	_toast.modulate.a = 0.0
-	_fade.color.a = 0.0
-	var hint_tween: Tween = create_tween()
-	hint_tween.tween_interval(HINT_SECONDS)
-	hint_tween.tween_property(_hint, "modulate:a", 0.0, 1.0)
+	add_child(_prompt)
 
 
 func set_build_info(version: String, data_status: String, data_ok: bool) -> void:
-	_version_label.text = version
-	_data_label.text = data_status
+	_build_label.text = "%s · %s" % [version, data_status]
 	if not data_ok:
-		_data_label.add_theme_color_override("font_color", Color(0.95, 0.45, 0.4))
+		_build_label.add_theme_color_override("font_color", UiKit.PINK)
 
 
 func set_clock(clock: GameClock) -> void:
-	_clock_label.text = clock.format()
+	_status_card.set_clock(clock)
 
 
 func set_speed(speed: TimeScale.Speed) -> void:
-	_speed_label.text = SPEED_LABELS[speed]
+	_status_card.set_speed(speed)
 
 
-## Trésorerie affichée sous l'horloge, en rouge si elle est négative.
+## Trésorerie de la carte d'état, en rose si elle est négative.
 func set_cash(balance_cents: int, sandbox: bool = false) -> void:
-	_cash_label.text = "∞  Sandbox" if sandbox else Money.format(balance_cents)
-	_cash_label.add_theme_color_override("font_color", CASH_COLOR if balance_cents >= 0 else DEBT_COLOR)
+	_status_card.set_cash(balance_cents, sandbox)
+
+
+func cash_text() -> String:
+	return _status_card.shown_text()
+
+
+## Palier, réputation, mails non lus et objectif en cours.
+func set_company(company: Company) -> void:
+	_company_card.show_company(company)
+
+
+func goal_text() -> String:
+	return _company_card.goal_text()
 
 
 func set_prompt(text: String) -> void:
 	_prompt.visible = not text.is_empty()
 	_prompt_label.text = text
+	# Recentre la pilule sur sa nouvelle largeur.
+	_prompt.reset_size()
+	_prompt.offset_left = -_prompt.get_combined_minimum_size().x * 0.5
+	_prompt.offset_right = _prompt.get_combined_minimum_size().x * 0.5
 
 
 func set_crosshair_visible(value: bool) -> void:
@@ -71,13 +151,11 @@ func set_crosshair_visible(value: bool) -> void:
 
 
 func show_toast(text: String) -> void:
-	_toast.text = text
-	if _toast_tween != null and _toast_tween.is_valid():
-		_toast_tween.kill()
-	_toast_tween = create_tween()
-	_toast_tween.tween_property(_toast, "modulate:a", 1.0, 0.15)
-	_toast_tween.tween_interval(TOAST_SECONDS)
-	_toast_tween.tween_property(_toast, "modulate:a", 0.0, 0.5)
+	_toasts.push(text)
+
+
+func last_toast() -> String:
+	return _toasts.last_text()
 
 
 ## Fondu vers le noir (`to_black`) ou depuis le noir. Attendre `finished`.
