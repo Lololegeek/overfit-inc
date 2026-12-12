@@ -27,15 +27,18 @@ func _ready() -> void:
 	_show_build_info()
 	_time.advanced.connect(_on_time_advanced)
 	_time.speed_changed.connect(_hud.set_speed)
+	_time.speed_changed.connect(_computer.set_speed)
 	_player.focus_changed.connect(_hud.set_prompt)
 	_pause_menu.resume_requested.connect(_close_pause_menu)
 	EventBus.interaction_requested.connect(_on_interaction_requested)
 	_session.day_closed.connect(_on_day_closed)
 	_session.changed.connect(_update_cash)
 	_computer.bind(_session)
+	_computer.stand_up_requested.connect(_stand_up)
 	_update_cash()
 	_on_time_advanced(_time.clock)
 	_hud.set_speed(_time.speed())
+	_computer.set_speed(_time.speed())
 	_capture_mouse()
 
 
@@ -87,7 +90,10 @@ func _on_time_advanced(clock: GameClock) -> void:
 
 
 func _on_day_closed(report: DayReport) -> void:
-	_hud.show_toast("Bilan du jour %d : %s" % [report.day + 1, report.headline()])
+	var headline: String = "Bilan du jour %d : %s" % [report.day + 1, report.headline()]
+	_hud.show_toast(headline)
+	if _computer.visible:
+		_computer.notify(headline)
 
 
 func _update_cash() -> void:

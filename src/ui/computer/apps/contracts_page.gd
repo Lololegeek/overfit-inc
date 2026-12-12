@@ -1,15 +1,6 @@
 class_name ContractsPage
-extends VBoxContainer
+extends OsAppPage
 ## Page Contrats : contrats en cours puis offres disponibles.
-
-signal message(text: String, is_error: bool)
-
-var _session: GameSession
-
-
-func bind(session: GameSession) -> void:
-	_session = session
-	add_theme_constant_override("separation", 10)
 
 
 func refresh() -> void:

@@ -1,0 +1,161 @@
+class_name WindowManager
+extends Control
+## Zone du bureau où vivent les fenêtres d'applications : une seule fenêtre par
+## application, ouverture en cascade, premier plan au clic, réduction et
+## fermeture. L'ordre des enfants est l'ordre d'affichage (le dernier est devant).
+
+signal windows_changed
+signal message(text: String, is_error: bool)
+
+const CASCADE_ORIGIN: Vector2 = Vector2(170, 36)
+const CASCADE_STEP: Vector2 = Vector2(36, 32)
+const CASCADE_SLOTS: int = 6
+
+var _session: GameSession
+var _windows: Dictionary[StringName, OsWindow] = {}
+## Ordre d'ouverture, pour que les boutons de la barre des tâches ne bougent pas.
+var _order: Array[StringName] = []
+var _opened_count: int = 0
+
+
+func _init() -> void:
+	name = "Windows"
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	clip_contents = true
+
+
+func bind(session: GameSession) -> void:
+	_session = session
+
+
+## Ouvre l'application, ou ramène sa fenêtre au premier plan si elle existe.
+func open_app(app_id: StringName) -> OsWindow:
+	if _windows.has(app_id):
+		var existing: OsWindow = _windows[app_id]
+		restore(existing)
+		return existing
+	var app: OsApp = OsApps.find(app_id)
+	if app == null:
+		push_error("Application inconnue : %s" % app_id)
+		return null
+	var page: OsAppPage = app.create_page()
+	page.bind(_session)
+	page.message.connect(func(text: String, is_error: bool) -> void: message.emit(text, is_error))
+	var window: OsWindow = OsWindow.build(app, page)
+	window.focus_requested.connect(focus)
+	window.minimize_requested.connect(minimize)
+	window.close_requested.connect(close_window)
+	add_child(window)
+	window.move_to(_cascade_position())
+	_windows[app_id] = window
+	_order.append(app_id)
+	_opened_count += 1
+	window.refresh()
+	focus(window)
+	return window
+
+
+func focus(window: OsWindow) -> void:
+	window.visible = true
+	move_child(window, -1)
+	_update_active()
+
+
+func minimize(window: OsWindow) -> void:
+	window.visible = false
+	_update_active()
+
+
+func restore(window: OsWindow) -> void:
+	if not window.visible:
+		window.refresh()
+	focus(window)
+
+
+func close_window(window: OsWindow) -> void:
+	var app_id: StringName = window.app.id
+	_windows.erase(app_id)
+	_order.erase(app_id)
+	remove_child(window)
+	window.queue_free()
+	_update_active()
+
+
+func close_all() -> void:
+	for app_id: StringName in _order.duplicate():
+		close_window(_windows[app_id])
+
+
+## Clic sur un bouton de la barre des tâches : comme sous Windows, il ouvre une
+## fenêtre réduite, réduit la fenêtre active, et met les autres au premier plan.
+func toggle_from_taskbar(app_id: StringName) -> void:
+	if not _windows.has(app_id):
+		open_app(app_id)
+		return
+	var window: OsWindow = _windows[app_id]
+	if not window.visible:
+		restore(window)
+	elif window.is_active():
+		minimize(window)
+	else:
+		focus(window)
+
+
+## Les pages ouvertes se reconstruisent ; les fenêtres réduites attendent
+## d'être rouvertes pour le faire.
+func refresh_visible() -> void:
+	for window: OsWindow in _windows.values():
+		if window.visible:
+			window.refresh()
+
+
+func window_of(app_id: StringName) -> OsWindow:
+	return _windows.get(app_id) as OsWindow
+
+
+func is_open(app_id: StringName) -> bool:
+	return _windows.has(app_id)
+
+
+func is_minimized(app_id: StringName) -> bool:
+	return _windows.has(app_id) and not _windows[app_id].visible
+
+
+func open_apps() -> Array[StringName]:
+	return _order.duplicate()
+
+
+func active_app() -> StringName:
+	for i: int in range(get_child_count() - 1, -1, -1):
+		var candidate: OsWindow = get_child(i) as OsWindow
+		if candidate != null and candidate.visible:
+			return candidate.app.id
+	return &""
+
+
+func _update_active() -> void:
+	var active: StringName = active_app()
+	for window_id: StringName in _windows:
+		_windows[window_id].set_active(window_id == active)
+	windows_changed.emit()
+
+
+func _cascade_position() -> Vector2:
+	return CASCADE_ORIGIN + CASCADE_STEP * float(_opened_count % CASCADE_SLOTS)
+
+
+## Un clic n'importe où dans une fenêtre la met au premier plan, avant que le
+## bouton cliqué ne réagisse. L'événement n'est pas consommé.
+func _input(event: InputEvent) -> void:
+	var click: InputEventMouseButton = event as InputEventMouseButton
+	if click == null or not click.pressed or not is_visible_in_tree():
+		return
+	var mouse: Vector2 = get_global_mouse_position()
+	if not get_global_rect().has_point(mouse):
+		return
+	for i: int in range(get_child_count() - 1, -1, -1):
+		var candidate: OsWindow = get_child(i) as OsWindow
+		if candidate != null and candidate.visible and candidate.get_global_rect().has_point(mouse):
+			if not candidate.is_active():
+				focus(candidate)
+			return

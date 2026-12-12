@@ -1,0 +1,133 @@
+extends GutTest
+## Intégration : le bureau Overfit OS du PC (icônes, fenêtres, barre des tâches,
+## menu Démarrer) dans la scène de jeu complète.
+
+const MAIN_SCENE: PackedScene = preload("res://src/game/main.tscn")
+
+var _main: Node3D
+
+
+func before_each() -> void:
+	_main = MAIN_SCENE.instantiate() as Node3D
+	add_child_autofree(_main)
+	await wait_physics_frames(2)
+	(_main.get_node("Garage/Interactables/Computer") as Interactable).interact()
+
+
+func after_each() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	get_tree().paused = false
+
+
+func _overlay() -> ComputerOverlay:
+	return _main.get_node("ComputerOverlay") as ComputerOverlay
+
+
+func _windows() -> WindowManager:
+	return _overlay().windows()
+
+
+func _player() -> FirstPersonPlayer:
+	return _main.get_node("Player") as FirstPersonPlayer
+
+
+func test_desktop_starts_empty_with_one_icon_per_app() -> void:
+	assert_true(_overlay().visible)
+	assert_eq(_windows().open_apps().size(), 0)
+	for app: OsApp in OsApps.all():
+		assert_not_null(_overlay().icons().icon_of(app.id), "Icône manquante : %s" % app.id)
+
+
+func test_double_click_on_an_icon_opens_its_window() -> void:
+	_overlay().icons().icon_of(OsApps.BANK).activate()
+	assert_true(_windows().is_open(OsApps.BANK))
+	assert_eq(_windows().active_app(), OsApps.BANK)
+	assert_not_null(_overlay().taskbar().button_of(OsApps.BANK), "La barre des tâches montre l'application.")
+
+
+func test_opening_an_app_twice_keeps_a_single_window() -> void:
+	var first: OsWindow = _overlay().open_app(OsApps.CLIENT_HUB)
+	_overlay().open_app(OsApps.BANK)
+	var again: OsWindow = _overlay().open_app(OsApps.CLIENT_HUB)
+	assert_same(again, first)
+	assert_eq(_windows().open_apps(), [OsApps.CLIENT_HUB, OsApps.BANK] as Array[StringName])
+	assert_eq(_windows().active_app(), OsApps.CLIENT_HUB, "La fenêtre rouverte passe au premier plan.")
+
+
+func test_focus_brings_a_window_to_front() -> void:
+	var hub: OsWindow = _overlay().open_app(OsApps.CLIENT_HUB)
+	var bank: OsWindow = _overlay().open_app(OsApps.BANK)
+	assert_true(bank.is_active())
+	_windows().focus(hub)
+	assert_eq(_windows().get_child(_windows().get_child_count() - 1), hub)
+	assert_true(hub.is_active())
+	assert_false(bank.is_active())
+
+
+func test_taskbar_minimizes_then_restores_the_active_window() -> void:
+	var gpu: OsWindow = _overlay().open_app(OsApps.GPU_MANAGER)
+	_overlay().taskbar().button_of(OsApps.GPU_MANAGER).pressed.emit()
+	assert_false(gpu.visible, "Un clic sur l'application active la réduit.")
+	assert_true(_windows().is_minimized(OsApps.GPU_MANAGER))
+	assert_eq(_windows().active_app(), &"")
+	_overlay().taskbar().button_of(OsApps.GPU_MANAGER).pressed.emit()
+	assert_true(gpu.visible)
+	assert_true(gpu.is_active())
+
+
+func test_close_button_removes_the_window_and_its_task() -> void:
+	var bank: OsWindow = _overlay().open_app(OsApps.BANK)
+	(bank.find_child("Fermer", true, false) as Button).pressed.emit()
+	assert_false(_windows().is_open(OsApps.BANK))
+	assert_null(_overlay().taskbar().button_of(OsApps.BANK))
+
+
+func test_dragging_keeps_the_title_bar_on_screen() -> void:
+	var bank: OsWindow = _overlay().open_app(OsApps.BANK)
+	bank.move_by(Vector2(-10000, -10000))
+	assert_eq(bank.position.y, 0.0)
+	assert_eq(bank.position.x, OsWindow.KEEP_VISIBLE - bank.size.x)
+	bank.move_by(Vector2(20000, 20000))
+	var area: Vector2 = _windows().size
+	assert_eq(bank.position.x, area.x - OsWindow.KEEP_VISIBLE)
+	assert_eq(bank.position.y, area.y - WindowTitleBar.HEIGHT)
+
+
+func test_start_menu_opens_apps_and_stands_up() -> void:
+	var menu: StartMenu = _overlay().start_menu()
+	_overlay().taskbar().start_button.pressed.emit()
+	assert_true(menu.visible)
+	(menu.find_child("Start_%s" % OsApps.GPU_MANAGER, true, false) as Button).pressed.emit()
+	assert_false(menu.visible, "Le menu se ferme après un choix.")
+	assert_true(_windows().is_open(OsApps.GPU_MANAGER))
+	_overlay().taskbar().start_button.pressed.emit()
+	(menu.find_child("StandUp", true, false) as Button).pressed.emit()
+	await wait_until(func() -> bool: return _player().is_walking(), 3.0)
+	assert_true(_player().is_walking())
+	assert_false(_overlay().visible)
+
+
+func test_app_messages_appear_as_notifications() -> void:
+	_overlay().open_app(OsApps.GPU_MANAGER)
+	var deploy: Button = null
+	for node: Node in _overlay().find_children("*", "Button", true, false):
+		if (node as Button).text == "Déployer":
+			deploy = node as Button
+	deploy.pressed.emit()
+	assert_string_contains(_overlay().notifier().text(), "chargé sur")
+
+
+func test_tray_shows_cash_and_offers_badge() -> void:
+	var session: GameSession = _main.get_node("GameSession") as GameSession
+	assert_eq(_overlay().taskbar().tray.cash_text(), Money.format(session.company.ledger.balance_cents()))
+	assert_eq(_overlay().icons().icon_of(OsApps.CLIENT_HUB).badge_count_text(), str(session.company.offers().size()))
+
+
+## Espace doit rester la pause du temps : aucun contrôle du bureau ne prend le
+## focus clavier.
+func test_no_desktop_control_takes_keyboard_focus() -> void:
+	for app: OsApp in OsApps.all():
+		_overlay().open_app(app.id)
+	_overlay().taskbar().start_button.pressed.emit()
+	for node: Node in _overlay().find_children("*", "BaseButton", true, false):
+		assert_eq((node as BaseButton).focus_mode, Control.FOCUS_NONE, "%s prend le focus." % node.get_path())

@@ -1,26 +1,21 @@
 class_name MachinePage
-extends VBoxContainer
+extends OsAppPage
 ## Page Machine : le PC du garage, son GPU, et le modèle à y charger.
 ## Le choix modèle + quantification affiche un aperçu (VRAM, débit, scores)
 ## avant de déployer.
 
-signal message(text: String, is_error: bool)
-
-var _session: GameSession
 var _deployment: Deployment
 var _model_picker: OptionButton
 var _quant_picker: OptionButton
 var _preview: VBoxContainer
 var _model_ids: Array[StringName] = []
 var _quant_ids: Array[StringName] = []
-
-
-func bind(session: GameSession) -> void:
-	_session = session
-	add_theme_constant_override("separation", 10)
+var _chosen_model: StringName = &""
+var _chosen_quant: StringName = &""
 
 
 func refresh() -> void:
+	_remember_selection()
 	OsStyle.clear(self)
 	_deployment = _session.company.find_deployment(Company.HOME_DEPLOYMENT)
 	add_child(_hardware_card())
@@ -75,6 +70,17 @@ func _deploy_card() -> PanelContainer:
 	return card
 
 
+## La page se reconstruit quand la partie change (contrat signé dans une autre
+## fenêtre, nouveau jour) : on garde le choix en cours de l'utilisateur.
+func _remember_selection() -> void:
+	if not is_instance_valid(_model_picker) or not is_instance_valid(_quant_picker):
+		return
+	if _model_picker.selected >= 0 and _model_picker.selected < _model_ids.size():
+		_chosen_model = _model_ids[_model_picker.selected]
+	if _quant_picker.selected >= 0 and _quant_picker.selected < _quant_ids.size():
+		_chosen_quant = _quant_ids[_quant_picker.selected]
+
+
 func _fill_pickers() -> void:
 	_model_ids.clear()
 	_quant_ids.clear()
@@ -84,9 +90,11 @@ func _fill_pickers() -> void:
 	for quant: Quantization in _session.data.quantizations.all():
 		_quant_ids.append(quant.id)
 		_quant_picker.add_item(quant.label)
-	_model_picker.select(maxi(0, _model_ids.find(_deployment.model_id)))
+	var model_id: StringName = _chosen_model if _chosen_model != &"" else _deployment.model_id
+	_model_picker.select(maxi(0, _model_ids.find(model_id)))
 	var default_quant: StringName = _deployment.quant_id if _deployment.is_serving() else &"q4"
-	_quant_picker.select(maxi(0, _quant_ids.find(default_quant)))
+	var quant_id: StringName = _chosen_quant if _chosen_quant != &"" else default_quant
+	_quant_picker.select(maxi(0, _quant_ids.find(quant_id)))
 
 
 func _selected_model() -> ModelSpec:

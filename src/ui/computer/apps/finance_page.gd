@@ -1,16 +1,9 @@
 class_name FinancePage
-extends VBoxContainer
+extends OsAppPage
 ## Page Finances : trésorerie, réputation, prévision journalière, bilan de la
 ## veille et dernières transactions.
 
 const RECENT_TRANSACTIONS: int = 12
-
-var _session: GameSession
-
-
-func bind(session: GameSession) -> void:
-	_session = session
-	add_theme_constant_override("separation", 10)
 
 
 func refresh() -> void:

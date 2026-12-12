@@ -89,11 +89,11 @@ func test_session_starts_with_cash_and_offers() -> void:
 
 func test_deploy_and_accept_from_the_computer_screen() -> void:
 	_interactable("Computer").interact()
-	_overlay().show_tab(ComputerOverlay.Tab.MACHINE)
+	_overlay().open_app(OsApps.GPU_MANAGER)
 	_buttons_in(_overlay(), "Déployer")[0].pressed.emit()
 	assert_true(_session().company.find_deployment(Company.HOME_DEPLOYMENT).is_serving())
 
-	_overlay().show_tab(ComputerOverlay.Tab.CONTRACTS)
+	_overlay().open_app(OsApps.CLIENT_HUB)
 	var offers_before: int = _session().company.offers().size()
 	_buttons_in(_overlay(), "Accepter")[0].pressed.emit()
 	assert_eq(_session().company.active_contracts().size(), 1)

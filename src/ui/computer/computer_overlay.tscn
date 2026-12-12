@@ -1,104 +1,15 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://src/ui/computer/computer_overlay.gd" id="1_overlay"]
-[ext_resource type="Script" path="res://src/ui/computer/contracts_page.gd" id="2_contracts"]
-[ext_resource type="Script" path="res://src/ui/computer/machine_page.gd" id="3_machine"]
-[ext_resource type="Script" path="res://src/ui/computer/finance_page.gd" id="4_finance"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBox_window"]
-content_margin_left = 28.0
-content_margin_top = 22.0
-content_margin_right = 28.0
-content_margin_bottom = 22.0
-bg_color = Color(0.055, 0.065, 0.085, 0.97)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(1, 1, 1, 0.1)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
 
 [node name="ComputerOverlay" type="CanvasLayer"]
 layer = 5
 script = ExtResource("1_overlay")
 
-[node name="Center" type="CenterContainer" parent="."]
+[node name="Desktop" type="Control" parent="."]
+unique_name_in_owner = true
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-mouse_filter = 2
-
-[node name="Window" type="PanelContainer" parent="Center"]
-custom_minimum_size = Vector2(1180, 820)
-theme_override_styles/panel = SubResource("StyleBox_window")
-
-[node name="Rows" type="VBoxContainer" parent="Center/Window"]
-theme_override_constants/separation = 14
-
-[node name="Header" type="HBoxContainer" parent="Center/Window/Rows"]
-theme_override_constants/separation = 18
-
-[node name="Title" type="Label" parent="Center/Window/Rows/Header"]
-size_flags_horizontal = 3
-theme_override_colors/font_color = Color(0.96, 0.97, 0.98, 1)
-theme_override_font_sizes/font_size = 22
-text = "Overfit OS"
-
-[node name="OsCash" type="Label" parent="Center/Window/Rows/Header"]
-unique_name_in_owner = true
-theme_override_colors/font_color = Color(0.45, 0.82, 0.55, 1)
-theme_override_font_sizes/font_size = 16
-text = "1 500 €"
-
-[node name="OsReputation" type="Label" parent="Center/Window/Rows/Header"]
-unique_name_in_owner = true
-theme_override_colors/font_color = Color(0.48, 0.66, 1, 1)
-theme_override_font_sizes/font_size = 16
-text = "Réputation 10"
-
-[node name="OsClock" type="Label" parent="Center/Window/Rows/Header"]
-unique_name_in_owner = true
-theme_override_colors/font_color = Color(0.6, 0.64, 0.72, 1)
-theme_override_font_sizes/font_size = 16
-text = "Jour 1 · 08:00"
-
-[node name="Tabs" type="HBoxContainer" parent="Center/Window/Rows"]
-unique_name_in_owner = true
-theme_override_constants/separation = 8
-
-[node name="Message" type="Label" parent="Center/Window/Rows"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 20)
-theme_override_colors/font_color = Color(0.45, 0.82, 0.55, 1)
-theme_override_font_sizes/font_size = 14
-
-[node name="Scroll" type="ScrollContainer" parent="Center/Window/Rows"]
-unique_name_in_owner = true
-size_flags_vertical = 3
-horizontal_scroll_mode = 0
-
-[node name="Pages" type="MarginContainer" parent="Center/Window/Rows/Scroll"]
-size_flags_horizontal = 3
-theme_override_constants/margin_right = 12
-
-[node name="ContractsPage" type="VBoxContainer" parent="Center/Window/Rows/Scroll/Pages"]
-unique_name_in_owner = true
-script = ExtResource("2_contracts")
-
-[node name="MachinePage" type="VBoxContainer" parent="Center/Window/Rows/Scroll/Pages"]
-unique_name_in_owner = true
-visible = false
-script = ExtResource("3_machine")
-
-[node name="FinancePage" type="VBoxContainer" parent="Center/Window/Rows/Scroll/Pages"]
-unique_name_in_owner = true
-visible = false
-script = ExtResource("4_finance")
-
-[node name="Footer" type="Label" parent="Center/Window/Rows"]
-theme_override_colors/font_color = Color(0.5, 0.54, 0.62, 1)
-theme_override_font_sizes/font_size = 13
-text = "E ou Échap : se lever du bureau · Espace : pause du temps · 1, 2, 3 : vitesse"
+grow_horizontal = 2
+grow_vertical = 2

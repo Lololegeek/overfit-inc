@@ -12,6 +12,9 @@ const DANGER: Color = Color(0.95, 0.45, 0.4)
 const WARNING: Color = Color(0.95, 0.75, 0.35)
 const SURFACE: Color = Color(1, 1, 1, 0.035)
 const BORDER: Color = Color(1, 1, 1, 0.08)
+const WINDOW_FILL: Color = Color(0.055, 0.065, 0.085, 0.98)
+const BAR_FILL: Color = Color(0.035, 0.042, 0.058, 0.96)
+const INK: Color = Color(0.05, 0.07, 0.1)
 
 const SIZE_TITLE: int = 20
 const SIZE_BODY: int = 15
@@ -26,6 +29,32 @@ static func panel(fill: Color = SURFACE, border: Color = BORDER, padding: int = 
 	box.set_corner_radius_all(8)
 	box.set_content_margin_all(padding)
 	return box
+
+
+## Cadre d'une fenêtre d'application. La fenêtre au premier plan a une bordure
+## bleutée et une ombre plus marquée.
+static func window_panel(active: bool) -> StyleBoxFlat:
+	var box: StyleBoxFlat = panel(WINDOW_FILL, Color(ACCENT, 0.55) if active else Color(1, 1, 1, 0.12), 0)
+	box.shadow_color = Color(0, 0, 0, 0.45 if active else 0.25)
+	box.shadow_size = 18 if active else 8
+	return box
+
+
+## Pastille colorée portant le sigle d'une application (icônes, barre de titre,
+## barre des tâches, menu Démarrer).
+static func app_badge(text: String, color: Color, side: float, font_size: int) -> PanelContainer:
+	var badge: PanelContainer = PanelContainer.new()
+	var box: StyleBoxFlat = panel(color, Color(1, 1, 1, 0.18), 0)
+	box.set_corner_radius_all(int(side * 0.22))
+	badge.add_theme_stylebox_override("panel", box)
+	badge.custom_minimum_size = Vector2(side, side)
+	badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var glyph: Label = label(text, font_size, INK)
+	glyph.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	glyph.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	glyph.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	badge.add_child(glyph)
+	return badge
 
 
 static func card() -> PanelContainer:
