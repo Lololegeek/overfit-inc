@@ -140,10 +140,11 @@ D:\Code 2\JeuIA\
 
 Chaque jalon a un critère de validation. On ne passe au suivant que si le critère est vérifié (tests verts ou test manuel documenté).
 
-**M0 — Mise en place** (1 session)
+**M0 — Mise en place** ✅ terminé (v0.2.1)
 - Projet Godot 4.8 créé dans `D:\Code 2\JeuIA`, renderer Compatibility, arborescence ci-dessus.
 - GUT installé, un test vide qui passe, autoload `EventBus` vide.
 - Critère : le projet s'ouvre sans erreur, `gut` lance les tests et les passe.
+- En plus : dépôt GitHub privé, CI qui teste et publie une release (builds Windows et Web) à chaque commit, scène de démarrage 3D qui affiche la version.
 
 **M1 — Cœur de simulation** (headless)
 - `game_clock`, `rng_service`, `ledger`, `gpu_spec`, `model_spec`, `inference_perf`, `bench_score`, chargement JSON.
