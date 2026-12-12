@@ -34,3 +34,11 @@ Changement cassant (sauvegardes incompatibles, par exemple) : `type!:` ou un foo
 ## Règle de travail
 
 Une modification = un commit = un push. Chaque push produit sa propre release, à condition que les tests passent : un commit dont les tests échouent n'est pas publié, et son numéro de version est sauté.
+
+**Commits qui modifient `.github/workflows/`** : le jeton de la CI n'a pas le droit `workflows`, et GitHub refuse de créer un tag sur un commit dont les workflows diffèrent de ceux de `main` (erreur 403 « Resource not accessible by integration »). Avant de pousser un tel commit, attendre que tous les runs précédents aient publié leur release. Si une release manque quand même, la créer à la main :
+
+```powershell
+gh release create vX.Y.Z --target <sha> --title "Overfit Inc. vX.Y.Z" --notes "..." --latest=false
+```
+
+`commit_version.sh <sha>` et `release_notes.sh <sha>` donnent la version et les notes du commit.
