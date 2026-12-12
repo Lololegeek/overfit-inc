@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "items": [
+    { "id": "a", "value": 1 },
+    { "id": "b", "value": 2.5 },
+    "pas un objet"
+  ]
+}
