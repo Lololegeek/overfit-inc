@@ -4,7 +4,7 @@ Référence des décisions : compréhension partagée validée (grill-me). Ce do
 
 ## 1. Stack
 
-- Moteur : Godot 4.8 stable (`D:\Downloads\Godot_v4.8-stable_win64.exe`), version standard (pas mono).
+- Moteur : Godot 4.8 stable, version standard (pas mono). Sur le PC de dev, les exécutables sont dans le dossier `D:\Downloads\Godot_v4.8-stable_win64.exe\` (`Godot_v4.8-stable_win64.exe` pour l'éditeur, `Godot_v4.8-stable_win64_console.exe` pour les tests en ligne de commande).
 - Langage : GDScript 2 avec typage statique partout.
 - Renderer : Compatibility (requis pour l'export web itch.io).
 - Tests : GUT (addon), tests headless sur toute la logique de simulation.
