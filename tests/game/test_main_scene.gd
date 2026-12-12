@@ -61,3 +61,50 @@ func test_player_cannot_walk_through_walls() -> void:
 	player.velocity = Vector3(0.0, 0.0, -20.0)
 	await wait_physics_frames(10)
 	assert_gt(player.global_position.z, -3.5, "Le mur du fond doit arrêter le joueur.")
+
+
+func _session() -> GameSession:
+	return _main.get_node("GameSession") as GameSession
+
+
+func _overlay() -> ComputerOverlay:
+	return _main.get_node("ComputerOverlay") as ComputerOverlay
+
+
+func _buttons_in(root: Node, text_prefix: String) -> Array[Button]:
+	var result: Array[Button] = []
+	for node: Node in root.find_children("*", "Button", true, false):
+		var button: Button = node as Button
+		if button.text.begins_with(text_prefix):
+			result.append(button)
+	return result
+
+
+func test_session_starts_with_cash_and_offers() -> void:
+	assert_true(_session().is_ready())
+	assert_gt(_session().company.offers().size(), 0)
+	var cash: Label = _main.get_node("GameHud/ClockPanel/Rows/CashLabel") as Label
+	assert_eq(cash.text, Money.format(_session().data.economy.starting_cash_cents))
+
+
+func test_deploy_and_accept_from_the_computer_screen() -> void:
+	_interactable("Computer").interact()
+	_overlay().show_tab(ComputerOverlay.Tab.MACHINE)
+	_buttons_in(_overlay(), "Déployer")[0].pressed.emit()
+	assert_true(_session().company.find_deployment(Company.HOME_DEPLOYMENT).is_serving())
+
+	_overlay().show_tab(ComputerOverlay.Tab.CONTRACTS)
+	var offers_before: int = _session().company.offers().size()
+	_buttons_in(_overlay(), "Accepter")[0].pressed.emit()
+	assert_eq(_session().company.active_contracts().size(), 1)
+	assert_eq(_session().company.offers().size(), offers_before - 1)
+	await wait_process_frames(1)
+	assert_eq(_buttons_in(_overlay(), "Résilier").size(), 1, "La page se reconstruit avec le contrat en cours.")
+
+
+func test_sleeping_closes_the_day_and_pays_the_rent() -> void:
+	var balance: int = _session().company.ledger.balance_cents()
+	_interactable("Bed").interact()
+	await wait_until(func() -> bool: return _session().last_report != null, 5.0)
+	assert_eq(_session().last_report.day, 0)
+	assert_eq(_session().company.ledger.balance_cents(), balance - _session().company.daily_costs_cents())

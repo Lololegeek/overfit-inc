@@ -13,10 +13,14 @@ const TOAST_SECONDS: float = 2.6
 const HINT_SECONDS: float = 9.0
 const FADE_SECONDS: float = 0.7
 
+const CASH_COLOR: Color = Color(0.55, 0.85, 0.62)
+const DEBT_COLOR: Color = Color(0.95, 0.45, 0.4)
+
 @onready var _version_label: Label = %VersionLabel
 @onready var _data_label: Label = %DataLabel
 @onready var _clock_label: Label = %ClockLabel
 @onready var _speed_label: Label = %SpeedLabel
+@onready var _cash_label: Label = %CashLabel
 @onready var _crosshair: Control = %Crosshair
 @onready var _prompt: PanelContainer = %Prompt
 @onready var _prompt_label: Label = %PromptLabel
@@ -49,6 +53,12 @@ func set_clock(clock: GameClock) -> void:
 
 func set_speed(speed: TimeScale.Speed) -> void:
 	_speed_label.text = SPEED_LABELS[speed]
+
+
+## Trésorerie affichée sous l'horloge, en rouge si elle est négative.
+func set_cash(balance_cents: int) -> void:
+	_cash_label.text = Money.format(balance_cents)
+	_cash_label.add_theme_color_override("font_color", CASH_COLOR if balance_cents >= 0 else DEBT_COLOR)
 
 
 func set_prompt(text: String) -> void:

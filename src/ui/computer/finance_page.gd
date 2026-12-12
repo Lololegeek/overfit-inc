@@ -1,0 +1,79 @@
+class_name FinancePage
+extends VBoxContainer
+## Page Finances : trésorerie, réputation, prévision journalière, bilan de la
+## veille et dernières transactions.
+
+const RECENT_TRANSACTIONS: int = 12
+
+var _session: GameSession
+
+
+func bind(session: GameSession) -> void:
+	_session = session
+	add_theme_constant_override("separation", 10)
+
+
+func refresh() -> void:
+	OsStyle.clear(self)
+	var company: Company = _session.company
+	var stats: GridContainer = GridContainer.new()
+	stats.columns = 4
+	stats.add_theme_constant_override("h_separation", 10)
+	var revenue: int = company.daily_revenue_cents()
+	var costs: int = company.daily_costs_cents()
+	stats.add_child(_stat("Trésorerie", Money.format(company.ledger.balance_cents()),
+			OsStyle.SUCCESS if company.ledger.balance_cents() >= 0 else OsStyle.DANGER))
+	stats.add_child(_stat("Réputation", "%.0f · %s" % [company.reputation.value(), company.reputation.label()], OsStyle.ACCENT))
+	stats.add_child(_stat("Revenu prévu / jour", Money.format(revenue), OsStyle.TEXT))
+	stats.add_child(_stat("Charges / jour", Money.format(costs), OsStyle.TEXT))
+	add_child(stats)
+	add_child(OsStyle.label("Solde prévu par jour si tous les SLA tiennent : %s (loyer, électricité)" % Money.format_signed(revenue - costs),
+			OsStyle.SIZE_SMALL, OsStyle.TEXT_MUTED, true))
+	add_child(_report_card())
+	add_child(_transactions_card())
+
+
+func _stat(title: String, value: String, color: Color) -> PanelContainer:
+	var card: PanelContainer = OsStyle.card()
+	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var rows: VBoxContainer = OsStyle.column(2)
+	rows.add_child(OsStyle.label(title, OsStyle.SIZE_SMALL, OsStyle.TEXT_FAINT))
+	rows.add_child(OsStyle.label(value, OsStyle.SIZE_TITLE, color))
+	card.add_child(rows)
+	return card
+
+
+func _report_card() -> PanelContainer:
+	var card: PanelContainer = OsStyle.card()
+	var rows: VBoxContainer = OsStyle.column(4)
+	card.add_child(rows)
+	var report: DayReport = _session.last_report
+	if report == null:
+		rows.add_child(OsStyle.label("Bilan de la veille", OsStyle.SIZE_BODY))
+		rows.add_child(OsStyle.label("Premier jour : rien à déclarer, à part l'optimisme.", OsStyle.SIZE_SMALL, OsStyle.TEXT_FAINT))
+		return card
+	rows.add_child(OsStyle.label("Bilan du jour %d : %s" % [report.day + 1, report.headline()], OsStyle.SIZE_BODY))
+	for line: String in report.lines:
+		rows.add_child(OsStyle.label(line, OsStyle.SIZE_SMALL, OsStyle.TEXT_MUTED, true))
+	return card
+
+
+func _transactions_card() -> PanelContainer:
+	var card: PanelContainer = OsStyle.card()
+	var rows: VBoxContainer = OsStyle.column(4)
+	card.add_child(rows)
+	rows.add_child(OsStyle.label("Dernières transactions", OsStyle.SIZE_BODY))
+	var entries: Array[Transaction] = _session.company.ledger.transactions()
+	if entries.is_empty():
+		rows.add_child(OsStyle.label("Aucune transaction pour l'instant.", OsStyle.SIZE_SMALL, OsStyle.TEXT_FAINT))
+	var first: int = maxi(0, entries.size() - RECENT_TRANSACTIONS)
+	for i: int in range(entries.size() - 1, first - 1, -1):
+		var entry: Transaction = entries[i]
+		var line: HBoxContainer = OsStyle.row()
+		line.add_child(OsStyle.label(GameClock.new(entry.tick).format(), OsStyle.SIZE_SMALL, OsStyle.TEXT_FAINT))
+		line.add_child(OsStyle.label(entry.label, OsStyle.SIZE_SMALL, OsStyle.TEXT_MUTED))
+		line.add_child(OsStyle.spacer())
+		line.add_child(OsStyle.label(Money.format_signed(entry.amount_cents), OsStyle.SIZE_SMALL,
+				OsStyle.SUCCESS if entry.is_income() else OsStyle.DANGER))
+		rows.add_child(line)
+	return card

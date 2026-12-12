@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" path="res://src/ui/hud/game_hud.tscn" id="5_hud"]
 [ext_resource type="PackedScene" path="res://src/ui/computer/computer_overlay.tscn" id="6_computer"]
 [ext_resource type="PackedScene" path="res://src/ui/menus/pause_menu.tscn" id="7_pause"]
+[ext_resource type="Script" path="res://src/game/game_session.gd" id="8_session"]
 
 [sub_resource type="Environment" id="Environment_main"]
 background_mode = 1
@@ -30,6 +31,10 @@ environment = SubResource("Environment_main")
 
 [node name="GameTime" type="Node" parent="."]
 script = ExtResource("3_time")
+
+[node name="GameSession" type="Node" parent="." node_paths=PackedStringArray("time")]
+script = ExtResource("8_session")
+time = NodePath("../GameTime")
 
 [node name="Player" parent="." instance=ExtResource("4_player")]
 position = Vector3(0, 0, 1)

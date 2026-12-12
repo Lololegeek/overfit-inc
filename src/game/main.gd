@@ -10,6 +10,7 @@ const SPEED_KEYS: Dictionary[StringName, TimeScale.Speed] = {
 }
 
 @onready var _time: GameTime = $GameTime
+@onready var _session: GameSession = $GameSession
 @onready var _player: FirstPersonPlayer = $Player
 @onready var _hud: GameHud = $GameHud
 @onready var _computer: ComputerOverlay = $ComputerOverlay
@@ -29,7 +30,10 @@ func _ready() -> void:
 	_player.focus_changed.connect(_hud.set_prompt)
 	_pause_menu.resume_requested.connect(_close_pause_menu)
 	EventBus.interaction_requested.connect(_on_interaction_requested)
-	EventBus.day_started.connect(_on_day_started)
+	_session.day_closed.connect(_on_day_closed)
+	_session.changed.connect(_update_cash)
+	_computer.bind(_session)
+	_update_cash()
 	_on_time_advanced(_time.clock)
 	_hud.set_speed(_time.speed())
 	_capture_mouse()
@@ -65,7 +69,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _show_build_info() -> void:
-	var data: GameData = GameData.load_all()
+	var data: GameData = _session.data
 	if data.is_valid():
 		_hud.set_build_info(BuildInfo.display_label(), "Données : %s" % data.summary(), true)
 		return
@@ -82,8 +86,13 @@ func _on_time_advanced(clock: GameClock) -> void:
 		_computer.set_clock(clock)
 
 
-func _on_day_started(day: int) -> void:
-	_hud.show_toast("Jour %d. Les serveurs ont tenu la nuit. Pour l'instant." % (day + 1))
+func _on_day_closed(report: DayReport) -> void:
+	_hud.show_toast("Bilan du jour %d : %s" % [report.day + 1, report.headline()])
+
+
+func _update_cash() -> void:
+	if _session.is_ready():
+		_hud.set_cash(_session.company.ledger.balance_cents())
 
 
 func _on_interaction_requested(action: StringName, source: Node3D) -> void:
