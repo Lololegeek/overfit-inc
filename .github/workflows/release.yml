@@ -9,10 +9,9 @@ on:
 permissions:
   contents: write
 
-# Les releases sont sérialisées : chaque run calcule sa version à partir du tag précédent.
-concurrency:
-  group: release-${{ github.ref }}
-  cancel-in-progress: false
+# Pas de groupe de concurrence : GitHub n'y garde qu'un run en attente et annule
+# les autres, ce qui ferait sauter des releases. La version de chaque commit est
+# déterministe (commit_version.sh), donc les runs parallèles ne se marchent pas dessus.
 
 env:
   GODOT_RELEASE: "4.8-stable"
@@ -55,12 +54,12 @@ jobs:
       - name: Calculer la version
         id: version
         run: |
-          version="$(bash .github/scripts/next_version.sh)"
+          version="$(bash .github/scripts/commit_version.sh "$GITHUB_SHA")"
           echo "value=${version}" >> "$GITHUB_OUTPUT"
           echo "Version : ${version}"
 
       - name: Notes de release
-        run: bash .github/scripts/release_notes.sh > release-notes.md
+        run: bash .github/scripts/release_notes.sh "$GITHUB_SHA" > release-notes.md
 
       - name: Détecter les presets d'export
         id: presets
@@ -86,7 +85,11 @@ jobs:
         run: |
           shopt -s nullglob
           assets=(dist/*.zip)
+          # Seul le commit en tête de main devient "Latest", même si un run plus ancien finit après.
+          main_head="$(git ls-remote origin refs/heads/main | cut -f1)"
+          latest=$([[ "$main_head" == "$GITHUB_SHA" ]] && echo true || echo false)
           gh release create "v${VERSION}" "${assets[@]}" \
             --target "${GITHUB_SHA}" \
             --title "Overfit Inc. v${VERSION}" \
-            --notes-file release-notes.md
+            --notes-file release-notes.md \
+            --latest="${latest}"
