@@ -138,22 +138,51 @@ Piège : un script lancé avec `-s` n'a pas les autoloads (`EventBus`). Pour tes
 
   Garder `overfit.keystore` en lieu sûr : sans lui, plus aucune mise à jour possible sur les téléphones.
 
+### M3 : serveurs loués, prêts, faillite (fait)
+
+- Application CloudShop : deux hébergeurs dans `data/providers.json`.
+  - Nimbus : fiable, cher, rembourse les pannes.
+  - Alibubba Cloud ULTRA PRO MAX : pas cher, pannes absurdes (serveur dans un placard, SLA « 99,9 % » mensonger, support à côté de la plaque, frais surprises). Une offre peut livrer un autre GPU que celui annoncé. C'est la vitrine humoristique du jeu : l'humour porte sur l'hébergeur, pas sur un peuple.
+- Choix de la machine quand on accepte un contrat (`MachinePicker`), déplacement d'un contrat, rendre un serveur.
+- Prêts (`data/loans.json`) dans la Banque. Faillite après `bankruptcy_grace_days` jours dans le rouge : écran de fin (`GameOverOverlay`) avec bouton Recommencer.
+- Code : `src/sim/providers/`, `src/sim/economy/` (prêts, faillite).
+
+### M4 : concurrents et classements (fait)
+
+- Trois labos rivaux (`data/competitors.json`) sortent des modèles à intervalles réguliers, avec une annonce dans les actualités.
+- Application Classements : un classement par bench, le joueur y figure avec son meilleur modèle déployé. Saisons de `season_days` jours avec réputation offerte au podium.
+- Code : `src/sim/competitors/`, `src/sim/market/`.
+
+### M5 : événements et paliers (fait)
+
+- Huit événements aléatoires (`data/events.json`) : coupure de courant, fuite de poids, pénurie de GPU, faillite d'Alibubba, post viral, contrôle fiscal… Chacun a une RNG séparée pour ne pas changer les contrats.
+- Paliers d'entreprise (`data/tiers.json`, Garage → Hyperscaler) selon le chiffre d'affaires : ils débloquent les gros serveurs et augmentent le nombre d'offres.
+- Code : `src/sim/events/`, `src/sim/progression/`.
+
+### Messagerie Mail (fait)
+
+- Première application du bureau. Les offres arrivent par mail, écrites dans le style de chaque client (`data/mail.json`), avec bouton Accepter. Le support d'Alibubba écrit aussi pendant les pannes. Pastille de non-lus.
+- Code : `src/sim/mail/`, `src/ui/computer/apps/mail_page.gd`.
+
+### M6 : sauvegarde (fait)
+
+- Application Sauvegardes : trois emplacements (`user://saves/slot_N.json`), enregistrer, charger, supprimer. Sauvegarde automatique chaque matin dans l'emplacement actif.
+- Un codec par sous-système dans `src/sim/save/`, champ `version` et `SaveMigrator` pour les futures versions. Les floats passent par `ExactFloats` (64 bits exacts) car le lecteur JSON de Godot arrondit parfois : une partie rechargée continue exactement comme l'originale (testé).
+- Ajouter un champ à sauvegarder = le mettre dans le codec concerné et, si l'ancien format doit rester lisible, une étape dans `SaveMigrator`.
+
 ## 5. Tâche en cours
 
 Rien en cours. Points à vérifier en jouant :
 
-- le bureau du PC, les paramètres graphiques et les commandes tactiles n'ont été vérifiés que par les tests, jamais à l'écran ;
+- le bureau du PC, les paramètres graphiques, les commandes tactiles et les applications CloudShop, Classements, Mail et Sauvegardes n'ont été vérifiés que par les tests, jamais à l'écran ;
 - l'APK n'a jamais été installé sur un vrai téléphone (performances, taille des boutons, lisibilité du bureau sur petit écran).
 
 ## 6. Prochaines étapes (ordre conseillé)
 
-1. Essayer le bureau, les graphismes et l'APK pour de vrai (section 5) et corriger ce qui gêne.
-2. **M3, économie et fournisseurs** :
-   - location de serveurs chez deux fournisseurs (fiable et cher, ou douteux, drôle et sujet aux pannes) ;
-   - coûts récurrents, faillite, prêt ;
-   - choisir la machine lors de l'acceptation d'un contrat (aujourd'hui tout part sur `Company.HOME_DEPLOYMENT`).
-3. M6, sauvegarde : `Company` n'a pas encore de `to_dict` et `from_dict` (`Ledger`, `Reputation`, `RngService` et `GameClock` en ont déjà).
-4. M4 (concurrents et classements), puis M5 (événements et paliers), puis M9 (équilibrage et performance).
+1. Essayer le jeu pour de vrai (section 5) et corriger ce qui gêne.
+2. M9, équilibrage : refaire tourner `tools/contract_balance.gd` avec serveurs, prêts, événements et concurrents, et régler les prix, pannes et paliers.
+3. Charger une partie depuis le menu principal (aujourd'hui, seulement depuis le PC du garage).
+4. Plus de mails et de lignes absurdes d'Alibubba au fil des paliers.
 5. Dette connue :
    - le zip Windows pèse environ 90 Mo et l'APK environ 80 Mo (textures Poly Haven en 1k) ;
    - sur téléphone, le bureau du PC est pensé pour un grand écran : les fenêtres risquent d'être petites ;
@@ -167,7 +196,7 @@ Rien en cours. Points à vérifier en jouant :
 | `src/sim/` | Simulation pure, testable sans scène |
 | `src/game/` | Orchestration : `main.gd`, `GameTime`, `GameSession`, `EventBus` (autoload), `InputActions` |
 | `src/ui/hud/`, `src/ui/menus/` | HUD, menu pause, panneau Graphismes |
-| `src/ui/computer/` | Bureau du PC : `desktop/` (fenêtres, barre des tâches) et `apps/` (ClientHub, GPU Manager, Banque) |
+| `src/ui/computer/` | Bureau du PC : `desktop/` (fenêtres, barre des tâches) et `apps/` (Mail, ClientHub, GPU Manager, CloudShop, Classements, Banque, Sauvegardes) |
 | `src/ui/touch/` | Commandes tactiles du téléphone |
 | `src/game/settings/` | Paramètres graphiques |
 | `src/world3d/` | Garage, joueur, rack, éclairage, interactions |
