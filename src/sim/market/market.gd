@@ -14,6 +14,8 @@ var rng: RngService
 var news: Array[String] = []
 ## Palmarès des saisons passées : une ligne par saison.
 var hall_of_fame: Array[String] = []
+## Lignes du dernier palmarès, pour le courrier du comité.
+var last_season_lines: Array[String] = []
 
 
 static func create(data: GameData, seed_value: int) -> Market:
@@ -52,6 +54,7 @@ func _close_season(company: Company, data: GameData, day: int, report: DayReport
 	var winner: LeaderboardEntry = ranking[0]
 	var number: int = season.number(day)
 	report.season_rank = rank
+	var first_line: int = report.lines.size()
 	var line: String = "Fin de la saison %d : %s gagne le classement composite (%.1f)." % [number, winner.company_name, winner.score]
 	if winner.is_player:
 		line = "Fin de la saison %d : Overfit Inc. est première au classement composite (%.1f) ! Le garage n'en revient pas." % [number, winner.score]
@@ -63,6 +66,7 @@ func _close_season(company: Company, data: GameData, day: int, report: DayReport
 		report.lines.append("Podium de la saison (%de) : +%.1f de réputation." % [rank, gained])
 	elif rank == 0:
 		report.lines.append("Overfit Inc. n'était pas classée : aucun modèle ne tournait. Les juges ne notent pas les GPU éteints.")
+	last_season_lines = report.lines.slice(first_line)
 
 
 func add_news(line: String) -> void:

@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "client_mail": [
+    {
+      "client_id": "student",
+      "from_domain": "etu.univ-garage.fr",
+      "greetings": ["Wesh,", "Bonjour monsieur l'IA,", "Salut !!", "Bonsoir (il est 3 h du matin, désolé)"],
+      "subjects": ["URGENT pr demain", "Question rapide (pas rapide)", "aide stp", "Projet hyper sérieux", "re: re: devoir maison"],
+      "intros": [
+        "Je cherche quelqu'un pour héberger mon projet : {request}",
+        "Mon prof a dit que c'était impossible, alors voilà : {request}",
+        "J'ai vu votre garage sur un forum (le seul résultat de la recherche). Mon besoin : {request}"
+      ],
+      "ps_lines": [
+        "PS : je peux payer en tickets resto ?",
+        "PS : c'est pas pour tricher hein.",
+        "PS : envoyé depuis mon téléphone à l'écran fêlé.",
+        "PS : si ça marche je vous cite dans mes remerciements de mémoire, entre ma mère et mon chat."
+      ],
+      "closings": ["Merci d'avance (vraiment)", "Bisous", "Cdlt", "Bon courage à vous (et surtout à moi)"]
+    },
+    {
+      "client_id": "startup",
+      "from_domain": "disrupt-everything.io",
+      "greetings": ["Hello la team !", "Hey !", "Salut les builders,"],
+      "subjects": ["Opportunité disruptive (synergie)", "On pivote, encore", "Partenariat qui change tout", "Quick win pour nous deux", "Notre vision (3 min de lecture, 40 min de vision)"],
+      "intros": [
+        "On est en train de révolutionner un marché qui n'existe pas encore. Concrètement : {request}",
+        "Notre board veut « de l'IA partout ». Première étape : {request}",
+        "On a levé 2 millions sur une slide. La slide disait : {request}"
+      ],
+      "ps_lines": [
+        "PS : on est financés jusqu'à jeudi.",
+        "PS : notre deck contient le mot « agentique » 47 fois.",
+        "PS : on vous paie en euros, pas en equity. Enfin, sauf si vous voulez de l'equity. Vous voulez de l'equity ?",
+        "PS : notre CTO a 19 ans et un sweat à capuche à 400 €."
+      ],
+      "closings": ["Let's go !", "Cheers, et vive le scale", "On se fait un call ?", "Bisous disruptifs"]
+    },
+    {
+      "client_id": "smb",
+      "from_domain": "boulangerie-dupuis-et-fils.fr",
+      "greetings": ["Bonjour,", "Madame, Monsieur,", "Bonjour à vous,"],
+      "subjects": ["Demande de devis", "Pour l'informatique de la boutique", "Mon neveu m'a dit de vous écrire", "L'intelligence artificielle (je crois)"],
+      "intros": [
+        "Je tiens un commerce depuis 30 ans et mon comptable dit qu'il faut « se mettre à l'IA ». Voici ce qu'il nous faut : {request}",
+        "Suite à un salon professionnel où j'ai surtout mangé des petits fours, nous aurions besoin de ceci : {request}",
+        "Mon neveu, qui s'y connaît en ordinateurs, a résumé notre besoin ainsi : {request}"
+      ],
+      "ps_lines": [
+        "PS : mon neveu dit que l'IA c'est l'avenir. Il dit aussi que la Terre est creuse.",
+        "PS : est-ce que ça marche avec Windows XP ?",
+        "PS : je préfère être payé... enfin, payer, par chèque.",
+        "PS : je n'ai pas compris la moitié des chiffres ci-dessus, c'est mon neveu qui les a mis."
+      ],
+      "closings": ["Cordialement", "Bien à vous", "Salutations distinguées et boulangères"]
+    },
+    {
+      "client_id": "research_lab",
+      "from_domain": "labo-cnrs-du-sous-sol.fr",
+      "greetings": ["Chère équipe,", "Bonjour,", "Madame, Monsieur, chers collègues,"],
+      "subjects": ["Collaboration (budget limité, prestige illimité)", "Demande d'accès GPU pour publication", "Re: Re: Re: Fwd: calcul", "Proposition de partenariat scientifique (non rémunéré... si, un peu)"],
+      "intros": [
+        "Notre laboratoire travaille sur un sujet de pointe et notre cluster date de 2014. Nous aurions besoin de ceci : {request}",
+        "Dans le cadre d'un projet financé à 12 % de sa demande initiale, nous cherchons : {request}",
+        "Notre doctorant a besoin de résultats avant sa soutenance (dans 2 semaines). Le besoin : {request}"
+      ],
+      "ps_lines": [
+        "PS : vous serez remerciés en note de bas de page 14.",
+        "PS : la deadline de la conférence était hier, mais elle a été repoussée à demain.",
+        "PS : le bon de commande doit passer par 6 services. Comptez 4 mois. Mais on vous paie tout de suite, c'est un jeu vidéo.",
+        "PS : notre modèle de référence s'appelle « baseline_finale_v3_vraie ». Ne posez pas de questions."
+      ],
+      "closings": ["Bien cordialement", "Scientifiquement vôtre", "En vous remerciant par avance de votre contribution à la science"]
+    },
+    {
+      "client_id": "enterprise",
+      "from_domain": "megacorp-holding-international.com",
+      "greetings": ["Bonjour,", "Cher partenaire,", "Madame, Monsieur,"],
+      "subjects": ["Appel d'offres n°2026-IA-0042 (lot 7)", "Synchronisation stratégique T3", "Validation par 14 comités nécessaire", "Projet « Phénix » (nom de code, ne pas diffuser)"],
+      "intros": [
+        "Dans le cadre de notre transformation digitale, accélérée, souveraine et responsable, nous recherchons : {request}",
+        "Après 9 mois d'ateliers et 212 post-it, notre direction a validé le besoin suivant : {request}",
+        "Notre précédent prestataire a « pivoté vers la blockchain ». Nous cherchons donc d'urgence : {request}"
+      ],
+      "ps_lines": [
+        "PS : merci de remplir le formulaire fournisseur de 48 pages.",
+        "PS : la réunion de cadrage sera suivie d'une réunion de cadrage du cadrage.",
+        "PS : notre service juridique relira ce mail. Il relit tout. Il a relu son propre contrat de mariage avec des annotations.",
+        "PS : merci de ne pas répondre à tous. Nous sommes 340 en copie."
+      ],
+      "closings": ["Bien cordialement", "Sincères salutations, au nom du comité", "Cordialement, pour la Direction des Achats Stratégiques Transverses"]
+    }
+  ]
+}

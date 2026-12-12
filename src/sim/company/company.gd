@@ -12,6 +12,7 @@ const HOME_DEPLOYMENT: StringName = &"home_pc"
 const HOME_DEPLOYMENT_NAME: String = "PC du garage"
 ## Contrats terminés conservés pour l'historique affiché.
 const MAX_FINISHED_KEPT: int = 30
+const MAIL_SEED_SALT: int = 0x3A11
 
 var data: GameData
 var settings: EconomySettings
@@ -23,6 +24,8 @@ var bankruptcy: Bankruptcy
 var market: Market
 var events: EventDirector
 var tier: CompanyTier = CompanyTier.new()
+var mailbox: Mailbox = Mailbox.new()
+var mail_rng: RngService
 var _contracts: Array[Contract] = []
 var _deployments: Array[Deployment] = []
 var _next_contract_id: int = 1
@@ -39,6 +42,8 @@ static func create(game_data: GameData, seed_value: int) -> Company:
 	company.bankruptcy = Bankruptcy.new(company.settings.bankruptcy_grace_days)
 	company.market = Market.create(game_data, seed_value)
 	company.events = EventDirector.create(seed_value)
+	company.mail_rng = RngService.new(seed_value ^ MAIL_SEED_SALT)
+	company.mailbox.add(MailWriter.welcome_mail())
 	var gpu: GpuSpec = game_data.gpus.find(company.settings.starting_gpu)
 	company._deployments.append(Deployment.new(HOME_DEPLOYMENT, HOME_DEPLOYMENT_NAME, gpu, company.settings.starting_gpu_count))
 	return company
@@ -255,6 +260,11 @@ func end_day(day: int, tick: int) -> DayReport:
 	RentalDesk.roll_outages(_deployments, data.providers, rng, day, report)
 	events.roll(self, day, tick, report)
 	events.apply_outages(_deployments, day)
+	for deployment: Deployment in rentals():
+		if deployment.is_down():
+			var provider: Provider = data.providers.find(deployment.rental.provider_id)
+			if provider != null:
+				mailbox.add(MailWriter.outage_mail(provider, deployment, day, mail_rng))
 	for contract: Contract in active_contracts():
 		_settle(contract, tick, report)
 	_pay_fixed_costs(tick, report)
@@ -262,7 +272,11 @@ func end_day(day: int, tick: int) -> DayReport:
 	RentalDesk.clear_outages(_deployments)
 	loans.pay_day(ledger, tick, report)
 	market.end_day(self, data, day, report)
+	if market.season.is_last_day(day):
+		mailbox.add(MailWriter.season_mail(market.last_season_lines, day))
 	tier.check(ledger.balance_cents(), data.tiers, report)
+	if report.tier_reached >= 0:
+		mailbox.add(MailWriter.tier_mail(data.tiers.at(report.tier_reached), day))
 	report.bankrupt = bankruptcy.check(ledger.balance_cents())
 	report.days_in_red = bankruptcy.days_in_red
 	if report.bankrupt:
@@ -324,7 +338,11 @@ func _generate_offers(day: int) -> int:
 		var client: ClientProfile = ContractGenerator.pick_client(available, rng)
 		if client == null:
 			break
-		_contracts.append(ContractGenerator.generate(client, _next_contract_id, day, rng))
+		var contract: Contract = ContractGenerator.generate(client, _next_contract_id, day, rng)
+		_contracts.append(contract)
+		var template: MailTemplate = data.mail.find(client.id)
+		if template != null:
+			mailbox.add(MailWriter.offer_mail(contract, template, data.benches.find(contract.bench_id).name, day, mail_rng))
 		_next_contract_id += 1
 		created += 1
 	return created

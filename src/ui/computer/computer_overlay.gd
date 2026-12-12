@@ -126,6 +126,7 @@ func _refresh() -> void:
 	var company: Company = _session.company
 	_taskbar.tray.set_company(company)
 	_icons.set_badge(OsApps.CLIENT_HUB, company.offers().size())
+	_icons.set_badge(OsApps.MAIL, company.mailbox.unread_count())
 	_windows.refresh_visible()
 
 

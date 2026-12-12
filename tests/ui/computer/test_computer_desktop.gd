@@ -178,3 +178,24 @@ func test_locked_servers_wait_for_their_tier() -> void:
 	assert_false((window.find_child("Rent_nimbus_7900", true, false) as Button).disabled)
 	var bank: OsWindow = _overlay().open_app(OsApps.BANK)
 	assert_not_null(bank.find_child("Tier", true, false))
+
+
+func test_mail_app_opens_a_mail_and_signs_an_offer() -> void:
+	var session: GameSession = _main.get_node("GameSession") as GameSession
+	var offer: MailMessage = null
+	for mail: MailMessage in session.company.mailbox.messages():
+		if mail.is_offer():
+			offer = mail
+			break
+	assert_not_null(offer, "Le premier jour amène des offres par mail.")
+	var window: OsWindow = _overlay().open_app(OsApps.MAIL)
+	var item: Button = window.find_child("Mail_%d" % offer.id, true, false) as Button
+	assert_not_null(item)
+	item.pressed.emit()
+	await wait_process_frames(3)
+	assert_true(offer.read)
+	assert_eq(_overlay().icons().icon_of(OsApps.MAIL).badge_count_text(), str(session.company.mailbox.unread_count()))
+	var accept: Button = window.find_child("AcceptFromMail", true, false) as Button
+	assert_not_null(accept)
+	accept.pressed.emit()
+	assert_true(session.company.find_contract(offer.contract_id).is_active())

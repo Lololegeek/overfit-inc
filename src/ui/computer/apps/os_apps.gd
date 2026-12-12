@@ -8,10 +8,13 @@ const GPU_MANAGER: StringName = &"gpu_manager"
 const BANK: StringName = &"bank"
 const CLOUD_SHOP: StringName = &"cloud_shop"
 const LEADERBOARD: StringName = &"leaderboard"
+const MAIL: StringName = &"mail"
 
 
 static func all() -> Array[OsApp]:
 	return [
+		OsApp.new(MAIL, "Mail", "Les mails des clients, des hébergeurs et du comptable", "@",
+				Color(0.3, 0.78, 0.82), Vector2(1020, 700), MailPage),
 		OsApp.new(CLIENT_HUB, "ClientHub", "Contrats et offres des clients", "CH",
 				Color(0.36, 0.56, 0.98), Vector2(980, 700), ContractsPage),
 		OsApp.new(GPU_MANAGER, "GPU Manager", "Machine, modèle et quantification", "GPU",

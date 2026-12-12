@@ -60,6 +60,16 @@ func take_loan(offer_id: StringName) -> String:
 	return _notify(company.take_loan(offer_id, time.clock.tick()))
 
 
+func read_mail(message_id: int) -> void:
+	company.mailbox.mark_read(message_id)
+	changed.emit()
+
+
+func read_all_mail() -> void:
+	company.mailbox.mark_all_read()
+	changed.emit()
+
+
 func _notify(error: String) -> String:
 	if error.is_empty():
 		changed.emit()

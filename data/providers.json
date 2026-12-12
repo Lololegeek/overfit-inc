@@ -11,7 +11,10 @@
       "refunds_outages": true,
       "compensation_eur": 0,
       "surprise_fee_chance_per_day": 0,
-      "surprise_fee_eur": [0, 0],
+      "surprise_fee_eur": [
+        0,
+        0
+      ],
       "location_lines": [
         "Votre serveur est installé à Francfort, dans une salle blanche plus propre que votre garage."
       ],
@@ -21,7 +24,9 @@
       "support_lines": [
         "Support : « Nous avons identifié l'incident et le jour vous est remboursé. » C'est presque frustrant."
       ],
-      "surprise_fee_lines": ["Frais divers"],
+      "surprise_fee_lines": [
+        "Frais divers"
+      ],
       "offers": [
         {
           "id": "nimbus_7900",
@@ -71,6 +76,10 @@
           "setup_fee_eur": 1500,
           "flavor_text": "Quatre H110 reliés entre eux. Le vendeur vous a appelé « partenaire stratégique ». Méfiez-vous."
         }
+      ],
+      "support_mail_subjects": [
+        "Incident sur votre instance : journée remboursée",
+        "Rapport d'incident (4 pages, avec graphiques)"
       ]
     },
     {
@@ -83,7 +92,10 @@
       "refunds_outages": false,
       "compensation_eur": 0.37,
       "surprise_fee_chance_per_day": 0.1,
-      "surprise_fee_eur": [3, 18],
+      "surprise_fee_eur": [
+        3,
+        18
+      ],
       "location_lines": [
         "Votre serveur est installé dans le placard à balais du 3e étage. Le balai a été déplacé, ne vous inquiétez pas.",
         "Votre serveur est installé derrière le congélateur d'une supérette. Côté refroidissement, c'est idéal.",
@@ -197,6 +209,14 @@
           "setup_fee_eur": 30,
           "flavor_text": "Le certificat d'authenticité est écrit au feutre sur un ticket de caisse. Il a l'air très officiel."
         }
+      ],
+      "support_mail_subjects": [
+        "Re: Re: votre serveur fonctionne parfaitement",
+        "Ticket n°000000001 : résolu (non)",
+        "Promotion exceptionnelle ! (concerne aussi votre panne)",
+        "IMPORTANT : rien à signaler",
+        "Votre avis compte ! Notez notre support de 5 à 5 étoiles",
+        "Merci pour votre patience légendaire"
       ]
     }
   ]

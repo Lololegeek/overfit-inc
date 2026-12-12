@@ -1,0 +1,71 @@
+class_name MailWriter
+extends RefCounted
+## Rédige les mails : offres des clients dans leur style, mails du support des
+## hébergeurs après une panne, et courriers de la vie de l'entreprise.
+
+const ACCENTS: Dictionary[String, String] = {
+	"é": "e", "è": "e", "ê": "e", "ë": "e", "à": "a", "â": "a", "ç": "c", "ô": "o", "î": "i", "ï": "i", "ù": "u", "û": "u",
+}
+
+
+static func offer_mail(contract: Contract, template: MailTemplate, bench_name: String, day: int, rng: RngService) -> MailMessage:
+	var concurrent: int = contract.workload.concurrent_requests
+	var parts: PackedStringArray = [
+		Provider.pick_line(template.greetings, rng),
+		Provider.pick_line(template.intros, rng).replace("{request}", contract.request_text),
+		"Mes conditions :\n- %d utilisateur%s en même temps, prompts d'environ %d tokens\n- au moins %.0f tokens/s par réponse, réponse complète en moins de %.0f s\n- un score d'au moins %.0f sur %s\n- %s par jour pendant %d jours (pénalité de %s par jour raté)" % [
+			concurrent, "s" if concurrent > 1 else "", contract.workload.prompt_tokens, contract.min_stream_tps,
+			contract.max_response_s, contract.min_score, bench_name, Money.format(contract.daily_pay_cents),
+			contract.duration_days, Money.format(contract.penalty_cents)],
+		"L'offre tient jusqu'au jour %d." % (contract.offer_expires_day + 1),
+		"%s\n%s" % [Provider.pick_line(template.closings, rng), contract.client_name],
+		Provider.pick_line(template.ps_lines, rng),
+	]
+	var message: MailMessage = MailMessage.new(contract.client_name, "%s@%s" % [_slug(contract.client_name), template.from_domain],
+			Provider.pick_line(template.subjects, rng), "\n\n".join(parts), day)
+	message.contract_id = contract.id
+	return message
+
+
+static func outage_mail(provider: Provider, deployment: Deployment, day: int, rng: RngService) -> MailMessage:
+	var body: String = "Bonjour cher client,\n\nConcernant %s : %s\n\n%s\n\nL'équipe %s" % [
+		deployment.name, deployment.down_reason, Provider.pick_line(provider.support_lines, rng), provider.name]
+	return MailMessage.new("Support %s" % provider.name, "support@%s.cloud" % _slug(provider.name.get_slice(" ", 0)),
+			Provider.pick_line(provider.support_mail_subjects, rng), body, day)
+
+
+static func tier_mail(tier: TierDef, day: int) -> MailMessage:
+	var body: String = "Bonjour,\n\nJ'ai fait les comptes : votre entreprise passe au palier « %s ».\n\n%s\n\n%s\n\nVotre expert-comptable (qui n'a toujours pas reçu ses honoraires)" % [
+		tier.name, tier.unlock_text, tier.flavor_text]
+	return MailMessage.new("Votre expert-comptable", "compta@cabinet-chiffres.fr", "Félicitations : palier %s" % tier.name, body, day)
+
+
+static func season_mail(lines: Array[String], day: int) -> MailMessage:
+	var body: String = "Bonjour,\n\nVoici le palmarès officiel de la saison :\n\n%s\n\nLe Comité des Classements (aucun lien avec Bench Maxxers SAS)" % "\n".join(lines)
+	return MailMessage.new("Comité des Classements", "palmares@classements-ia.org", "Palmarès de la saison", body, day)
+
+
+static func welcome_mail() -> MailMessage:
+	var body: String = "Bienvenue dans votre messagerie !\n\nLes clients vous écriront ici pour proposer des contrats. Vous pouvez les signer directement depuis leur mail, ou depuis ClientHub.\n\nConseil : lisez les post-scriptum. C'est là que les clients disent la vérité.\n\nL'équipe Overfit OS"
+	var message: MailMessage = MailMessage.new("Overfit OS", "bienvenue@overfit.os", "Bienvenue dans votre boîte mail", body, 0)
+	return message
+
+
+## « Léa (thèse en 7e année) » → « lea.these.en.7e.annee ».
+static func _slug(text: String) -> String:
+	var simplified: String = text.to_lower()
+	for accent: String in ACCENTS:
+		simplified = simplified.replace(accent, ACCENTS[accent])
+	var result: String = ""
+	var last_dot: bool = true
+	for i: int in simplified.length():
+		var c: String = simplified[i]
+		var ok: bool = (c >= "a" and c <= "z") or (c >= "0" and c <= "9")
+		if ok:
+			result += c
+			last_dot = false
+		elif not last_dot:
+			result += "."
+			last_dot = true
+	result = result.trim_suffix(".")
+	return result if not result.is_empty() else "contact"

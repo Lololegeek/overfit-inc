@@ -23,6 +23,8 @@ var surprise_fee_cents: Vector2i
 var location_lines: PackedStringArray
 var outage_lines: PackedStringArray
 var support_lines: PackedStringArray
+## Objets des mails du support après une panne.
+var support_mail_subjects: PackedStringArray = PackedStringArray(["Incident sur votre serveur"])
 var surprise_fee_lines: PackedStringArray
 var offers: Array[ServerOffer] = []
 
@@ -43,6 +45,8 @@ static func from_dict(data: Dictionary, context: String, reader: DataReader, gpu
 	provider.location_lines = reader.read_string_list(data, "location_lines", context)
 	provider.outage_lines = reader.read_string_list(data, "outage_lines", context)
 	provider.support_lines = reader.read_string_list(data, "support_lines", context)
+	if data.has("support_mail_subjects"):
+		provider.support_mail_subjects = reader.read_string_list(data, "support_mail_subjects", context)
 	provider.surprise_fee_lines = reader.read_string_list(data, "surprise_fee_lines", context)
 	var raw_offers: Variant = data.get("offers")
 	if not raw_offers is Array or (raw_offers as Array).is_empty():

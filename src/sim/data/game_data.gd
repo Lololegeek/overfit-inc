@@ -16,6 +16,7 @@ var loans: LoanCatalog
 var competitors: CompetitorCatalog
 var events: EventCatalog
 var tiers: TierCatalog
+var mail: MailTemplateCatalog
 var _errors: Array[String] = []
 
 
@@ -35,6 +36,7 @@ static func load_all() -> GameData:
 	data.competitors = CompetitorCatalog.load_file(reader, data.benches)
 	data.events = EventCatalog.load_file(reader)
 	data.tiers = TierCatalog.load_file(reader)
+	data.mail = MailTemplateCatalog.load_file(reader, data.clients)
 	data._errors = reader.errors()
 	return data
 
