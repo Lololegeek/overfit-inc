@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "irreducible_loss": 1.69,
+  "params_coefficient": 406.4,
+  "params_exponent": 0.34,
+  "data_coefficient": 410.7,
+  "data_exponent": 0.28,
+  "moe_expert_efficiency": 0.25
+}
