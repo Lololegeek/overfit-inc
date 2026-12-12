@@ -1,0 +1,61 @@
+name: Installer Godot
+description: Télécharge Godot (Linux) et, en option, ses modèles d'export, avec mise en cache.
+
+inputs:
+  version:
+    description: Tag de release Godot, par exemple 4.8-stable
+    required: true
+  templates:
+    description: Installer aussi les modèles d'export ("true" ou "false")
+    required: false
+    default: "false"
+
+runs:
+  using: composite
+  steps:
+    - name: Cache du binaire Godot
+      id: cache-bin
+      uses: actions/cache@v6
+      with:
+        path: ~/godot-bin
+        key: godot-bin-${{ inputs.version }}
+
+    - name: Télécharger Godot
+      if: steps.cache-bin.outputs.cache-hit != 'true'
+      shell: bash
+      env:
+        GODOT_RELEASE: ${{ inputs.version }}
+      run: |
+        mkdir -p ~/godot-bin
+        curl -fsSL -o /tmp/godot.zip \
+          "https://github.com/godotengine/godot/releases/download/${GODOT_RELEASE}/Godot_v${GODOT_RELEASE}_linux.x86_64.zip"
+        unzip -q /tmp/godot.zip -d /tmp/godot
+        mv "/tmp/godot/Godot_v${GODOT_RELEASE}_linux.x86_64" ~/godot-bin/godot
+
+    - name: Ajouter Godot au PATH
+      shell: bash
+      run: |
+        chmod +x ~/godot-bin/godot
+        echo "$HOME/godot-bin" >> "$GITHUB_PATH"
+
+    - name: Cache des modèles d'export
+      id: cache-templates
+      if: inputs.templates == 'true'
+      uses: actions/cache@v6
+      with:
+        path: ~/.local/share/godot/export_templates
+        key: godot-templates-${{ inputs.version }}
+
+    - name: Télécharger les modèles d'export
+      if: inputs.templates == 'true' && steps.cache-templates.outputs.cache-hit != 'true'
+      shell: bash
+      env:
+        GODOT_RELEASE: ${{ inputs.version }}
+      run: |
+        # "4.8-stable" devient le dossier "4.8.stable" attendu par Godot.
+        dest="$HOME/.local/share/godot/export_templates/${GODOT_RELEASE/-/.}"
+        mkdir -p "$dest"
+        curl -fsSL -o /tmp/templates.tpz \
+          "https://github.com/godotengine/godot/releases/download/${GODOT_RELEASE}/Godot_v${GODOT_RELEASE}_export_templates.tpz"
+        unzip -q /tmp/templates.tpz -d /tmp/templates
+        mv /tmp/templates/templates/* "$dest/"
