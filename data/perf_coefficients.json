@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "bandwidth_efficiency": 0.6,
+  "compute_efficiency": 0.45,
+  "prefill_efficiency": 0.5,
+  "tensor_parallel_efficiency": 0.85,
+  "runtime_overhead_gb": 0.6,
+  "vram_overhead_ratio": 0.05
+}
