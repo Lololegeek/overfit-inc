@@ -1,0 +1,16 @@
+# Cache et imports générés par Godot 4
+.godot/
+
+# Builds locaux (les builds officiels sont produits par la CI)
+build/
+
+# Identifiants d'export, jamais versionnés
+export_credentials.cfg
+
+# Fichiers temporaires de l'OS et des éditeurs
+.DS_Store
+Thumbs.db
+*.tmp
+.vscode/
+.idea/
+.zed/
