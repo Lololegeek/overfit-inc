@@ -20,3 +20,6 @@ art/_downloads/
 
 # Sauvegardes automatiques de Blender
 *.blend1
+
+# Outils de capture locaux
+tools/_*
