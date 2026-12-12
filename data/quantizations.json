@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "quantizations": [
+    { "id": "fp16", "label": "FP16", "bits_per_weight": 16.0, "loss_penalty": 0.0 },
+    { "id": "q8", "label": "Q8", "bits_per_weight": 8.5, "loss_penalty": 0.002 },
+    { "id": "q6", "label": "Q6", "bits_per_weight": 6.6, "loss_penalty": 0.005 },
+    { "id": "q5", "label": "Q5", "bits_per_weight": 5.7, "loss_penalty": 0.01 },
+    { "id": "q4", "label": "Q4", "bits_per_weight": 4.8, "loss_penalty": 0.02 },
+    { "id": "q3", "label": "Q3", "bits_per_weight": 3.9, "loss_penalty": 0.05 },
+    { "id": "q2", "label": "Q2", "bits_per_weight": 2.9, "loss_penalty": 0.14 }
+  ]
+}
