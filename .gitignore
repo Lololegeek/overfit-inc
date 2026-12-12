@@ -14,3 +14,9 @@ Thumbs.db
 .vscode/
 .idea/
 .zed/
+
+# Cache des assets téléchargés (seuls les .glb finaux sont versionnés)
+art/_downloads/
+
+# Sauvegardes automatiques de Blender
+*.blend1
