@@ -1,0 +1,40 @@
+extends GutTest
+## Paramètres graphiques : préréglages, valeurs par défaut et relecture.
+
+
+func test_presets_scale_down_from_high_to_low() -> void:
+	var low: GraphicsSettings = GraphicsSettings.from_preset(GraphicsSettings.Preset.LOW)
+	var high: GraphicsSettings = GraphicsSettings.from_preset(GraphicsSettings.Preset.HIGH)
+	assert_lt(low.render_scale, high.render_scale)
+	assert_eq(low.shadows, GraphicsSettings.Shadows.OFF)
+	assert_eq(high.shadows, GraphicsSettings.Shadows.ALL)
+	assert_false(low.glow)
+
+
+func test_mobile_default_is_lighter_and_capped() -> void:
+	var mobile: GraphicsSettings = GraphicsSettings.default_for(true)
+	var desktop: GraphicsSettings = GraphicsSettings.default_for(false)
+	assert_eq(mobile.preset, GraphicsSettings.Preset.MEDIUM)
+	assert_eq(mobile.max_fps, 30)
+	assert_eq(desktop.preset, GraphicsSettings.Preset.HIGH)
+	assert_eq(desktop.max_fps, 0)
+
+
+func test_dict_round_trip_keeps_every_value() -> void:
+	var settings: GraphicsSettings = GraphicsSettings.from_preset(GraphicsSettings.Preset.LOW)
+	settings.preset = GraphicsSettings.Preset.CUSTOM
+	settings.msaa = 4
+	settings.max_fps = 60
+	settings.vsync = false
+	assert_true(GraphicsSettings.from_dict(settings.to_dict()).equals(settings))
+
+
+func test_invalid_values_snap_to_allowed_choices() -> void:
+	var settings: GraphicsSettings = GraphicsSettings.from_dict({
+		"preset": 42, "render_scale": 0.3, "msaa": 3, "shadows": -1, "max_fps": 144,
+	})
+	assert_eq(settings.preset, GraphicsSettings.Preset.CUSTOM)
+	assert_eq(settings.render_scale, 0.5)
+	assert_true(GraphicsSettings.MSAA_LEVELS.has(settings.msaa))
+	assert_eq(settings.shadows, GraphicsSettings.Shadows.OFF)
+	assert_eq(settings.max_fps, 0)

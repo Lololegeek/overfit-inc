@@ -1,0 +1,49 @@
+extends GutTest
+## Application des paramètres graphiques au moteur et aux lumières.
+
+var _root: Node3D
+var _sun: DirectionalLight3D
+var _lamp: OmniLight3D
+var _glow: OmniLight3D
+
+
+func before_each() -> void:
+	_root = Node3D.new()
+	_sun = DirectionalLight3D.new()
+	_sun.shadow_enabled = true
+	_lamp = OmniLight3D.new()
+	_lamp.shadow_enabled = true
+	_glow = OmniLight3D.new()
+	_glow.shadow_enabled = false
+	for light: Light3D in [_sun, _lamp, _glow]:
+		_root.add_child(light)
+	add_child_autofree(_root)
+
+
+func after_each() -> void:
+	Engine.max_fps = 0
+
+
+func test_shadow_levels_follow_the_setting() -> void:
+	GraphicsApplier.apply_shadows(GraphicsSettings.Shadows.SUN_ONLY, _root)
+	assert_true(_sun.shadow_enabled)
+	assert_false(_lamp.shadow_enabled)
+	GraphicsApplier.apply_shadows(GraphicsSettings.Shadows.OFF, _root)
+	assert_false(_sun.shadow_enabled)
+	GraphicsApplier.apply_shadows(GraphicsSettings.Shadows.ALL, _root)
+	assert_true(_sun.shadow_enabled)
+	assert_true(_lamp.shadow_enabled)
+	assert_false(_glow.shadow_enabled, "Une lumière sans ombre dans la scène n'en gagne pas.")
+
+
+func test_apply_sets_viewport_environment_and_frame_cap() -> void:
+	var viewport: SubViewport = SubViewport.new()
+	add_child_autofree(viewport)
+	var environment: Environment = Environment.new()
+	var settings: GraphicsSettings = GraphicsSettings.from_preset(GraphicsSettings.Preset.LOW)
+	settings.max_fps = 30
+	GraphicsApplier.apply(settings, viewport, _root, environment)
+	assert_almost_eq(viewport.scaling_3d_scale, settings.render_scale, 0.001)
+	assert_eq(viewport.msaa_3d, Viewport.MSAA_DISABLED)
+	assert_false(environment.glow_enabled)
+	assert_eq(Engine.max_fps, 30)

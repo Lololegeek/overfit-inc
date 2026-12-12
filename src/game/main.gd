@@ -16,8 +16,10 @@ const SPEED_KEYS: Dictionary[StringName, TimeScale.Speed] = {
 @onready var _computer: ComputerOverlay = $ComputerOverlay
 @onready var _pause_menu: PauseMenu = $PauseMenu
 @onready var _sun: DaylightCycle = $Garage/Lights/WindowSun
+@onready var _environment: WorldEnvironment = $WorldEnvironment
 
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
+var _graphics: GraphicsController = GraphicsController.new()
 var _sleeping: bool = false
 
 
@@ -25,6 +27,7 @@ func _ready() -> void:
 	InputActions.register()
 	_rng.randomize()
 	_show_build_info()
+	_setup_graphics()
 	_time.advanced.connect(_on_time_advanced)
 	_time.speed_changed.connect(_hud.set_speed)
 	_time.speed_changed.connect(_computer.set_speed)
@@ -80,6 +83,14 @@ func _show_build_info() -> void:
 		push_error(error)
 	_hud.set_build_info(BuildInfo.display_label(),
 			"Données invalides : %d erreur(s), voir la console." % data.errors().size(), false)
+
+
+func _setup_graphics() -> void:
+	_graphics.name = "Graphics"
+	add_child(_graphics)
+	_graphics.setup(self, _environment.environment)
+	_pause_menu.set_graphics(_graphics.current())
+	_pause_menu.graphics_changed.connect(_graphics.change)
 
 
 func _on_time_advanced(clock: GameClock) -> void:
