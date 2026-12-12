@@ -20,6 +20,53 @@
 [ext_resource type="Script" path="res://src/world3d/hardware/monitor_screen.gd" id="screen_script"]
 [ext_resource type="Texture2D" path="res://assets/textures/screens/screen_training.png" id="screen_training"]
 [ext_resource type="Texture2D" path="res://assets/textures/screens/screen_terminal.png" id="screen_terminal"]
+[ext_resource type="Script" path="res://src/world3d/interaction/interactable.gd" id="interactable"]
+[ext_resource type="Script" path="res://src/world3d/lighting/daylight_cycle.gd" id="daylight"]
+
+[sub_resource type="BoxShape3D" id="box_floor"]
+size = Vector3(6.4, 0.1, 7.4)
+
+[sub_resource type="BoxShape3D" id="box_wall_x"]
+size = Vector3(6.4, 3, 0.2)
+
+[sub_resource type="BoxShape3D" id="box_wall_z"]
+size = Vector3(0.2, 3, 7.4)
+
+[sub_resource type="BoxShape3D" id="box_rack"]
+size = Vector3(0.62, 2.0, 1.02)
+
+[sub_resource type="BoxShape3D" id="box_desk"]
+size = Vector3(2.0, 0.8, 0.96)
+
+[sub_resource type="BoxShape3D" id="box_chair"]
+size = Vector3(0.5, 1.1, 0.5)
+
+[sub_resource type="BoxShape3D" id="box_bed"]
+size = Vector3(2.4, 0.42, 1.6)
+
+[sub_resource type="BoxShape3D" id="box_shelves"]
+size = Vector3(0.46, 1.95, 1.0)
+
+[sub_resource type="BoxShape3D" id="box_cart"]
+size = Vector3(0.75, 0.96, 1.27)
+
+[sub_resource type="BoxShape3D" id="box_a_bed"]
+size = Vector3(2.45, 0.6, 1.65)
+
+[sub_resource type="BoxShape3D" id="box_a_pc"]
+size = Vector3(1.6, 0.6, 0.9)
+
+[sub_resource type="BoxShape3D" id="box_a_rack"]
+size = Vector3(0.7, 2.0, 0.2)
+
+[sub_resource type="BoxShape3D" id="box_a_garage"]
+size = Vector3(0.1, 2.5, 3.0)
+
+[sub_resource type="BoxShape3D" id="box_a_door"]
+size = Vector3(0.9, 2.06, 0.1)
+
+[sub_resource type="BoxShape3D" id="box_a_power"]
+size = Vector3(0.45, 0.55, 0.12)
 
 [node name="Garage" type="Node3D"]
 
@@ -100,7 +147,7 @@ rotation = Vector3(0, 1.5708, 0)
 [node name="Fixtures" type="Node3D" parent="."]
 
 [node name="HangingLamp" parent="Fixtures" instance=ExtResource("hanging_lamp")]
-position = Vector3(1.45, 2.98, -2.65)
+position = Vector3(1.45, 2.98, -3.05)
 
 [node name="CeilingTubes" parent="Fixtures" instance=ExtResource("tubes")]
 position = Vector3(-0.8, 2.97, 0)
@@ -108,6 +155,7 @@ position = Vector3(-0.8, 2.97, 0)
 [node name="Lights" type="Node3D" parent="."]
 
 [node name="WindowSun" type="DirectionalLight3D" parent="Lights"]
+script = ExtResource("daylight")
 rotation = Vector3(-0.6109, 0.3491, 0)
 light_color = Color(1, 0.93, 0.82, 1)
 light_energy = 1.4
@@ -115,7 +163,7 @@ shadow_enabled = true
 directional_shadow_max_distance = 20.0
 
 [node name="HangingLampLight" type="OmniLight3D" parent="Lights"]
-position = Vector3(1.45, 1.5, -2.65)
+position = Vector3(1.45, 1.5, -3.05)
 light_color = Color(1, 0.78, 0.55, 1)
 light_energy = 1.8
 shadow_enabled = true
@@ -139,3 +187,114 @@ position = Vector3(-2.35, 0.7, -2.25)
 light_color = Color(0.4, 1, 0.55, 1)
 light_energy = 0.25
 omni_range = 1.4
+
+[node name="Collision" type="StaticBody3D" parent="."]
+
+[node name="Floor" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0, -0.05, 0)
+shape = SubResource("box_floor")
+
+[node name="Ceiling" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0, 3.05, 0)
+shape = SubResource("box_floor")
+
+[node name="WallBack" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0, 1.5, -3.6)
+shape = SubResource("box_wall_x")
+
+[node name="WallFront" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0, 1.5, 3.6)
+shape = SubResource("box_wall_x")
+
+[node name="WallLeft" type="CollisionShape3D" parent="Collision"]
+position = Vector3(-3.1, 1.5, 0)
+shape = SubResource("box_wall_z")
+
+[node name="WallRight" type="CollisionShape3D" parent="Collision"]
+position = Vector3(3.1, 1.5, 0)
+shape = SubResource("box_wall_z")
+
+[node name="Rack" type="CollisionShape3D" parent="Collision"]
+position = Vector3(-2.35, 1.0, -2.92)
+shape = SubResource("box_rack")
+
+[node name="Desk" type="CollisionShape3D" parent="Collision"]
+position = Vector3(1.45, 0.4, -3.0)
+shape = SubResource("box_desk")
+
+[node name="Chair" type="CollisionShape3D" parent="Collision"]
+position = Vector3(1.4, 0.55, -2.25)
+shape = SubResource("box_chair")
+
+[node name="Bed" type="CollisionShape3D" parent="Collision"]
+position = Vector3(-1.78, 0.21, 2.4)
+shape = SubResource("box_bed")
+
+[node name="Shelves" type="CollisionShape3D" parent="Collision"]
+position = Vector3(2.72, 0.98, -0.4)
+shape = SubResource("box_shelves")
+
+[node name="ToolCart" type="CollisionShape3D" parent="Collision"]
+position = Vector3(2.55, 0.48, 1.6)
+shape = SubResource("box_cart")
+
+[node name="Interactables" type="Node3D" parent="."]
+
+[node name="DeskSeat" type="Marker3D" parent="Interactables"]
+position = Vector3(1.4, 1.22, -2.35)
+rotation = Vector3(-0.15, 0, 0)
+
+[node name="Bed" type="Area3D" parent="Interactables"]
+position = Vector3(-1.78, 0.4, 2.4)
+script = ExtResource("interactable")
+action = &"sleep"
+prompt = "Dormir jusqu'à 7 h"
+
+[node name="Shape" type="CollisionShape3D" parent="Interactables/Bed"]
+shape = SubResource("box_a_bed")
+
+[node name="Computer" type="Area3D" parent="Interactables" node_paths=PackedStringArray("view_anchor")]
+position = Vector3(1.45, 1.05, -3.0)
+script = ExtResource("interactable")
+action = &"use_computer"
+prompt = "S'asseoir au bureau"
+view_anchor = NodePath("../DeskSeat")
+
+[node name="Shape" type="CollisionShape3D" parent="Interactables/Computer"]
+shape = SubResource("box_a_pc")
+
+[node name="Rack" type="Area3D" parent="Interactables"]
+position = Vector3(-2.35, 1.0, -2.4)
+script = ExtResource("interactable")
+action = &"inspect_rack"
+prompt = "Inspecter la baie"
+
+[node name="Shape" type="CollisionShape3D" parent="Interactables/Rack"]
+shape = SubResource("box_a_rack")
+
+[node name="GarageDoor" type="Area3D" parent="Interactables"]
+position = Vector3(-2.95, 1.25, 0)
+script = ExtResource("interactable")
+action = &"garage_door"
+prompt = "Ouvrir la porte de garage"
+
+[node name="Shape" type="CollisionShape3D" parent="Interactables/GarageDoor"]
+shape = SubResource("box_a_garage")
+
+[node name="FrontDoor" type="Area3D" parent="Interactables"]
+position = Vector3(1.8, 1.03, 3.45)
+script = ExtResource("interactable")
+action = &"front_door"
+prompt = "Sortir"
+
+[node name="Shape" type="CollisionShape3D" parent="Interactables/FrontDoor"]
+shape = SubResource("box_a_door")
+
+[node name="PowerBox" type="Area3D" parent="Interactables"]
+position = Vector3(2.55, 1.45, -3.4)
+script = ExtResource("interactable")
+action = &"power_box"
+prompt = "Regarder le tableau électrique"
+
+[node name="Shape" type="CollisionShape3D" parent="Interactables/PowerBox"]
+shape = SubResource("box_a_power")
