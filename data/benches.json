@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "benches": [
+    {
+      "id": "mmlol",
+      "name": "MMLOL",
+      "category": "knowledge",
+      "description": "57 matières, de la chimie au droit. QCM à 4 choix, dont quelques questions aux réponses fausses.",
+      "floor": 25,
+      "ceiling": 95,
+      "midpoint_loss": 1.987,
+      "loss_scale": 0.0824,
+      "noise_stddev": 0.6
+    },
+    {
+      "id": "humanevil",
+      "name": "HumanEvil",
+      "category": "code",
+      "description": "164 fonctions Python à écrire, validées par des tests unitaires. Les tests ont fuité sur Internet depuis longtemps.",
+      "floor": 0,
+      "ceiling": 98,
+      "midpoint_loss": 1.98,
+      "loss_scale": 0.09,
+      "noise_stddev": 1.0
+    },
+    {
+      "id": "gsm8kilo",
+      "name": "GSM8Kilo",
+      "category": "math",
+      "description": "Problèmes de maths d'école primaire. Un humain moyen fait 90 %, les modèles aussi, maintenant.",
+      "floor": 0,
+      "ceiling": 97,
+      "midpoint_loss": 2.0,
+      "loss_scale": 0.06,
+      "noise_stddev": 0.8
+    },
+    {
+      "id": "babel_bench",
+      "name": "Babel-Bench",
+      "category": "multilingual",
+      "description": "Compréhension et traduction dans 30 langues, du français au swahili.",
+      "floor": 0,
+      "ceiling": 95,
+      "midpoint_loss": 1.96,
+      "loss_scale": 0.07,
+      "noise_stddev": 0.7
+    }
+  ]
+}
