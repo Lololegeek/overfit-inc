@@ -30,6 +30,14 @@ func active_params_b(base: ModelSpec) -> float:
 	return base.active_params_b if is_fine_tune() and base != null else params_b
 
 
+## Mémoire de grappe nécessaire : poids, gradients et états de l'optimiseur,
+## selon la taille totale du modèle (un MoE garde tous ses experts en mémoire).
+func memory_gb(settings: TrainingSettings, base: ModelSpec) -> float:
+	if is_fine_tune():
+		return (base.params_b if base != null else 0.0) * settings.fine_tune_gb_per_b
+	return params_b * settings.scratch_gb_per_b
+
+
 func compute_pf_days(base: ModelSpec) -> float:
 	return 6.0 * active_params_b(base) * 1e9 * tokens_t * 1e12 / FLOP_PER_PF_DAY
 

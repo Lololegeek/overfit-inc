@@ -17,6 +17,11 @@ var offers_per_day_per_10_reputation: float
 var max_open_offers: int
 var reputation_per_good_day: float
 var reputation_per_bad_day: float
+## Réputation perdue au plus par jour à cause des SLA ratés (une panne ne coule pas tout).
+var max_sla_reputation_loss_per_day: float
+## Réputation gagnée au plus par jour grâce aux SLA tenus et aux contrats finis
+## (elle se mérite dans la durée).
+var max_sla_reputation_gain_per_day: float
 var reputation_contract_completed: float
 var reputation_contract_cancelled: float
 ## Pénalité de résiliation, en jours de paiement.
@@ -29,7 +34,7 @@ var season_days: int
 var drama_chance_per_day: float = 0.3
 var season_rewards: Array[float] = []
 ## Progression des concurrents : logit gagné par point de `score_gain`.
-var rival_logit_per_point: float = 0.03
+var rival_logit_per_point: float = 0.02
 
 
 static func load_file(reader: DataReader, gpus: GpuCatalog, path: String = DEFAULT_PATH) -> EconomySettings:
@@ -54,13 +59,15 @@ static func from_dict(data: Dictionary, context: String, reader: DataReader, gpu
 	settings.max_open_offers = reader.read_int(data, "max_open_offers", context, 1, 100)
 	settings.reputation_per_good_day = reader.read_float(data, "reputation_per_good_day", context, 0.0, 100.0)
 	settings.reputation_per_bad_day = reader.read_float(data, "reputation_per_bad_day", context, -100.0, 0.0)
+	settings.max_sla_reputation_gain_per_day = reader.read_optional_float(data, "max_sla_reputation_gain_per_day", context, 100.0, 0.0, 100.0)
+	settings.max_sla_reputation_loss_per_day = reader.read_optional_float(data, "max_sla_reputation_loss_per_day", context, 100.0, 0.0, 100.0)
 	settings.reputation_contract_completed = reader.read_float(data, "reputation_contract_completed", context, 0.0, 100.0)
 	settings.reputation_contract_cancelled = reader.read_float(data, "reputation_contract_cancelled", context, -100.0, 0.0)
 	settings.cancellation_penalty_days = reader.read_int(data, "cancellation_penalty_days", context, 0, 365)
 	settings.bankruptcy_grace_days = reader.read_int(data, "bankruptcy_grace_days", context, 0, 365)
 	settings.season_days = reader.read_int(data, "season_days", context, 7, 3650)
 	settings.drama_chance_per_day = reader.read_optional_float(data, "drama_chance_per_day", context, 0.3, 0.0, 1.0)
-	settings.rival_logit_per_point = reader.read_optional_float(data, "rival_logit_per_point", context, 0.03, 0.0, 1.0)
+	settings.rival_logit_per_point = reader.read_optional_float(data, "rival_logit_per_point", context, 0.02, 0.0, 1.0)
 	for key: String in ["season_reward_first", "season_reward_second", "season_reward_third"]:
 		settings.season_rewards.append(reader.read_float(data, key, context, 0.0, 100.0))
 	if gpus.find(settings.starting_gpu) == null:

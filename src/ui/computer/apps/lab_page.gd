@@ -85,6 +85,9 @@ func _update_preview() -> void:
 	var plan: TrainingPlan = _form.plan()
 	var base: ModelSpec = company.find_model(plan.base_model_id) if plan.is_fine_tune() else null
 	var days: int = plan.days(settings, base)
+	var cluster: TrainingCluster = settings.find_cluster(plan.cluster_id)
+	_preview.add_child(OsStyle.label("Mémoire : %s Go sur %s Go de la grappe" % [_compact(plan.memory_gb(settings, base)),
+		_compact(cluster.memory_gb if cluster != null else 0.0)], OsStyle.SIZE_SMALL, OsStyle.TEXT, true))
 	_preview.add_child(OsStyle.label("Calcul : %s PF-jours · %d jour(s) · données %s · total prévu %s" % [
 		_compact(plan.compute_pf_days(base)), days, Money.format(plan.data_cost_cents(settings)),
 		Money.format(plan.total_cost_cents(settings, base))], OsStyle.SIZE_SMALL, OsStyle.TEXT, true))
@@ -93,7 +96,6 @@ func _update_preview() -> void:
 		Lab.average_score(model, _session.data), " (si personne ne remarque la triche)" if plan.contaminate else ""],
 		OsStyle.SIZE_SMALL, OsStyle.SUCCESS, true))
 	var focus: TrainingFocus = settings.find_focus(plan.focus_id)
-	var cluster: TrainingCluster = settings.find_cluster(plan.cluster_id)
 	for flavor: String in [focus.flavor_text if focus != null else "", cluster.flavor_text if cluster != null else ""]:
 		if not flavor.is_empty():
 			_preview.add_child(OsStyle.label(flavor, OsStyle.SIZE_SMALL, OsStyle.TEXT_FAINT, true))

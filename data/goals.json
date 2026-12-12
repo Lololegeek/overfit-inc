@@ -92,7 +92,7 @@
     {
       "id": "tier_scaleup",
       "title": "Atteindre le palier Scale-up",
-      "description": "Avoir 20 000 € sur le compte. Vous pouvez maintenant dire « on » en parlant de vous.",
+      "description": "Avoir 25 000 € sur le compte. Vous pouvez maintenant dire « on » en parlant de vous.",
       "condition": {"type": "tier", "value": 2},
       "reward_cash_eur": 2000,
       "reward_reputation": 2,
@@ -114,7 +114,7 @@
     {
       "id": "tier_licorne",
       "title": "Devenir une licorne en carton",
-      "description": "Avoir 75 000 € sur le compte. Dans votre tableur, ça fait un milliard de valorisation. Personne ne relit votre tableur.",
+      "description": "Avoir 120 000 € sur le compte. Dans votre tableur, ça fait un milliard de valorisation. Personne ne relit votre tableur.",
       "condition": {"type": "tier", "value": 3},
       "reward_cash_eur": 0,
       "reward_reputation": 5,
@@ -147,7 +147,7 @@
     {
       "id": "tier_hyperscaler",
       "title": "Devenir Hyperscaler",
-      "description": "Avoir 250 000 € sur le compte. Le garage est trop petit, mais vous refusez de déménager par superstition.",
+      "description": "Avoir 600 000 € sur le compte. Le garage est trop petit, mais vous refusez de déménager par superstition.",
       "condition": {"type": "tier", "value": 4},
       "reward_cash_eur": 0,
       "reward_reputation": 5,

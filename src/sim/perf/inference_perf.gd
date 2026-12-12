@@ -21,6 +21,13 @@ static func kv_cache_gb(model: ModelSpec, workload: Workload) -> float:
 	return model.kv_kb_per_token * workload.context_tokens() * workload.concurrent_requests / KB_PER_GB
 
 
+## VRAM nécessaire pour `kv_tokens` tokens de contexte en mémoire en même temps
+## (tous les contrats d'une machine partagent le même cache KV).
+static func vram_for_kv_tokens_gb(model: ModelSpec, quant: Quantization, kv_tokens: int, coeffs: PerfCoefficients) -> float:
+	var payload: float = weights_gb(model, quant) + model.kv_kb_per_token * kv_tokens / KB_PER_GB
+	return payload * (1.0 + coeffs.vram_overhead_ratio) + coeffs.runtime_overhead_gb
+
+
 ## VRAM totale nécessaire, en Go.
 static func vram_required_gb(model: ModelSpec, quant: Quantization, workload: Workload, coeffs: PerfCoefficients) -> float:
 	var payload: float = weights_gb(model, quant) + kv_cache_gb(model, workload)
@@ -56,10 +63,11 @@ static func prefill_seconds(model: ModelSpec, gpu: GpuSpec, gpu_count: int, prom
 
 ## Estimation complète pour `gpu_count` GPU identiques servant `workload`.
 static func estimate(model: ModelSpec, quant: Quantization, gpu: GpuSpec, gpu_count: int,
-		workload: Workload, coeffs: PerfCoefficients) -> InferenceEstimate:
+		workload: Workload, coeffs: PerfCoefficients, kv_tokens: int = -1) -> InferenceEstimate:
 	assert(gpu_count >= 1, "Il faut au moins un GPU.")
 	var result: InferenceEstimate = InferenceEstimate.new()
-	result.vram_required_gb = vram_required_gb(model, quant, workload, coeffs)
+	result.vram_required_gb = (vram_required_gb(model, quant, workload, coeffs) if kv_tokens < 0
+			else vram_for_kv_tokens_gb(model, quant, kv_tokens, coeffs))
 	result.vram_available_gb = gpu.vram_gb * gpu_count
 	result.fits = result.vram_required_gb <= result.vram_available_gb
 	if not result.fits:

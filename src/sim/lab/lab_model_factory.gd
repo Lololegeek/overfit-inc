@@ -26,8 +26,10 @@ static func build(plan: TrainingPlan, base: ModelSpec, model_id: StringName, mod
 		model.active_params_b = base.active_params_b
 		model.context_length = base.context_length
 		model.kv_kb_per_token = base.kv_kb_per_token
-		model.training_tokens_t = base.training_tokens_t + plan.tokens_t
-		model.data_quality = (base.training_tokens_t * base.data_quality + plan.tokens_t * recipe.quality) / model.training_tokens_t
+		# Un fine-tuning ne refait pas le pré-entraînement : la perte de base reste
+		# celle du modèle de départ, seul le savoir-faire (les bonus) progresse.
+		model.training_tokens_t = base.training_tokens_t
+		model.data_quality = base.data_quality
 		model.skills = base.skills.duplicate()
 		model.flavor_text = "Dérivé de %s, ré-entraîné sur %s de tokens (%s)." % [base.name, tokens_text(plan.tokens_t), recipe.name.to_lower()]
 	else:
@@ -42,12 +44,25 @@ static func build(plan: TrainingPlan, base: ModelSpec, model_id: StringName, mod
 			params_text(plan.params_b), tokens_text(plan.tokens_t), recipe.name.to_lower()]
 	model.advertised_params_b = model.params_b
 	var focus: TrainingFocus = settings.find_focus(plan.focus_id)
-	if focus != null and not focus.is_general():
-		_add_bonus(model, focus.category, settings.focus_bonus, settings.max_skill_bonus)
+	if focus != null:
+		var gain: float = focus_gain(plan, settings)
+		if focus.is_general():
+			for category: StringName in categories(data):
+				_add_bonus(model, category, gain * 0.5, settings.max_skill_bonus)
+		else:
+			_add_bonus(model, focus.category, gain, settings.max_skill_bonus)
 	if with_contamination:
 		for category: StringName in categories(data):
 			_add_bonus(model, category, settings.contamination_bonus, settings.max_skill_bonus + settings.contamination_bonus)
 	return model
+
+
+## Bonus de spécialité d'un projet : plus il y a de données, et des bonnes,
+## plus il est fort (la moitié de l'effet à `fine_tune_reference_tokens_t`).
+static func focus_gain(plan: TrainingPlan, settings: TrainingSettings) -> float:
+	var recipe: DataRecipe = settings.find_recipe(plan.recipe_id)
+	var quality: float = recipe.quality if recipe != null else 1.0
+	return settings.focus_bonus * quality * plan.tokens_t / (plan.tokens_t + settings.fine_tune_reference_tokens_t)
 
 
 ## Catégories de benchs, sans doublon.

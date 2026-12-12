@@ -15,10 +15,10 @@
         1.8
       ],
       "starting_scores": {
-        "mmlol": 82,
-        "humanevil": 76,
-        "gsm8kilo": 86,
-        "babel_bench": 74
+        "mmlol": 89,
+        "humanevil": 87,
+        "gsm8kilo": 92,
+        "babel_bench": 85
       },
       "model_family": "Closed",
       "model_suffixes": [
@@ -60,10 +60,10 @@
         3.0
       ],
       "starting_scores": {
-        "mmlol": 86,
-        "humanevil": 81,
-        "gsm8kilo": 90,
-        "babel_bench": 58
+        "mmlol": 91,
+        "humanevil": 90,
+        "gsm8kilo": 94,
+        "babel_bench": 75
       },
       "model_family": "Maxx",
       "model_suffixes": [
@@ -100,10 +100,10 @@
         4.5
       ],
       "starting_scores": {
-        "mmlol": 72,
-        "humanevil": 64,
-        "gsm8kilo": 74,
-        "babel_bench": 78
+        "mmlol": 84,
+        "humanevil": 80,
+        "gsm8kilo": 86,
+        "babel_bench": 87
       },
       "model_family": "Lourdaud",
       "model_suffixes": [
@@ -139,10 +139,10 @@
         2.2
       ],
       "starting_scores": {
-        "mmlol": 80,
-        "humanevil": 84,
-        "gsm8kilo": 84,
-        "babel_bench": 72
+        "mmlol": 88,
+        "humanevil": 92,
+        "gsm8kilo": 92,
+        "babel_bench": 84
       },
       "model_family": "Prudence",
       "model_suffixes": [
@@ -179,10 +179,10 @@
         2.0
       ],
       "starting_scores": {
-        "mmlol": 81,
-        "humanevil": 74,
-        "gsm8kilo": 87,
-        "babel_bench": 82
+        "mmlol": 89,
+        "humanevil": 87,
+        "gsm8kilo": 93,
+        "babel_bench": 90
       },
       "model_family": "Gémeaux",
       "model_suffixes": [
@@ -219,10 +219,10 @@
         4.0
       ],
       "starting_scores": {
-        "mmlol": 76,
-        "humanevil": 66,
-        "gsm8kilo": 78,
-        "babel_bench": 76
+        "mmlol": 85,
+        "humanevil": 82,
+        "gsm8kilo": 88,
+        "babel_bench": 86
       },
       "model_family": "Lama-Max",
       "model_suffixes": [
@@ -258,10 +258,10 @@
         2.6
       ],
       "starting_scores": {
-        "mmlol": 72,
-        "humanevil": 70,
-        "gsm8kilo": 75,
-        "babel_bench": 84
+        "mmlol": 84,
+        "humanevil": 85,
+        "gsm8kilo": 86,
+        "babel_bench": 90
       },
       "model_family": "Mistrale",
       "model_suffixes": [
@@ -297,10 +297,10 @@
         4.5
       ],
       "starting_scores": {
-        "mmlol": 78,
-        "humanevil": 72,
-        "gsm8kilo": 82,
-        "babel_bench": 66
+        "mmlol": 87,
+        "humanevil": 85,
+        "gsm8kilo": 90,
+        "babel_bench": 81
       },
       "model_family": "Groquette",
       "model_suffixes": [
@@ -336,10 +336,10 @@
         3.5
       ],
       "starting_scores": {
-        "mmlol": 77,
-        "humanevil": 71,
-        "gsm8kilo": 86,
-        "babel_bench": 70
+        "mmlol": 86,
+        "humanevil": 85,
+        "gsm8kilo": 92,
+        "babel_bench": 83
       },
       "model_family": "DeepSick",
       "model_suffixes": [
@@ -375,10 +375,10 @@
         1.8
       ],
       "starting_scores": {
-        "mmlol": 64,
-        "humanevil": 52,
-        "gsm8kilo": 66,
-        "babel_bench": 62
+        "mmlol": 78,
+        "humanevil": 72,
+        "gsm8kilo": 81,
+        "babel_bench": 78
       },
       "model_family": "Sonar-ish",
       "model_suffixes": [
@@ -413,10 +413,10 @@
         1.6
       ],
       "starting_scores": {
-        "mmlol": 70,
-        "humanevil": 72,
-        "gsm8kilo": 72,
-        "babel_bench": 70
+        "mmlol": 82,
+        "humanevil": 85,
+        "gsm8kilo": 85,
+        "babel_bench": 83
       },
       "model_family": "Copilote",
       "model_suffixes": [
@@ -452,10 +452,10 @@
         3.0
       ],
       "starting_scores": {
-        "mmlol": 58,
-        "humanevil": 50,
-        "gsm8kilo": 60,
-        "babel_bench": 64
+        "mmlol": 73,
+        "humanevil": 70,
+        "gsm8kilo": 77,
+        "babel_bench": 79
       },
       "model_family": "Pomme Intelligence",
       "model_suffixes": [

@@ -58,7 +58,7 @@ func test_compute_follows_six_n_d() -> void:
 
 func test_fine_tune_ships_a_model_that_can_be_deployed_and_ranked() -> void:
 	var balance: int = _company.ledger.balance_cents()
-	var model: ModelSpec = _train(_plan(&"qwan_2_5_7b", 0.05, &"alibubba_used", &"math", &"curated"))
+	var model: ModelSpec = _train(_plan(&"qwan_2_5_7b", 0.2, &"alibubba_used", &"math", &"curated"))
 	assert_not_null(model)
 	assert_eq(_company.stats.trained_models, 1)
 	assert_lt(_company.ledger.balance_cents(), balance, "Les données et la grappe sont payées.")
@@ -90,9 +90,13 @@ func test_lab_mail_and_news_announce_the_release() -> void:
 func test_check_refuses_locked_too_long_or_unaffordable_projects() -> void:
 	var locked: TrainingPlan = _plan(&"qwan_2_5_7b", 0.05, &"groquette_colossus")
 	assert_string_contains(_company.lab.check(locked, _company), "réservée")
-	var slow: TrainingPlan = _plan(&"", 30.0, &"garage")
-	slow.params_b = 400.0
+	var slow: TrainingPlan = _plan(&"", 30.0)
+	slow.params_b = 14.0
 	assert_string_contains(_company.lab.check(slow, _company), "jours")
+	var huge: TrainingPlan = _plan(&"kimmy_k2", 0.01)
+	assert_string_contains(_company.lab.check(huge, _company), "Trop gros")
+	assert_almost_eq(huge.memory_gb(_data.training, _data.models.find(&"kimmy_k2")),
+			_data.models.find(&"kimmy_k2").params_b * _data.training.fine_tune_gb_per_b, 0.01)
 	var poor: Company = Company.create(_data, 1)
 	var pricey: TrainingPlan = _plan(&"qwan_2_5_7b", 3.0, &"alibubba_used", &"general", &"synthetic")
 	assert_string_contains(poor.lab.check(pricey, poor), "Trésorerie")
@@ -118,10 +122,16 @@ func test_scratch_model_follows_the_scaling_law() -> void:
 
 func test_focus_bonus_is_capped_across_fine_tunes() -> void:
 	var base: ModelSpec = _data.models.find(&"qwan_2_5_7b")
-	var plan: TrainingPlan = _plan(&"qwan_2_5_7b", 0.01, &"alibubba_used", &"code")
+	var small: TrainingPlan = _plan(&"qwan_2_5_7b", 0.01, &"alibubba_used", &"code")
+	var tuned: ModelSpec = LabModelFactory.build(small, base, &"x", "X", _data, false)
+	assert_almost_eq(tuned.skill_bonus(&"code") - base.skill_bonus(&"code"), LabModelFactory.focus_gain(small, _data.training), 0.0001)
+	assert_lt(LabModelFactory.focus_gain(small, _data.training), 0.005, "Quelques milliards de tokens ne changent pas grand-chose.")
+	assert_eq(ModelQuality.base_loss(tuned, _data.scaling), ModelQuality.base_loss(base, _data.scaling),
+			"Le fine-tuning ne refait pas le pré-entraînement.")
+	var big: TrainingPlan = _plan(&"qwan_2_5_7b", 3.0, &"alibubba_used", &"code", &"curated")
 	var model: ModelSpec = base
-	for i: int in 5:
-		model = LabModelFactory.build(plan, model, &"x", "X", _data, false)
+	for i: int in 3:
+		model = LabModelFactory.build(big, model, &"x", "X", _data, false)
 	assert_almost_eq(model.skill_bonus(&"code"), maxf(base.skill_bonus(&"code"), _data.training.max_skill_bonus), 0.0001)
 
 
@@ -134,13 +144,14 @@ func test_cheating_is_either_caught_or_kept() -> void:
 	var reputation: float = _company.reputation.value()
 	var caught: ModelSpec = _train(plan)
 	assert_lt(_company.reputation.value(), reputation, "Le scandale coûte de la réputation.")
-	assert_almost_eq(caught.skill_bonus(&"knowledge"), 0.0, 0.0001, "Les juges retirent le bonus.")
+	var honest: ModelSpec = LabModelFactory.build(plan, _data.models.find(&"qwan_2_5_7b"), &"h", "H", _data, false)
+	assert_almost_eq(caught.skill_bonus(&"knowledge"), honest.skill_bonus(&"knowledge"), 0.0001, "Les juges retirent le bonus.")
 	settings.contamination_scandal_chance = 0.0
 	var clean_plan: TrainingPlan = _plan(&"qwan_2_5_7b", 0.01)
 	clean_plan.contaminate = true
 	var kept: ModelSpec = _train(clean_plan)
 	settings.contamination_scandal_chance = chance
-	assert_almost_eq(kept.skill_bonus(&"knowledge"), settings.contamination_bonus, 0.0001)
+	assert_almost_eq(kept.skill_bonus(&"knowledge"), honest.skill_bonus(&"knowledge") + settings.contamination_bonus, 0.0001)
 
 
 func test_rivals_slow_down_near_the_ceiling() -> void:
@@ -150,3 +161,13 @@ func test_rivals_slow_down_near_the_ceiling() -> void:
 	assert_gt(low_gain, 0.0)
 	assert_gt(high_gain, 0.0)
 	assert_gt(low_gain, high_gain * 3.0, "Les derniers points sont les plus durs.")
+
+
+func test_the_lab_pauses_instead_of_digging_into_debt() -> void:
+	assert_eq(_company.lab.start(_plan(&"qwan_2_5_7b", 0.05), _company, 0, 0), "")
+	_company.ledger.debit(_company.ledger.balance_cents(), &"test", "Tout dépensé", 0)
+	var report: DayReport = DayReport.new()
+	_company.lab.advance(_company, 0, 1440, report)
+	assert_eq(_company.ledger.balance_cents(), 0, "La grappe n'est pas payée à crédit.")
+	assert_almost_eq(_company.lab.run.progress_pf_days, 0.0, 0.0001)
+	assert_string_contains("\n".join(report.lines), "pause")

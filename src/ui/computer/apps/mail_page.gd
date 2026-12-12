@@ -93,8 +93,12 @@ func _offer_actions(mail: MailMessage) -> Control:
 			refresh.call_deferred())
 		row.add_child(picker)
 	var verdict: SlaResult = _session.company.predict(contract, _target_id)
-	row.add_child(OsStyle.label("Prévision : %s" % ("SLA tenu" if verdict.ok else "SLA raté"), OsStyle.SIZE_SMALL,
-			OsStyle.SUCCESS if verdict.ok else OsStyle.WARNING))
+	var breaks: int = _session.company.would_break(contract, _target_id).size()
+	var forecast: String = "SLA tenu" if verdict.ok else "SLA raté"
+	if breaks > 0:
+		forecast += ", mais %d contrat(s) en cours lâcheraient" % breaks
+	row.add_child(OsStyle.label("Prévision : %s" % forecast, OsStyle.SIZE_SMALL,
+			OsStyle.SUCCESS if verdict.ok and breaks == 0 else OsStyle.WARNING))
 	row.add_child(OsStyle.spacer())
 	var accept: Button = OsStyle.button("Accepter l'offre", true)
 	accept.name = "AcceptFromMail"

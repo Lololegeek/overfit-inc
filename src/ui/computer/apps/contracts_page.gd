@@ -28,11 +28,11 @@ func refresh() -> void:
 	if offers.is_empty():
 		add_child(OsStyle.label("Aucune offre. De nouveaux clients écrivent chaque matin.", OsStyle.SIZE_SMALL, OsStyle.TEXT_FAINT))
 	for contract: Contract in offers:
-		_add_card(contract, company.predict(contract, _target_id), today)
+		_add_card(contract, company.predict(contract, _target_id), today, company.would_break(contract, _target_id))
 
 
-func _add_card(contract: Contract, prediction: SlaResult, today: int) -> void:
-	var card: ContractCard = ContractCard.build(contract, prediction, _session.data, today)
+func _add_card(contract: Contract, prediction: SlaResult, today: int, breaks: Array[Contract] = []) -> void:
+	var card: ContractCard = ContractCard.build(contract, prediction, _session.data, today, breaks)
 	card.accept_pressed.connect(_on_accept)
 	card.cancel_pressed.connect(_on_cancel)
 	add_child(card)

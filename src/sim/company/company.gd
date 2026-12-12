@@ -35,6 +35,9 @@ var _contracts: Array[Contract] = []
 var _deployments: Array[Deployment] = []
 var _next_contract_id: int = 1
 var _next_rental_number: int = 1
+## Réputation que les SLA ratés peuvent encore coûter, et les SLA tenus rapporter, aujourd'hui.
+var _sla_loss_left: float = 0.0
+var _sla_gain_left: float = 0.0
 
 
 static func create(game_data: GameData, seed_value: int) -> Company:
@@ -151,11 +154,36 @@ func daily_costs_cents() -> int:
 
 ## SLA prévu pour un contrat s'il était (ou est) servi par ce déploiement.
 func predict(contract: Contract, deployment_id: StringName) -> SlaResult:
+	return _predict(contract, deployment_id, null)
+
+
+## Contrats en cours sur cette machine qui tiennent aujourd'hui mais lâcheraient
+## si l'on y signait aussi `offer` (plus de charge, plus de cache KV).
+func would_break(offer: Contract, deployment_id: StringName) -> Array[Contract]:
+	var broken: Array[Contract] = []
+	for other: Contract in active_contracts():
+		if other != offer and other.deployment_id == deployment_id and predict(other, deployment_id).ok \
+				and not _predict(other, deployment_id, offer).ok:
+			broken.append(other)
+	return broken
+
+
+## SLA de `contract` sur la machine, avec tous ses contrats en cours et, en plus,
+## l'offre `extra` si elle n'est pas nulle. Les contrats partagent débit et mémoire.
+func _predict(contract: Contract, deployment_id: StringName, extra: Contract) -> SlaResult:
 	var deployment: Deployment = find_deployment(deployment_id)
-	var load: int = concurrent_on(deployment_id)
-	if not (contract.is_active() and contract.deployment_id == deployment_id):
-		load += contract.workload.concurrent_requests
-	return SlaCheck.evaluate(contract, deployment, load, data, find_model(deployment.model_id))
+	var load: int = 0
+	var kv_tokens: int = 0
+	var counted: Array[Contract] = [contract]
+	if extra != null and extra != contract:
+		counted.append(extra)
+	for other: Contract in active_contracts():
+		if other.deployment_id == deployment_id and not other in counted:
+			counted.append(other)
+	for counted_contract: Contract in counted:
+		load += counted_contract.workload.concurrent_requests
+		kv_tokens += counted_contract.workload.concurrent_requests * counted_contract.workload.context_tokens()
+	return SlaCheck.evaluate(contract, deployment, load, data, find_model(deployment.model_id), kv_tokens)
 
 
 # --- Actions du joueur --------------------------------------------------------
@@ -290,6 +318,8 @@ func end_day(day: int, tick: int) -> DayReport:
 			var provider: Provider = data.providers.find(deployment.rental.provider_id)
 			if provider != null:
 				mailbox.add(MailWriter.outage_mail(provider, deployment, day, mail_rng))
+	_sla_loss_left = settings.max_sla_reputation_loss_per_day
+	_sla_gain_left = settings.max_sla_reputation_gain_per_day
 	for contract: Contract in active_contracts():
 		_settle(contract, day, tick, report)
 	_pay_fixed_costs(day, tick, report)
@@ -336,18 +366,18 @@ func _settle(contract: Contract, day: int, tick: int, report: DayReport) -> void
 		var pay: int = roundi(contract.daily_pay_cents * events.multiplier(&"pay_multiplier", day))
 		ledger.credit(pay, &"contract", "Contrat : %s" % contract.client_name, tick)
 		report.add_income(pay, "%s : SLA tenu, %s" % [contract.client_name, Money.format_signed(pay)])
-		reputation.change(settings.reputation_per_good_day)
+		_sla_gain_left -= reputation.change(minf(settings.reputation_per_good_day, _sla_gain_left))
 	else:
 		report.contracts_failed += 1
 		contract.days_failed += 1
 		if contract.penalty_cents > 0:
 			ledger.debit(contract.penalty_cents, &"penalty", "Pénalité SLA : %s" % contract.client_name, tick)
 		report.add_expense(contract.penalty_cents, "%s : SLA raté (%s), %s" % [contract.client_name, result.summary(), Money.format_signed(-contract.penalty_cents)])
-		reputation.change(settings.reputation_per_bad_day)
+		_sla_loss_left += reputation.change(maxf(settings.reputation_per_bad_day, -_sla_loss_left))
 	if contract.days_remaining() <= 0:
 		contract.status = Contract.Status.COMPLETED
 		stats.contracts_completed += 1
-		reputation.change(settings.reputation_contract_completed)
+		_sla_gain_left -= reputation.change(minf(settings.reputation_contract_completed, maxf(0.0, _sla_gain_left)))
 		report.lines.append("%s : contrat terminé." % contract.client_name)
 
 

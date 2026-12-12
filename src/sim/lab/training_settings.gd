@@ -16,11 +16,16 @@ var scratch_kv_kb_per_sqrt_b: float
 var focus_bonus: float
 ## Bonus de spécialité maximal, cumul des ré-entraînements compris.
 var max_skill_bonus: float
+## Volume de données à partir duquel une spécialisation donne la moitié de son effet.
+var fine_tune_reference_tokens_t: float
 var contamination_bonus: float
 var contamination_scandal_chance: float
 var contamination_reputation_penalty: float
 ## Jours de location qu'il faut pouvoir payer pour lancer un entraînement.
 var min_days_of_compute_in_bank: int
+## Mémoire de grappe nécessaire par milliard de paramètres (fine-tuning, entraînement de zéro).
+var fine_tune_gb_per_b: float
+var scratch_gb_per_b: float
 var model_suffixes: PackedStringArray
 var incident_lines: PackedStringArray
 var release_lines: PackedStringArray
@@ -49,11 +54,14 @@ static func from_dict(data: Dictionary, context: String, reader: DataReader) -> 
 	settings.scratch_context_length = reader.read_int(data, "scratch_context_length", context, 512, 100_000_000)
 	settings.scratch_kv_kb_per_sqrt_b = reader.read_float(data, "scratch_kv_kb_per_sqrt_b", context, 0.1, 10_000.0)
 	settings.focus_bonus = reader.read_float(data, "focus_bonus", context, 0.0, 1.0)
+	settings.fine_tune_reference_tokens_t = reader.read_float(data, "fine_tune_reference_tokens_t", context, 0.0001, 1000.0)
 	settings.max_skill_bonus = reader.read_float(data, "max_skill_bonus", context, 0.0, 1.0)
 	settings.contamination_bonus = reader.read_float(data, "contamination_bonus", context, 0.0, 1.0)
 	settings.contamination_scandal_chance = reader.read_float(data, "contamination_scandal_chance", context, 0.0, 1.0)
 	settings.contamination_reputation_penalty = reader.read_float(data, "contamination_reputation_penalty", context, -100.0, 0.0)
 	settings.min_days_of_compute_in_bank = reader.read_int(data, "min_days_of_compute_in_bank", context, 0, 365)
+	settings.fine_tune_gb_per_b = reader.read_float(data, "fine_tune_gb_per_b", context, 0.1, 1000.0)
+	settings.scratch_gb_per_b = reader.read_float(data, "scratch_gb_per_b", context, 0.1, 1000.0)
 	settings.model_suffixes = reader.read_string_list(data, "model_suffixes", context)
 	settings.incident_lines = reader.read_string_list(data, "incident_lines", context)
 	settings.release_lines = reader.read_string_list(data, "release_lines", context)

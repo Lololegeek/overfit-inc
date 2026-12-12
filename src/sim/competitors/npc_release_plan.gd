@@ -6,7 +6,7 @@ extends RefCounted
 ## Points gardés sous le plafond de chaque bench : personne n'atteint 100 %.
 const CEILING_MARGIN: float = 0.5
 ## Progression par défaut, en logit par point de `score_gain` (voir docs/FORMULES.md).
-const DEFAULT_LOGIT_PER_POINT: float = 0.03
+const DEFAULT_LOGIT_PER_POINT: float = 0.02
 
 
 ## Concurrent en début de partie, avec son modèle de départ.

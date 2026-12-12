@@ -113,3 +113,40 @@ Scores attendus en FP16 (`tools/bench_table.gd`) :
 | DeepSick V3 | 86 | 85 | 93 | 82 |
 
 Écarts connus avec le réel, à revoir à l'équilibrage (M9) : Phee-3 Mini (réel ~69 sur MMLU) et Gemmo 2 2B (réel ~51) sortent un peu bas.
+
+## Labo d'entraînement (`TrainingPlan`, `Lab`, `LabModelFactory`, réglages dans `data/training.json`)
+
+```
+calcul (PF-jours) = 6 × paramètres actifs × tokens / 8,64e19
+durée (jours)     = ⌈calcul / puissance de la grappe (PF-jours par jour)⌉
+coût              = tokens × prix de la recette + durée × loyer quotidien de la grappe
+mémoire (Go)      = paramètres × 6 (fine-tuning)  ou  paramètres × 16 (from scratch)
+```
+
+- Un plan dont la mémoire dépasse celle de la grappe est refusé (« Trop gros pour… »).
+- Un fine-tuning garde la perte de son modèle de base (mêmes tokens, même qualité) : il ne gagne que des bonus de domaine.
+- Bonus de spécialité : `gain = focus_bonus × qualité de la recette × tokens / (tokens + fine_tune_reference_tokens_t)`. Un focus général ajoute `gain × 0,5` partout. Tout bonus est plafonné à `max_skill_bonus`.
+- Si la trésorerie ne couvre pas la journée, l'entraînement se met en pause au lieu de creuser la dette.
+
+## Progression des concurrents (`NpcReleasePlan.improved`)
+
+Les nouveaux modèles des rivaux progressent dans l'espace logit, pour ne jamais dépasser le plafond d'un bench :
+
+```
+p     = (score − plancher) / (plafond − plancher)
+score = plancher + (plafond − plancher) / (1 + e^−(ln(p / (1 − p)) + gain))
+gain  = points d'amélioration × rival_logit_per_point (0,02, data/economy.json)
+```
+
+## Cache KV partagé (`Company._predict`)
+
+Sur une même machine, tous les contrats en cours partagent la mémoire : la VRAM nécessaire compte le modèle une fois, plus le cache KV de la somme des `concurrence × contexte` de chaque contrat. Signer un nouveau contrat peut donc faire lâcher ceux déjà en place ; `Company.would_break` les liste et l'interface prévient avant la signature.
+
+## Réputation des SLA (`Company._settle`, `data/economy.json`)
+
+- Jour tenu : +0,15 ; jour raté : −1,5 ; contrat terminé : +1,5.
+- Plafonds par jour, tous contrats confondus : perte au plus 5 (`max_sla_reputation_loss_per_day`), gain au plus 1,5 (`max_sla_reputation_gain_per_day`), contrats terminés compris.
+
+## Équilibrage vérifié (`tests/sim/balance/test_balance.gd`)
+
+Un joueur automatique prudent (il évite l'hébergeur qui tombe en panne, ne signe que ce qui tient, entraîne des fine-tunings) joue 360 jours sur trois graines. Il doit survivre, atteindre au moins Scale-up, sortir un modèle maison, valider 8 objectifs et ne pas gagner avant le jour 150. Relevé actuel : Hyperscaler vers le jour 120, victoire au jour 180 sur une graine, pas encore sur les deux autres au bout d'un an.

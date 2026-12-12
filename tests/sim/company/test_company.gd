@@ -133,3 +133,32 @@ func test_day_report_headline_counts_contracts() -> void:
 	var report: DayReport = _company.end_day(0, 1440)
 	assert_eq(report.contracts_met, 1)
 	assert_string_contains(report.headline(), "1 SLA tenu, 0 raté")
+
+
+func test_a_heavy_offer_would_break_the_contracts_already_running() -> void:
+	_company.deploy(Company.HOME_DEPLOYMENT, &"qwan_2_5_7b", &"q4")
+	var running: Contract = _offer(40.0)
+	assert_eq(_company.accept(running.id, Company.HOME_DEPLOYMENT), "")
+	assert_true(_company.predict(running, Company.HOME_DEPLOYMENT).ok)
+	var light: Contract = _offer(40.0)
+	light.id = 1001
+	assert_eq(_company.would_break(light, Company.HOME_DEPLOYMENT), [] as Array[Contract])
+	var heavy: Contract = _offer(40.0)
+	heavy.id = 1002
+	heavy.workload = Workload.new(64, 4000, 300)
+	assert_eq(_company.would_break(heavy, Company.HOME_DEPLOYMENT), [running] as Array[Contract])
+
+
+func test_contracts_on_one_machine_share_the_kv_cache() -> void:
+	_company.deploy(Company.HOME_DEPLOYMENT, &"qwan_2_5_7b", &"q4")
+	var first: Contract = _offer(40.0)
+	_company.accept(first.id, Company.HOME_DEPLOYMENT)
+	var alone: float = _company.predict(first, Company.HOME_DEPLOYMENT).estimate.vram_required_gb
+	var second: Contract = _offer(40.0)
+	second.id = 1000
+	second.workload = Workload.new(2, 3000, 500)
+	_company.accept(second.id, Company.HOME_DEPLOYMENT)
+	var shared: float = _company.predict(first, Company.HOME_DEPLOYMENT).estimate.vram_required_gb
+	assert_gt(shared, alone, "Le contexte du second contrat occupe aussi la mémoire.")
+	assert_almost_eq(shared, _company.predict(second, Company.HOME_DEPLOYMENT).estimate.vram_required_gb, 0.0001,
+			"Tous les contrats d'une machine voient la même mémoire.")

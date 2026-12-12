@@ -66,7 +66,7 @@ func build(company: Company) -> void:
 	for cluster: TrainingCluster in settings.clusters:
 		cluster_ids.append(cluster.id)
 		var lock: String = "" if cluster.min_tier <= company.tier.index else " · palier %s" % company.data.tiers.at(cluster.min_tier).name
-		cluster_names.append("%s · %s / jour%s" % [cluster.name,
+		cluster_names.append("%s · %s Go · %s / jour%s" % [cluster.name, LabModelFactory.params_text(cluster.memory_gb),
 				Money.format(cluster.cents_per_day()), lock])
 	_add_picker("ClusterPicker", "Calcul", cluster_names, cluster_ids.find(cluster_id),
 			func(index: int) -> void: cluster_id = cluster_ids[index])

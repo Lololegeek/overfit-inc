@@ -8,11 +8,14 @@
     "scratch_context_length": 32768,
     "scratch_kv_kb_per_sqrt_b": 24,
     "focus_bonus": 0.03,
-    "max_skill_bonus": 0.06,
+    "fine_tune_reference_tokens_t": 0.2,
+    "max_skill_bonus": 0.04,
     "contamination_bonus": 0.05,
     "contamination_scandal_chance": 0.5,
     "contamination_reputation_penalty": -15,
     "min_days_of_compute_in_bank": 3,
+    "fine_tune_gb_per_b": 6,
+    "scratch_gb_per_b": 16,
     "model_suffixes": ["Garage", "Turbo", "Pro Max", "Instruct", "Sans Hallucination (presque)", "Final Final v2", "Raisonneur", "Nuit Blanche", "Preview", "Ultra", "Café Serré", "Moins Pire"],
     "incident_lines": [
       "Pic de perte à 3 h du matin : la courbe ressemble à un électrocardiogramme. Retour au checkpoint d'hier.",
@@ -98,6 +101,7 @@
       {
         "id": "garage",
         "name": "La RX 6600 du garage",
+        "memory_gb": 8,
         "pf_days_per_day": 0.05,
         "eur_per_day": 0,
         "min_tier": 0,
@@ -106,16 +110,18 @@
       },
       {
         "id": "alibubba_used",
-        "name": "Grappe d'occasion Alibubba (64 GPU « testés »)",
+        "name": "Grappe d'occasion Alibubba (16 GPU « testés »)",
+        "memory_gb": 384,
         "pf_days_per_day": 20,
         "eur_per_day": 150,
         "min_tier": 0,
         "incident_chance_per_day": 0.12,
-        "flavor_text": "64 GPU d'anciennes fermes de minage. Le contrat précise « environ 64 »."
+        "flavor_text": "16 GPU d'anciennes fermes de minage. Le contrat précise « environ 16 »."
       },
       {
         "id": "nimbus_s",
-        "name": "Nimbus Train S (64 × A110)",
+        "name": "Nimbus Train S (16 × A110)",
+        "memory_gb": 1280,
         "pf_days_per_day": 150,
         "eur_per_day": 700,
         "min_tier": 1,
@@ -124,7 +130,8 @@
       },
       {
         "id": "nimbus_xl",
-        "name": "Nimbus Train XL (1 024 × H110)",
+        "name": "Nimbus Train XL (64 × H110)",
+        "memory_gb": 5120,
         "pf_days_per_day": 2000,
         "eur_per_day": 4500,
         "min_tier": 2,
@@ -134,8 +141,9 @@
       {
         "id": "groquette_colossus",
         "name": "Supercalculateur Groquette (100 000 GPU, un seul câble)",
-        "pf_days_per_day": 15000,
-        "eur_per_day": 18000,
+        "memory_gb": 40960,
+        "pf_days_per_day": 20000,
+        "eur_per_day": 12000,
         "min_tier": 3,
         "incident_chance_per_day": 0.06,
         "flavor_text": "Le PDG de Groquette Labs vous le loue entre deux tweets. Le câble d'alimentation est en photo sur son profil."

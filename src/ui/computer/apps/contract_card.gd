@@ -13,7 +13,8 @@ var _cancel_button: Button
 var _cancel_armed: bool = false
 
 
-static func build(contract: Contract, prediction: SlaResult, data: GameData, today: int) -> ContractCard:
+static func build(contract: Contract, prediction: SlaResult, data: GameData, today: int,
+		breaks: Array[Contract] = []) -> ContractCard:
 	var card: ContractCard = ContractCard.new()
 	card._contract = contract
 	card.add_theme_stylebox_override("panel", OsStyle.panel())
@@ -23,8 +24,19 @@ static func build(contract: Contract, prediction: SlaResult, data: GameData, tod
 	rows.add_child(OsStyle.label("« %s »" % contract.request_text, OsStyle.SIZE_SMALL, OsStyle.TEXT_MUTED, true))
 	rows.add_child(OsStyle.label(_requirements(contract, data), OsStyle.SIZE_SMALL, OsStyle.TEXT))
 	rows.add_child(OsStyle.label(_terms(contract), OsStyle.SIZE_SMALL, OsStyle.TEXT_MUTED))
+	if not breaks.is_empty():
+		var warning: Label = OsStyle.label(_breaks_text(breaks), OsStyle.SIZE_SMALL, OsStyle.WARNING, true)
+		warning.name = "BreaksWarning"
+		rows.add_child(warning)
 	rows.add_child(card._footer(prediction, today))
 	return card
+
+
+static func _breaks_text(breaks: Array[Contract]) -> String:
+	var names: Array[String] = []
+	for broken: Contract in breaks:
+		names.append(broken.client_name)
+	return "⚠ Sur cette machine, signer ferait lâcher %d contrat(s) en cours : %s." % [breaks.size(), ", ".join(names)]
 
 
 func _header() -> HBoxContainer:

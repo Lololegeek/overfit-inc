@@ -52,6 +52,10 @@ func check(plan: TrainingPlan, company: Company) -> String:
 			return "Volume de données non proposé."
 	elif not plan.params_b in settings.scratch_params_b or not plan.tokens_t in settings.scratch_tokens_t:
 		return "Taille ou volume de données non proposé."
+	var memory: float = plan.memory_gb(settings, base)
+	if memory > cluster.memory_gb:
+		return "Trop gros pour %s : %s Go de mémoire nécessaires, %s disponibles." % [
+			cluster.name, LabModelFactory.params_text(memory), LabModelFactory.params_text(cluster.memory_gb)]
 	var days: int = plan.days(settings, base)
 	if days > settings.max_days:
 		return "%d jours de calcul sur %s : le labo refuse les projets de plus de %d jours." % [days, cluster.name, settings.max_days]
@@ -100,6 +104,9 @@ func advance(company: Company, day: int, tick: int, report: DayReport) -> ModelS
 		run = null
 		return null
 	var cost: int = cluster.cents_per_day()
+	if cost > 0 and not company.ledger.can_afford(cost):
+		report.lines.append("Labo · En pause : la trésorerie ne couvre pas la journée de %s. L'entraînement reprend dès que l'argent revient." % cluster.name)
+		return null
 	if cost > 0:
 		company.ledger.debit(cost, &"training", "Labo : %s" % cluster.name, tick)
 		report.add_expense(cost, "Labo, location de calcul : %s" % Money.format_signed(-cost))
