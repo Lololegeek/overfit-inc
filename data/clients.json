@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "clients": [
+    {
+      "id": "student",
+      "name": "Étudiant fauché",
+      "flavor_text": "Paie en retard, en petite monnaie, parfois en tickets restaurant. Mais il paie.",
+      "min_reputation": 0,
+      "weight": 4,
+      "concurrent": [1, 2],
+      "prompt_tokens": [300, 800],
+      "output_tokens": [200, 500],
+      "min_stream_tps": [6, 12],
+      "max_response_s": [40, 70],
+      "quality_benches": ["mmlol"],
+      "min_score": [30, 45],
+      "daily_pay_eur": [12, 30],
+      "penalty_ratio": 0.5,
+      "duration_days": [3, 7],
+      "offer_lifetime_days": [1, 3],
+      "names": ["Kevin, L2 de socio", "Léa (thèse en 7e année)", "Le BDE de l'IUT", "Un lycéen « très motivé »", "Jordan, futur entrepreneur"],
+      "requests": [
+        "Un chatbot pour rédiger ma dissertation de philo. C'est pour un ami.",
+        "Une IA qui résume les cours auxquels je ne suis pas allé.",
+        "Un assistant qui répond aux mails de mon directeur de thèse avec assurance.",
+        "Un bot Discord qui explique les maths au reste du groupe pendant que je dors."
+      ]
+    },
+    {
+      "id": "startup",
+      "name": "Startup « disruptive »",
+      "flavor_text": "Trois fondateurs, un baby-foot, zéro client. Le pitch contient le mot « agentique » onze fois.",
+      "min_reputation": 8,
+      "weight": 3,
+      "concurrent": [2, 5],
+      "prompt_tokens": [500, 1500],
+      "output_tokens": [150, 400],
+      "min_stream_tps": [10, 20],
+      "max_response_s": [15, 30],
+      "quality_benches": ["mmlol", "humanevil"],
+      "min_score": [40, 55],
+      "daily_pay_eur": [45, 110],
+      "penalty_ratio": 0.8,
+      "duration_days": [5, 12],
+      "offer_lifetime_days": [1, 3],
+      "names": ["Synergix.ai", "Blockchain Croissant", "Uber du Compost", "PivotLabs (ex-PivotLabs)", "Agentique & Fils"],
+      "requests": [
+        "Un copilote IA pour notre app qui n'existe pas encore. On lève la semaine prochaine.",
+        "Un chatbot de support pour nos quatre utilisateurs, dont la mère du CTO.",
+        "Une démo qui doit tenir le temps d'un pitch. Après, on verra.",
+        "Une IA qui génère des slides d'investisseurs à partir d'autres slides d'investisseurs."
+      ]
+    },
+    {
+      "id": "smb",
+      "name": "PME du coin",
+      "flavor_text": "Le patron imprime ses mails. Il veut « une IA comme à la télé » mais en français, et pas trop chère.",
+      "min_reputation": 20,
+      "weight": 3,
+      "concurrent": [4, 10],
+      "prompt_tokens": [400, 1200],
+      "output_tokens": [200, 500],
+      "min_stream_tps": [12, 22],
+      "max_response_s": [15, 30],
+      "quality_benches": ["babel_bench", "mmlol"],
+      "min_score": [38, 55],
+      "daily_pay_eur": [110, 260],
+      "penalty_ratio": 1.0,
+      "duration_days": [7, 20],
+      "offer_lifetime_days": [2, 4],
+      "names": ["Boulangerie Durand & Fils", "Garage Martin Auto", "Cabinet Lefèvre Comptabilité", "Plomberie Express 24/7 (sauf week-end)", "Camping Les Flots Bleus"],
+      "requests": [
+        "Répondre aux avis Google, surtout le client mécontent de 2019.",
+        "Traduire le menu en anglais, en allemand et en « touriste ».",
+        "Un assistant qui fait les devis à la place de Gérard, en arrêt depuis mars.",
+        "Classer 14 ans de factures scannées de travers."
+      ]
+    },
+    {
+      "id": "research_lab",
+      "name": "Labo de recherche",
+      "flavor_text": "Peu de trafic, exigences énormes. Ils citeront votre entreprise dans une note de bas de page.",
+      "min_reputation": 35,
+      "weight": 2,
+      "concurrent": [1, 3],
+      "prompt_tokens": [1500, 4000],
+      "output_tokens": [400, 900],
+      "min_stream_tps": [8, 15],
+      "max_response_s": [60, 120],
+      "quality_benches": ["gsm8kilo", "humanevil"],
+      "min_score": [60, 80],
+      "daily_pay_eur": [220, 520],
+      "penalty_ratio": 1.2,
+      "duration_days": [10, 25],
+      "offer_lifetime_days": [2, 5],
+      "names": ["Institut des Hautes Études Approximatives", "Labo LIMSI-bis", "Université de Saint-Clou", "Centre National de la Recherche de Financement"],
+      "requests": [
+        "Vérifier 3 000 démonstrations écrites par des doctorants à 4 h du matin.",
+        "Générer du code de simulation qui compile du premier coup (rêve).",
+        "Relire un article de 80 pages et trouver où se cache l'erreur de signe."
+      ]
+    },
+    {
+      "id": "enterprise",
+      "name": "Grand compte",
+      "flavor_text": "Quatorze réunions avant de signer, un juriste par ligne de contrat, mais un budget qui fait pleurer de joie.",
+      "min_reputation": 60,
+      "weight": 1,
+      "concurrent": [16, 48],
+      "prompt_tokens": [600, 2000],
+      "output_tokens": [200, 600],
+      "min_stream_tps": [20, 35],
+      "max_response_s": [8, 15],
+      "quality_benches": ["mmlol", "humanevil", "babel_bench"],
+      "min_score": [60, 75],
+      "daily_pay_eur": [900, 2600],
+      "penalty_ratio": 1.5,
+      "duration_days": [20, 45],
+      "offer_lifetime_days": [3, 6],
+      "names": ["MégaBanque Société Générale de Tout", "Assurances Prudence & Lenteur", "TotalÉnergies Renouvelables (en partie)", "SNCF Connect & Retards"],
+      "requests": [
+        "Un assistant interne pour 40 000 salariés, validé par le service conformité d'ici 2031.",
+        "Automatiser le service client sans que personne ne s'en rende compte.",
+        "Un chatbot qui répond « nous revenons vers vous » mais en mieux."
+      ]
+    }
+  ]
+}

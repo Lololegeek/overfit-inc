@@ -1,0 +1,58 @@
+class_name EconomySettings
+extends RefCounted
+## Réglages économiques de départ et d'équilibrage (data/economy.json).
+
+const DEFAULT_PATH: String = "res://data/economy.json"
+const ROOT_KEY: String = "economy"
+const CENTS_PER_EURO: int = 100
+
+var starting_cash_cents: int
+var starting_reputation: float
+var rent_per_day_cents: int
+var electricity_eur_per_kwh: float
+var starting_gpu: StringName
+var starting_gpu_count: int
+var offers_per_day_base: float
+var offers_per_day_per_10_reputation: float
+var max_open_offers: int
+var reputation_per_good_day: float
+var reputation_per_bad_day: float
+var reputation_contract_completed: float
+var reputation_contract_cancelled: float
+## Pénalité de résiliation, en jours de paiement.
+var cancellation_penalty_days: int
+
+
+static func load_file(reader: DataReader, gpus: GpuCatalog, path: String = DEFAULT_PATH) -> EconomySettings:
+	var root: Dictionary = JsonLoader.load_object(path, reader)
+	var raw: Variant = root.get(ROOT_KEY, {})
+	if not raw is Dictionary:
+		reader.add_error(path, "« %s » doit être un objet" % ROOT_KEY)
+		raw = {}
+	return from_dict(raw as Dictionary, path, reader, gpus)
+
+
+static func from_dict(data: Dictionary, context: String, reader: DataReader, gpus: GpuCatalog) -> EconomySettings:
+	var settings: EconomySettings = EconomySettings.new()
+	settings.starting_cash_cents = roundi(reader.read_float(data, "starting_cash_eur", context, 0.0) * CENTS_PER_EURO)
+	settings.starting_reputation = reader.read_float(data, "starting_reputation", context, Reputation.MIN, Reputation.MAX)
+	settings.rent_per_day_cents = roundi(reader.read_float(data, "rent_per_day_eur", context, 0.0) * CENTS_PER_EURO)
+	settings.electricity_eur_per_kwh = reader.read_float(data, "electricity_eur_per_kwh", context, 0.0, 10.0)
+	settings.starting_gpu = StringName(reader.read_string(data, "starting_gpu", context))
+	settings.starting_gpu_count = reader.read_int(data, "starting_gpu_count", context, 1, 64)
+	settings.offers_per_day_base = reader.read_float(data, "offers_per_day_base", context, 0.0, 50.0)
+	settings.offers_per_day_per_10_reputation = reader.read_float(data, "offers_per_day_per_10_reputation", context, 0.0, 50.0)
+	settings.max_open_offers = reader.read_int(data, "max_open_offers", context, 1, 100)
+	settings.reputation_per_good_day = reader.read_float(data, "reputation_per_good_day", context, 0.0, 100.0)
+	settings.reputation_per_bad_day = reader.read_float(data, "reputation_per_bad_day", context, -100.0, 0.0)
+	settings.reputation_contract_completed = reader.read_float(data, "reputation_contract_completed", context, 0.0, 100.0)
+	settings.reputation_contract_cancelled = reader.read_float(data, "reputation_contract_cancelled", context, -100.0, 0.0)
+	settings.cancellation_penalty_days = reader.read_int(data, "cancellation_penalty_days", context, 0, 365)
+	if gpus.find(settings.starting_gpu) == null:
+		reader.add_error(context, "GPU de départ inconnu « %s »" % settings.starting_gpu)
+	return settings
+
+
+## Offres de contrat attendues par jour pour une réputation donnée.
+func offers_per_day(reputation: float) -> float:
+	return offers_per_day_base + offers_per_day_per_10_reputation * reputation / 10.0

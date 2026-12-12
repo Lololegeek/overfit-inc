@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "economy": {
+    "starting_cash_eur": 1500,
+    "starting_reputation": 10,
+    "rent_per_day_eur": 15,
+    "electricity_eur_per_kwh": 0.25,
+    "starting_gpu": "radeom_rx_6600",
+    "starting_gpu_count": 1,
+    "offers_per_day_base": 2,
+    "offers_per_day_per_10_reputation": 0.5,
+    "max_open_offers": 8,
+    "reputation_per_good_day": 0.15,
+    "reputation_per_bad_day": -1.5,
+    "reputation_contract_completed": 1.5,
+    "reputation_contract_cancelled": -5.0,
+    "cancellation_penalty_days": 2
+  }
+}
