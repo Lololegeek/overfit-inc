@@ -1,0 +1,92 @@
+name: CI et release
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Les releases sont sérialisées : chaque run calcule sa version à partir du tag précédent.
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  GODOT_RELEASE: "4.8-stable"
+
+jobs:
+  test:
+    name: Tests (GUT)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Détecter le projet Godot
+        id: project
+        run: echo "present=$([[ -f project.godot ]] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+
+      - name: Installer Godot
+        if: steps.project.outputs.present == 'true'
+        uses: ./.github/actions/setup-godot
+        with:
+          version: ${{ env.GODOT_RELEASE }}
+
+      - name: Importer les ressources
+        if: steps.project.outputs.present == 'true'
+        run: godot --headless --path . --import
+
+      - name: Lancer les tests
+        if: steps.project.outputs.present == 'true' && hashFiles('addons/gut/gut_cmdln.gd') != ''
+        run: godot --headless --path . -s addons/gut/gut_cmdln.gd
+
+  release:
+    name: Build et release
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Calculer la version
+        id: version
+        run: |
+          version="$(bash .github/scripts/next_version.sh)"
+          echo "value=${version}" >> "$GITHUB_OUTPUT"
+          echo "Version : ${version}"
+
+      - name: Notes de release
+        run: bash .github/scripts/release_notes.sh > release-notes.md
+
+      - name: Détecter les presets d'export
+        id: presets
+        run: echo "present=$([[ -f export_presets.cfg ]] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+
+      - name: Installer Godot et les modèles d'export
+        if: steps.presets.outputs.present == 'true'
+        uses: ./.github/actions/setup-godot
+        with:
+          version: ${{ env.GODOT_RELEASE }}
+          templates: "true"
+
+      - name: Exporter les builds
+        if: steps.presets.outputs.present == 'true'
+        env:
+          VERSION: ${{ steps.version.outputs.value }}
+        run: bash .github/scripts/export_builds.sh "$VERSION"
+
+      - name: Publier la release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.value }}
+        run: |
+          shopt -s nullglob
+          assets=(dist/*.zip)
+          gh release create "v${VERSION}" "${assets[@]}" \
+            --target "${GITHUB_SHA}" \
+            --title "Overfit Inc. v${VERSION}" \
+            --notes-file release-notes.md
