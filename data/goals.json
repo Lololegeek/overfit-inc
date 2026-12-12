@@ -1,0 +1,149 @@
+{
+  "version": 1,
+  "goals": [
+    {
+      "id": "first_contract",
+      "title": "Signer un premier client",
+      "description": "Ouvrez Mail ou ClientHub et signez une offre que le PC du garage peut tenir. Un client, c'est déjà une entreprise. Deux clients, c'est une levée de fonds.",
+      "condition": {"type": "contracts_signed", "value": 1},
+      "reward_cash_eur": 150,
+      "reward_reputation": 1,
+      "from_name": "Maman",
+      "from_address": "maman@famille.fr",
+      "mail_text": "Ton cousin m'a dit que tu as un CLIENT ? Un vrai, qui paie ? Je t'envoie 150 € pour fêter ça. Mange autre chose que des pâtes.\n\nBisous, Maman\nPS : c'est quoi un « token » ?"
+    },
+    {
+      "id": "survive_week",
+      "title": "Tenir une semaine",
+      "description": "Survivez sept jours sans fermer boutique. 90 % des startups d'IA meurent avant. Les 10 % restantes meurent après.",
+      "condition": {"type": "days", "value": 7},
+      "reward_cash_eur": 200,
+      "reward_reputation": 1,
+      "from_name": "Le propriétaire du garage",
+      "from_address": "gerard.proprio@orange-mecanique.fr",
+      "mail_text": "Une semaine que vous êtes là et le garage n'a pas brûlé. Je vous offre le loyer de la semaine prochaine (200 €). N'en parlez pas à ma femme.\n\nGérard"
+    },
+    {
+      "id": "complete_three",
+      "title": "Terminer trois contrats",
+      "description": "Menez trois contrats jusqu'au bout. Les clients adorent qu'on finisse ce qu'on commence, contrairement aux roadmaps.",
+      "condition": {"type": "contracts_completed", "value": 3},
+      "reward_cash_eur": 400,
+      "reward_reputation": 2,
+      "from_name": "Le Journal du Garage",
+      "from_address": "redaction@journal-du-garage.fr",
+      "mail_text": "Bonjour,\n\nNous préparons un article : « Overfit Inc., la start-up qui termine ses contrats ». C'est une première dans notre rubrique. Voici 400 € pour le droit à l'image du garage.\n\nLa rédaction (une personne)"
+    },
+    {
+      "id": "first_rental",
+      "title": "Louer un premier serveur",
+      "description": "Le PC du garage chauffe. Ouvrez CloudShop et louez un serveur. Oui, même chez Alibubba. Surtout chez Alibubba, pour l'expérience.",
+      "condition": {"type": "rentals", "value": 1},
+      "reward_cash_eur": 300,
+      "reward_reputation": 1,
+      "from_name": "Programme Cloud Pionniers",
+      "from_address": "pionniers@cloud-pionniers.eu",
+      "mail_text": "Félicitations pour votre premier serveur dans le cloud ! Le programme européen « Cloud Pionniers » vous rembourse 300 € de frais. Le formulaire fait 46 pages, mais nous l'avons rempli à votre place par erreur.\n\nLe programme"
+    },
+    {
+      "id": "tier_startup",
+      "title": "Atteindre le palier Startup",
+      "description": "Avoir 5 000 € sur le compte. À ce stade, vous avez le droit d'écrire « fondateur » sur LinkedIn.",
+      "condition": {"type": "tier", "value": 1},
+      "reward_cash_eur": 0,
+      "reward_reputation": 3,
+      "from_name": "Un business angel",
+      "from_address": "angel@disrupt-ventures.vc",
+      "mail_text": "Hello !\n\nJ'ai vu votre logo, je crois en vous. Je n'investis pas, mais je crois en vous. +3 de réputation : je vous ai liké.\n\nBenoît, Angel, Speaker, Visionnaire"
+    },
+    {
+      "id": "reputation_forty",
+      "title": "Être pris au sérieux",
+      "description": "Atteindre 40 de réputation. Les entreprises sérieuses commencent à répondre à vos mails (avec un template).",
+      "condition": {"type": "reputation", "value": 40},
+      "reward_cash_eur": 800,
+      "reward_reputation": 0,
+      "from_name": "Chambre de commerce",
+      "from_address": "contact@cci-du-coin.fr",
+      "mail_text": "Votre entreprise a été élue « Pépite tech de l'année » par notre jury (le président et son neveu). Prix : 800 € et un trophée en plexiglas, à venir chercher mardi entre 14 h et 14 h 05.\n\nLa CCI"
+    },
+    {
+      "id": "bench_podium",
+      "title": "Monter sur un podium de bench",
+      "description": "Servir un modèle qui se classe dans le top 3 d'au moins un bench. Tous les benchs se valent, surtout ceux où vous êtes bien classé.",
+      "condition": {"type": "bench_rank", "value": 3},
+      "reward_cash_eur": 1500,
+      "reward_reputation": 3,
+      "from_name": "Bench Maxxers",
+      "from_address": "pr@benchmaxxers.ai",
+      "mail_text": "Bravo pour votre podium. Nous l'avons vérifié avec notre propre méthode (nous avons relancé le test jusqu'à obtenir le bon résultat). Voici 1 500 € pour que vous ne parliez pas de notre méthode.\n\nBench Maxxers, service communication"
+    },
+    {
+      "id": "tier_scaleup",
+      "title": "Atteindre le palier Scale-up",
+      "description": "Avoir 20 000 € sur le compte. Vous pouvez maintenant dire « on » en parlant de vous.",
+      "condition": {"type": "tier", "value": 2},
+      "reward_cash_eur": 2000,
+      "reward_reputation": 2,
+      "from_name": "BPI (Banque Pour Influenceurs)",
+      "from_address": "subventions@bpi-influence.fr",
+      "mail_text": "Votre dossier de subvention « IA souveraine de garage » est accepté : 2 000 €. Merci d'apposer notre logo sur le garage, la RX 6600 et vous-même.\n\nLe service des subventions"
+    },
+    {
+      "id": "complete_twentyfive",
+      "title": "Terminer vingt-cinq contrats",
+      "description": "Vingt-cinq clients satisfaits jusqu'au bout. À ce rythme, vous allez devoir embaucher quelqu'un pour répondre au téléphone (le jeu ne le permet pas encore, désolé).",
+      "condition": {"type": "contracts_completed", "value": 25},
+      "reward_cash_eur": 5000,
+      "reward_reputation": 4,
+      "from_name": "Un client fidèle",
+      "from_address": "jordan@futur-entrepreneur.io",
+      "mail_text": "Salut,\n\nC'est Jordan. Grâce à ton bot j'ai validé ma licence, mon master et un doctorat que je n'avais pas demandé. Voici 5 000 € de pourboire, j'ai revendu ma thèse à une startup.\n\nJordan, Docteur"
+    },
+    {
+      "id": "tier_licorne",
+      "title": "Devenir une licorne en carton",
+      "description": "Avoir 75 000 € sur le compte. Dans votre tableur, ça fait un milliard de valorisation. Personne ne relit votre tableur.",
+      "condition": {"type": "tier", "value": 3},
+      "reward_cash_eur": 0,
+      "reward_reputation": 5,
+      "from_name": "Forbes du Pauvre",
+      "from_address": "liste@forbes-du-pauvre.com",
+      "mail_text": "Vous entrez dans notre classement « 30 under 30 dans un garage ». Vous êtes 31e sur 30. Nous avons ajouté une place exprès.\n\nLa rédaction"
+    },
+    {
+      "id": "season_podium",
+      "title": "Finir une saison sur le podium",
+      "description": "Terminer une saison dans le top 3 du classement général. Il faut que votre meilleur modèle tienne la comparaison avec ceux des grands labos le dernier jour de la saison.",
+      "condition": {"type": "season_rank", "value": 3},
+      "reward_cash_eur": 10000,
+      "reward_reputation": 5,
+      "from_name": "ClosedMind",
+      "from_address": "partnerships@closedmind.ai",
+      "mail_text": "Bonjour,\n\nNous avons remarqué votre podium. Nous aimerions vous racheter pour 10 000 €, ou vous attaquer en justice, nous n'avons pas encore décidé. En attendant, voici les 10 000 € (notre stagiaire a cliqué trop vite).\n\nL'équipe Partenariats de ClosedMind"
+    },
+    {
+      "id": "tier_hyperscaler",
+      "title": "Devenir Hyperscaler",
+      "description": "Avoir 250 000 € sur le compte. Le garage est trop petit, mais vous refusez de déménager par superstition.",
+      "condition": {"type": "tier", "value": 4},
+      "reward_cash_eur": 0,
+      "reward_reputation": 5,
+      "from_name": "Le Ministère du Numérique",
+      "from_address": "cabinet@ministere-du-numerique.gouv.fake",
+      "mail_text": "Monsieur le Ministre souhaite visiter le garage pour une photo. Merci de ranger le lit de camp et de cacher Alibubba.\n\nLe cabinet"
+    },
+    {
+      "id": "season_winner",
+      "title": "Devenir n°1 mondial",
+      "description": "Finir une saison premier du classement général, devant ClosedMind et tous les autres. C'est la fin du jeu : après, vous pouvez continuer en mode libre.",
+      "condition": {"type": "season_rank", "value": 1},
+      "reward_cash_eur": 50000,
+      "reward_reputation": 10,
+      "from_name": "Le Comité des Classements",
+      "from_address": "palmares@classements-ia.org",
+      "mail_text": "Overfit Inc. termine la saison numéro 1 mondial. Un garage. Une RX 6600 au départ. Des serveurs chez Alibubba. Nous avons vérifié trois fois, puis nous avons arrêté de vérifier.\n\nLe Comité",
+      "victory": true
+    }
+  ]
+}

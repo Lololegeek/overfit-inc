@@ -45,8 +45,18 @@ static func season_mail(lines: Array[String], day: int) -> MailMessage:
 	return MailMessage.new("Comité des Classements", "palmares@classements-ia.org", "Palmarès de la saison", body, day)
 
 
+## Mail qui annonce un objectif atteint, sa récompense et le suivant.
+static func goal_mail(goal: GoalDef, next_goal: GoalDef, day: int) -> MailMessage:
+	var body: String = "%s\n\n---\nObjectif atteint : %s\nRécompense : %s" % [goal.mail_text, goal.title, goal.reward_text()]
+	if next_goal != null:
+		body += "\nObjectif suivant : %s. %s" % [next_goal.title, next_goal.description]
+	elif goal.victory:
+		body += "\nVous avez fini le jeu. Le garage continue de tourner : vous pouvez jouer en mode libre aussi longtemps que vous voulez."
+	return MailMessage.new(goal.from_name, goal.from_address, "Objectif atteint : %s" % goal.title, body, day)
+
+
 static func welcome_mail() -> MailMessage:
-	var body: String = "Bienvenue dans votre messagerie !\n\nLes clients vous écriront ici pour proposer des contrats. Vous pouvez les signer directement depuis leur mail, ou depuis ClientHub.\n\nConseil : lisez les post-scriptum. C'est là que les clients disent la vérité.\n\nL'équipe Overfit OS"
+	var body: String = "Bienvenue dans votre messagerie !\n\nLes clients vous écriront ici pour proposer des contrats. Vous pouvez les signer directement depuis leur mail, ou depuis ClientHub.\n\nVotre but : passer du garage au numéro 1 mondial de l'IA. L'application Objectifs vous dit quoi faire ensuite, étape par étape.\n\nPour commencer : signez une offre que le PC du garage peut tenir (regardez la prévision de SLA dans ClientHub), puis allez dormir pour passer au jour suivant.\n\nConseil : lisez les post-scriptum. C'est là que les clients disent la vérité.\n\nL'équipe Overfit OS"
 	var message: MailMessage = MailMessage.new("Overfit OS", "bienvenue@overfit.os", "Bienvenue dans votre boîte mail", body, 0)
 	return message
 

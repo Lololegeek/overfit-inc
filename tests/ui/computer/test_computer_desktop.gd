@@ -9,6 +9,7 @@ var _main: Node3D
 
 func before_each() -> void:
 	_main = MAIN_SCENE.instantiate() as Node3D
+	_main.set("show_title", false)
 	add_child_autofree(_main)
 	await wait_physics_frames(2)
 	(_main.get_node("Garage/Interactables/Computer") as Interactable).interact()
@@ -215,3 +216,11 @@ func test_saves_app_saves_then_loads_the_game() -> void:
 	assert_eq(session.company.ledger.balance_cents(), cash)
 	session.delete_save(3)
 	assert_false(session.slots.exists(3))
+
+
+func test_goals_app_shows_the_current_goal_and_the_campaign() -> void:
+	var window: OsWindow = _overlay().open_app(OsApps.GOALS)
+	var current: Node = window.find_child("Current", true, false)
+	assert_not_null(current)
+	assert_not_null(window.find_child("Goal_first_contract", true, false))
+	assert_not_null(window.find_child("Progress", true, false))

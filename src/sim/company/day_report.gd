@@ -23,6 +23,10 @@ var season_rank: int = 0
 var events: Array[StringName] = []
 ## Index du palier atteint ce soir-là, ou -1.
 var tier_reached: int = -1
+## Objectifs validés ce soir-là.
+var goals_completed: Array[GoalDef] = []
+## Vrai le soir où le dernier objectif est atteint.
+var victory: bool = false
 ## Lignes lisibles, dans l'ordre où elles se sont produites.
 var lines: Array[String] = []
 

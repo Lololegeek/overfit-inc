@@ -10,12 +10,15 @@ const CLOUD_SHOP: StringName = &"cloud_shop"
 const LEADERBOARD: StringName = &"leaderboard"
 const MAIL: StringName = &"mail"
 const SAVES: StringName = &"saves"
+const GOALS: StringName = &"goals"
 
 
 static func all() -> Array[OsApp]:
 	return [
 		OsApp.new(MAIL, "Mail", "Les mails des clients, des hébergeurs et du comptable", "@",
 				Color(0.3, 0.78, 0.82), Vector2(1020, 700), MailPage),
+		OsApp.new(GOALS, "Objectifs", "Du garage au numéro 1 mondial, étape par étape", "OBJ",
+				Color(0.95, 0.5, 0.55), Vector2(760, 640), GoalsPage),
 		OsApp.new(CLIENT_HUB, "ClientHub", "Contrats et offres des clients", "CH",
 				Color(0.36, 0.56, 0.98), Vector2(980, 700), ContractsPage),
 		OsApp.new(GPU_MANAGER, "GPU Manager", "Machine, modèle et quantification", "GPU",

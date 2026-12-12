@@ -29,6 +29,8 @@ static func encode(company: Company) -> Dictionary:
 		"market": MarketCodec.encode(company.market),
 		"events": EventCodec.encode(company.events),
 		"mailbox": MailCodec.encode(company.mailbox),
+		"stats": company.stats.to_dict(),
+		"goals": company.goals.to_dict(),
 	}
 
 
@@ -64,4 +66,6 @@ static func decode(data: Dictionary, game_data: GameData) -> Company:
 	MarketCodec.decode_into(company.market, SaveRead.dict(data, "market"), game_data.competitors)
 	EventCodec.decode_into(company.events, SaveRead.dict(data, "events"), game_data.events)
 	company.mailbox = MailCodec.decode(SaveRead.dict(data, "mailbox"))
+	company.stats = CompanyStats.from_dict(SaveRead.dict(data, "stats"))
+	company.goals = GoalTracker.from_dict(SaveRead.dict(data, "goals"))
 	return company

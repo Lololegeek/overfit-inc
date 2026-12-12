@@ -9,6 +9,12 @@ const SPEED_KEYS: Dictionary[StringName, TimeScale.Speed] = {
 	InputActions.TIME_SPEED_3: TimeScale.Speed.X3,
 }
 
+## Faux dans les tests : la partie démarre directement, sans écran titre.
+@export var show_title: bool = true
+
+## Après « Nouvelle partie » sur un écran de fin, on saute l'écran titre une fois.
+static var _skip_title_once: bool = false
+
 @onready var _time: GameTime = $GameTime
 @onready var _session: GameSession = $GameSession
 @onready var _player: FirstPersonPlayer = $Player
@@ -23,6 +29,8 @@ var _graphics: GraphicsController = GraphicsController.new()
 var _touch: TouchControls = null
 var _sleeping: bool = false
 var _game_over: GameOverOverlay = GameOverOverlay.new()
+var _victory: VictoryOverlay = VictoryOverlay.new()
+var _title: TitleScreen = TitleScreen.new()
 
 
 func _ready() -> void:
@@ -41,6 +49,14 @@ func _ready() -> void:
 	_session.bankrupted.connect(_on_bankrupted)
 	add_child(_game_over)
 	_game_over.restart_requested.connect(_restart)
+	add_child(_victory)
+	_victory.restart_requested.connect(_restart)
+	_victory.continue_requested.connect(_resume_play)
+	add_child(_title)
+	_title.new_game_requested.connect(_resume_play)
+	_title.load_requested.connect(_load_from_title)
+	_session.goal_completed.connect(_on_goal_completed)
+	_session.won.connect(_on_won)
 	_session.changed.connect(_update_cash)
 	_computer.bind(_session)
 	_computer.stand_up_requested.connect(_stand_up)
@@ -49,15 +65,19 @@ func _ready() -> void:
 	_hud.set_speed(_time.speed())
 	_computer.set_speed(_time.speed())
 	_capture_mouse()
+	if show_title and not _skip_title_once and _session.is_ready():
+		_open_title()
+	_skip_title_once = false
 
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and _player.is_walking() and not _pause_menu.is_open():
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and _player.is_walking() and not _pause_menu.is_open() \
+			and not _is_blocked_by_overlay():
 		_open_pause_menu()
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if _game_over.visible:
+	if _is_blocked_by_overlay():
 		return
 	if event.is_action_pressed(InputActions.PAUSE_MENU):
 		get_viewport().set_input_as_handled()
@@ -147,8 +167,51 @@ func _on_bankrupted(report: DayReport) -> void:
 
 
 func _restart() -> void:
+	_skip_title_once = true
 	get_tree().paused = false
 	get_tree().reload_current_scene()
+
+
+func _is_blocked_by_overlay() -> bool:
+	return _game_over.visible or _victory.visible or _title.visible
+
+
+func _open_title() -> void:
+	_time.set_speed(TimeScale.Speed.PAUSED)
+	_player.set_locked(true)
+	_hud.set_crosshair_visible(false)
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	_title.open(_session.slots, _session.data, _rng.randi())
+
+
+## Reprend le jeu après l'écran titre ou l'écran de victoire.
+func _resume_play() -> void:
+	_time.set_speed(TimeScale.Speed.X1)
+	_player.set_locked(false)
+	_hud.set_crosshair_visible(true)
+	_capture_mouse()
+
+
+func _load_from_title(slot: int) -> void:
+	var error: String = _session.load_game(slot)
+	_hud.show_toast(error if not error.is_empty() else "Partie chargée : bon retour au garage.")
+	_resume_play()
+
+
+func _on_goal_completed(goal: GoalDef) -> void:
+	var line: String = "Objectif atteint : %s (%s)" % [goal.title, goal.reward_text()]
+	_hud.show_toast(line)
+	if _computer.visible:
+		_computer.notify(line)
+
+
+func _on_won(_goal: GoalDef) -> void:
+	_time.set_speed(TimeScale.Speed.PAUSED)
+	if _player.state() == FirstPersonPlayer.State.SEATED:
+		_stand_up()
+	_player.set_locked(true)
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	_victory.show_victory(_session.company, _time.clock.day())
 
 
 func _update_cash() -> void:

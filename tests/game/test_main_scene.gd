@@ -8,6 +8,7 @@ var _main: Node3D
 
 func before_each() -> void:
 	_main = MAIN_SCENE.instantiate() as Node3D
+	_main.set("show_title", false)
 	add_child_autofree(_main)
 	await wait_physics_frames(2)
 
@@ -119,3 +120,25 @@ func test_bankruptcy_shows_the_game_over_screen_and_pauses_time() -> void:
 	assert_string_contains(overlay.summary_text(), "Overfit Inc.")
 	assert_eq(_time().speed(), TimeScale.Speed.PAUSED)
 	assert_not_null(overlay.find_child("RestartButton", true, false))
+
+
+func test_title_screen_pauses_until_a_new_game_starts() -> void:
+	_main.call("_open_title")
+	var title: TitleScreen = _main.get_node("TitleScreen") as TitleScreen
+	assert_true(title.visible)
+	assert_eq(_time().speed(), TimeScale.Speed.PAUSED)
+	(title.find_child("NewGameButton", true, false) as Button).pressed.emit()
+	assert_false(title.visible)
+	assert_eq(_time().speed(), TimeScale.Speed.X1)
+
+
+func test_victory_screen_lets_the_player_continue() -> void:
+	var goal: GoalDef = _session().data.goals.at(_session().data.goals.size() - 1)
+	_session().won.emit(goal)
+	var overlay: VictoryOverlay = _main.get_node("VictoryOverlay") as VictoryOverlay
+	assert_true(overlay.visible)
+	assert_string_contains(overlay.summary_text(), "Overfit Inc.")
+	assert_eq(_time().speed(), TimeScale.Speed.PAUSED)
+	(overlay.find_child("ContinueButton", true, false) as Button).pressed.emit()
+	assert_false(overlay.visible)
+	assert_eq(_time().speed(), TimeScale.Speed.X1)

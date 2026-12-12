@@ -1,0 +1,97 @@
+class_name GoalCondition
+extends RefCounted
+## Ce qu'un objectif demande : un type de mesure et un seuil.
+##
+## Pour les rangs (bench_rank, season_rank), le seuil est le rang à atteindre ou
+## mieux ; pour tout le reste, une valeur minimale.
+
+const CONTRACTS_SIGNED: StringName = &"contracts_signed"
+const CONTRACTS_COMPLETED: StringName = &"contracts_completed"
+const DAYS: StringName = &"days"
+const RENTALS: StringName = &"rentals"
+const TIER: StringName = &"tier"
+const REPUTATION: StringName = &"reputation"
+const CASH_EUR: StringName = &"cash_eur"
+const BENCH_RANK: StringName = &"bench_rank"
+const SEASON_RANK: StringName = &"season_rank"
+const TRAINED_MODELS: StringName = &"trained_models"
+const TYPES: Array[StringName] = [
+	CONTRACTS_SIGNED, CONTRACTS_COMPLETED, DAYS, RENTALS, TIER, REPUTATION, CASH_EUR, BENCH_RANK, SEASON_RANK,
+	TRAINED_MODELS,
+]
+
+var type: StringName
+var value: float
+
+
+static func from_dict(data: Dictionary, context: String, reader: DataReader) -> GoalCondition:
+	var condition: GoalCondition = GoalCondition.new()
+	condition.type = StringName(reader.read_string(data, "type", context))
+	condition.value = reader.read_float(data, "value", context, 0.0)
+	if not TYPES.has(condition.type):
+		reader.add_error(context, "type d'objectif inconnu « %s »" % condition.type)
+	return condition
+
+
+func is_ranking() -> bool:
+	return type == BENCH_RANK or type == SEASON_RANK
+
+
+func is_met(company: Company) -> bool:
+	var current: float = measure(company)
+	if is_ranking():
+		return current >= 1.0 and current <= value
+	return current >= value
+
+
+## Valeur actuelle de la mesure (rang 0 = pas classé).
+func measure(company: Company) -> float:
+	match type:
+		CONTRACTS_SIGNED:
+			return company.stats.contracts_signed
+		CONTRACTS_COMPLETED:
+			return company.stats.contracts_completed
+		DAYS:
+			return company.stats.days_played
+		RENTALS:
+			return company.rentals().size()
+		TIER:
+			return company.tier.index
+		REPUTATION:
+			return company.reputation.value()
+		CASH_EUR:
+			return company.ledger.balance_cents() / 100.0
+		BENCH_RANK:
+			return best_bench_rank(company)
+		SEASON_RANK:
+			return company.stats.best_season_rank
+		TRAINED_MODELS:
+			return company.stats.trained_models
+	return 0.0
+
+
+## « 2 / 3 », « rang actuel : 5e », « pas encore classé »…
+func progress_text(company: Company) -> String:
+	var current: float = measure(company)
+	match type:
+		BENCH_RANK:
+			return "Meilleur rang actuel : %de sur un bench" % int(current) if current >= 1.0 else "Aucun modèle servi : pas classé"
+		SEASON_RANK:
+			return "Meilleur rang en fin de saison : %de" % int(current) if current >= 1.0 else "Pas encore classé en fin de saison"
+		TIER:
+			return "Palier actuel : %s" % company.data.tiers.at(int(current)).name
+		REPUTATION:
+			return "%.0f / %.0f" % [current, value]
+		CASH_EUR:
+			return "%s / %s" % [Money.format(int(current * 100.0)), Money.format(int(value * 100.0))]
+	return "%d / %d" % [int(current), int(value)]
+
+
+## Meilleur rang du joueur sur l'ensemble des benchs, ou 0.
+static func best_bench_rank(company: Company) -> int:
+	var best: int = 0
+	for bench: BenchDef in company.data.benches.all():
+		var rank: int = Leaderboard.player_rank(Leaderboard.for_bench(bench, company.market.rivals, company, company.data))
+		if rank > 0 and (best == 0 or rank < best):
+			best = rank
+	return best

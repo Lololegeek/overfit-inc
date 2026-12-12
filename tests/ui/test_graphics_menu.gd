@@ -10,6 +10,7 @@ var _main: Node3D
 
 func before_each() -> void:
 	_main = MAIN_SCENE.instantiate() as Node3D
+	_main.set("show_title", false)
 	add_child_autofree(_main)
 	await wait_physics_frames(2)
 	(_main.get_node("Graphics") as GraphicsController).store = GraphicsSettingsStore.new(PATH)

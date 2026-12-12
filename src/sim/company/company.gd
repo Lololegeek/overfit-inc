@@ -26,6 +26,8 @@ var events: EventDirector
 var tier: CompanyTier = CompanyTier.new()
 var mailbox: Mailbox = Mailbox.new()
 var mail_rng: RngService
+var stats: CompanyStats = CompanyStats.new()
+var goals: GoalTracker = GoalTracker.new()
 var _contracts: Array[Contract] = []
 var _deployments: Array[Deployment] = []
 var _next_contract_id: int = 1
@@ -163,6 +165,7 @@ func accept(contract_id: int, deployment_id: StringName) -> String:
 		return "Machine inconnue."
 	contract.status = Contract.Status.ACTIVE
 	contract.deployment_id = deployment_id
+	stats.contracts_signed += 1
 	return ""
 
 
@@ -247,6 +250,11 @@ func cancel(contract_id: int, tick: int) -> String:
 
 # --- Temps --------------------------------------------------------------------
 
+## Valide les objectifs atteints (après une action ou en fin de journée).
+func check_goals(day: int, tick: int) -> Array[GoalDef]:
+	return goals.check(self, day, tick)
+
+
 ## Offres du premier jour de partie.
 func open_first_day(day: int) -> int:
 	return _generate_offers(day)
@@ -277,6 +285,12 @@ func end_day(day: int, tick: int) -> DayReport:
 	tier.check(ledger.balance_cents(), data.tiers, report)
 	if report.tier_reached >= 0:
 		mailbox.add(MailWriter.tier_mail(data.tiers.at(report.tier_reached), day))
+	stats.days_played = maxi(stats.days_played, day + 1)
+	stats.record_season_rank(report.season_rank)
+	for goal: GoalDef in check_goals(day, tick):
+		report.goals_completed.append(goal)
+		report.lines.append("Objectif atteint : %s (%s)." % [goal.title, goal.reward_text()])
+		report.victory = report.victory or goal.victory
 	report.bankrupt = bankruptcy.check(ledger.balance_cents())
 	report.days_in_red = bankruptcy.days_in_red
 	if report.bankrupt:
@@ -311,6 +325,7 @@ func _settle(contract: Contract, tick: int, report: DayReport) -> void:
 		reputation.change(settings.reputation_per_bad_day)
 	if contract.days_remaining() <= 0:
 		contract.status = Contract.Status.COMPLETED
+		stats.contracts_completed += 1
 		reputation.change(settings.reputation_contract_completed)
 		report.lines.append("%s : contrat terminé." % contract.client_name)
 

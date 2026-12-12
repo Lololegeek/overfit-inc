@@ -11,6 +11,10 @@ signal day_closed(report: DayReport)
 signal bankrupted(report: DayReport)
 ## Une sauvegarde vient d'être chargée.
 signal loaded
+## Un objectif de la campagne vient d'être atteint.
+signal goal_completed(goal: GoalDef)
+## Le dernier objectif est atteint : le joueur a fini le jeu.
+signal won(goal: GoalDef)
 
 @export var time: GameTime
 
@@ -98,6 +102,11 @@ func delete_save(slot: int) -> void:
 	changed.emit()
 
 
+## Le plus récent des emplacements remplis, ou 0.
+func latest_slot() -> int:
+	return slots.latest()
+
+
 func read_mail(message_id: int) -> void:
 	company.mailbox.mark_read(message_id)
 	changed.emit()
@@ -110,8 +119,16 @@ func read_all_mail() -> void:
 
 func _notify(error: String) -> String:
 	if error.is_empty():
+		_announce_goals(company.check_goals(time.clock.day(), time.clock.tick()))
 		changed.emit()
 	return error
+
+
+func _announce_goals(goals: Array[GoalDef]) -> void:
+	for goal: GoalDef in goals:
+		goal_completed.emit(goal)
+		if goal.victory:
+			won.emit(goal)
 
 
 func _on_day_started(day: int) -> void:
@@ -120,5 +137,6 @@ func _on_day_started(day: int) -> void:
 		slots.write(active_slot, SaveCodec.encode(company, time.clock, int(Time.get_unix_time_from_system())))
 	day_closed.emit(last_report)
 	changed.emit()
+	_announce_goals(last_report.goals_completed)
 	if last_report.bankrupt:
 		bankrupted.emit(last_report)

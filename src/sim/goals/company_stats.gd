@@ -1,0 +1,35 @@
+class_name CompanyStats
+extends RefCounted
+## Compteurs de la partie qui servent aux objectifs.
+
+var contracts_signed: int = 0
+var contracts_completed: int = 0
+## Meilleur rang au classement général en fin de saison (0 = jamais classé).
+var best_season_rank: int = 0
+## Jours clos depuis le début de la partie.
+var days_played: int = 0
+## Modèles maison terminés au labo.
+var trained_models: int = 0
+
+
+func record_season_rank(rank: int) -> void:
+	if rank > 0 and (best_season_rank == 0 or rank < best_season_rank):
+		best_season_rank = rank
+
+
+func to_dict() -> Dictionary:
+	return {
+		"contracts_signed": contracts_signed, "contracts_completed": contracts_completed,
+		"best_season_rank": best_season_rank, "days_played": days_played,
+		"trained_models": trained_models,
+	}
+
+
+static func from_dict(data: Dictionary) -> CompanyStats:
+	var stats: CompanyStats = CompanyStats.new()
+	stats.contracts_signed = SaveRead.int_of(data, "contracts_signed")
+	stats.contracts_completed = SaveRead.int_of(data, "contracts_completed")
+	stats.best_season_rank = SaveRead.int_of(data, "best_season_rank")
+	stats.days_played = SaveRead.int_of(data, "days_played")
+	stats.trained_models = SaveRead.int_of(data, "trained_models")
+	return stats

@@ -12,6 +12,7 @@ func before_all() -> void:
 
 func before_each() -> void:
 	_company = Company.create(_data, 1234)
+	_company.goals.enabled = false
 
 
 func _offer(min_score: float, concurrent: int = 1) -> Contract:

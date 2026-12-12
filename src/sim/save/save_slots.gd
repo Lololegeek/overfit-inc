@@ -45,6 +45,20 @@ func write(slot: int, data: Dictionary) -> String:
 	return ""
 
 
+## Emplacement enregistré le plus récemment, ou 0 s'il n'y en a aucun.
+func latest() -> int:
+	var best: int = 0
+	var best_time: int = -1
+	for slot: int in range(1, SLOT_COUNT + 1):
+		if not exists(slot):
+			continue
+		var saved_at: int = SaveRead.int_of(read(slot), "saved_at")
+		if saved_at > best_time:
+			best = slot
+			best_time = saved_at
+	return best
+
+
 ## Contenu de la sauvegarde, ou un dictionnaire vide.
 func read(slot: int) -> Dictionary:
 	if not exists(slot):
