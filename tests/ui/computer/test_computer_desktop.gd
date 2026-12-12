@@ -199,3 +199,19 @@ func test_mail_app_opens_a_mail_and_signs_an_offer() -> void:
 	assert_not_null(accept)
 	accept.pressed.emit()
 	assert_true(session.company.find_contract(offer.contract_id).is_active())
+
+
+func test_saves_app_saves_then_loads_the_game() -> void:
+	var session: GameSession = _main.get_node("GameSession") as GameSession
+	session.slots = SaveSlots.new("user://test_saves_ui")
+	var window: OsWindow = _overlay().open_app(OsApps.SAVES)
+	(window.find_child("Save_3", true, false) as Button).pressed.emit()
+	assert_true(session.slots.exists(3))
+	assert_eq(session.active_slot, 3)
+	var cash: int = session.company.ledger.balance_cents()
+	session.company.ledger.debit(1_000, &"test", "Dépense oubliée", 0)
+	await wait_process_frames(2)
+	(window.find_child("Load_3", true, false) as Button).pressed.emit()
+	assert_eq(session.company.ledger.balance_cents(), cash)
+	session.delete_save(3)
+	assert_false(session.slots.exists(3))

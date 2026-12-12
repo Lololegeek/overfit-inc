@@ -9,6 +9,7 @@ const BANK: StringName = &"bank"
 const CLOUD_SHOP: StringName = &"cloud_shop"
 const LEADERBOARD: StringName = &"leaderboard"
 const MAIL: StringName = &"mail"
+const SAVES: StringName = &"saves"
 
 
 static func all() -> Array[OsApp]:
@@ -25,6 +26,8 @@ static func all() -> Array[OsApp]:
 				Color(0.66, 0.5, 0.98), Vector2(980, 720), HostingPage),
 		OsApp.new(LEADERBOARD, "Classements", "Benchs, concurrents et palmarès de la saison", "#1",
 				Color(0.96, 0.78, 0.3), Vector2(940, 700), LeaderboardPage),
+		OsApp.new(SAVES, "Sauvegardes", "Enregistrer et charger la partie", "SAV",
+				Color(0.55, 0.6, 0.7), Vector2(760, 520), SavesPage),
 	]
 
 

@@ -9,12 +9,17 @@ signal changed
 signal day_closed(report: DayReport)
 ## L'entreprise vient de faire faillite : la partie est finie.
 signal bankrupted(report: DayReport)
+## Une sauvegarde vient d'être chargée.
+signal loaded
 
 @export var time: GameTime
 
 var data: GameData
 var company: Company
 var last_report: DayReport = null
+var slots: SaveSlots = SaveSlots.new()
+## Emplacement de la sauvegarde automatique (0 = aucun).
+var active_slot: int = 0
 
 
 func _ready() -> void:
@@ -25,6 +30,7 @@ func _ready() -> void:
 		return
 	company = Company.create(data, randi())
 	company.open_first_day(time.clock.day())
+	active_slot = slots.first_empty()
 	EventBus.day_started.connect(_on_day_started)
 
 
@@ -60,6 +66,38 @@ func take_loan(offer_id: StringName) -> String:
 	return _notify(company.take_loan(offer_id, time.clock.tick()))
 
 
+## Sauvegarde la partie dans un emplacement, qui devient celui de la sauvegarde automatique.
+func save_game(slot: int) -> String:
+	var error: String = slots.write(slot, SaveCodec.encode(company, time.clock, int(Time.get_unix_time_from_system())))
+	if error.is_empty():
+		active_slot = slot
+		changed.emit()
+	return error
+
+
+func load_game(slot: int) -> String:
+	if not slots.exists(slot):
+		return "Cet emplacement est vide."
+	var errors: Array[String] = []
+	var game: SavedGame = SaveCodec.decode(slots.read(slot), data, errors)
+	if game == null:
+		return errors[0] if not errors.is_empty() else "Sauvegarde illisible."
+	company = game.company
+	last_report = null
+	active_slot = slot
+	time.jump_to(game.clock.tick())
+	loaded.emit()
+	changed.emit()
+	return ""
+
+
+func delete_save(slot: int) -> void:
+	slots.delete(slot)
+	if active_slot == slot:
+		active_slot = 0
+	changed.emit()
+
+
 func read_mail(message_id: int) -> void:
 	company.mailbox.mark_read(message_id)
 	changed.emit()
@@ -78,6 +116,8 @@ func _notify(error: String) -> String:
 
 func _on_day_started(day: int) -> void:
 	last_report = company.end_day(day - 1, time.clock.tick())
+	if active_slot > 0 and not last_report.bankrupt:
+		slots.write(active_slot, SaveCodec.encode(company, time.clock, int(Time.get_unix_time_from_system())))
 	day_closed.emit(last_report)
 	changed.emit()
 	if last_report.bankrupt:

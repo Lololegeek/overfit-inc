@@ -1,0 +1,26 @@
+class_name SaveCodec
+extends RefCounted
+## Partie complète (horloge et entreprise) ⇄ dictionnaire JSON versionné.
+
+
+static func encode(company: Company, clock: GameClock, saved_at_unix: int) -> Dictionary:
+	return {
+		"version": SaveMigrator.CURRENT_VERSION,
+		"saved_at": saved_at_unix,
+		"clock": clock.to_dict(),
+		"season_days": company.market.season.length_days,
+		"company": CompanyCodec.encode(company),
+	}
+
+
+## Partie relue : null avec la raison dans `errors` si la sauvegarde est refusée.
+static func decode(raw: Dictionary, game_data: GameData, errors: Array[String]) -> SavedGame:
+	var data: Dictionary = SaveMigrator.migrate(raw, errors)
+	if data.is_empty():
+		return null
+	var game: SavedGame = SavedGame.new()
+	game.clock = GameClock.from_dict(SaveRead.dict(data, "clock"))
+	game.company = CompanyCodec.decode(SaveRead.dict(data, "company"), game_data)
+	game.company.market.season = Season.new(SaveRead.int_of(data, "season_days", game_data.economy.season_days))
+	game.saved_at = SaveRead.int_of(data, "saved_at")
+	return game

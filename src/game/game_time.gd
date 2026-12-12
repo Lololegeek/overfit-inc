@@ -42,6 +42,12 @@ func skip_to(hour_of_day: int) -> int:
 	return ticks
 
 
+## Saute à un moment précis sans annoncer de nouveau jour (chargement).
+func jump_to(tick: int) -> void:
+	clock.set_tick(tick)
+	advanced.emit(clock)
+
+
 func _advance(ticks: int) -> void:
 	if ticks <= 0:
 		return

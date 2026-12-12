@@ -29,6 +29,12 @@ func tick() -> int:
 	return _tick
 
 
+## Place l'horloge à un tick précis (chargement d'une sauvegarde).
+func set_tick(value: int) -> void:
+	assert(value >= 0, "Le tick ne peut pas être négatif.")
+	_tick = value
+
+
 ## Jour courant, en partant de 0.
 func day() -> int:
 	@warning_ignore("integer_division")
