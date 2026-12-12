@@ -44,8 +44,21 @@ func end_day(company: Company, data: GameData, day: int, report: DayReport) -> v
 		report.releases += 1
 		report.lines.append(line)
 		add_news("Jour %d · %s" % [day + 2, line])
+	_roll_drama(data.economy.drama_chance_per_day, day, report)
 	if season.is_last_day(day):
 		_close_season(company, data, day, report)
+
+
+## Une polémique au hasard chez un concurrent, pour l'actualité.
+func _roll_drama(chance: float, day: int, report: DayReport) -> void:
+	if rivals.is_empty() or not rng.chance(chance):
+		return
+	var npc: NpcCompany = rivals[rng.next_int_range(0, rivals.size() - 1)]
+	if npc.def.drama_lines.is_empty():
+		return
+	var line: String = Provider.pick_line(npc.def.drama_lines, rng)
+	report.lines.append(line)
+	add_news("Jour %d · %s" % [day + 2, line])
 
 
 func _close_season(company: Company, data: GameData, day: int, report: DayReport) -> void:

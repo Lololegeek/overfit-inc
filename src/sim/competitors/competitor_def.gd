@@ -16,6 +16,8 @@ var model_family: String
 var model_suffixes: PackedStringArray
 ## Annonces de sortie ; « {model} » est remplacé par le nom du modèle.
 var announcement_lines: PackedStringArray
+## Polémiques et rumeurs qui font l'actualité entre deux sorties.
+var drama_lines: PackedStringArray = []
 
 
 static func from_dict(data: Dictionary, context: String, reader: DataReader, benches: BenchCatalog) -> CompetitorDef:
@@ -37,4 +39,6 @@ static func from_dict(data: Dictionary, context: String, reader: DataReader, ben
 	def.model_family = reader.read_string(data, "model_family", context)
 	def.model_suffixes = reader.read_string_list(data, "model_suffixes", context)
 	def.announcement_lines = reader.read_string_list(data, "announcement_lines", context)
+	if data.has("drama_lines"):
+		def.drama_lines = reader.read_string_list(data, "drama_lines", context)
 	return def

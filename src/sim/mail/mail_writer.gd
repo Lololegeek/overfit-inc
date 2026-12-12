@@ -55,6 +55,17 @@ static func goal_mail(goal: GoalDef, next_goal: GoalDef, day: int) -> MailMessag
 	return MailMessage.new(goal.from_name, goal.from_address, "Objectif atteint : %s" % goal.title, body, day)
 
 
+## Revue de presse hebdomadaire : les dernières nouvelles du marché.
+static func gazette_mail(news: Array[String], day: int, count: int = 6) -> MailMessage:
+	var lines: PackedStringArray = []
+	for i: int in mini(count, news.size()):
+		lines.append("- %s" % news[i])
+	@warning_ignore("integer_division")
+	var week: int = (day + 1) / 7
+	var body: String = "Chère lectrice, cher lecteur,\n\nVoici l'essentiel de la semaine dans l'IA :\n\n%s\n\nÀ la semaine prochaine. Cette gazette a été rédigée par un humain (c'est ce que dit le modèle qui l'a écrite).\n\nLa Gazette de l'IA" % "\n".join(lines)
+	return MailMessage.new("La Gazette de l'IA", "newsletter@gazette-ia.news", "La semaine dans l'IA (semaine %d)" % week, body, day)
+
+
 static func welcome_mail() -> MailMessage:
 	var body: String = "Bienvenue dans votre messagerie !\n\nLes clients vous écriront ici pour proposer des contrats. Vous pouvez les signer directement depuis leur mail, ou depuis ClientHub.\n\nVotre but : passer du garage au numéro 1 mondial de l'IA. L'application Objectifs vous dit quoi faire ensuite, étape par étape.\n\nPour commencer : signez une offre que le PC du garage peut tenir (regardez la prévision de SLA dans ClientHub), puis allez dormir pour passer au jour suivant.\n\nConseil : lisez les post-scriptum. C'est là que les clients disent la vérité.\n\nL'équipe Overfit OS"
 	var message: MailMessage = MailMessage.new("Overfit OS", "bienvenue@overfit.os", "Bienvenue dans votre boîte mail", body, 0)

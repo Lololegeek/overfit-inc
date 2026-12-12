@@ -13,6 +13,8 @@ const HOME_DEPLOYMENT_NAME: String = "PC du garage"
 ## Contrats terminés conservés pour l'historique affiché.
 const MAX_FINISHED_KEPT: int = 30
 const MAIL_SEED_SALT: int = 0x3A11
+## Une Gazette de l'IA arrive tous les 7 jours.
+const GAZETTE_EVERY_DAYS: int = 7
 
 var data: GameData
 var settings: EconomySettings
@@ -282,6 +284,8 @@ func end_day(day: int, tick: int) -> DayReport:
 	market.end_day(self, data, day, report)
 	if market.season.is_last_day(day):
 		mailbox.add(MailWriter.season_mail(market.last_season_lines, day))
+	elif (day + 1) % GAZETTE_EVERY_DAYS == 0 and not market.news.is_empty():
+		mailbox.add(MailWriter.gazette_mail(market.news, day))
 	tier.check(ledger.balance_cents(), data.tiers, report)
 	if report.tier_reached >= 0:
 		mailbox.add(MailWriter.tier_mail(data.tiers.at(report.tier_reached), day))

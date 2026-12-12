@@ -168,7 +168,7 @@ func test_leaderboard_shows_rivals_and_switches_bench() -> void:
 	assert_not_null(page)
 	page.show_bench(&"humanevil")
 	await wait_process_frames(2)
-	assert_eq(page.current_entries().size(), 3, "Personne ne sert de modèle en début de partie.")
+	assert_eq(page.current_entries().size(), (_main.get_node("GameSession") as GameSession).data.competitors.size(), "Personne ne sert de modèle en début de partie.")
 
 
 func test_locked_servers_wait_for_their_tier() -> void:

@@ -25,6 +25,8 @@ var cancellation_penalty_days: int
 var bankruptcy_grace_days: int
 ## Longueur d'une saison des classements, et réputation gagnée sur le podium.
 var season_days: int
+## Chance par jour qu'une polémique d'un concurrent fasse l'actualité.
+var drama_chance_per_day: float = 0.3
 var season_rewards: Array[float] = []
 
 
@@ -55,6 +57,7 @@ static func from_dict(data: Dictionary, context: String, reader: DataReader, gpu
 	settings.cancellation_penalty_days = reader.read_int(data, "cancellation_penalty_days", context, 0, 365)
 	settings.bankruptcy_grace_days = reader.read_int(data, "bankruptcy_grace_days", context, 0, 365)
 	settings.season_days = reader.read_int(data, "season_days", context, 7, 3650)
+	settings.drama_chance_per_day = reader.read_optional_float(data, "drama_chance_per_day", context, 0.3, 0.0, 1.0)
 	for key: String in ["season_reward_first", "season_reward_second", "season_reward_third"]:
 		settings.season_rewards.append(reader.read_float(data, key, context, 0.0, 100.0))
 	if gpus.find(settings.starting_gpu) == null:

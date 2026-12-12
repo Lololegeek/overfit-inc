@@ -17,6 +17,7 @@
     "cancellation_penalty_days": 2,
     "bankruptcy_grace_days": 3,
     "season_days": 90,
+    "drama_chance_per_day": 0.3,
     "season_reward_first": 6.0,
     "season_reward_second": 3.0,
     "season_reward_third": 1.0

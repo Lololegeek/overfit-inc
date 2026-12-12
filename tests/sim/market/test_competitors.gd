@@ -13,12 +13,16 @@ func before_each() -> void:
 	_company = Company.create(_data, 2024)
 
 
-func test_three_competitors_with_a_score_on_every_bench() -> void:
-	assert_eq(_data.competitors.size(), 3)
+func test_many_parody_labs_with_a_score_on_every_bench() -> void:
+	assert_gte(_data.competitors.size(), 12)
+	var names: Dictionary[String, bool] = {}
 	for def: CompetitorDef in _data.competitors.all():
 		for bench: BenchDef in _data.benches.all():
 			assert_true(def.starting_scores.has(bench.id), "%s / %s" % [def.id, bench.id])
 		assert_gt(def.announcement_lines.size(), 3)
+		assert_gte(def.drama_lines.size(), 2, String(def.id))
+		assert_false(names.has(def.name), "Nom en double : %s" % def.name)
+		names[def.name] = true
 
 
 func test_release_improves_scores_without_passing_the_ceiling() -> void:
@@ -51,11 +55,11 @@ func test_competitors_release_at_their_own_pace() -> void:
 func test_player_is_ranked_only_while_serving_a_model() -> void:
 	var bench: BenchDef = _data.benches.find(&"mmlol")
 	var entries: Array[LeaderboardEntry] = Leaderboard.for_bench(bench, _company.market.rivals, _company, _data)
-	assert_eq(entries.size(), 3)
+	assert_eq(entries.size(), _data.competitors.size())
 	assert_eq(Leaderboard.player_rank(entries), 0)
 	_company.deploy(Company.HOME_DEPLOYMENT, &"qwan_2_5_7b", &"q4")
 	entries = Leaderboard.for_bench(bench, _company.market.rivals, _company, _data)
-	assert_eq(entries.size(), 4)
+	assert_eq(entries.size(), _data.competitors.size() + 1)
 	assert_gt(Leaderboard.player_rank(entries), 0)
 	for i: int in entries.size() - 1:
 		assert_true(entries[i].score >= entries[i + 1].score, "Classement trié.")
@@ -103,3 +107,27 @@ func test_same_seed_same_market() -> void:
 		a.end_day(day, (day + 1) * 1440)
 		b.end_day(day, (day + 1) * 1440)
 	assert_eq(a.market.news, b.market.news)
+
+
+func test_dramas_make_the_news_and_a_weekly_gazette_arrives() -> void:
+	_company.goals.enabled = false
+	_company.events.enabled = false
+	var usual_chance: float = _company.settings.drama_chance_per_day
+	_company.settings.drama_chance_per_day = 1.0
+	var report: DayReport = _company.end_day(0, 1440)
+	_company.settings.drama_chance_per_day = usual_chance
+	assert_gt(_company.market.news.size(), 0)
+	var all_dramas: PackedStringArray = []
+	for def: CompetitorDef in _data.competitors.all():
+		all_dramas.append_array(def.drama_lines)
+	var found: bool = false
+	for line: String in report.lines:
+		found = found or all_dramas.has(line)
+	assert_true(found, "Une polémique est dans le bilan du soir.")
+	for day: int in range(1, 7):
+		_company.end_day(day, (day + 1) * 1440)
+	var gazettes: int = 0
+	for message: MailMessage in _company.mailbox.messages():
+		if message.from_name == "La Gazette de l'IA":
+			gazettes += 1
+	assert_eq(gazettes, 1)

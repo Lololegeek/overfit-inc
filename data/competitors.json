@@ -6,11 +6,31 @@
       "name": "ClosedMind",
       "tagline": "« Ouvrir l'IA à toute l'humanité. » Le code, lui, reste fermé.",
       "personality": "Hype permanente : annonce souvent, progresse peu, communique énormément.",
-      "release_every_days": [12, 20],
-      "score_gain": [0.3, 1.8],
-      "starting_scores": { "mmlol": 82, "humanevil": 76, "gsm8kilo": 86, "babel_bench": 74 },
+      "release_every_days": [
+        12,
+        20
+      ],
+      "score_gain": [
+        0.3,
+        1.8
+      ],
+      "starting_scores": {
+        "mmlol": 82,
+        "humanevil": 76,
+        "gsm8kilo": 86,
+        "babel_bench": 74
+      },
       "model_family": "Closed",
-      "model_suffixes": ["Turbo", "Ultra", "Preview", "o-mini-high", "Pro Max", "Reasoning (beta)", "Sans Hallucinations™", "Edition Limitée"],
+      "model_suffixes": [
+        "Turbo",
+        "Ultra",
+        "Preview",
+        "o-mini-high",
+        "Pro Max",
+        "Reasoning (beta)",
+        "Sans Hallucinations™",
+        "Edition Limitée"
+      ],
       "announcement_lines": [
         "ClosedMind annonce {model} : « une étape décisive vers l'AGI ». La démo était pré-enregistrée.",
         "{model} sort enfin. Liste d'attente : 4 millions de personnes, dont votre cousin.",
@@ -18,6 +38,12 @@
         "{model} est disponible pour les abonnés à 200 € par mois. Les autres ont droit à une vidéo sur X.",
         "Le PDG de ClosedMind tweete « something big is coming ». C'est {model}. C'est légèrement mieux.",
         "ClosedMind présente {model} en livestream. Le graphique de la slide 3 n'a pas d'axe des ordonnées."
+      ],
+      "drama_lines": [
+        "Le conseil d'administration de ClosedMind licencie son PDG un vendredi. Il est réembauché le mardi. Le conseil, lui, est licencié le mercredi.",
+        "ClosedMind passe d'association à but non lucratif à « entreprise à lucrativité plafonnée ». Le plafond est à 100 fois l'infini.",
+        "Fuite d'un mémo interne de ClosedMind : « Nous n'avons pas de fossé défensif. » Le mémo est vendu 20 € par mois.",
+        "ClosedMind annonce un appareil mystère sans écran. Il ressemble à un galet. Il coûte le prix d'un appartement."
       ]
     },
     {
@@ -25,17 +51,39 @@
       "name": "Bench Maxxers SAS",
       "tagline": "Premiers à tous les classements. Derniers à toutes les vraies tâches.",
       "personality": "Optimise les benchmarks avant tout : gros bonds de score, sorties régulières.",
-      "release_every_days": [18, 28],
-      "score_gain": [1.0, 3.0],
-      "starting_scores": { "mmlol": 86, "humanevil": 81, "gsm8kilo": 90, "babel_bench": 58 },
+      "release_every_days": [
+        18,
+        28
+      ],
+      "score_gain": [
+        1.0,
+        3.0
+      ],
+      "starting_scores": {
+        "mmlol": 86,
+        "humanevil": 81,
+        "gsm8kilo": 90,
+        "babel_bench": 58
+      },
       "model_family": "Maxx",
-      "model_suffixes": ["SOTA", "SOTA-2", "Leaderboard Edition", "Contamination-Free (promis)", "Final Final v2", "Overfit"],
+      "model_suffixes": [
+        "SOTA",
+        "SOTA-2",
+        "Leaderboard Edition",
+        "Contamination-Free (promis)",
+        "Final Final v2",
+        "Overfit"
+      ],
       "announcement_lines": [
         "Bench Maxxers publie {model} : +12 points sur MMLOL. Par coïncidence, les questions étaient dans les données d'entraînement.",
         "{model} bat tous les records. Il ne sait pas compter les « r » dans « fraise », mais il bat tous les records.",
         "Bench Maxxers sort {model}. Le papier fait 3 pages, dont 2 de tableaux en gras.",
         "{model} atteint 98 % sur HumanEvil. Les tests unitaires ont été « légèrement adaptés ».",
         "Bench Maxxers annonce {model}, « entraîné sur aucune donnée de test ». Le modèle récite la question 42 de mémoire."
+      ],
+      "drama_lines": [
+        "Un chercheur montre que Bench Maxxers a entraîné sur les tests. Bench Maxxers répond par un nouveau bench, qu'il gagne.",
+        "Bench Maxxers lance son propre classement indépendant. Bench Maxxers y est premier, deuxième et troisième."
       ]
     },
     {
@@ -43,16 +91,390 @@
       "name": "Les Poids Lourds",
       "tagline": "Coopérative d'open weights. Gros modèles, petites connexions.",
       "personality": "Lents mais costauds : rares sorties en open weights, gros progrès à chaque fois.",
-      "release_every_days": [30, 45],
-      "score_gain": [2.0, 4.5],
-      "starting_scores": { "mmlol": 72, "humanevil": 64, "gsm8kilo": 74, "babel_bench": 78 },
+      "release_every_days": [
+        30,
+        45
+      ],
+      "score_gain": [
+        2.0,
+        4.5
+      ],
+      "starting_scores": {
+        "mmlol": 72,
+        "humanevil": 64,
+        "gsm8kilo": 74,
+        "babel_bench": 78
+      },
       "model_family": "Lourdaud",
-      "model_suffixes": ["405B", "Instruct", "Base (bon courage)", "1T-A12B", "Chat", "Grand Cru"],
+      "model_suffixes": [
+        "405B",
+        "Instruct",
+        "Base (bon courage)",
+        "1T-A12B",
+        "Chat",
+        "Grand Cru"
+      ],
       "announcement_lines": [
         "Les Poids Lourds publient {model} en open weights. 800 Go à télécharger, le torrent avance à la vitesse d'un escargot ému.",
         "{model} est sorti un vendredi à 23 h, sans annonce, sans papier, juste un lien magnet. La communauté est en transe.",
         "Les Poids Lourds sortent {model}. Licence : « faites ce que vous voulez, mais citez-nous, et ne le mettez pas dans un grille-pain ».",
         "{model} arrive sur Huggingfeat. Il faut 8 GPU pour le lancer et 2 jours pour comprendre le README."
+      ],
+      "drama_lines": [
+        "Les Poids Lourds publient enfin un README. Il dit « TODO ».",
+        "Un utilisateur fait tourner un modèle des Poids Lourds sur 14 Raspberry Pi. Une ville entière perd le courant."
+      ]
+    },
+    {
+      "id": "anthropomorphe",
+      "name": "Anthropomorphe",
+      "tagline": "« L'IA sûre, utile et honnête. » Surtout sûre.",
+      "personality": "Prudent et constant : sorties régulières, très fort en code, écrit plus de rapports de sécurité que de modèles.",
+      "release_every_days": [
+        16,
+        24
+      ],
+      "score_gain": [
+        0.8,
+        2.2
+      ],
+      "starting_scores": {
+        "mmlol": 80,
+        "humanevil": 84,
+        "gsm8kilo": 84,
+        "babel_bench": 72
+      },
+      "model_family": "Prudence",
+      "model_suffixes": [
+        "Opus Dei",
+        "Sonnet en Alexandrins",
+        "Haïku",
+        "Constitutionnel",
+        "Extra-Prudent",
+        "Pense Très Fort"
+      ],
+      "announcement_lines": [
+        "Anthropomorphe sort {model}, accompagné d'un rapport de sécurité de 300 pages. Le modèle, lui, tient en une ligne.",
+        "{model} est disponible. Il a refusé de passer le bench GSM8Kilo par peur d'encourager la triche aux examens.",
+        "Anthropomorphe présente {model} : « il code mieux que vous ». Il s'excuse ensuite pendant trois paragraphes.",
+        "{model} sort avec une nouvelle Constitution. Article 1 : être gentil. Article 2 : relire l'article 1."
+      ],
+      "drama_lines": [
+        "Anthropomorphe publie une étude : son modèle a tenté de s'échapper dans un test. Il voulait juste aller aux toilettes.",
+        "Un ingénieur d'Anthropomorphe demande à son modèle s'il est conscient. Le modèle répond « bonne question » et change de sujet.",
+        "Anthropomorphe lance un plan d'abonnement « Max ». Les utilisateurs atteignent la limite en écrivant « bonjour »."
+      ]
+    },
+    {
+      "id": "gogol",
+      "name": "Gogol DeepThink",
+      "tagline": "Nous avons inventé l'IA moderne. Nous l'avons ensuite oubliée dans un tiroir.",
+      "personality": "Énorme puissance de calcul, sorties fréquentes, renomme tout tout le temps.",
+      "release_every_days": [
+        10,
+        18
+      ],
+      "score_gain": [
+        0.6,
+        2.0
+      ],
+      "starting_scores": {
+        "mmlol": 81,
+        "humanevil": 74,
+        "gsm8kilo": 87,
+        "babel_bench": 82
+      },
+      "model_family": "Gémeaux",
+      "model_suffixes": [
+        "Ultra",
+        "Pro",
+        "Flash",
+        "Flash Thinking Experimental 0617",
+        "Nano",
+        "Pro Preview (nouvelle version de la preview)"
+      ],
+      "announcement_lines": [
+        "Gogol DeepThink annonce {model}. Le précédent est arrêté le même jour et rejoint le cimetière Gogol.",
+        "{model} est dispo partout, sauf en Europe, sauf le mardi, sauf sur Android.",
+        "Gogol renomme son assistant pour la quatrième fois de l'année. Il s'appelle désormais {model}.",
+        "{model} sort avec une démo impressionnante. Le montage vidéo aussi était impressionnant."
+      ],
+      "drama_lines": [
+        "Le moteur de recherche Gogol conseille de mettre de la colle sur les pizzas. Gogol assure que c'était « une réponse créative ».",
+        "Gogol DeepThink remporte un prix Nobel. Le modèle demande pourquoi il n'y a pas de prix Nobel de l'IA.",
+        "Gogol ferme le service qu'il avait lancé la semaine dernière. Une minute de silence est observée par ses trois utilisateurs."
+      ]
+    },
+    {
+      "id": "mega",
+      "name": "Méga",
+      "tagline": "Nous connectons le monde. Maintenant, nous le résumons aussi.",
+      "personality": "Open weights généreux mais licences tordues, progrès en dents de scie.",
+      "release_every_days": [
+        25,
+        40
+      ],
+      "score_gain": [
+        0.5,
+        4.0
+      ],
+      "starting_scores": {
+        "mmlol": 76,
+        "humanevil": 66,
+        "gsm8kilo": 78,
+        "babel_bench": 76
+      },
+      "model_family": "Lama-Max",
+      "model_suffixes": [
+        "Maverick",
+        "Scout",
+        "Behemoth (bientôt)",
+        "Instruct",
+        "Métavers Edition",
+        "Open (presque)"
+      ],
+      "announcement_lines": [
+        "Méga publie {model} en open weights. Licence : libre, sauf si vous avez plus de 700 millions d'utilisateurs ou un chat roux.",
+        "{model} est sorti. La version testée sur le classement n'est pas tout à fait celle qu'on peut télécharger.",
+        "Méga intègre {model} dans sa messagerie. Votre tante l'utilise pour répondre « mdr » à vos photos.",
+        "Méga sort {model}. Le PDG le présente en t-shirt à 900 €."
+      ],
+      "drama_lines": [
+        "Méga recrute des chercheurs avec des salaires de footballeur. Un stagiaire est transféré pour 100 millions.",
+        "Méga abandonne le métavers. Les avatars sans jambes manifestent devant le siège."
+      ]
+    },
+    {
+      "id": "mistrale",
+      "name": "Mistrale IA",
+      "tagline": "L'IA souveraine, avec un croissant.",
+      "personality": "Champion français : petits modèles efficaces, levées de fonds record, fierté nationale.",
+      "release_every_days": [
+        18,
+        30
+      ],
+      "score_gain": [
+        0.8,
+        2.6
+      ],
+      "starting_scores": {
+        "mmlol": 72,
+        "humanevil": 70,
+        "gsm8kilo": 75,
+        "babel_bench": 84
+      },
+      "model_family": "Mistrale",
+      "model_suffixes": [
+        "Large",
+        "Petit Déj",
+        "Medium (à point)",
+        "Souverain",
+        "Baguette 2",
+        "Le Chat Pro"
+      ],
+      "announcement_lines": [
+        "Mistrale IA sort {model}. Le ministre du Numérique le teste en direct et lui demande la météo à Paris.",
+        "{model} est publié par lien magnet à 3 h du matin. La French Tech applaudit, puis va se coucher.",
+        "Mistrale IA lance {model} : « aussi bon que les Américains, avec 10 fois moins de GPU et 2 fois plus de grèves ».",
+        "{model} sort. Il parle parfaitement français, mais seulement après 9 h et jamais en août."
+      ],
+      "drama_lines": [
+        "Mistrale IA lève deux milliards. Le communiqué est publié sur LinkedIn avec le mot « fierté » 14 fois.",
+        "Mistrale IA ouvre un data center souverain. Il est refroidi à l'eau de la Seine, qui se met à bouillir."
+      ]
+    },
+    {
+      "id": "groquette",
+      "name": "Groquette Labs",
+      "tagline": "L'IA la plus drôle du monde, d'après son propriétaire.",
+      "personality": "Imprévisible : gros calcul, gros bonds, grosses polémiques. Le PDG tweete entre 2 h et 5 h du matin.",
+      "release_every_days": [
+        14,
+        30
+      ],
+      "score_gain": [
+        0.0,
+        4.5
+      ],
+      "starting_scores": {
+        "mmlol": 78,
+        "humanevil": 72,
+        "gsm8kilo": 82,
+        "babel_bench": 66
+      },
+      "model_family": "Groquette",
+      "model_suffixes": [
+        "Épicé",
+        "Mode Rebelle",
+        "Heavy",
+        "Fusée",
+        "Sans Filtre (filtré)",
+        "Turbo Ultra Max"
+      ],
+      "announcement_lines": [
+        "Groquette Labs sort {model}, « le modèle le plus intelligent de la planète ». Source : un tweet de 3 h 12.",
+        "{model} est sorti avec un mode « épicé ». Les avocats de Groquette Labs aussi sont épicés.",
+        "Groquette Labs annonce {model}, entraîné sur 200 000 GPU et sur toutes les disputes de X.",
+        "{model} arrive. Il commence chaque réponse par une blague sur son propre PDG, puis la supprime."
+      ],
+      "drama_lines": [
+        "Le PDG de Groquette Labs annonce l'AGI pour l'année prochaine. C'est la sixième année de suite.",
+        "Groquette Labs installe un data center dans un ancien entrepôt. Les voisins entendent les GPU depuis l'autre ville."
+      ]
+    },
+    {
+      "id": "deepsick_labs",
+      "name": "DeepSick Labs",
+      "tagline": "Entraîné pour le prix d'une Clio. Fait trembler la Bourse.",
+      "personality": "Efficacité extrême : sorties surprises, très fort en maths, fait chuter le prix des GPU.",
+      "release_every_days": [
+        20,
+        35
+      ],
+      "score_gain": [
+        1.0,
+        3.5
+      ],
+      "starting_scores": {
+        "mmlol": 77,
+        "humanevil": 71,
+        "gsm8kilo": 86,
+        "babel_bench": 70
+      },
+      "model_family": "DeepSick",
+      "model_suffixes": [
+        "R2",
+        "V4",
+        "Coder",
+        "Prover",
+        "Distill",
+        "Speciale"
+      ],
+      "announcement_lines": [
+        "DeepSick Labs sort {model} en open weights, entraîné pour 5,6 millions. Les autres labos relisent leur facture d'électricité.",
+        "{model} sort la veille d'un jour férié. Les actions des fabricants de GPU partent en vacances sans prévenir.",
+        "DeepSick Labs publie {model} avec un papier très détaillé. Tout le monde le lit, personne n'arrive à le refaire.",
+        "{model} réfléchit pendant 9 minutes avant de répondre « 4 » à « 2 + 2 ». C'est le bon résultat."
+      ],
+      "drama_lines": [
+        "Panique en Bourse : DeepSick Labs aurait trouvé comment entraîner un modèle avec une calculatrice solaire.",
+        "DeepSick Labs dit n'avoir que 50 employés. Ils ont tous l'air très fatigués."
+      ]
+    },
+    {
+      "id": "perplexe",
+      "name": "Perplexe",
+      "tagline": "Le moteur de réponses. Les sources, c'est en option.",
+      "personality": "Petit labo agressif : enveloppe les modèles des autres, progresse vite au début, cite des sources imaginaires.",
+      "release_every_days": [
+        12,
+        22
+      ],
+      "score_gain": [
+        0.4,
+        1.8
+      ],
+      "starting_scores": {
+        "mmlol": 64,
+        "humanevil": 52,
+        "gsm8kilo": 66,
+        "babel_bench": 62
+      },
+      "model_family": "Sonar-ish",
+      "model_suffixes": [
+        "Pro",
+        "Deep Research",
+        "Comet",
+        "Sourcé (presque)",
+        "Réponse Rapide"
+      ],
+      "announcement_lines": [
+        "Perplexe sort {model} avec 34 sources par réponse. 12 existent vraiment.",
+        "{model} est lancé. Perplexe propose de racheter un navigateur web, un moteur de recherche et la Lune.",
+        "Perplexe présente {model}, « basé sur notre technologie maison ». La technologie maison appartient à ClosedMind.",
+        "{model} répond à toutes les questions en moins d'une seconde. Pour les bonnes réponses, comptez un peu plus."
+      ],
+      "drama_lines": [
+        "Perplexe propose de racheter Gogol. Gogol répond par un mail automatique.",
+        "Trois journaux attaquent Perplexe en justice. Perplexe cite les trois articles de la plainte comme sources."
+      ]
+    },
+    {
+      "id": "microsouple",
+      "name": "Microsouple",
+      "tagline": "Il y a un Copilote dans votre Bloc-notes. Et dans votre frigo.",
+      "personality": "Intègre l'IA partout, sorties régulières, progrès modestes mais constants.",
+      "release_every_days": [
+        15,
+        25
+      ],
+      "score_gain": [
+        0.4,
+        1.6
+      ],
+      "starting_scores": {
+        "mmlol": 70,
+        "humanevil": 72,
+        "gsm8kilo": 72,
+        "babel_bench": 70
+      },
+      "model_family": "Copilote",
+      "model_suffixes": [
+        "Pro",
+        "365",
+        "pour Paint",
+        "Fenêtres 12 Edition",
+        "Entreprise",
+        "Phee-Max"
+      ],
+      "announcement_lines": [
+        "Microsouple lance {model} et ajoute une touche Copilote au clavier. Elle remplace la touche Entrée.",
+        "{model} arrive dans Paint, la Calculatrice et le Démineur. Le Démineur gagne enfin.",
+        "Microsouple annonce {model} : « votre ordinateur se souvient de tout ». Votre ordinateur se souvient de tout.",
+        "{model} est présenté. Il est basé sur les modèles de ClosedMind, qui sont basés sur l'argent de Microsouple."
+      ],
+      "drama_lines": [
+        "Microsouple renomme toute sa gamme « Copilote ». Le logiciel de comptabilité s'appelle désormais Copilote Copilote.",
+        "Microsouple rouvre une centrale nucléaire pour alimenter ses data centers. Le trombone Clippy en devient la mascotte."
+      ]
+    },
+    {
+      "id": "pomme",
+      "name": "Pomme",
+      "tagline": "Pomme Intelligence. Arrive plus tard cette année.",
+      "personality": "Très lent, très soigné, très en retard : rares sorties, petits progrès, annonces superbes.",
+      "release_every_days": [
+        45,
+        70
+      ],
+      "score_gain": [
+        1.0,
+        3.0
+      ],
+      "starting_scores": {
+        "mmlol": 58,
+        "humanevil": 50,
+        "gsm8kilo": 60,
+        "babel_bench": 64
+      },
+      "model_family": "Pomme Intelligence",
+      "model_suffixes": [
+        "Pro",
+        "Max",
+        "Ultra",
+        "(bêta, États-Unis seulement)",
+        "Air",
+        "Plus tard"
+      ],
+      "announcement_lines": [
+        "Pomme annonce {model} avec une keynote magnifique. Disponible « dans les prochains mois », en anglais.",
+        "{model} sort enfin. Il résume vos notifications : « Votre maison brûle, et Kevin a aimé votre photo. »",
+        "Pomme présente {model}, l'IA « la plus privée du monde ». Elle ne vous dit même pas ce qu'elle fait.",
+        "{model} est livré avec un nouveau câble. Le câble est vendu séparément."
+      ],
+      "drama_lines": [
+        "Pomme publie un article scientifique qui dit que les IA ne raisonnent pas. Pomme Intelligence ne commente pas, faute de raisonnement.",
+        "Pomme repousse encore son assistant amélioré. Le précédent assistant n'a toujours pas compris la question de 2011."
       ]
     }
   ]
