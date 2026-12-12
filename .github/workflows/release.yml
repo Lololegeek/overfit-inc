@@ -76,6 +76,10 @@ jobs:
         if: steps.presets.outputs.present == 'true'
         env:
           VERSION: ${{ steps.version.outputs.value }}
+          # Facultatifs : clé de signature Android stable (voir export_android.sh).
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
         run: bash .github/scripts/export_builds.sh "$VERSION"
 
       - name: Publier la release
@@ -84,7 +88,7 @@ jobs:
           VERSION: ${{ steps.version.outputs.value }}
         run: |
           shopt -s nullglob
-          assets=(dist/*.zip)
+          assets=(dist/*.zip dist/*.apk)
           # Seul le commit en tête de main devient "Latest", même si un run plus ancien finit après.
           main_head="$(git ls-remote origin refs/heads/main | cut -f1)"
           latest=$([[ "$main_head" == "$GITHUB_SHA" ]] && echo true || echo false)

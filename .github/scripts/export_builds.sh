@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Exporte les builds Windows et Web d'une version et les zippe dans dist/.
+# Exporte les builds Windows et Web d'une version et les zippe dans dist/,
+# puis tente l'APK Android (un échec Android n'empêche pas la release).
 # Usage : export_builds.sh X.Y.Z   (Godot doit être dans le PATH)
 set -euo pipefail
 
@@ -25,5 +26,8 @@ done
 
 (cd build/windows && zip -qr "../../dist/OverfitInc-v${version}-windows.zip" .)
 (cd build/web && zip -qr "../../dist/OverfitInc-v${version}-web.zip" .)
+
+# Le build Android est un bonus : s'il échoue, Windows et Web sortent quand même.
+bash "$(dirname "$0")/export_android.sh" "$version" || echo "::warning::Export Android échoué, release sans APK."
 
 ls -lh dist
