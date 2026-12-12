@@ -10,7 +10,7 @@
       "params_b": 2.6,
       "context_length": 8192,
       "training_tokens_t": 2.0,
-      "data_quality": 1.2,
+      "data_quality": 2.0,
       "kv_kb_per_token": 104,
       "license": "Gemmo Terms of Use"
     },
@@ -23,7 +23,7 @@
       "params_b": 3.8,
       "context_length": 128000,
       "training_tokens_t": 3.3,
-      "data_quality": 1.4,
+      "data_quality": 3.0,
       "kv_kb_per_token": 384,
       "license": "MIT",
       "skills": { "math": 0.01 }
