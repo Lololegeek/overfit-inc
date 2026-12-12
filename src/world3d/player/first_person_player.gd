@@ -1,6 +1,7 @@
 class_name FirstPersonPlayer
 extends CharacterBody3D
-## Joueur à la première personne : déplacement au clavier, regard à la souris,
+## Joueur à la première personne : déplacement au clavier (ou au joystick
+## tactile), regard à la souris (ou au doigt),
 ## visée des Interactable et activation avec E. Peut s'asseoir (la caméra rejoint
 ## un point de vue) et être verrouillé pendant le sommeil ou un menu.
 
@@ -95,16 +96,27 @@ func _animate_camera_to(target: Transform3D) -> void:
 	_tween.tween_property(_camera, "global_transform", target, SIT_DURATION)
 
 
+## Tourne la tête d'un déplacement en pixels d'écran (souris ou doigt).
+func look(relative: Vector2) -> void:
+	if _state != State.WALKING:
+		return
+	rotate_y(-relative.x * mouse_sensitivity)
+	var pitch: float = _head.rotation.x - relative.y * mouse_sensitivity
+	_head.rotation.x = clampf(pitch, deg_to_rad(-MAX_PITCH_DEGREES), deg_to_rad(MAX_PITCH_DEGREES))
+
+
 func _unhandled_input(event: InputEvent) -> void:
-	if _state != State.WALKING or Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+	if _state != State.WALKING:
 		return
 	var motion: InputEventMouseMotion = event as InputEventMouseMotion
 	if motion != null:
+		# Les mouvements de souris simulés depuis un doigt passent par les
+		# commandes tactiles, pas par ici.
+		if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED or motion.device == InputEvent.DEVICE_ID_EMULATION:
+			return
 		if Engine.get_process_frames() < _look_enabled_frame:
 			return
-		rotate_y(-motion.screen_relative.x * mouse_sensitivity)
-		var pitch: float = _head.rotation.x - motion.screen_relative.y * mouse_sensitivity
-		_head.rotation.x = clampf(pitch, deg_to_rad(-MAX_PITCH_DEGREES), deg_to_rad(MAX_PITCH_DEGREES))
+		look(motion.screen_relative)
 		return
 	if event.is_action_pressed(InputActions.INTERACT) and _focused != null:
 		get_viewport().set_input_as_handled()

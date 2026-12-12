@@ -20,6 +20,7 @@ const SPEED_KEYS: Dictionary[StringName, TimeScale.Speed] = {
 
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var _graphics: GraphicsController = GraphicsController.new()
+var _touch: TouchControls = null
 var _sleeping: bool = false
 
 
@@ -28,6 +29,7 @@ func _ready() -> void:
 	_rng.randomize()
 	_show_build_info()
 	_setup_graphics()
+	_setup_touch_controls()
 	_time.advanced.connect(_on_time_advanced)
 	_time.speed_changed.connect(_hud.set_speed)
 	_time.speed_changed.connect(_computer.set_speed)
@@ -91,6 +93,28 @@ func _setup_graphics() -> void:
 	_graphics.setup(self, _environment.environment)
 	_pause_menu.set_graphics(_graphics.current())
 	_pause_menu.graphics_changed.connect(_graphics.change)
+
+
+func _setup_touch_controls() -> void:
+	if not TouchInput.is_enabled():
+		return
+	_touch = TouchControls.new()
+	add_child(_touch)
+	_touch.bind(_player)
+	_touch.looked.connect(_player.look)
+	_touch.speed_cycle_requested.connect(_cycle_speed)
+
+
+## Bouton tactile de vitesse : x1, x2, x3, puis retour à x1 (et reprise si le
+## temps était en pause).
+func _cycle_speed() -> void:
+	match _time.speed():
+		TimeScale.Speed.X1:
+			_time.set_speed(TimeScale.Speed.X2)
+		TimeScale.Speed.X2:
+			_time.set_speed(TimeScale.Speed.X3)
+		_:
+			_time.set_speed(TimeScale.Speed.X1)
 
 
 func _on_time_advanced(clock: GameClock) -> void:
@@ -169,7 +193,12 @@ func _close_pause_menu() -> void:
 	_capture_mouse()
 
 
+## Sur écran tactile, la souris n'est jamais capturée : les doigts doivent
+## rester libres pour les boutons et l'interface.
 func _capture_mouse() -> void:
+	if TouchInput.is_enabled():
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		return
 	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		_player.notify_mouse_captured()

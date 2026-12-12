@@ -1,7 +1,8 @@
 class_name DesktopIcon
 extends Button
 ## Icône d'application sur le bureau : un clic la sélectionne, un double-clic
-## ouvre l'application. Une pastille peut signaler des éléments en attente.
+## ouvre l'application (un simple toucher sur écran tactile). Une pastille peut
+## signaler des éléments en attente.
 
 signal activated(app_id: StringName)
 
@@ -20,6 +21,9 @@ static func build(app: OsApp, group: ButtonGroup) -> DesktopIcon:
 	result.toggle_mode = true
 	result.button_group = group
 	result.custom_minimum_size = SIZE
+	result.pressed.connect(func() -> void:
+		if TouchInput.is_enabled():
+			result.activate())
 	result.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
 	result.add_theme_stylebox_override("hover", OsStyle.panel(Color(1, 1, 1, 0.07), Color(1, 1, 1, 0.1), 0))
 	result.add_theme_stylebox_override("pressed", OsStyle.panel(Color(OsStyle.ACCENT, 0.22), Color(OsStyle.ACCENT, 0.5), 0))
