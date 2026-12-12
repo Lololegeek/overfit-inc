@@ -196,7 +196,7 @@ Chaque jalon a un critère de validation. On ne passe au suivant que si le crit�
 - `office_room.tscn` (bureau, lit), `server_room.tscn` (racks), `player_character.gd` (énergie et sommeil visibles).
 - Critère : le personnage va dormir au lit en fin de journée, la salle serveurs reflète le nombre de serveurs loués.
 
-**M9 — Équilibrage et performance**
+**M9 — Équilibrage et performance** (simulation équilibrée et testée sur 360 jours, FPS à mesurer)
 - Playtest de 3 saisons, tuning des coefficients JSON, mesure FPS sur RX 6600.
 - Critère : 60 FPS en 1080p sur RX 6600, partie jouable sur 3 saisons sans blocage.
 

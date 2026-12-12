@@ -2,7 +2,7 @@
 
 Document de passation : il permet à un agent (ou un humain) qui reprend le projet sur une autre machine de continuer sans rien re-découvrir. À mettre à jour à chaque fin de session de travail.
 
-Dernière mise à jour : 12/12/2026, version **v0.55.1** (commit `b2389d2`), la première avec un APK Android.
+Dernière mise à jour : 12/12/2026, commit `5ea598a` (nouveau HUD et logo). Les releases sont sur la page Releases du dépôt, avec un APK Android à chaque version.
 
 ## 1. Le jeu en bref
 
@@ -44,7 +44,7 @@ Décisions de design complètes, jalons et arborescence : `docs/PLAN_MVP.md`. Fo
    godot --headless --path . -s addons/gut/gut_cmdln.gd
    ```
 
-   Résultat attendu : **environ 200 tests, tous verts**, et aucune ligne `SCRIPT ERROR`. GUT 9.7.1 est inclus dans `addons/gut`.
+   Résultat attendu : **288 tests, tous verts**, et aucune ligne `SCRIPT ERROR`. GUT 9.7.1 est inclus dans `addons/gut`. Pendant `--import`, une erreur « No loader found for resource Inter-Medium.otf » peut apparaître : elle est sans gravité (la police n'est pas encore importée à ce moment-là).
 4. Lancer le jeu : `godot --path .`. La scène principale est `src/game/main.tscn`.
 5. Équilibrage des contrats en console :
 
@@ -78,9 +78,7 @@ Piège : un script lancé avec `-s` n'a pas les autoloads (`EventBus`). Pour tes
   - dormir jusqu'à 7 h ;
   - s'asseoir au PC ;
   - phrases drôles sur le rack, les portes et le tableau électrique.
-- HUD :
-  - horloge, vitesse du temps, trésorerie ;
-  - réticule, invite E, notifications, fondu au noir.
+- HUD (refait, voir « Interface, logo et polices ») : réticule, invite E, notifications, fondu au noir.
 - Menu pause.
 - Contrôles (touches physiques) : ZQSD/WASD, Maj pour courir, E, Échap, Espace pour la pause du temps, 1/2/3 pour la vitesse.
 
@@ -170,19 +168,57 @@ Piège : un script lancé avec `-s` n'a pas les autoloads (`EventBus`). Pour tes
 - Un codec par sous-système dans `src/sim/save/`, champ `version` et `SaveMigrator` pour les futures versions. Les floats passent par `ExactFloats` (64 bits exacts) car le lecteur JSON de Godot arrondit parfois : une partie rechargée continue exactement comme l'originale (testé).
 - Ajouter un champ à sauvegarder = le mettre dans le codec concerné et, si l'ancien format doit rester lisible, une étape dans `SaveMigrator`.
 
+### Écran titre, campagne et victoire (fait)
+
+- Écran titre : Continuer, Nouvelle partie, Sandbox, Charger (un bouton par emplacement), Quitter.
+- Campagne de 15 objectifs (`data/goals.json`), du garage au numéro 1 mondial, chacun avec récompense et mail. Application Objectifs. Victoire = gagner une saison au classement, puis mode libre.
+- Code : `src/sim/goals/`, `src/ui/menus/title_screen.gd`, `victory_overlay.gd`.
+
+### Contenu : labos parodiques, événements, clients (fait)
+
+- 12 labos concurrents parodiques (Anthropomorphe, Gogol DeepThink, Méga, Mistrale IA, Groquette Labs, DeepSick Labs, Perplexe, Microsouple, Pomme…), chacun avec ses polémiques qui font l'actualité. La Gazette de l'IA arrive par mail chaque semaine.
+- 24 événements au total, dont des effets de multiplicateur de paie, d'électricité et de coup de pouce à un rival (canicule, guerre des prix, chat du voisin, mamie investisseuse…).
+- 9 types de clients (nouveaux : influenceur crypto, mairie de village, studio indé, cabinet d'avocats), 23 modèles, 23 GPU.
+- Règle d'humour : noms parodiques uniquement, jamais de vraie marque ni de logo ; l'humour vise l'hébergeur absurde, pas un peuple.
+
+### Labo d'entraînement (fait)
+
+- Application Labo : fine-tuning ou entraînement de zéro, recettes de données, spécialités, grappes louées à la journée, incidents. Le modèle sorti arrive par mail, dans les actualités et au classement, et se déploie comme les autres. Données contaminées : ça peut payer ou finir en scandale.
+- La grappe doit avoir assez de mémoire ; le labo se met en pause si la trésorerie ne couvre pas la journée.
+- Code : `data/training.json`, `src/sim/lab/`, `LabCodec`. Formules : `docs/FORMULES.md`.
+
+### Équilibrage (M9, fait côté simulation)
+
+- Concurrents qui progressent en logit (les derniers points sont les plus durs), paliers à 5 000 / 25 000 / 120 000 / 600 000 €, réputation des SLA plafonnée par jour, cache KV partagé entre les contrats d'une même machine (avertissement avant de signer un contrat qui ferait lâcher les autres).
+- Test `tests/sim/balance/test_balance.gd` : un joueur automatique prudent joue 360 jours sur trois seeds. Il ne fait pas faillite, atteint au moins le palier 2, entraîne un modèle et remplit au moins 8 objectifs. Résultat actuel : Hyperscaler vers le jour 120 ; une seed gagne au jour 180, les deux autres ne gagnent pas en un an.
+- Détails chiffrés : `docs/FORMULES.md`, section « Équilibrage vérifié ».
+
+### Mode Sandbox (fait)
+
+- Bouton Sandbox sur l'écran titre : un milliard d'euros remis chaque soir, tous les paliers débloqués, ni faillite ni objectifs. Le HUD affiche « ∞ Sandbox ». Le mode est enregistré dans la sauvegarde.
+- Code : `Company.enable_sandbox`, `GameSession.start_sandbox`.
+
+### Interface, logo et polices (fait)
+
+- Logo : emblème « courbe qui overfitte » sur un carré violet vers cyan, et mot-symbole « OVERFIT INC. » (`assets/branding/`). Utilisés pour l'écran titre, l'écran de démarrage, l'icône du projet et les icônes Android adaptatives (`export_presets.cfg`).
+- Police Inter (OFL, `assets/fonts/`) pour toute l'interface.
+- `src/ui/ui_kit.gd` (`UiKit`) : palette, panneaux en verre fumé, boutons, pastilles, touches dessinées, animations d'apparition. Tout nouvel écran devrait s'en servir.
+- HUD en cartes (`src/ui/hud/`) : carte entreprise (palier, réputation, mails, objectif), carte état (heure, avancée du jour, vitesse, trésorerie animée), pile de messages, aide des touches.
+- Écran titre au fond animé, menus pause, victoire et faillite restylés, Overfit OS aux couleurs du logo.
+
 ## 5. Tâche en cours
 
 Rien en cours. Points à vérifier en jouant :
 
-- le bureau du PC, les paramètres graphiques, les commandes tactiles et les applications CloudShop, Classements, Mail et Sauvegardes n'ont été vérifiés que par les tests, jamais à l'écran ;
+- le nouveau HUD, l'écran titre, le bureau du PC, les paramètres graphiques, les commandes tactiles et les applications (Labo compris) n'ont été vérifiés que par les tests, jamais à l'écran ;
 - l'APK n'a jamais été installé sur un vrai téléphone (performances, taille des boutons, lisibilité du bureau sur petit écran).
 
 ## 6. Prochaines étapes (ordre conseillé)
 
 1. Essayer le jeu pour de vrai (section 5) et corriger ce qui gêne.
-2. M9, équilibrage : refaire tourner `tools/contract_balance.gd` avec serveurs, prêts, événements et concurrents, et régler les prix, pannes et paliers.
-3. Charger une partie depuis le menu principal (aujourd'hui, seulement depuis le PC du garage).
-4. Plus de mails et de lignes absurdes d'Alibubba au fil des paliers.
+2. Économie encore généreuse (2 à 3 M€ après un an) : ajouter des dépenses de fin de partie (achat de matériel, datacenter), et mesurer les FPS sur RX 6600.
+3. Plus de mails et de lignes absurdes d'Alibubba au fil des paliers.
+4. Passer les applications du bureau sur `UiKit` pour un style homogène.
 5. Dette connue :
    - le zip Windows pèse environ 90 Mo et l'APK environ 80 Mo (textures Poly Haven en 1k) ;
    - sur téléphone, le bureau du PC est pensé pour un grand écran : les fenêtres risquent d'être petites ;
@@ -195,13 +231,14 @@ Rien en cours. Points à vérifier en jouant :
 |----|------|
 | `src/sim/` | Simulation pure, testable sans scène |
 | `src/game/` | Orchestration : `main.gd`, `GameTime`, `GameSession`, `EventBus` (autoload), `InputActions` |
-| `src/ui/hud/`, `src/ui/menus/` | HUD, menu pause, panneau Graphismes |
+| `src/ui/ui_kit.gd` | Palette et composants communs de l'interface |
+| `src/ui/hud/`, `src/ui/menus/` | HUD en cartes, écran titre, menus pause, victoire, faillite, panneau Graphismes |
 | `src/ui/computer/` | Bureau du PC : `desktop/` (fenêtres, barre des tâches) et `apps/` (Mail, ClientHub, GPU Manager, CloudShop, Classements, Banque, Sauvegardes) |
 | `src/ui/touch/` | Commandes tactiles du téléphone |
 | `src/game/settings/` | Paramètres graphiques |
 | `src/world3d/` | Garage, joueur, rack, éclairage, interactions |
 | `data/` | Catalogues et équilibrage JSON |
-| `assets/` | glb, textures, écrans |
+| `assets/` | glb, textures, écrans, logo (`branding/`), polices (`fonts/`) |
 | `art/` | Sources Blender, ignorées par Godot (`.gdignore`) |
 | `.github/scripts/` | Version, notes de release, exports Windows, Web et Android |
 | `tests/` | Tests GUT, rangés comme `src/` |
