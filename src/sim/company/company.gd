@@ -177,10 +177,12 @@ func _settle(contract: Contract, tick: int, report: DayReport) -> void:
 	contract.last_result = result
 	contract.days_served += 1
 	if result.ok:
+		report.contracts_met += 1
 		ledger.credit(contract.daily_pay_cents, &"contract", "Contrat : %s" % contract.client_name, tick)
 		report.add_income(contract.daily_pay_cents, "%s : SLA tenu, %s" % [contract.client_name, Money.format_signed(contract.daily_pay_cents)])
 		reputation.change(settings.reputation_per_good_day)
 	else:
+		report.contracts_failed += 1
 		contract.days_failed += 1
 		if contract.penalty_cents > 0:
 			ledger.debit(contract.penalty_cents, &"penalty", "Pénalité SLA : %s" % contract.client_name, tick)

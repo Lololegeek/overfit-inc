@@ -124,3 +124,11 @@ func test_same_seed_same_offers() -> void:
 	for i: int in _company.offers().size():
 		assert_eq(_company.offers()[i].client_name, other.offers()[i].client_name)
 		assert_eq(_company.offers()[i].daily_pay_cents, other.offers()[i].daily_pay_cents)
+
+
+func test_day_report_headline_counts_contracts() -> void:
+	_company.deploy(Company.HOME_DEPLOYMENT, &"qwan_2_5_7b", &"q4")
+	_company.accept(_offer(40.0).id, Company.HOME_DEPLOYMENT)
+	var report: DayReport = _company.end_day(0, 1440)
+	assert_eq(report.contracts_met, 1)
+	assert_string_contains(report.headline(), "1 SLA tenu, 0 raté")

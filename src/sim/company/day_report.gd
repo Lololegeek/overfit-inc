@@ -7,12 +7,25 @@ var income_cents: int = 0
 var expenses_cents: int = 0
 var reputation_delta: float = 0.0
 var new_offers: int = 0
+var contracts_met: int = 0
+var contracts_failed: int = 0
 ## Lignes lisibles, dans l'ordre où elles se sont produites.
 var lines: Array[String] = []
 
 
 func net_cents() -> int:
 	return income_cents - expenses_cents
+
+
+## Résumé d'une ligne pour une notification : « +40 € · 2 SLA tenus, 1 raté · 3 nouvelles offres ».
+func headline() -> String:
+	var parts: PackedStringArray = [Money.format_signed(net_cents())]
+	if contracts_met + contracts_failed > 0:
+		parts.append("%d SLA tenu%s, %d raté%s" % [contracts_met, "s" if contracts_met > 1 else "",
+				contracts_failed, "s" if contracts_failed > 1 else ""])
+	if new_offers > 0:
+		parts.append("%d nouvelle%s offre%s" % [new_offers, "s" if new_offers > 1 else "", "s" if new_offers > 1 else ""])
+	return " · ".join(parts)
 
 
 func add_income(cents: int, line: String) -> void:
