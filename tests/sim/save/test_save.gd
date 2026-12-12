@@ -97,3 +97,10 @@ func test_missing_fields_fall_back_to_a_playable_game() -> void:
 	assert_not_null(game)
 	assert_eq(game.company.deployments().size(), 1, "Le PC du garage est toujours là.")
 	assert_eq(game.company.market.rivals.size(), _data.competitors.size())
+
+
+func test_floats_survive_json_bit_for_bit() -> void:
+	var values: Array = [91.31075668334961, 0.1 + 0.2, -3.5e-12, 14.950000000000001]
+	var text: String = JSON.stringify(ExactFloats.pack({"v": values}))
+	var back: Dictionary = ExactFloats.unpack(JSON.parse_string(text))
+	assert_eq(back["v"], values)

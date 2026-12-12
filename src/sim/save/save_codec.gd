@@ -9,7 +9,7 @@ static func encode(company: Company, clock: GameClock, saved_at_unix: int) -> Di
 		"saved_at": saved_at_unix,
 		"clock": clock.to_dict(),
 		"season_days": company.market.season.length_days,
-		"company": CompanyCodec.encode(company),
+		"company": ExactFloats.pack(CompanyCodec.encode(company)),
 	}
 
 
@@ -20,7 +20,8 @@ static func decode(raw: Dictionary, game_data: GameData, errors: Array[String]) 
 		return null
 	var game: SavedGame = SavedGame.new()
 	game.clock = GameClock.from_dict(SaveRead.dict(data, "clock"))
-	game.company = CompanyCodec.decode(SaveRead.dict(data, "company"), game_data)
+	var company: Dictionary = ExactFloats.unpack(SaveRead.dict(data, "company"))
+	game.company = CompanyCodec.decode(company, game_data)
 	game.company.market.season = Season.new(SaveRead.int_of(data, "season_days", game_data.economy.season_days))
 	game.saved_at = SaveRead.int_of(data, "saved_at")
 	return game
