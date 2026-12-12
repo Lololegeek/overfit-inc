@@ -132,6 +132,16 @@ func test_title_screen_pauses_until_a_new_game_starts() -> void:
 	assert_eq(_time().speed(), TimeScale.Speed.X1)
 
 
+func test_title_screen_starts_a_sandbox_game() -> void:
+	_main.call("_open_title")
+	var title: TitleScreen = _main.get_node("TitleScreen") as TitleScreen
+	(title.find_child("SandboxButton", true, false) as Button).pressed.emit()
+	assert_false(title.visible)
+	assert_true(_session().company.sandbox)
+	assert_eq(_session().company.ledger.balance_cents(), Company.SANDBOX_CASH_CENTS)
+	assert_eq(_time().speed(), TimeScale.Speed.X1)
+
+
 func test_victory_screen_lets_the_player_continue() -> void:
 	var goal: GoalDef = _session().data.goals.at(_session().data.goals.size() - 1)
 	_session().won.emit(goal)

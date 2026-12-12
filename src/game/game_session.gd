@@ -38,6 +38,15 @@ func _ready() -> void:
 	EventBus.day_started.connect(_on_day_started)
 
 
+## Repart d'une entreprise neuve en mode Sandbox (argent illimité, sans campagne).
+func start_sandbox() -> void:
+	company = Company.create(data, randi())
+	company.enable_sandbox(time.clock.tick())
+	company.open_first_day(time.clock.day())
+	last_report = null
+	changed.emit()
+
+
 func is_ready() -> bool:
 	return company != null
 

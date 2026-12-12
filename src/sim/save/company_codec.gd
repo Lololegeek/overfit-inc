@@ -32,6 +32,7 @@ static func encode(company: Company) -> Dictionary:
 		"stats": company.stats.to_dict(),
 		"goals": company.goals.to_dict(),
 		"lab": LabCodec.encode(company.lab),
+		"sandbox": company.sandbox,
 	}
 
 
@@ -39,6 +40,7 @@ static func decode(data: Dictionary, game_data: GameData) -> Company:
 	var company: Company = Company.create(game_data, 0)
 	company.ledger = Ledger.from_dict(SaveRead.dict(data, "ledger"))
 	company.reputation = Reputation.from_dict(SaveRead.dict(data, "reputation"))
+	company.sandbox = SaveRead.bool_of(data, "sandbox")
 	company.rng = RngService.from_dict(SaveRead.dict(data, "rng"))
 	company.mail_rng = RngService.from_dict(SaveRead.dict(data, "mail_rng"))
 	company._next_contract_id = SaveRead.int_of(data, "next_contract_id", 1)

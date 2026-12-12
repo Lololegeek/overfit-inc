@@ -4,6 +4,7 @@ extends CanvasLayer
 ## emplacement ou quitter.
 
 signal new_game_requested
+signal sandbox_requested
 signal load_requested(slot: int)
 
 const TAGLINES: PackedStringArray = [
@@ -47,6 +48,12 @@ func _init() -> void:
 		visible = false
 		new_game_requested.emit())
 	rows.add_child(fresh)
+	var sandbox: Button = _big_button("Mode Sandbox · argent illimité", false, "SandboxButton")
+	sandbox.tooltip_text = "Un milliard d'euros, tous les paliers, ni faillite ni objectifs."
+	sandbox.pressed.connect(func() -> void:
+		visible = false
+		sandbox_requested.emit())
+	rows.add_child(sandbox)
 	_slots_box = OsStyle.column(6)
 	rows.add_child(_slots_box)
 	if OS.get_name() != "Web":

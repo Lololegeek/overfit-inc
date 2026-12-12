@@ -56,8 +56,8 @@ func set_speed(speed: TimeScale.Speed) -> void:
 
 
 ## Trésorerie affichée sous l'horloge, en rouge si elle est négative.
-func set_cash(balance_cents: int) -> void:
-	_cash_label.text = Money.format(balance_cents)
+func set_cash(balance_cents: int, sandbox: bool = false) -> void:
+	_cash_label.text = "∞  Sandbox" if sandbox else Money.format(balance_cents)
 	_cash_label.add_theme_color_override("font_color", CASH_COLOR if balance_cents >= 0 else DEBT_COLOR)
 
 

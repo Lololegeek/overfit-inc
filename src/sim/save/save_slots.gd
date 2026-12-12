@@ -82,4 +82,6 @@ func summary(slot: int, game_data: GameData) -> String:
 	var cash: int = SaveRead.int_of(SaveRead.dict(company, "ledger"), "balance_cents")
 	var tier: TierDef = game_data.tiers.at(SaveRead.int_of(company, "tier"))
 	var when: String = Time.get_datetime_string_from_unix_time(SaveRead.int_of(data, "saved_at"), true)
+	if SaveRead.bool_of(company, "sandbox"):
+		return "Sandbox · jour %d · enregistré le %s" % [clock.day() + 1, when]
 	return "Jour %d · %s · palier %s · enregistré le %s" % [clock.day() + 1, Money.format(cash), tier.name, when]

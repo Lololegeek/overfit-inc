@@ -54,6 +54,7 @@ func _ready() -> void:
 	_victory.continue_requested.connect(_resume_play)
 	add_child(_title)
 	_title.new_game_requested.connect(_resume_play)
+	_title.sandbox_requested.connect(_start_sandbox)
 	_title.load_requested.connect(_load_from_title)
 	_session.goal_completed.connect(_on_goal_completed)
 	_session.won.connect(_on_won)
@@ -192,6 +193,12 @@ func _resume_play() -> void:
 	_capture_mouse()
 
 
+func _start_sandbox() -> void:
+	_session.start_sandbox()
+	_hud.show_toast("Mode Sandbox : un milliard d'euros, aucun objectif, aucune limite. Amusez-vous.")
+	_resume_play()
+
+
 func _load_from_title(slot: int) -> void:
 	var error: String = _session.load_game(slot)
 	_hud.show_toast(error if not error.is_empty() else "Partie chargée : bon retour au garage.")
@@ -216,7 +223,7 @@ func _on_won(_goal: GoalDef) -> void:
 
 func _update_cash() -> void:
 	if _session.is_ready():
-		_hud.set_cash(_session.company.ledger.balance_cents())
+		_hud.set_cash(_session.company.ledger.balance_cents(), _session.company.sandbox)
 
 
 func _on_interaction_requested(action: StringName, source: Node3D) -> void:

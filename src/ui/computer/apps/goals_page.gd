@@ -8,6 +8,15 @@ func refresh() -> void:
 	OsStyle.clear(self)
 	var company: Company = _session.company
 	var catalog: GoalCatalog = _session.data.goals
+	if company.sandbox:
+		var card: PanelContainer = OsStyle.card()
+		card.name = "Sandbox"
+		var rows: VBoxContainer = OsStyle.column(6)
+		card.add_child(rows)
+		rows.add_child(OsStyle.label("Mode Sandbox", OsStyle.SIZE_TITLE, OsStyle.ACCENT))
+		rows.add_child(OsStyle.label("Pas d'objectifs ici : l'argent ne compte plus, la seule limite est votre imagination (et la mémoire des GPU).", OsStyle.SIZE_BODY, OsStyle.TEXT_MUTED, true))
+		add_child(card)
+		return
 	var goal: GoalDef = company.goals.current(catalog)
 	add_child(OsStyle.label("Objectifs : %d / %d" % [company.goals.completed, catalog.size()], OsStyle.SIZE_SMALL, OsStyle.TEXT_MUTED))
 	add_child(_current_card(goal, company))

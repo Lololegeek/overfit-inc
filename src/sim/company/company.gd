@@ -15,6 +15,8 @@ const MAX_FINISHED_KEPT: int = 30
 const MAIL_SEED_SALT: int = 0x3A11
 ## Une Gazette de l'IA arrive tous les 7 jours.
 const GAZETTE_EVERY_DAYS: int = 7
+## Mode Sandbox : la trésorerie est remise à un milliard d'euros chaque soir.
+const SANDBOX_CASH_CENTS: int = 1_000_000_000 * 100
 
 var data: GameData
 var settings: EconomySettings
@@ -31,6 +33,8 @@ var mail_rng: RngService
 var stats: CompanyStats = CompanyStats.new()
 var goals: GoalTracker = GoalTracker.new()
 var lab: Lab
+## Mode Sandbox : argent illimité, ni faillite ni campagne.
+var sandbox: bool = false
 var _contracts: Array[Contract] = []
 var _deployments: Array[Deployment] = []
 var _next_contract_id: int = 1
@@ -56,6 +60,20 @@ static func create(game_data: GameData, seed_value: int) -> Company:
 	var gpu: GpuSpec = game_data.gpus.find(company.settings.starting_gpu)
 	company._deployments.append(Deployment.new(HOME_DEPLOYMENT, HOME_DEPLOYMENT_NAME, gpu, company.settings.starting_gpu_count))
 	return company
+
+
+## Passe la partie en mode Sandbox : un milliard d'euros, tous les paliers,
+## plus de faillite ni d'objectifs. On joue pour le plaisir de tout casser.
+func enable_sandbox(tick: int) -> void:
+	sandbox = true
+	_top_up_sandbox(tick)
+	tier.check(ledger.balance_cents(), data.tiers, DayReport.new())
+
+
+func _top_up_sandbox(tick: int) -> void:
+	var missing: int = SANDBOX_CASH_CENTS - ledger.balance_cents()
+	if missing > 0:
+		ledger.credit(missing, &"sandbox", "Mode Sandbox : la planche à billets tourne", tick)
 
 
 # --- Lecture ------------------------------------------------------------------
@@ -297,6 +315,8 @@ func cancel(contract_id: int, tick: int) -> String:
 
 ## Valide les objectifs atteints (après une action ou en fin de journée).
 func check_goals(day: int, tick: int) -> Array[GoalDef]:
+	if sandbox:
+		return []
 	return goals.check(self, day, tick)
 
 
@@ -332,6 +352,8 @@ func end_day(day: int, tick: int) -> DayReport:
 		mailbox.add(MailWriter.season_mail(market.last_season_lines, day))
 	elif (day + 1) % GAZETTE_EVERY_DAYS == 0 and not market.news.is_empty():
 		mailbox.add(MailWriter.gazette_mail(market.news, day))
+	if sandbox:
+		_top_up_sandbox(tick)
 	tier.check(ledger.balance_cents(), data.tiers, report)
 	if report.tier_reached >= 0:
 		mailbox.add(MailWriter.tier_mail(data.tiers.at(report.tier_reached), day))
@@ -341,7 +363,7 @@ func end_day(day: int, tick: int) -> DayReport:
 		report.goals_completed.append(goal)
 		report.lines.append("Objectif atteint : %s (%s)." % [goal.title, goal.reward_text()])
 		report.victory = report.victory or goal.victory
-	report.bankrupt = bankruptcy.check(ledger.balance_cents())
+	report.bankrupt = not sandbox and bankruptcy.check(ledger.balance_cents())
 	report.days_in_red = bankruptcy.days_in_red
 	if report.bankrupt:
 		report.lines.append("Faillite : la trésorerie est restée dans le rouge plus de %d jours." % bankruptcy.grace_days)
