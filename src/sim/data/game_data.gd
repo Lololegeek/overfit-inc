@@ -11,6 +11,8 @@ var perf: PerfCoefficients
 var scaling: ScalingCoefficients
 var clients: ClientCatalog
 var economy: EconomySettings
+var providers: ProviderCatalog
+var loans: LoanCatalog
 var _errors: Array[String] = []
 
 
@@ -25,6 +27,8 @@ static func load_all() -> GameData:
 	data.scaling = ScalingCoefficients.load_file(reader)
 	data.clients = ClientCatalog.load_file(reader, data.benches)
 	data.economy = EconomySettings.load_file(reader, data.gpus)
+	data.providers = ProviderCatalog.load_file(reader, data.gpus)
+	data.loans = LoanCatalog.load_file(reader)
 	data._errors = reader.errors()
 	return data
 
@@ -37,8 +41,8 @@ func errors() -> Array[String]:
 	return _errors.duplicate()
 
 
-## Résumé lisible, par exemple "20 GPU · 18 modèles · 7 quantifications · 4 benchs · 5 clients".
+## Résumé lisible, par exemple "20 GPU · 18 modèles · 7 quantifications · 4 benchs · 5 clients · 2 hébergeurs".
 func summary() -> String:
-	return "%d GPU · %d modèles · %d quantifications · %d benchs · %d clients" % [
-		gpus.size(), models.size(), quantizations.size(), benches.size(), clients.size(),
+	return "%d GPU · %d modèles · %d quantifications · %d benchs · %d clients · %d hébergeurs" % [
+		gpus.size(), models.size(), quantizations.size(), benches.size(), clients.size(), providers.size(),
 	]

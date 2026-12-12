@@ -14,6 +14,7 @@
     "reputation_per_bad_day": -1.5,
     "reputation_contract_completed": 1.5,
     "reputation_contract_cancelled": -5.0,
-    "cancellation_penalty_days": 2
+    "cancellation_penalty_days": 2,
+    "bankruptcy_grace_days": 3
   }
 }

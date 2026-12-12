@@ -1,7 +1,7 @@
 class_name FinancePage
 extends OsAppPage
-## Page Finances : trésorerie, réputation, prévision journalière, bilan de la
-## veille et dernières transactions.
+## Page Finances : trésorerie, réputation, prévision journalière, alerte de
+## faillite, prêts, bilan de la veille et dernières transactions.
 
 const RECENT_TRANSACTIONS: int = 12
 
@@ -20,8 +20,14 @@ func refresh() -> void:
 	stats.add_child(_stat("Revenu prévu / jour", Money.format(revenue), OsStyle.TEXT))
 	stats.add_child(_stat("Charges / jour", Money.format(costs), OsStyle.TEXT))
 	add_child(stats)
-	add_child(OsStyle.label("Solde prévu par jour si tous les SLA tiennent : %s (loyer, électricité)" % Money.format_signed(revenue - costs),
+	add_child(OsStyle.label("Solde prévu par jour si tous les SLA tiennent : %s (loyer, électricité, serveurs loués, prêts)" % Money.format_signed(revenue - costs),
 			OsStyle.SIZE_SMALL, OsStyle.TEXT_MUTED, true))
+	if company.bankruptcy.days_in_red > 0:
+		add_child(OsStyle.label("Trésorerie dans le rouge depuis %d jour%s : faillite si elle l'est encore dans %d soir%s." % [
+			company.bankruptcy.days_in_red, "s" if company.bankruptcy.days_in_red > 1 else "",
+			company.bankruptcy.days_left() + 1, "s" if company.bankruptcy.days_left() > 0 else ""],
+			OsStyle.SIZE_BODY, OsStyle.DANGER, true))
+	add_child(_loans_card())
 	add_child(_report_card())
 	add_child(_transactions_card())
 
@@ -33,6 +39,39 @@ func _stat(title: String, value: String, color: Color) -> PanelContainer:
 	rows.add_child(OsStyle.label(title, OsStyle.SIZE_SMALL, OsStyle.TEXT_FAINT))
 	rows.add_child(OsStyle.label(value, OsStyle.SIZE_TITLE, color))
 	card.add_child(rows)
+	return card
+
+
+func _loans_card() -> PanelContainer:
+	var card: PanelContainer = OsStyle.card()
+	card.name = "Loans"
+	var rows: VBoxContainer = OsStyle.column(6)
+	card.add_child(rows)
+	var company: Company = _session.company
+	rows.add_child(OsStyle.label("Prêts", OsStyle.SIZE_BODY))
+	for loan: Loan in company.loans.loans():
+		rows.add_child(OsStyle.label("%s : reste %s, %s prélevés chaque soir" % [loan.name,
+				Money.format(loan.remaining_cents), Money.format(loan.next_payment_cents())], OsStyle.SIZE_SMALL, OsStyle.WARNING, true))
+	for offer: LoanOffer in _session.data.loans.all():
+		var line: HBoxContainer = OsStyle.row()
+		var info: VBoxContainer = OsStyle.column(2)
+		info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		info.add_child(OsStyle.label("%s · %s : %s sur %d jours, %.0f %% d'intérêts (%s / jour)" % [offer.lender, offer.name,
+				Money.format(offer.amount_cents), offer.days, offer.interest_pct, Money.format(offer.daily_payment_cents())],
+				OsStyle.SIZE_SMALL, OsStyle.TEXT, true))
+		info.add_child(OsStyle.label(offer.flavor_text, OsStyle.SIZE_SMALL, OsStyle.TEXT_FAINT, true))
+		line.add_child(info)
+		var borrow: Button = OsStyle.button("Emprunter")
+		borrow.name = "Borrow_%s" % offer.id
+		borrow.disabled = company.loans.has_loan(offer.id) or company.reputation.value() < offer.min_reputation
+		if company.reputation.value() < offer.min_reputation:
+			borrow.tooltip_text = "Réputation %.0f requise." % offer.min_reputation
+		borrow.pressed.connect(func() -> void:
+			var error: String = _session.take_loan(offer.id)
+			message.emit(error if not error.is_empty() else "%s versés. Dépensez-les sagement (ou pas)." % Money.format(offer.amount_cents),
+					not error.is_empty()))
+		line.add_child(borrow)
+		rows.add_child(line)
 	return card
 
 

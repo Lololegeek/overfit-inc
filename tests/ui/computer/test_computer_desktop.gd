@@ -131,3 +131,25 @@ func test_no_desktop_control_takes_keyboard_focus() -> void:
 	_overlay().taskbar().start_button.pressed.emit()
 	for node: Node in _overlay().find_children("*", "BaseButton", true, false):
 		assert_eq((node as BaseButton).focus_mode, Control.FOCUS_NONE, "%s prend le focus." % node.get_path())
+
+
+func test_cloud_shop_rents_a_server_and_the_machine_shows_up() -> void:
+	var session: GameSession = _main.get_node("GameSession") as GameSession
+	var window: OsWindow = _overlay().open_app(OsApps.CLOUD_SHOP)
+	var rent: Button = window.find_child("Rent_alibubba_discovery", true, false) as Button
+	assert_not_null(rent, "Le bouton de location existe.")
+	rent.pressed.emit()
+	assert_eq(session.company.rentals().size(), 1)
+	assert_false(_overlay().notifier().text().is_empty())
+	await wait_process_frames(2)
+	assert_not_null(window.find_child("Provider_alibubba_cloud", true, false))
+
+
+func test_bank_offers_loans() -> void:
+	var session: GameSession = _main.get_node("GameSession") as GameSession
+	var window: OsWindow = _overlay().open_app(OsApps.BANK)
+	var borrow: Button = window.find_child("Borrow_small", true, false) as Button
+	assert_not_null(borrow)
+	var balance: int = session.company.ledger.balance_cents()
+	borrow.pressed.emit()
+	assert_gt(session.company.ledger.balance_cents(), balance)

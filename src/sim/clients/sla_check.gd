@@ -8,6 +8,9 @@ extends RefCounted
 
 static func evaluate(contract: Contract, deployment: Deployment, total_concurrent: int, data: GameData) -> SlaResult:
 	var result: SlaResult = SlaResult.new()
+	if deployment.is_down():
+		result.fail("%s en panne" % deployment.name)
+		return result
 	if not deployment.is_serving():
 		result.fail("Aucun modèle déployé sur %s" % deployment.name)
 		return result

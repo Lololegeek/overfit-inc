@@ -21,6 +21,8 @@ var reputation_contract_completed: float
 var reputation_contract_cancelled: float
 ## Pénalité de résiliation, en jours de paiement.
 var cancellation_penalty_days: int
+## Jours de trésorerie négative tolérés avant la faillite.
+var bankruptcy_grace_days: int
 
 
 static func load_file(reader: DataReader, gpus: GpuCatalog, path: String = DEFAULT_PATH) -> EconomySettings:
@@ -48,6 +50,7 @@ static func from_dict(data: Dictionary, context: String, reader: DataReader, gpu
 	settings.reputation_contract_completed = reader.read_float(data, "reputation_contract_completed", context, 0.0, 100.0)
 	settings.reputation_contract_cancelled = reader.read_float(data, "reputation_contract_cancelled", context, -100.0, 0.0)
 	settings.cancellation_penalty_days = reader.read_int(data, "cancellation_penalty_days", context, 0, 365)
+	settings.bankruptcy_grace_days = reader.read_int(data, "bankruptcy_grace_days", context, 0, 365)
 	if gpus.find(settings.starting_gpu) == null:
 		reader.add_error(context, "GPU de départ inconnu « %s »" % settings.starting_gpu)
 	return settings

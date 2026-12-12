@@ -108,3 +108,14 @@ func test_sleeping_closes_the_day_and_pays_the_rent() -> void:
 	await wait_until(func() -> bool: return _session().last_report != null, 5.0)
 	assert_eq(_session().last_report.day, 0)
 	assert_eq(_session().company.ledger.balance_cents(), balance - _session().company.daily_costs_cents())
+
+
+func test_bankruptcy_shows_the_game_over_screen_and_pauses_time() -> void:
+	var report: DayReport = DayReport.new()
+	report.bankrupt = true
+	_session().bankrupted.emit(report)
+	var overlay: GameOverOverlay = _main.get_node("GameOverOverlay") as GameOverOverlay
+	assert_true(overlay.visible)
+	assert_string_contains(overlay.summary_text(), "Overfit Inc.")
+	assert_eq(_time().speed(), TimeScale.Speed.PAUSED)
+	assert_not_null(overlay.find_child("RestartButton", true, false))

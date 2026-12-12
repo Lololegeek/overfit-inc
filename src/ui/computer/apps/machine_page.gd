@@ -1,10 +1,12 @@
 class_name MachinePage
 extends OsAppPage
-## Page Machine : le PC du garage, son GPU, et le modèle à y charger.
+## Page Machine : une machine (PC du garage ou serveur loué), ses GPU, et le
+## modèle à y charger.
 ## Le choix modèle + quantification affiche un aperçu (VRAM, débit, scores)
 ## avant de déployer.
 
 var _deployment: Deployment
+var _deployment_id: StringName = Company.HOME_DEPLOYMENT
 var _model_picker: OptionButton
 var _quant_picker: OptionButton
 var _preview: VBoxContainer
@@ -17,10 +19,30 @@ var _chosen_quant: StringName = &""
 func refresh() -> void:
 	_remember_selection()
 	OsStyle.clear(self)
-	_deployment = _session.company.find_deployment(Company.HOME_DEPLOYMENT)
+	_deployment_id = MachinePicker.keep(_session.company, _deployment_id)
+	_deployment = _session.company.find_deployment(_deployment_id)
+	add_child(_machine_row())
 	add_child(_hardware_card())
 	add_child(_deploy_card())
 	_update_preview()
+
+
+func _machine_row() -> HBoxContainer:
+	var line: HBoxContainer = OsStyle.row()
+	line.add_child(OsStyle.label("Machine", OsStyle.SIZE_SMALL, OsStyle.TEXT_MUTED))
+	var picker: OptionButton = MachinePicker.build(_session.company, _deployment_id)
+	picker.name = "MachinePicker"
+	picker.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	picker.item_selected.connect(func(_index: int) -> void:
+		_deployment_id = MachinePicker.selected_id(picker)
+		# Nouvelle machine : on repart de son modèle chargé, pas du choix précédent.
+		_model_picker = null
+		_quant_picker = null
+		_chosen_model = &""
+		_chosen_quant = &""
+		refresh.call_deferred())
+	line.add_child(picker)
+	return line
 
 
 func _hardware_card() -> PanelContainer:
@@ -35,6 +57,8 @@ func _hardware_card() -> PanelContainer:
 			gpu.vram_gb * _deployment.gpu_count, _deployment.power_watts()], OsStyle.SIZE_SMALL, OsStyle.TEXT_MUTED))
 	rows.add_child(header)
 	rows.add_child(OsStyle.label(gpu.flavor_text, OsStyle.SIZE_SMALL, OsStyle.TEXT_FAINT, true))
+	if _deployment.is_rented():
+		rows.add_child(OsStyle.label(_deployment.rental.location_text, OsStyle.SIZE_SMALL, OsStyle.TEXT_MUTED, true))
 	var serving: String = "Aucun modèle chargé : tous les contrats échouent."
 	var color: Color = OsStyle.WARNING
 	if _deployment.is_serving():

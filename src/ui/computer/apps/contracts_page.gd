@@ -1,6 +1,9 @@
 class_name ContractsPage
 extends OsAppPage
-## Page Contrats : contrats en cours puis offres disponibles.
+## Page Contrats : contrats en cours (avec la machine qui les sert) puis offres
+## disponibles, évaluées sur la machine choisie pour les nouveaux contrats.
+
+var _target_id: StringName = Company.HOME_DEPLOYMENT
 
 
 func refresh() -> void:
@@ -9,18 +12,23 @@ func refresh() -> void:
 	var today: int = _session.time.clock.day()
 	var active: Array[Contract] = company.active_contracts()
 	var offers: Array[Contract] = company.offers()
+	_target_id = MachinePicker.keep(company, _target_id)
 
 	add_child(OsStyle.label("En cours (%d)" % active.size(), OsStyle.SIZE_BODY, OsStyle.TEXT_MUTED))
 	if active.is_empty():
 		add_child(OsStyle.label("Aucun contrat. Le garage est calme. Trop calme.", OsStyle.SIZE_SMALL, OsStyle.TEXT_FAINT))
 	for contract: Contract in active:
 		_add_card(contract, company.predict(contract, contract.deployment_id), today)
+		if company.deployments().size() > 1:
+			add_child(_move_row(contract))
 
 	add_child(OsStyle.label("Offres (%d)" % offers.size(), OsStyle.SIZE_BODY, OsStyle.TEXT_MUTED))
+	if company.deployments().size() > 1:
+		add_child(_target_row())
 	if offers.is_empty():
 		add_child(OsStyle.label("Aucune offre. De nouveaux clients écrivent chaque matin.", OsStyle.SIZE_SMALL, OsStyle.TEXT_FAINT))
 	for contract: Contract in offers:
-		_add_card(contract, company.predict(contract, Company.HOME_DEPLOYMENT), today)
+		_add_card(contract, company.predict(contract, _target_id), today)
 
 
 func _add_card(contract: Contract, prediction: SlaResult, today: int) -> void:
@@ -30,8 +38,35 @@ func _add_card(contract: Contract, prediction: SlaResult, today: int) -> void:
 	add_child(card)
 
 
+## Choix de la machine sur laquelle signer les nouveaux contrats.
+func _target_row() -> HBoxContainer:
+	var line: HBoxContainer = OsStyle.row()
+	line.add_child(OsStyle.label("Signer sur", OsStyle.SIZE_SMALL, OsStyle.TEXT_MUTED))
+	var picker: OptionButton = MachinePicker.build(_session.company, _target_id)
+	picker.name = "TargetPicker"
+	picker.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	picker.item_selected.connect(func(_index: int) -> void:
+		_target_id = MachinePicker.selected_id(picker)
+		refresh.call_deferred())
+	line.add_child(picker)
+	return line
+
+
+func _move_row(contract: Contract) -> HBoxContainer:
+	var line: HBoxContainer = OsStyle.row()
+	line.add_child(OsStyle.label("Tourne sur", OsStyle.SIZE_SMALL, OsStyle.TEXT_FAINT))
+	var picker: OptionButton = MachinePicker.build(_session.company, contract.deployment_id)
+	picker.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	picker.item_selected.connect(func(_index: int) -> void:
+		var error: String = _session.move_contract(contract.id, MachinePicker.selected_id(picker))
+		message.emit(error if not error.is_empty() else "%s déménage. Le client n'a rien remarqué." % contract.client_name,
+				not error.is_empty()))
+	line.add_child(picker)
+	return line
+
+
 func _on_accept(contract_id: int) -> void:
-	var error: String = _session.accept(contract_id, Company.HOME_DEPLOYMENT)
+	var error: String = _session.accept(contract_id, _target_id)
 	message.emit(error if not error.is_empty() else "Contrat signé. Le client compte sur vous.", not error.is_empty())
 
 

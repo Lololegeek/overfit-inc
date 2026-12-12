@@ -22,6 +22,7 @@ var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var _graphics: GraphicsController = GraphicsController.new()
 var _touch: TouchControls = null
 var _sleeping: bool = false
+var _game_over: GameOverOverlay = GameOverOverlay.new()
 
 
 func _ready() -> void:
@@ -37,6 +38,9 @@ func _ready() -> void:
 	_pause_menu.resume_requested.connect(_close_pause_menu)
 	EventBus.interaction_requested.connect(_on_interaction_requested)
 	_session.day_closed.connect(_on_day_closed)
+	_session.bankrupted.connect(_on_bankrupted)
+	add_child(_game_over)
+	_game_over.restart_requested.connect(_restart)
 	_session.changed.connect(_update_cash)
 	_computer.bind(_session)
 	_computer.stand_up_requested.connect(_stand_up)
@@ -53,6 +57,8 @@ func _notification(what: int) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if _game_over.visible:
+		return
 	if event.is_action_pressed(InputActions.PAUSE_MENU):
 		get_viewport().set_input_as_handled()
 		if _player.state() == FirstPersonPlayer.State.SEATED:
@@ -129,6 +135,20 @@ func _on_day_closed(report: DayReport) -> void:
 	_hud.show_toast(headline)
 	if _computer.visible:
 		_computer.notify(headline)
+
+
+func _on_bankrupted(report: DayReport) -> void:
+	_time.set_speed(TimeScale.Speed.PAUSED)
+	if _player.state() == FirstPersonPlayer.State.SEATED:
+		_stand_up()
+	_player.set_locked(true)
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	_game_over.show_report(report, _session.company)
+
+
+func _restart() -> void:
+	get_tree().paused = false
+	get_tree().reload_current_scene()
 
 
 func _update_cash() -> void:

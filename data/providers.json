@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "providers": [
+    {
+      "id": "nimbus",
+      "name": "Nimbus Cloud",
+      "tagline": "Hébergement premium. Le prix aussi.",
+      "sla_text": "99,95 % de disponibilité, remboursement des jours de panne.",
+      "flavor_text": "Des serveurs climatisés, un support qui répond en moins d'une heure et une facture qui vous fait pleurer en moins d'une seconde.",
+      "outage_chance_per_day": 0.005,
+      "refunds_outages": true,
+      "compensation_eur": 0,
+      "surprise_fee_chance_per_day": 0,
+      "surprise_fee_eur": [0, 0],
+      "location_lines": [
+        "Votre serveur est installé à Francfort, dans une salle blanche plus propre que votre garage."
+      ],
+      "outage_lines": [
+        "Maintenance planifiée imprévue. Nimbus s'excuse dans un mail de quatre pages."
+      ],
+      "support_lines": [
+        "Support : « Nous avons identifié l'incident et le jour vous est remboursé. » C'est presque frustrant."
+      ],
+      "surprise_fee_lines": ["Frais divers"],
+      "offers": [
+        {
+          "id": "nimbus_7900",
+          "name": "Instance Standard",
+          "gpu": "radeom_rx_7900_xtx",
+          "gpu_count": 1,
+          "price_per_day_eur": 22,
+          "setup_fee_eur": 40,
+          "flavor_text": "24 Go, bien rangés, bien refroidis, bien facturés."
+        },
+        {
+          "id": "nimbus_4090",
+          "name": "Instance Performance",
+          "gpu": "rtx_4090",
+          "gpu_count": 1,
+          "price_per_day_eur": 38,
+          "setup_fee_eur": 60,
+          "flavor_text": "La valeur sûre. Rien de drôle à signaler, et c'est bien le problème."
+        },
+        {
+          "id": "nimbus_pro6000",
+          "name": "Instance Workstation",
+          "gpu": "rtx_pro_6000",
+          "gpu_count": 1,
+          "price_per_day_eur": 120,
+          "setup_fee_eur": 200,
+          "flavor_text": "96 Go de VRAM sur une seule carte. Les gros modèles tiennent enfin sans tasser."
+        },
+        {
+          "id": "nimbus_a110x2",
+          "name": "Nœud Datacenter",
+          "gpu": "a110",
+          "gpu_count": 2,
+          "price_per_day_eur": 340,
+          "setup_fee_eur": 500,
+          "flavor_text": "160 Go de HBM. Pour les grands comptes et les gens qui ont déjà un grand compte en banque."
+        },
+        {
+          "id": "nimbus_h110x4",
+          "name": "Nœud Hyperscale",
+          "gpu": "h110",
+          "gpu_count": 4,
+          "price_per_day_eur": 1150,
+          "setup_fee_eur": 1500,
+          "flavor_text": "Quatre H110 reliés entre eux. Le vendeur vous a appelé « partenaire stratégique ». Méfiez-vous."
+        }
+      ]
+    },
+    {
+      "id": "alibubba_cloud",
+      "name": "Alibubba Cloud ULTRA PRO MAX",
+      "tagline": "Le cloud le moins cher de l'univers connu.",
+      "sla_text": "99,999 % de disponibilité garantie*. *Garantie non garantie.",
+      "flavor_text": "Siège social : une adresse e-mail. Datacenter : « un peu partout ». Note client moyenne : 5 étoiles, toutes laissées par le même compte.",
+      "outage_chance_per_day": 0.14,
+      "refunds_outages": false,
+      "compensation_eur": 0.37,
+      "surprise_fee_chance_per_day": 0.1,
+      "surprise_fee_eur": [3, 18],
+      "location_lines": [
+        "Votre serveur est installé dans le placard à balais du 3e étage. Le balai a été déplacé, ne vous inquiétez pas.",
+        "Votre serveur est installé derrière le congélateur d'une supérette. Côté refroidissement, c'est idéal.",
+        "Votre serveur est installé sur un bateau. Le Wi-Fi capte très bien en mer, sauf quand il y a des vagues.",
+        "Votre serveur est installé dans une salle de karaoké. Il tourne bien, sauf le vendredi soir.",
+        "Votre serveur est installé dans un ancien bowling, piste 7. Évitez la piste 7.",
+        "Votre serveur est installé dans le garage du cousin du stagiaire. Comme vous, en fait.",
+        "Votre serveur est installé dans un parking souterrain, place 42. Le gardien le surveille entre deux siestes.",
+        "Votre serveur est installé dans une serre à tomates. Les tomates poussent très bien depuis."
+      ],
+      "outage_lines": [
+        "Le stagiaire a débranché votre serveur pour recharger sa trottinette.",
+        "Un pigeon a fait son nid dans le ventilateur. Il refuse de partir et a pris un avocat.",
+        "Le datacenter a été loué pour un mariage. Votre serveur a servi de table pour la pièce montée.",
+        "Mise à jour automatique en cours sur votre serveur : 3 % effectués, temps restant estimé : 9 ans.",
+        "Le technicien a confondu votre serveur avec le micro-ondes. La soupe était très chaude, le GPU aussi.",
+        "Le câble réseau a été remplacé par un câble USB très long. Ça ne marche pas, mais il est vraiment très long.",
+        "Notre IA de supervision a estimé que votre serveur méritait une journée de repos. Elle a été promue.",
+        "Coupure de courant : quelqu'un a branché une bouilloire sur la même multiprise que tout le datacenter.",
+        "Votre serveur a été vendu par erreur sur un site de petites annonces. On négocie pour le racheter.",
+        "Surchauffe : la climatisation était un ventilateur de bureau posé devant un sac de glaçons. Les glaçons ont fondu.",
+        "Un chat est entré dans la baie. Le chat va bien. Le serveur, beaucoup moins.",
+        "Le datacenter a déménagé cette nuit sans prévenir personne, y compris le datacenter.",
+        "Le disque dur faisait un bruit bizarre, alors le technicien l'a mis en sourdine. Avec du scotch.",
+        "Inondation : l'aquarium du rez-de-chaussée s'est renversé. Les poissons vont bien, ils ont même du Wi-Fi.",
+        "Le technicien de garde s'est endormi sur le bouton d'arrêt. Il dit que c'était un appui stratégique.",
+        "Votre GPU a été emprunté pour le tournoi de jeux vidéo interne. On a gagné, merci pour votre soutien !",
+        "L'équipe de nettoyage a passé l'aspirateur dans le serveur. De l'intérieur.",
+        "Le pare-feu était, pour une fois, littéralement en feu.",
+        "Quelqu'un a collé une étiquette « NE PAS ÉTEINDRE » sur le serveur. Le stagiaire a cru que c'était un défi.",
+        "Le serveur a été repeint en rouge pour qu'il aille plus vite. Il ne va pas plus vite. Il ne va plus du tout.",
+        "Le fournisseur d'électricité a été remplacé par un vélo d'appartement. Le cycliste a fait une pause déjeuner.",
+        "Votre serveur a été prêté à un voisin qui voulait « juste vérifier ses mails ». Il est parti en vacances avec.",
+        "Un écureuil a rongé la fibre optique. Il est désormais l'écureuil le plus rapide du monde.",
+        "Les serveurs ont été rangés par couleur au lieu de par numéro. Le vôtre est beige, on le cherche encore."
+      ],
+      "support_lines": [
+        "Support : « Avez-vous essayé d'éteindre et de rallumer Internet ? »",
+        "Support : « Votre ticket est très important pour nous. Il sera traité sous 400 à 600 jours ouvrés. »",
+        "Support : « Le problème vient de chez vous. » Le problème ne vient pas de chez vous.",
+        "Support : « Pouvez-vous nous envoyer une photo du serveur ? » C'est leur serveur.",
+        "Support : « Panne ? Quelle panne ? Notre tableau de bord affiche 100 %. » Le tableau de bord est une capture d'écran.",
+        "Support : le chatbot vous répond avec une recette de crêpes. Elle est excellente, en plus.",
+        "Support : « Nous avons transmis votre demande au service compétent. » Il n'existe aucun service compétent.",
+        "Support : « Merci pour votre patience ! » Message envoyé à 4 h du matin, en réponse à un autre client.",
+        "Support : « Le technicien est en route. » Il est en route depuis 2019.",
+        "Support : « C'est une fonctionnalité, pas une panne. Elle est d'ailleurs incluse dans l'offre Premium. »",
+        "Support : on vous propose de noter votre expérience de 1 à 5. Seul le bouton 5 fonctionne.",
+        "Support : « Votre serveur n'est pas en panne, il médite. »"
+      ],
+      "surprise_fee_lines": [
+        "Supplément climatisation (il a fait chaud)",
+        "Frais d'évacuation du pigeon",
+        "Taxe sur les électrons importés",
+        "Frais de gestion des frais",
+        "Participation au pot de départ du stagiaire",
+        "Location du câble réseau (le câble est en option)",
+        "Supplément « serveur allumé »",
+        "Frais de réactivation du bouton marche",
+        "Assurance contre les pannes (ne couvre pas les pannes)",
+        "Frais de port du serveur (il n'a pas bougé)"
+      ],
+      "offers": [
+        {
+          "id": "alibubba_discovery",
+          "name": "Offre Découverte « Petit Prix Géant »",
+          "gpu": "cmp_170hx",
+          "gpu_count": 2,
+          "price_per_day_eur": 5,
+          "setup_fee_eur": 0,
+          "flavor_text": "Deux cartes « jamais minées ». Elles sentent encore un peu la cryptomonnaie."
+        },
+        {
+          "id": "alibubba_baozi",
+          "name": "Supercalculateur Baozi Duo",
+          "gpu": "baozi_bx100",
+          "gpu_count": 2,
+          "price_per_day_eur": 18,
+          "setup_fee_eur": 10,
+          "flavor_text": "64 Go de VRAM pour le prix d'une pizza. Les pilotes sont livrés sur une disquette."
+        },
+        {
+          "id": "alibubba_dragon",
+          "name": "Serveur « Dragon Impérial » 4× RTX 4090",
+          "gpu": "rtx_2080ti_22g",
+          "gpu_count": 4,
+          "advertised_gpu": "rtx_4090",
+          "advertised_gpu_count": 4,
+          "price_per_day_eur": 32,
+          "setup_fee_eur": 15,
+          "flavor_text": "Quatre RTX 4090 pour 32 € par jour. Aucune raison de se méfier. Aucune."
+        },
+        {
+          "id": "alibubba_48g",
+          "name": "Monstre IA 48 Go « édition export »",
+          "gpu": "rtx_4090d_48g",
+          "gpu_count": 1,
+          "price_per_day_eur": 24,
+          "setup_fee_eur": 20,
+          "flavor_text": "Celle-là est vraiment ce qui est écrit. Personne chez Alibubba ne sait comment c'est arrivé."
+        },
+        {
+          "id": "alibubba_h110",
+          "name": "H110 SXM 100 % authentique (certificat inclus)",
+          "gpu": "tesla_p40_used",
+          "gpu_count": 3,
+          "advertised_gpu": "h110",
+          "advertised_gpu_count": 1,
+          "price_per_day_eur": 55,
+          "setup_fee_eur": 30,
+          "flavor_text": "Le certificat d'authenticité est écrit au feutre sur un ticket de caisse. Il a l'air très officiel."
+        }
+      ]
+    }
+  ]
+}

@@ -1,8 +1,10 @@
 class_name Company
 extends RefCounted
 ## État de l'entreprise du joueur et ses actions : trésorerie, réputation,
-## déploiements, offres et contrats. Chaque fin de journée règle les contrats
-## en cours, paie les charges, fait expirer les offres et en génère de nouvelles.
+## déploiements (PC du garage et serveurs loués), prêts, offres et contrats.
+## Chaque fin de journée tire les pannes, règle les contrats en cours, paie les
+## charges et les prêts, vérifie la faillite, fait expirer les offres et en
+## génère de nouvelles.
 ##
 ## Pur RefCounted : aucune dépendance à la scène, entièrement testable.
 
@@ -16,9 +18,12 @@ var settings: EconomySettings
 var ledger: Ledger
 var reputation: Reputation
 var rng: RngService
+var loans: LoanBook = LoanBook.new()
+var bankruptcy: Bankruptcy
 var _contracts: Array[Contract] = []
 var _deployments: Array[Deployment] = []
 var _next_contract_id: int = 1
+var _next_rental_number: int = 1
 
 
 static func create(game_data: GameData, seed_value: int) -> Company:
@@ -28,6 +33,7 @@ static func create(game_data: GameData, seed_value: int) -> Company:
 	company.ledger = Ledger.new(company.settings.starting_cash_cents)
 	company.reputation = Reputation.new(company.settings.starting_reputation)
 	company.rng = RngService.new(seed_value)
+	company.bankruptcy = Bankruptcy.new(company.settings.bankruptcy_grace_days)
 	var gpu: GpuSpec = game_data.gpus.find(company.settings.starting_gpu)
 	company._deployments.append(Deployment.new(HOME_DEPLOYMENT, HOME_DEPLOYMENT_NAME, gpu, company.settings.starting_gpu_count))
 	return company
@@ -37,6 +43,19 @@ static func create(game_data: GameData, seed_value: int) -> Company:
 
 func deployments() -> Array[Deployment]:
 	return _deployments.duplicate()
+
+
+## Serveurs loués, du plus ancien au plus récent.
+func rentals() -> Array[Deployment]:
+	var result: Array[Deployment] = []
+	for deployment: Deployment in _deployments:
+		if deployment.is_rented():
+			result.append(deployment)
+	return result
+
+
+func is_bankrupt() -> bool:
+	return bankruptcy.is_bankrupt()
 
 
 func find_deployment(deployment_id: StringName) -> Deployment:
@@ -90,11 +109,14 @@ func daily_revenue_cents() -> int:
 	return total
 
 
-## Charges fixes d'une journée : loyer et électricité de tous les déploiements.
+## Charges prévues d'une journée : loyer du garage, électricité, serveurs loués
+## et remboursements de prêts (hors pannes et frais surprise).
 func daily_costs_cents() -> int:
-	var total: int = settings.rent_per_day_cents
+	var total: int = settings.rent_per_day_cents + loans.daily_payments_cents()
 	for deployment: Deployment in _deployments:
 		total += deployment.electricity_cents_per_day(settings.electricity_eur_per_kwh)
+		if deployment.is_rented():
+			total += deployment.rental.price_per_day_cents
 	return total
 
 
@@ -134,6 +156,62 @@ func accept(contract_id: int, deployment_id: StringName) -> String:
 	return ""
 
 
+## Loue un serveur : paie les frais d'installation et ajoute la machine.
+func rent_server(offer_id: StringName, day: int, tick: int) -> String:
+	var offer: ServerOffer = _find_offer(offer_id)
+	if offer == null:
+		return "Cette offre n'existe pas (ou plus)."
+	if is_bankrupt():
+		return "Une entreprise en faillite ne loue plus rien."
+	if not ledger.can_afford(offer.setup_fee_cents + offer.price_per_day_cents):
+		return "Pas assez d'argent : il faut %s (installation et premier jour)." % Money.format(
+				offer.setup_fee_cents + offer.price_per_day_cents)
+	var provider: Provider = data.providers.find(offer.provider_id)
+	var deployment: Deployment = RentalDesk.open(offer, provider, _next_rental_number, day, rng)
+	_next_rental_number += 1
+	_deployments.append(deployment)
+	if offer.setup_fee_cents > 0:
+		ledger.debit(offer.setup_fee_cents, &"hosting", "Installation : %s" % deployment.name, tick)
+	return ""
+
+
+## Rend un serveur loué. Impossible tant qu'un contrat tourne dessus.
+func release_server(deployment_id: StringName) -> String:
+	var deployment: Deployment = find_deployment(deployment_id)
+	if deployment == null or not deployment.is_rented():
+		return "Ce serveur n'est pas loué."
+	for contract: Contract in active_contracts():
+		if contract.deployment_id == deployment_id:
+			return "Un contrat tourne encore sur %s : déplacez-le ou résiliez-le d'abord." % deployment.name
+	_deployments.erase(deployment)
+	return ""
+
+
+## Déplace un contrat en cours vers une autre machine.
+func move_contract(contract_id: int, deployment_id: StringName) -> String:
+	var contract: Contract = find_contract(contract_id)
+	if contract == null or not contract.is_active():
+		return "Ce contrat n'est pas en cours."
+	if find_deployment(deployment_id) == null:
+		return "Machine inconnue."
+	contract.deployment_id = deployment_id
+	return ""
+
+
+func take_loan(offer_id: StringName, tick: int) -> String:
+	if is_bankrupt():
+		return "La banque ne prête pas aux entreprises en faillite. Elle a ses principes."
+	return loans.take(data.loans.find(offer_id), reputation.value(), ledger, tick)
+
+
+func _find_offer(offer_id: StringName) -> ServerOffer:
+	for provider: Provider in data.providers.all():
+		var offer: ServerOffer = provider.find_offer(offer_id)
+		if offer != null:
+			return offer
+	return null
+
+
 ## Résilie un contrat actif : pénalité de quelques jours de paiement et perte de réputation.
 func cancel(contract_id: int, tick: int) -> String:
 	var contract: Contract = find_contract(contract_id)
@@ -160,9 +238,20 @@ func end_day(day: int, tick: int) -> DayReport:
 	var report: DayReport = DayReport.new()
 	report.day = day
 	var reputation_before: float = reputation.value()
+	RentalDesk.roll_outages(_deployments, data.providers, rng, day, report)
 	for contract: Contract in active_contracts():
 		_settle(contract, tick, report)
 	_pay_fixed_costs(tick, report)
+	RentalDesk.charge(_deployments, data.providers, rng, ledger, tick, report)
+	RentalDesk.clear_outages(_deployments)
+	loans.pay_day(ledger, tick, report)
+	report.bankrupt = bankruptcy.check(ledger.balance_cents())
+	report.days_in_red = bankruptcy.days_in_red
+	if report.bankrupt:
+		report.lines.append("Faillite : la trésorerie est restée dans le rouge plus de %d jours." % bankruptcy.grace_days)
+	elif report.days_in_red > 0:
+		report.lines.append("Trésorerie négative : faillite dans %d jour%s si rien ne change." % [
+			bankruptcy.days_left() + 1, "s" if bankruptcy.days_left() > 0 else ""])
 	for contract: Contract in offers():
 		if contract.offer_expires_day <= day:
 			contract.status = Contract.Status.EXPIRED
