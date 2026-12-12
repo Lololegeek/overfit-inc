@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "events": [
+    {
+      "id": "power_cut",
+      "name": "Panne de courant",
+      "chance_per_day": 0.025,
+      "min_day": 3,
+      "effect": "home_outage",
+      "value": 0,
+      "days": 1,
+      "lines": [
+        "Panne de courant dans le quartier : le voisin a branché sa friteuse industrielle sur la même phase que la RX 6600.",
+        "Coupure d'électricité : le fournisseur « regrette la gêne occasionnée » et estime le retour du courant à « bientôt ».",
+        "Le disjoncteur du garage a sauté. Vous découvrez qu'il protégeait aussi le congélateur. Adieu, glaces."
+      ]
+    },
+    {
+      "id": "weights_leak",
+      "name": "Fuite de poids",
+      "chance_per_day": 0.012,
+      "min_day": 10,
+      "effect": "offers_multiplier",
+      "value": 1.8,
+      "days": 5,
+      "lines": [
+        "Les poids du dernier modèle de ClosedMind ont fuité sur un forum de mèmes. Tout le monde veut héberger « un truc qui ressemble ». Les offres affluent.",
+        "Fuite massive : un stagiaire a mis les poids d'un labo dans un dépôt public nommé « pas_les_poids ». La demande d'hébergement explose."
+      ]
+    },
+    {
+      "id": "bench_contamination",
+      "name": "Contamination de bench",
+      "chance_per_day": 0.015,
+      "min_day": 15,
+      "effect": "rival_penalty",
+      "target": "bench_maxxers",
+      "value": 6,
+      "days": 1,
+      "lines": [
+        "Scandale : un chercheur prouve que Bench Maxxers a entraîné son modèle sur les réponses des benchs. Leurs scores sont corrigés à la baisse. Leur communiqué parle d'« apprentissage anticipé ».",
+        "Bench Maxxers pris la main dans le sac : leur modèle complète les questions de MMLOL avant qu'on les pose. Les classements sont recalculés."
+      ]
+    },
+    {
+      "id": "gpu_shortage",
+      "name": "Pénurie de GPU",
+      "chance_per_day": 0.012,
+      "min_day": 7,
+      "effect": "rent_multiplier",
+      "value": 1.5,
+      "days": 10,
+      "lines": [
+        "Pénurie de GPU : un cargo de cartes graphiques est coincé dans un canal. Les nouvelles locations coûtent 50 % de plus pendant 10 jours.",
+        "Pénurie : tous les GPU du continent ont été achetés par un milliardaire qui veut « parler à son chat ». Locations plus chères pendant 10 jours."
+      ]
+    },
+    {
+      "id": "provider_bankrupt",
+      "name": "Faillite d'hébergeur",
+      "chance_per_day": 0.01,
+      "min_day": 12,
+      "effect": "provider_outage",
+      "target": "alibubba_cloud",
+      "value": 0,
+      "days": 3,
+      "lines": [
+        "Alibubba Cloud est en faillite. Puis plus en faillite. Puis racheté par Alibubba Cloud 2. Vos serveurs chez eux sont éteints pendant 3 jours, le temps de changer le logo.",
+        "Alibubba Cloud a « temporairement cessé d'exister » pour raisons comptables. Leurs serveurs restent éteints 3 jours. Le support répond quand même : « tout fonctionne »."
+      ]
+    },
+    {
+      "id": "viral_post",
+      "name": "Post viral",
+      "chance_per_day": 0.02,
+      "min_day": 5,
+      "effect": "reputation",
+      "value": 3,
+      "days": 1,
+      "lines": [
+        "Un influenceur tech a dit que votre API était « pas mal ». C'est le plus beau jour de votre vie. Réputation en hausse.",
+        "Une capture d'écran de votre modèle qui explique les impôts mieux que le site officiel fait le tour des réseaux. Réputation en hausse."
+      ]
+    },
+    {
+      "id": "tax_audit",
+      "name": "Contrôle fiscal",
+      "chance_per_day": 0.01,
+      "min_day": 20,
+      "effect": "cash",
+      "value": -250,
+      "days": 1,
+      "lines": [
+        "Contrôle fiscal : l'administration découvre que le garage est aussi le siège social, la salle serveur et votre chambre. Amende de 250 €.",
+        "Un courrier recommandé vous réclame 250 € pour « usage professionnel non déclaré d'un lit de camp ». Vous payez, par principe."
+      ]
+    },
+    {
+      "id": "crypto_bro",
+      "name": "Investisseur providentiel",
+      "chance_per_day": 0.008,
+      "min_day": 10,
+      "effect": "cash",
+      "value": 400,
+      "days": 1,
+      "lines": [
+        "Un inconnu vous vire 400 € « pour soutenir l'IA souveraine du garage ». Il demande juste que le modèle dise « to the moon » de temps en temps.",
+        "Votre oncle a entendu parler de « l'IA » au repas de famille et vous envoie 400 €. Il veut des parts. Vous lui promettez un t-shirt."
+      ]
+    }
+  ]
+}

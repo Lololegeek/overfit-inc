@@ -87,6 +87,7 @@ func test_winning_the_season_gives_reputation() -> void:
 		for bench_id: StringName in npc.latest().scores:
 			npc.latest().scores[bench_id] = 1.0
 	_company.deploy(Company.HOME_DEPLOYMENT, &"qwan_2_5_7b", &"q4")
+	_company.events.enabled = false
 	var before: float = _company.reputation.value()
 	var last_day: int = _data.economy.season_days - 1
 	var report: DayReport = _company.end_day(last_day, (last_day + 1) * 1440)

@@ -1,0 +1,118 @@
+extends GutTest
+## Événements aléatoires et paliers de l'entreprise.
+
+var _data: GameData
+var _company: Company
+
+
+func before_all() -> void:
+	_data = GameData.load_all()
+
+
+func before_each() -> void:
+	_company = Company.create(_data, 555)
+
+
+func _trigger(event_id: StringName, day: int = 20) -> DayReport:
+	var report: DayReport = DayReport.new()
+	_company.events.trigger(_data.events.find(event_id), _company, day, day * 1440, report)
+	return report
+
+
+func test_catalogs_load() -> void:
+	assert_true(_data.is_valid(), "\n".join(_data.errors()))
+	assert_gt(_data.events.size(), 4)
+	assert_eq(_data.tiers.size(), 5)
+	assert_eq(_data.tiers.at(0).min_cash_cents, 0)
+
+
+func test_events_fire_with_the_seed_and_are_reproducible() -> void:
+	var first: Array[StringName] = _event_story(8)
+	var second: Array[StringName] = _event_story(8)
+	assert_false(first.is_empty(), "En 200 jours, il se passe forcément quelque chose.")
+	assert_eq(first, second)
+
+
+func _event_story(seed_value: int) -> Array[StringName]:
+	var company: Company = Company.create(_data, seed_value)
+	company.ledger.credit(10_000_000, &"test", "Mécène", 0)
+	var fired: Array[StringName] = []
+	for day: int in 200:
+		fired.append_array(company.end_day(day, (day + 1) * 1440).events)
+	return fired
+
+
+func test_no_event_before_its_min_day() -> void:
+	var report: DayReport = DayReport.new()
+	for day: int in 3:
+		assert_null(_company.events.roll(_company, day, day * 1440, report))
+
+
+func test_power_cut_takes_the_garage_down_that_day() -> void:
+	_trigger(&"power_cut", 20)
+	var home: Deployment = _company.find_deployment(Company.HOME_DEPLOYMENT)
+	_company.events.apply_outages(_company.deployments(), 20)
+	assert_true(home.is_down())
+	home.down_reason = ""
+	_company.events.apply_outages(_company.deployments(), 21)
+	assert_false(home.is_down(), "La panne ne dure qu'un jour.")
+
+
+func test_provider_bankruptcy_shuts_its_servers_only() -> void:
+	_company.ledger.credit(1_000_000, &"test", "Mécène", 0)
+	_company.rent_server(&"alibubba_discovery", 20, 0)
+	_company.rent_server(&"nimbus_7900", 20, 0)
+	_trigger(&"provider_bankrupt", 20)
+	_company.events.apply_outages(_company.deployments(), 21)
+	for machine: Deployment in _company.rentals():
+		assert_eq(machine.is_down(), machine.rental.provider_id == &"alibubba_cloud", machine.name)
+
+
+func test_gpu_shortage_raises_new_rentals_from_the_next_day() -> void:
+	var offer: ServerOffer = _data.providers.find(&"nimbus").find_offer(&"nimbus_4090")
+	_trigger(&"gpu_shortage", 20)
+	assert_eq(_company.rent_price_cents(offer, 20), offer.price_per_day_cents)
+	assert_gt(_company.rent_price_cents(offer, 21), offer.price_per_day_cents)
+	assert_eq(_company.rent_price_cents(offer, 40), offer.price_per_day_cents)
+
+
+func test_bench_contamination_lowers_the_cheater() -> void:
+	var cheater: NpcModel = _company.market.find_rival(&"bench_maxxers").latest()
+	var before: float = cheater.score(&"mmlol")
+	_trigger(&"bench_contamination")
+	assert_lt(cheater.score(&"mmlol"), before)
+
+
+func test_cash_and_reputation_events() -> void:
+	var balance: int = _company.ledger.balance_cents()
+	_trigger(&"tax_audit")
+	assert_eq(_company.ledger.balance_cents(), balance - 25_000)
+	var reputation: float = _company.reputation.value()
+	_trigger(&"viral_post")
+	assert_gt(_company.reputation.value(), reputation)
+
+
+func test_events_make_the_news() -> void:
+	var report: DayReport = _trigger(&"weights_leak")
+	assert_eq(report.events, [&"weights_leak"] as Array[StringName])
+	assert_false(_company.market.news.is_empty())
+	assert_almost_eq(_company.events.multiplier(&"offers_multiplier", 21), 1.8, 0.001)
+
+
+func test_tiers_unlock_with_cash_only_and_never_go_back() -> void:
+	assert_eq(_company.tier.index, 0)
+	assert_ne(_company.rent_server(&"nimbus_pro6000", 0, 0), "", "Réservé au palier Startup.")
+	_company.ledger.credit(_data.tiers.at(2).min_cash_cents, &"test", "Gros contrat", 0)
+	var report: DayReport = DayReport.new()
+	assert_eq(_company.tier.check(_company.ledger.balance_cents(), _data.tiers, report), 2)
+	assert_eq(report.tier_reached, 2)
+	assert_eq(_company.rent_server(&"nimbus_pro6000", 0, 0), "")
+	_company.ledger.debit(_company.ledger.balance_cents(), &"test", "Tout perdu", 0)
+	_company.tier.check(0, _data.tiers, DayReport.new())
+	assert_eq(_company.tier.index, 2, "Un palier atteint reste acquis.")
+
+
+func test_reputation_alone_does_not_unlock_a_tier() -> void:
+	_company.reputation.change(90.0)
+	_company.end_day(0, 1440)
+	assert_eq(_company.tier.index, 0)

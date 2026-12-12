@@ -8,10 +8,11 @@ const ID_PREFIX: String = "rent_"
 
 
 ## Crée la machine louée (le matériel livré, pas celui de la vitrine).
-static func open(offer: ServerOffer, provider: Provider, number: int, day: int, rng: RngService) -> Deployment:
+static func open(offer: ServerOffer, provider: Provider, number: int, day: int, rng: RngService,
+		price_cents: int = -1) -> Deployment:
 	var deployment: Deployment = Deployment.new(StringName("%s%d" % [ID_PREFIX, number]),
 			"%s n°%d" % [_short_name(provider), number], offer.gpu, offer.gpu_count)
-	deployment.rental = Rental.new(provider.id, offer.id, day, offer.price_per_day_cents,
+	deployment.rental = Rental.new(provider.id, offer.id, day, offer.price_per_day_cents if price_cents < 0 else price_cents,
 			Provider.pick_line(provider.location_lines, rng))
 	return deployment
 

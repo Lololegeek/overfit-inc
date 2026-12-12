@@ -10,13 +10,14 @@ func refresh() -> void:
 	OsStyle.clear(self)
 	var company: Company = _session.company
 	var stats: GridContainer = GridContainer.new()
-	stats.columns = 4
+	stats.columns = 5
 	stats.add_theme_constant_override("h_separation", 10)
 	var revenue: int = company.daily_revenue_cents()
 	var costs: int = company.daily_costs_cents()
 	stats.add_child(_stat("Trésorerie", Money.format(company.ledger.balance_cents()),
 			OsStyle.SUCCESS if company.ledger.balance_cents() >= 0 else OsStyle.DANGER))
 	stats.add_child(_stat("Réputation", "%.0f · %s" % [company.reputation.value(), company.reputation.label()], OsStyle.ACCENT))
+	stats.add_child(_stat("Palier", company.tier.current(_session.data.tiers).name, OsStyle.WARNING))
 	stats.add_child(_stat("Revenu prévu / jour", Money.format(revenue), OsStyle.TEXT))
 	stats.add_child(_stat("Charges / jour", Money.format(costs), OsStyle.TEXT))
 	add_child(stats)
@@ -27,6 +28,7 @@ func refresh() -> void:
 			company.bankruptcy.days_in_red, "s" if company.bankruptcy.days_in_red > 1 else "",
 			company.bankruptcy.days_left() + 1, "s" if company.bankruptcy.days_left() > 0 else ""],
 			OsStyle.SIZE_BODY, OsStyle.DANGER, true))
+	add_child(_tier_card(company))
 	add_child(_loans_card())
 	add_child(_report_card())
 	add_child(_transactions_card())
@@ -39,6 +41,30 @@ func _stat(title: String, value: String, color: Color) -> PanelContainer:
 	rows.add_child(OsStyle.label(title, OsStyle.SIZE_SMALL, OsStyle.TEXT_FAINT))
 	rows.add_child(OsStyle.label(value, OsStyle.SIZE_TITLE, color))
 	card.add_child(rows)
+	return card
+
+
+func _tier_card(company: Company) -> PanelContainer:
+	var card: PanelContainer = OsStyle.card()
+	card.name = "Tier"
+	var rows: VBoxContainer = OsStyle.column(4)
+	card.add_child(rows)
+	var tiers: TierCatalog = _session.data.tiers
+	var current: TierDef = company.tier.current(tiers)
+	rows.add_child(OsStyle.label("Palier : %s" % current.name, OsStyle.SIZE_BODY))
+	rows.add_child(OsStyle.label(current.flavor_text, OsStyle.SIZE_SMALL, OsStyle.TEXT_MUTED, true))
+	var next: TierDef = company.tier.next(tiers)
+	if next == null:
+		rows.add_child(OsStyle.label("Sommet atteint. Il ne reste plus qu'à racheter ClosedMind.", OsStyle.SIZE_SMALL, OsStyle.SUCCESS, true))
+		return card
+	var bar: ProgressBar = ProgressBar.new()
+	bar.max_value = next.min_cash_cents
+	bar.value = clampi(company.ledger.balance_cents(), 0, next.min_cash_cents)
+	bar.show_percentage = false
+	bar.custom_minimum_size = Vector2(0, 8)
+	rows.add_child(bar)
+	rows.add_child(OsStyle.label("Prochain palier : %s, dès %s en trésorerie. %s" % [next.name, Money.format(next.min_cash_cents),
+			next.unlock_text], OsStyle.SIZE_SMALL, OsStyle.TEXT_FAINT, true))
 	return card
 
 

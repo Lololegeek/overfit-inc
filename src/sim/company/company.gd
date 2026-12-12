@@ -21,6 +21,8 @@ var rng: RngService
 var loans: LoanBook = LoanBook.new()
 var bankruptcy: Bankruptcy
 var market: Market
+var events: EventDirector
+var tier: CompanyTier = CompanyTier.new()
 var _contracts: Array[Contract] = []
 var _deployments: Array[Deployment] = []
 var _next_contract_id: int = 1
@@ -36,6 +38,7 @@ static func create(game_data: GameData, seed_value: int) -> Company:
 	company.rng = RngService.new(seed_value)
 	company.bankruptcy = Bankruptcy.new(company.settings.bankruptcy_grace_days)
 	company.market = Market.create(game_data, seed_value)
+	company.events = EventDirector.create(seed_value)
 	var gpu: GpuSpec = game_data.gpus.find(company.settings.starting_gpu)
 	company._deployments.append(Deployment.new(HOME_DEPLOYMENT, HOME_DEPLOYMENT_NAME, gpu, company.settings.starting_gpu_count))
 	return company
@@ -165,16 +168,25 @@ func rent_server(offer_id: StringName, day: int, tick: int) -> String:
 		return "Cette offre n'existe pas (ou plus)."
 	if is_bankrupt():
 		return "Une entreprise en faillite ne loue plus rien."
-	if not ledger.can_afford(offer.setup_fee_cents + offer.price_per_day_cents):
-		return "Pas assez d'argent : il faut %s (installation et premier jour)." % Money.format(
-				offer.setup_fee_cents + offer.price_per_day_cents)
+	if offer.min_tier > tier.index:
+		return "Serveur réservé au palier « %s » : la trésorerie doit atteindre %s." % [
+			data.tiers.at(offer.min_tier).name, Money.format(data.tiers.at(offer.min_tier).min_cash_cents)]
+	var price: int = rent_price_cents(offer, day)
+	var setup: int = roundi(offer.setup_fee_cents * events.multiplier(&"rent_multiplier", day))
+	if not ledger.can_afford(setup + price):
+		return "Pas assez d'argent : il faut %s (installation et premier jour)." % Money.format(setup + price)
 	var provider: Provider = data.providers.find(offer.provider_id)
-	var deployment: Deployment = RentalDesk.open(offer, provider, _next_rental_number, day, rng)
+	var deployment: Deployment = RentalDesk.open(offer, provider, _next_rental_number, day, rng, price)
 	_next_rental_number += 1
 	_deployments.append(deployment)
-	if offer.setup_fee_cents > 0:
-		ledger.debit(offer.setup_fee_cents, &"hosting", "Installation : %s" % deployment.name, tick)
+	if setup > 0:
+		ledger.debit(setup, &"hosting", "Installation : %s" % deployment.name, tick)
 	return ""
+
+
+## Loyer d'une offre si on la signe ce jour-là (une pénurie le fait monter).
+func rent_price_cents(offer: ServerOffer, day: int) -> int:
+	return roundi(offer.price_per_day_cents * events.multiplier(&"rent_multiplier", day))
 
 
 ## Rend un serveur loué. Impossible tant qu'un contrat tourne dessus.
@@ -241,6 +253,8 @@ func end_day(day: int, tick: int) -> DayReport:
 	report.day = day
 	var reputation_before: float = reputation.value()
 	RentalDesk.roll_outages(_deployments, data.providers, rng, day, report)
+	events.roll(self, day, tick, report)
+	events.apply_outages(_deployments, day)
 	for contract: Contract in active_contracts():
 		_settle(contract, tick, report)
 	_pay_fixed_costs(tick, report)
@@ -248,6 +262,7 @@ func end_day(day: int, tick: int) -> DayReport:
 	RentalDesk.clear_outages(_deployments)
 	loans.pay_day(ledger, tick, report)
 	market.end_day(self, data, day, report)
+	tier.check(ledger.balance_cents(), data.tiers, report)
 	report.bankrupt = bankruptcy.check(ledger.balance_cents())
 	report.days_in_red = bankruptcy.days_in_red
 	if report.bankrupt:
@@ -298,7 +313,8 @@ func _pay_fixed_costs(tick: int, report: DayReport) -> void:
 
 
 func _generate_offers(day: int) -> int:
-	var expected: float = settings.offers_per_day(reputation.value())
+	var expected: float = (settings.offers_per_day(reputation.value()) + tier.current(data.tiers).offers_bonus) \
+			* events.multiplier(&"offers_multiplier", day)
 	var count: int = int(expected) + (1 if rng.chance(expected - int(expected)) else 0)
 	var room: int = settings.max_open_offers - offers().size()
 	count = mini(count, room)

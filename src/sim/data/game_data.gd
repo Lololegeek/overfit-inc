@@ -14,6 +14,8 @@ var economy: EconomySettings
 var providers: ProviderCatalog
 var loans: LoanCatalog
 var competitors: CompetitorCatalog
+var events: EventCatalog
+var tiers: TierCatalog
 var _errors: Array[String] = []
 
 
@@ -31,6 +33,8 @@ static func load_all() -> GameData:
 	data.providers = ProviderCatalog.load_file(reader, data.gpus)
 	data.loans = LoanCatalog.load_file(reader)
 	data.competitors = CompetitorCatalog.load_file(reader, data.benches)
+	data.events = EventCatalog.load_file(reader)
+	data.tiers = TierCatalog.load_file(reader)
 	data._errors = reader.errors()
 	return data
 
@@ -43,9 +47,9 @@ func errors() -> Array[String]:
 	return _errors.duplicate()
 
 
-## Résumé lisible, par exemple "20 GPU · 18 modèles · 7 quantifications · 4 benchs · 5 clients · 2 hébergeurs · 3 concurrents".
+## Résumé lisible, par exemple "20 GPU · 18 modèles · 7 quantifications · 4 benchs · 5 clients · 2 hébergeurs · 3 concurrents · 8 événements".
 func summary() -> String:
-	return "%d GPU · %d modèles · %d quantifications · %d benchs · %d clients · %d hébergeurs · %d concurrents" % [
+	return "%d GPU · %d modèles · %d quantifications · %d benchs · %d clients · %d hébergeurs · %d concurrents · %d événements" % [
 		gpus.size(), models.size(), quantizations.size(), benches.size(), clients.size(), providers.size(),
-		competitors.size(),
+		competitors.size(), events.size(),
 	]

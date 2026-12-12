@@ -168,3 +168,13 @@ func test_leaderboard_shows_rivals_and_switches_bench() -> void:
 	page.show_bench(&"humanevil")
 	await wait_process_frames(2)
 	assert_eq(page.current_entries().size(), 3, "Personne ne sert de modèle en début de partie.")
+
+
+func test_locked_servers_wait_for_their_tier() -> void:
+	var window: OsWindow = _overlay().open_app(OsApps.CLOUD_SHOP)
+	var locked: Button = window.find_child("Rent_nimbus_h110x4", true, false) as Button
+	assert_not_null(locked)
+	assert_true(locked.disabled)
+	assert_false((window.find_child("Rent_nimbus_7900", true, false) as Button).disabled)
+	var bank: OsWindow = _overlay().open_app(OsApps.BANK)
+	assert_not_null(bank.find_child("Tier", true, false))

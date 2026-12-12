@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "tiers": [
+    {
+      "id": "garage",
+      "name": "Garage",
+      "min_cash_eur": 0,
+      "offers_bonus": 0,
+      "unlock_text": "Une RX 6600, un lit de camp et beaucoup d'ambition.",
+      "flavor_text": "Siège social : le garage. Salle de pause : le garage. Data center : le garage."
+    },
+    {
+      "id": "startup",
+      "name": "Startup",
+      "min_cash_eur": 5000,
+      "offers_bonus": 0.5,
+      "unlock_text": "Débloque la RTX Pro 6000 chez Nimbus et le « H110 » d'Alibubba. Un peu plus d'offres chaque jour.",
+      "flavor_text": "Vous avez un logo. Il a coûté plus cher que la RX 6600."
+    },
+    {
+      "id": "scaleup",
+      "name": "Scale-up",
+      "min_cash_eur": 20000,
+      "offers_bonus": 1.0,
+      "unlock_text": "Débloque les serveurs 2 × A110 chez Nimbus. Les clients commencent à vous trouver tout seuls.",
+      "flavor_text": "Vous dites « on scale » en réunion. Il n'y a pas de réunion, vous êtes seul."
+    },
+    {
+      "id": "licorne",
+      "name": "Licorne en carton",
+      "min_cash_eur": 75000,
+      "offers_bonus": 1.5,
+      "unlock_text": "Débloque les serveurs 4 × H110 chez Nimbus. Valorisation : un milliard, d'après votre tableur.",
+      "flavor_text": "Un fonds vous appelle « visionnaire ». Il appelle aussi le livreur de pizzas « visionnaire »."
+    },
+    {
+      "id": "hyperscaler",
+      "name": "Hyperscaler",
+      "min_cash_eur": 250000,
+      "offers_bonus": 2.5,
+      "unlock_text": "Le marché entier vous écrit. ClosedMind vous propose un « partenariat stratégique ».",
+      "flavor_text": "Le garage est classé monument historique. Le voisin a enfin récupéré sa place de parking."
+    }
+  ]
+}

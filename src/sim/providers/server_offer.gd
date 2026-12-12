@@ -17,6 +17,8 @@ var advertised_gpu_count: int
 var price_per_day_cents: int
 var setup_fee_cents: int
 var flavor_text: String
+## Palier de l'entreprise nécessaire pour louer ce serveur (0 = dès le garage).
+var min_tier: int = 0
 
 
 static func from_dict(data: Dictionary, context: String, reader: DataReader, gpus: GpuCatalog,
@@ -36,6 +38,8 @@ static func from_dict(data: Dictionary, context: String, reader: DataReader, gpu
 	offer.price_per_day_cents = roundi(reader.read_float(data, "price_per_day_eur", context, 0.0) * CENTS_PER_EURO)
 	offer.setup_fee_cents = roundi(reader.read_float(data, "setup_fee_eur", context, 0.0) * CENTS_PER_EURO)
 	offer.flavor_text = reader.read_string(data, "flavor_text", context)
+	if data.has("min_tier"):
+		offer.min_tier = reader.read_int(data, "min_tier", context, 0, 10)
 	return offer
 
 

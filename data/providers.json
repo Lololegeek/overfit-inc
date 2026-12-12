@@ -43,6 +43,7 @@
         },
         {
           "id": "nimbus_pro6000",
+          "min_tier": 1,
           "name": "Instance Workstation",
           "gpu": "rtx_pro_6000",
           "gpu_count": 1,
@@ -52,6 +53,7 @@
         },
         {
           "id": "nimbus_a110x2",
+          "min_tier": 2,
           "name": "Nœud Datacenter",
           "gpu": "a110",
           "gpu_count": 2,
@@ -61,6 +63,7 @@
         },
         {
           "id": "nimbus_h110x4",
+          "min_tier": 3,
           "name": "Nœud Hyperscale",
           "gpu": "h110",
           "gpu_count": 4,
@@ -184,6 +187,7 @@
         },
         {
           "id": "alibubba_h110",
+          "min_tier": 1,
           "name": "H110 SXM 100 % authentique (certificat inclus)",
           "gpu": "tesla_p40_used",
           "gpu_count": 3,

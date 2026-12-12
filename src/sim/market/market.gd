@@ -41,7 +41,7 @@ func end_day(company: Company, data: GameData, day: int, report: DayReport) -> v
 		var line: String = NpcReleasePlan.announcement(npc, model, rng)
 		report.releases += 1
 		report.lines.append(line)
-		_add_news("Jour %d · %s" % [day + 2, line])
+		add_news("Jour %d · %s" % [day + 2, line])
 	if season.is_last_day(day):
 		_close_season(company, data, day, report)
 
@@ -57,7 +57,7 @@ func _close_season(company: Company, data: GameData, day: int, report: DayReport
 		line = "Fin de la saison %d : Overfit Inc. est première au classement composite (%.1f) ! Le garage n'en revient pas." % [number, winner.score]
 	report.lines.append(line)
 	hall_of_fame.append(line)
-	_add_news("Jour %d · %s" % [day + 1, line])
+	add_news("Jour %d · %s" % [day + 1, line])
 	if rank >= 1 and rank <= data.economy.season_rewards.size():
 		var gained: float = company.reputation.change(data.economy.season_rewards[rank - 1])
 		report.lines.append("Podium de la saison (%de) : +%.1f de réputation." % [rank, gained])
@@ -65,7 +65,7 @@ func _close_season(company: Company, data: GameData, day: int, report: DayReport
 		report.lines.append("Overfit Inc. n'était pas classée : aucun modèle ne tournait. Les juges ne notent pas les GPU éteints.")
 
 
-func _add_news(line: String) -> void:
+func add_news(line: String) -> void:
 	news.push_front(line)
 	if news.size() > MAX_NEWS:
 		news.resize(MAX_NEWS)

@@ -80,14 +80,18 @@ func _offer_row(offer: ServerOffer) -> PanelContainer:
 	var header: HBoxContainer = OsStyle.row()
 	header.add_child(OsStyle.label(offer.name, OsStyle.SIZE_BODY))
 	header.add_child(OsStyle.spacer())
-	header.add_child(OsStyle.label("%s / jour" % Money.format(offer.price_per_day_cents), OsStyle.SIZE_BODY, OsStyle.SUCCESS))
+	var price: int = _session.company.rent_price_cents(offer, _session.time.clock.day())
+	header.add_child(OsStyle.label("%s / jour" % Money.format(price), OsStyle.SIZE_BODY,
+			OsStyle.WARNING if price > offer.price_per_day_cents else OsStyle.SUCCESS))
 	rows.add_child(header)
 	var setup: String = "installation offerte" if offer.setup_fee_cents == 0 else "installation %s" % Money.format(offer.setup_fee_cents)
 	rows.add_child(OsStyle.label("%s · %s" % [offer.advertised_label(), setup], OsStyle.SIZE_SMALL, OsStyle.TEXT))
 	var footer: HBoxContainer = OsStyle.row()
 	footer.add_child(OsStyle.label(offer.flavor_text, OsStyle.SIZE_SMALL, OsStyle.TEXT_FAINT, true))
-	var rent: Button = OsStyle.button("Louer", true)
+	var locked: bool = offer.min_tier > _session.company.tier.index
+	var rent: Button = OsStyle.button("Palier %s" % _session.data.tiers.at(offer.min_tier).name if locked else "Louer", not locked)
 	rent.name = "Rent_%s" % offer.id
+	rent.disabled = locked
 	rent.pressed.connect(func() -> void: _rent(offer))
 	footer.add_child(rent)
 	rows.add_child(footer)

@@ -19,6 +19,10 @@ var bankrupt: bool = false
 var releases: int = 0
 ## Rang du joueur au palmarès, le soir où une saison se termine (0 sinon ou non classé).
 var season_rank: int = 0
+## Événements déclenchés ce soir-là.
+var events: Array[StringName] = []
+## Index du palier atteint ce soir-là, ou -1.
+var tier_reached: int = -1
 ## Lignes lisibles, dans l'ordre où elles se sont produites.
 var lines: Array[String] = []
 
