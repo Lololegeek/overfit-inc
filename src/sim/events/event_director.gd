@@ -56,6 +56,13 @@ func trigger(def: EventDef, company: Company, day: int, tick: int, report: DayRe
 			if rival != null:
 				for bench_id: StringName in rival.latest().scores:
 					rival.latest().scores[bench_id] = maxf(0.0, rival.latest().scores[bench_id] - def.value)
+		&"rival_boost":
+			var boosted: NpcCompany = company.market.find_rival(def.target)
+			if boosted != null:
+				for bench_id: StringName in boosted.latest().scores:
+					var bench: BenchDef = company.data.benches.find(bench_id)
+					var ceiling: float = bench.ceiling - 0.5 if bench != null else 99.5
+					boosted.latest().scores[bench_id] = minf(ceiling, boosted.latest().scores[bench_id] + def.value)
 		_:
 			effects.append(ActiveEffect.new(def, day))
 

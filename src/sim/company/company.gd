@@ -276,8 +276,8 @@ func end_day(day: int, tick: int) -> DayReport:
 			if provider != null:
 				mailbox.add(MailWriter.outage_mail(provider, deployment, day, mail_rng))
 	for contract: Contract in active_contracts():
-		_settle(contract, tick, report)
-	_pay_fixed_costs(tick, report)
+		_settle(contract, day, tick, report)
+	_pay_fixed_costs(day, tick, report)
 	RentalDesk.charge(_deployments, data.providers, rng, ledger, tick, report)
 	RentalDesk.clear_outages(_deployments)
 	loans.pay_day(ledger, tick, report)
@@ -311,14 +311,15 @@ func end_day(day: int, tick: int) -> DayReport:
 	return report
 
 
-func _settle(contract: Contract, tick: int, report: DayReport) -> void:
+func _settle(contract: Contract, day: int, tick: int, report: DayReport) -> void:
 	var result: SlaResult = predict(contract, contract.deployment_id)
 	contract.last_result = result
 	contract.days_served += 1
 	if result.ok:
 		report.contracts_met += 1
-		ledger.credit(contract.daily_pay_cents, &"contract", "Contrat : %s" % contract.client_name, tick)
-		report.add_income(contract.daily_pay_cents, "%s : SLA tenu, %s" % [contract.client_name, Money.format_signed(contract.daily_pay_cents)])
+		var pay: int = roundi(contract.daily_pay_cents * events.multiplier(&"pay_multiplier", day))
+		ledger.credit(pay, &"contract", "Contrat : %s" % contract.client_name, tick)
+		report.add_income(pay, "%s : SLA tenu, %s" % [contract.client_name, Money.format_signed(pay)])
 		reputation.change(settings.reputation_per_good_day)
 	else:
 		report.contracts_failed += 1
@@ -334,12 +335,13 @@ func _settle(contract: Contract, tick: int, report: DayReport) -> void:
 		report.lines.append("%s : contrat terminé." % contract.client_name)
 
 
-func _pay_fixed_costs(tick: int, report: DayReport) -> void:
+func _pay_fixed_costs(day: int, tick: int, report: DayReport) -> void:
 	if settings.rent_per_day_cents > 0:
 		ledger.debit(settings.rent_per_day_cents, &"rent", "Loyer du garage", tick)
 		report.add_expense(settings.rent_per_day_cents, "Loyer du garage : %s" % Money.format_signed(-settings.rent_per_day_cents))
 	for deployment: Deployment in _deployments:
-		var cost: int = deployment.electricity_cents_per_day(settings.electricity_eur_per_kwh)
+		var cost: int = roundi(deployment.electricity_cents_per_day(settings.electricity_eur_per_kwh)
+				* events.multiplier(&"electricity_multiplier", day))
 		if cost > 0:
 			ledger.debit(cost, &"power", "Électricité : %s" % deployment.name, tick)
 			report.add_expense(cost, "Électricité %s : %s" % [deployment.name, Money.format_signed(-cost)])

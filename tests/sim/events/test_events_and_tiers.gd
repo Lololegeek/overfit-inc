@@ -116,3 +116,49 @@ func test_reputation_alone_does_not_unlock_a_tier() -> void:
 	_company.reputation.change(90.0)
 	_company.end_day(0, 1440)
 	assert_eq(_company.tier.index, 0)
+
+
+func test_heatwave_doubles_the_garage_power_bill_from_the_next_day() -> void:
+	var calm: Company = Company.create(_data, 555)
+	for company: Company in [_company, calm] as Array[Company]:
+		company.events.enabled = false
+		company.goals.enabled = false
+	_trigger(&"heatwave", 20)
+	var home: Deployment = calm.find_deployment(Company.HOME_DEPLOYMENT)
+	var bill: int = home.electricity_cents_per_day(calm.settings.electricity_eur_per_kwh)
+	assert_gt(bill, 0)
+	var hot_before: int = _company.ledger.balance_cents()
+	var calm_before: int = calm.ledger.balance_cents()
+	_company.end_day(21, 22 * 1440)
+	calm.end_day(21, 22 * 1440)
+	var hot_spent: int = hot_before - _company.ledger.balance_cents()
+	var calm_spent: int = calm_before - calm.ledger.balance_cents()
+	assert_eq(hot_spent - calm_spent, bill, "La canicule double la facture d'électricité.")
+
+
+func test_hype_and_price_war_change_what_clients_pay() -> void:
+	_trigger(&"ai_hype", 20)
+	assert_almost_eq(_company.events.multiplier(&"pay_multiplier", 20), 1.0, 0.001)
+	assert_almost_eq(_company.events.multiplier(&"pay_multiplier", 21), 1.3, 0.001)
+	_trigger(&"price_war", 20)
+	assert_almost_eq(_company.events.multiplier(&"pay_multiplier", 21), 1.04, 0.001)
+
+
+func test_rival_boost_raises_scores_without_passing_the_ceiling() -> void:
+	var rival: NpcModel = _company.market.find_rival(&"groquette").latest()
+	var before: float = rival.score(&"mmlol")
+	for i: int in 30:
+		_trigger(&"groquette_compute")
+	var ceiling: float = _data.benches.find(&"mmlol").ceiling
+	assert_gt(rival.score(&"mmlol"), before)
+	assert_lte(rival.score(&"mmlol"), ceiling - 0.5)
+
+
+func test_every_event_has_an_effect_and_lines() -> void:
+	for def: EventDef in _data.events.all():
+		assert_true(def.effect in EventDef.EFFECTS, String(def.id))
+		assert_gt(def.lines.size(), 1, "%s mérite au moins deux annonces." % def.id)
+		if def.effect in [&"rival_penalty", &"rival_boost"]:
+			assert_not_null(_company.market.find_rival(def.target), String(def.id))
+		if def.effect == &"provider_outage":
+			assert_not_null(_data.providers.find(def.target), String(def.id))

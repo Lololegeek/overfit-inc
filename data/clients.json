@@ -123,6 +123,106 @@
         "Automatiser le service client sans que personne ne s'en rende compte.",
         "Un chatbot qui répond « nous revenons vers vous » mais en mieux."
       ]
+    },
+    {
+      "id": "influencer",
+      "name": "Influenceur crypto",
+      "flavor_text": "Paie bien, veut tout pour hier, ne lit jamais les conditions. Pénalités salées : il a un public.",
+      "min_reputation": 10,
+      "weight": 2,
+      "concurrent": [2, 6],
+      "prompt_tokens": [200, 600],
+      "output_tokens": [100, 300],
+      "min_stream_tps": [15, 28],
+      "max_response_s": [6, 15],
+      "quality_benches": ["babel_bench"],
+      "min_score": [20, 40],
+      "daily_pay_eur": [40, 120],
+      "penalty_ratio": 2.0,
+      "duration_days": [2, 5],
+      "offer_lifetime_days": [1, 2],
+      "names": ["Kévin To The Moon", "CryptoLéo (1,2 M d'abonnés)", "Max Rentier à 23 ans", "La Team Lambo", "Sacha, coach en mindset"],
+      "requests": [
+        "Un bot qui répond à mes fans en DM avec mes punchlines. Il doit dire « to the moon » au moins une fois par message.",
+        "Une IA qui écrit mes threads « 10 leçons que j'ai apprises en perdant 80 % de mon portefeuille ».",
+        "Un assistant qui génère des noms de memecoins. Les cinq derniers ont tous fait faillite, mais ils avaient de beaux noms.",
+        "Un chatbot qui vend ma formation à 997 € pour devenir riche avec l'IA. Oui, la formation parle de vous."
+      ]
+    },
+    {
+      "id": "town_hall",
+      "name": "Mairie de village",
+      "flavor_text": "Patiente, polie, pas pressée du tout. Paie peu mais longtemps, et ne pénalise presque pas.",
+      "min_reputation": 15,
+      "weight": 2,
+      "concurrent": [1, 3],
+      "prompt_tokens": [800, 2000],
+      "output_tokens": [300, 800],
+      "min_stream_tps": [5, 10],
+      "max_response_s": [60, 180],
+      "quality_benches": ["babel_bench"],
+      "min_score": [45, 60],
+      "daily_pay_eur": [40, 90],
+      "penalty_ratio": 0.3,
+      "duration_days": [15, 40],
+      "offer_lifetime_days": [3, 7],
+      "names": ["Mairie de Trifouilly-les-Oies", "Commune de Saint-Glinglin", "Communauté de communes du Haut-Plateau", "Mairie de Pétaouchnok-sur-Mer"],
+      "requests": [
+        "Un assistant qui répond aux habitants sur les horaires de la déchetterie. Ils changent tous les mardis.",
+        "Une IA qui rédige le bulletin municipal. Le maire veut qu'on parle de lui, mais modestement.",
+        "Un chatbot qui explique le plan local d'urbanisme. Personne ne l'a jamais compris, même pas l'urbaniste.",
+        "Un agent qui gère les réservations de la salle des fêtes. Attention : le club de belote est prioritaire, toujours."
+      ]
+    },
+    {
+      "id": "game_studio",
+      "name": "Studio de jeu indé",
+      "flavor_text": "Passionnés, fauchés, en crunch permanent. Veulent du code correct et des PNJ qui parlent vite.",
+      "min_reputation": 12,
+      "weight": 2,
+      "concurrent": [3, 8],
+      "prompt_tokens": [300, 900],
+      "output_tokens": [100, 300],
+      "min_stream_tps": [14, 25],
+      "max_response_s": [10, 25],
+      "quality_benches": ["humanevil", "babel_bench"],
+      "min_score": [40, 58],
+      "daily_pay_eur": [60, 150],
+      "penalty_ratio": 0.9,
+      "duration_days": [6, 14],
+      "offer_lifetime_days": [1, 3],
+      "names": ["Pixel Mort Studio", "Les Sangliers Numériques", "Crunch & Fils", "Studio Sortie Anticipée", "Bug Assumé Games"],
+      "requests": [
+        "Des PNJ qui discutent avec le joueur. Le forgeron doit parler comme un forgeron, pas comme un consultant.",
+        "Une IA qui écrit les descriptions de nos 4 000 objets. L'épée n°3 412 doit être « légendaire, mais pas trop ».",
+        "Un assistant de code pour notre moteur maison. Il est écrit en C++ de 2009, bon courage.",
+        "Un bot qui répond aux joueurs sur Steam quand ils demandent la date de sortie. Réponse : « bientôt »."
+      ]
+    },
+    {
+      "id": "law_firm",
+      "name": "Cabinet d'avocats",
+      "flavor_text": "Exigeant, très bien payé, très procédurier. Une hallucination et c'est le procès.",
+      "min_reputation": 45,
+      "weight": 1,
+      "concurrent": [2, 6],
+      "prompt_tokens": [2000, 5000],
+      "output_tokens": [300, 700],
+      "min_stream_tps": [10, 18],
+      "max_response_s": [40, 90],
+      "quality_benches": ["mmlol"],
+      "min_score": [65, 80],
+      "daily_pay_eur": [350, 800],
+      "penalty_ratio": 2.0,
+      "duration_days": [15, 30],
+      "offer_lifetime_days": [2, 4],
+      "names": ["Maître, Maître & Associés", "Cabinet Procédure-Durand", "Lex & Lux Avocats", "SCP Objection Retenue"],
+      "requests": [
+        "Un assistant qui résume des dossiers de 900 pages. Il ne doit inventer aucune jurisprudence, cette fois-ci.",
+        "Une IA qui relit nos contrats et trouve les clauses abusives. Sauf les nôtres.",
+        "Un chatbot qui répond aux clients sans jamais dire « c'est gratuit ». Rien n'est gratuit.",
+        "Un outil qui facture automatiquement chaque minute passée à lire nos mails. Y compris celui-ci."
+      ]
     }
   ]
 }

@@ -259,6 +259,44 @@
       "price_eur": 30000,
       "failure_rate_per_day": 0.0002,
       "flavor_text": "Liste d'attente : 9 mois. Prix : oui. Le commercial vous tutoie dès que vous prononcez le mot « cluster »."
+    },
+    {
+      "id": "radeom_ai_pro_r9700",
+      "name": "Radeom AI Pro R9700",
+      "vendor": "AMB",
+      "segment": "workstation",
+      "vram_gb": 32,
+      "bandwidth_gbps": 640,
+      "fp16_tflops": 96,
+      "power_watts": 300,
+      "price_eur": 1400,
+      "flavor_text": "32 Go pour le prix d'un rein, version promo. Les pilotes marchent un jour sur deux, mais quel jour !"
+    },
+    {
+      "id": "dgx_spork",
+      "name": "DGX Spork (« supercalculateur de bureau »)",
+      "vendor": "Nvidio",
+      "segment": "workstation",
+      "vram_gb": 128,
+      "bandwidth_gbps": 273,
+      "fp16_tflops": 125,
+      "power_watts": 240,
+      "price_eur": 3900,
+      "flavor_text": "Un supercalculateur qui tient dans la main. 128 Go de mémoire, et une bande passante de paille pour les aspirer."
+    },
+    {
+      "id": "rtx_6090_preview",
+      "name": "GeFarce RTX 6090 Ti Super « préversion » (Le Bon Recoin)",
+      "vendor": "Vendeur « GPU_pas_cher_93 »",
+      "segment": "consumer",
+      "vram_gb": 8,
+      "advertised_vram_gb": 64,
+      "bandwidth_gbps": 256,
+      "fp16_tflops": 20,
+      "power_watts": 180,
+      "price_eur": 550,
+      "failure_rate_per_day": 0.004,
+      "flavor_text": "Une carte qui n'existe pas encore, vendue sur un parking. L'autocollant « 64 Go » est un peu de travers."
     }
   ]
 }

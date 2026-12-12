@@ -107,6 +107,218 @@
         "Un inconnu vous vire 400 € « pour soutenir l'IA souveraine du garage ». Il demande juste que le modèle dise « to the moon » de temps en temps.",
         "Votre oncle a entendu parler de « l'IA » au repas de famille et vous envoie 400 €. Il veut des parts. Vous lui promettez un t-shirt."
       ]
+    },
+    {
+      "id": "heatwave",
+      "name": "Canicule",
+      "chance_per_day": 0.012,
+      "min_day": 8,
+      "effect": "electricity_multiplier",
+      "value": 2.0,
+      "days": 5,
+      "lines": [
+        "Canicule : la RX 6600 et le garage atteignent la même température. Le ventilateur demande une augmentation.",
+        "Alerte canicule : vous installez un ventilateur pour le GPU, puis un autre pour le ventilateur. L'électricité double pendant 5 jours.",
+        "Il fait 41 °C dans le garage. Les clims tournent à fond et le compteur électrique fait des bruits de dinosaure."
+      ]
+    },
+    {
+      "id": "ai_hype",
+      "name": "Hype de l'IA",
+      "chance_per_day": 0.012,
+      "min_day": 10,
+      "effect": "pay_multiplier",
+      "value": 1.3,
+      "days": 7,
+      "lines": [
+        "Un keynote de ClosedMind relance la hype : tout le monde veut de l'IA, même les boulangeries. Les contrats paient 30 % de plus pendant une semaine.",
+        "Une star de la télé dit « IA » à la télé. Les clients paient 30 % de plus sans savoir pourquoi, pendant 7 jours."
+      ]
+    },
+    {
+      "id": "price_war",
+      "name": "Guerre des prix",
+      "chance_per_day": 0.01,
+      "min_day": 20,
+      "effect": "pay_multiplier",
+      "value": 0.8,
+      "days": 7,
+      "lines": [
+        "DeepSick Labs divise ses prix par dix. Vos clients vous demandent un geste commercial : -20 % pendant une semaine.",
+        "Guerre des prix sur les API : les clients paient 20 % de moins pendant 7 jours et vous envoient des captures d'écran de vos concurrents."
+      ]
+    },
+    {
+      "id": "gpu_crash",
+      "name": "Krach des GPU",
+      "chance_per_day": 0.008,
+      "min_day": 25,
+      "effect": "rent_multiplier",
+      "value": 0.6,
+      "days": 8,
+      "lines": [
+        "Krach des GPU : un papier montre qu'on peut entraîner un modèle avec un grille-pain. Les loyers des serveurs baissent de 40 % pendant 8 jours.",
+        "Les data centers sont vides après une annonce de DeepSick Labs. Les hébergeurs bradent leurs serveurs : -40 % sur la location."
+      ]
+    },
+    {
+      "id": "singles_day",
+      "name": "Fête des célibataires",
+      "chance_per_day": 0.006,
+      "min_day": 15,
+      "effect": "rent_multiplier",
+      "value": 0.5,
+      "days": 3,
+      "lines": [
+        "Alibubba Cloud fête le 11.11 : -50 % sur tous les serveurs pendant 3 jours. Nimbus s'aligne en pleurant.",
+        "Promo « Fête des célibataires » : la location coûte moitié prix pendant 3 jours. Le serveur, lui, reste seul."
+      ]
+    },
+    {
+      "id": "neighbour_cat",
+      "name": "Le chat du voisin",
+      "chance_per_day": 0.012,
+      "min_day": 4,
+      "effect": "home_outage",
+      "value": 0,
+      "days": 1,
+      "lines": [
+        "Le chat du voisin est entré dans le garage et s'est couché sur la RX 6600. Elle refuse de redémarrer tant qu'il dort.",
+        "Le chat du voisin a débranché la multiprise. Il vous regarde, sans regrets. Le PC du garage est coupé pour la journée."
+      ]
+    },
+    {
+      "id": "cousin_helps",
+      "name": "Le cousin informaticien",
+      "chance_per_day": 0.01,
+      "min_day": 6,
+      "effect": "cash",
+      "value": -180,
+      "days": 1,
+      "lines": [
+        "Votre cousin « s'y connaît en informatique ». Il a installé trois antivirus et une barre d'outils. Facture du réparateur : 180 €.",
+        "Votre cousin a voulu « optimiser » la RX 6600 en la passant au four. Elle survit. Le four, non : 180 €."
+      ]
+    },
+    {
+      "id": "grandma_investor",
+      "name": "Mamie investit",
+      "chance_per_day": 0.008,
+      "min_day": 8,
+      "effect": "cash",
+      "value": 500,
+      "days": 1,
+      "lines": [
+        "Mamie a vu un reportage sur l'IA. Elle vous envoie 500 € « pour ton entreprise d'ordinateurs ». Elle veut 10 % des parts et des nouvelles le dimanche.",
+        "Mamie a vendu sa collection de timbres pour investir dans Overfit Inc. : 500 €. Elle exige une place au conseil d'administration."
+      ]
+    },
+    {
+      "id": "ai_act",
+      "name": "Règlement européen",
+      "chance_per_day": 0.006,
+      "min_day": 30,
+      "effect": "cash",
+      "value": -400,
+      "days": 1,
+      "lines": [
+        "Le règlement européen sur l'IA s'applique : vous remplissez 40 pages de conformité pour un chatbot de mairie. Frais d'avocat : 400 €.",
+        "Un contrôleur européen vérifie que votre IA est « à risque minimal ». Elle l'est. Le contrôle coûte 400 €."
+      ]
+    },
+    {
+      "id": "podcast",
+      "name": "Invitation dans un podcast",
+      "chance_per_day": 0.015,
+      "min_day": 12,
+      "effect": "reputation",
+      "value": 2,
+      "days": 1,
+      "lines": [
+        "Vous êtes invité dans un podcast tech de 3 h 40. Vous parlez 4 minutes, l'animateur 3 h 36. +2 de réputation quand même.",
+        "Un podcast vous présente comme « le futur de l'IA française ». Ils ont 312 auditeurs, dont 312 très enthousiastes."
+      ]
+    },
+    {
+      "id": "hallucination",
+      "name": "Hallucination publique",
+      "chance_per_day": 0.01,
+      "min_day": 10,
+      "effect": "reputation",
+      "value": -3,
+      "days": 1,
+      "lines": [
+        "Un de vos clients publie une capture : votre modèle affirme que Napoléon a inventé le Wi-Fi. Réputation : -3.",
+        "Votre bot a recommandé une recette de pâtes à la colle. Ce n'était même pas Gogol. Réputation : -3."
+      ]
+    },
+    {
+      "id": "hackathon",
+      "name": "Hackathon",
+      "chance_per_day": 0.008,
+      "min_day": 15,
+      "effect": "cash",
+      "value": 800,
+      "days": 1,
+      "lines": [
+        "Vous gagnez un hackathon avec un projet codé à 4 h du matin et une démo qui a marché par miracle. Prix : 800 €.",
+        "Premier prix d'un hackathon sur l'« IA responsable » : 800 € et un sweat trop grand."
+      ]
+    },
+    {
+      "id": "ceo_fired",
+      "name": "PDG de ClosedMind licencié",
+      "chance_per_day": 0.006,
+      "min_day": 20,
+      "effect": "rival_penalty",
+      "value": 3,
+      "days": 1,
+      "lines": [
+        "Le PDG de ClosedMind est licencié par son conseil, puis réembauché. Pendant le week-end, plus personne ne sait qui entraîne le modèle.",
+        "Crise de gouvernance chez ClosedMind : la moitié des équipes menace de partir chez Microsouple. Le modèle prend du retard."
+      ],
+      "target": "closedmind"
+    },
+    {
+      "id": "groquette_compute",
+      "name": "Supercalculateur Groquette",
+      "chance_per_day": 0.006,
+      "min_day": 20,
+      "effect": "rival_boost",
+      "value": 4,
+      "days": 1,
+      "lines": [
+        "Groquette Labs branche 200 000 GPU de plus. Le PDG tweete une photo du câble d'alimentation. Leurs scores bondissent.",
+        "Groquette Labs achète tout le stock de GPU d'un continent. Leur modèle progresse d'un coup, la planète a un peu plus chaud."
+      ],
+      "target": "groquette"
+    },
+    {
+      "id": "ddos",
+      "name": "Attaque DDoS",
+      "chance_per_day": 0.008,
+      "min_day": 15,
+      "effect": "provider_outage",
+      "value": 0,
+      "days": 1,
+      "lines": [
+        "Attaque DDoS sur Nimbus : même l'hébergeur sérieux tombe pour la journée. Alibubba publie un communiqué moqueur, depuis un serveur en panne.",
+        "Nimbus est visé par un botnet de frigos connectés. Le service est coupé pour la journée."
+      ],
+      "target": "nimbus"
+    },
+    {
+      "id": "viral_meme",
+      "name": "Votre bot devient un mème",
+      "chance_per_day": 0.01,
+      "min_day": 8,
+      "effect": "offers_multiplier",
+      "value": 1.5,
+      "days": 4,
+      "lines": [
+        "Une réponse de votre bot devient un mème. Tout le monde veut « l'IA du garage » : 50 % d'offres en plus pendant 4 jours.",
+        "Votre modèle a écrit un poème sur une RX 6600 qui pleure. Il fait le tour d'Internet, et les offres affluent."
+      ]
     }
   ]
 }

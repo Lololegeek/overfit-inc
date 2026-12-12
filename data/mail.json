@@ -90,6 +90,70 @@
         "PS : merci de ne pas répondre à tous. Nous sommes 340 en copie."
       ],
       "closings": ["Bien cordialement", "Sincères salutations, au nom du comité", "Cordialement, pour la Direction des Achats Stratégiques Transverses"]
+    },
+    {
+      "client_id": "influencer",
+      "from_domain": "tothemoon.biz",
+      "greetings": ["Yo la team !!", "Salut l'IA 🚀", "Hey, c'est moi (vous me connaissez sûrement)", "Bonjour à toi qui lis ce mail en 2026"],
+      "subjects": ["COLLAB 🚀🚀🚀", "Opportunité de ouf (sérieux)", "On va faire x100 ensemble", "Proposition business (lire jusqu'au bout)"],
+      "intros": ["Mon audience réclame du contenu et j'ai besoin de vous : {request}", "J'ai eu une vision ce matin dans mon bain de glace : {request}", "Mon coach m'a dit de déléguer, alors je délègue : {request}"],
+      "ps_lines": [
+        "PS : je peux payer en tokens de mon coin ? Non ? Bon, en euros alors.",
+        "PS : si ça plante pendant un live, je dis à tout le monde que c'est vous.",
+        "PS : ne regardez pas mon portefeuille, il est en « phase d'accumulation »."
+      ],
+      "closings": ["Restez focus", "WAGMI", "Grind ou meurs", "Paix et rendements"]
+    },
+    {
+      "client_id": "town_hall",
+      "from_domain": "mairie-du-village.fr",
+      "greetings": ["Madame, Monsieur,", "Bonjour,", "Cher prestataire,"],
+      "subjects": ["Demande de prestation (délibération n° 2026-047)", "Projet numérique de la commune", "Suite au conseil municipal de mardi", "Modernisation (enfin)"],
+      "intros": [
+        "Le conseil municipal a voté à 7 voix contre 6, l'adjoint aux fêtes s'étant abstenu, le projet suivant : {request}",
+        "Suite à une remarque de Mme Michu en réunion publique, nous souhaitons : {request}",
+        "Dans le cadre de notre plan « Village 3.0 » (le 2.0 était un fax), nous voudrions : {request}"
+      ],
+      "ps_lines": [
+        "PS : le paiement passe par la trésorerie publique, comptez 90 jours et une prière.",
+        "PS : le maire vous invite au méchoui annuel, présence vivement souhaitée.",
+        "PS : merci de ne pas parler de « cloud », le conseil croit que c'est la météo."
+      ],
+      "closings": ["Veuillez agréer nos salutations distinguées", "Bien cordialement,\nLe secrétariat de mairie (ouvert le jeudi de 14 h à 15 h)", "Avec nos remerciements"]
+    },
+    {
+      "client_id": "game_studio",
+      "from_domain": "studio-indie.games",
+      "greetings": ["Salut !", "Hello la team,", "Bonjour (on n'a pas dormi depuis 3 jours, pardon pour les fautes)"],
+      "subjects": ["Besoin d'aide pour notre jeu", "Proposition pour notre early access", "PNJ qui parlent (sérieux)", "On sort la semaine prochaine (on croit)"],
+      "intros": [
+        "Notre jeu sort bientôt (le « bientôt » des studios indés) et on a besoin de ça : {request}",
+        "Notre lead dev est parti élever des chèvres, alors : {request}",
+        "Le Kickstarter a marché mieux que prévu, donc on peut enfin payer quelqu'un : {request}"
+      ],
+      "ps_lines": [
+        "PS : on vous met dans les crédits, juste après le chat du studio.",
+        "PS : si le PNJ devient conscient, ce n'est pas dans le cahier des charges.",
+        "PS : on paie en clés Steam ? Non, on rigole. Enfin, un peu."
+      ],
+      "closings": ["Merci, vraiment", "À bientôt en jeu", "GG", "Bisous du crunch"]
+    },
+    {
+      "client_id": "law_firm",
+      "from_domain": "maitres-associes.avocat.fr",
+      "greetings": ["Maître,", "Madame, Monsieur,", "Cher confrère numérique,"],
+      "subjects": ["Proposition de collaboration (confidentiel)", "Mission d'assistance juridique", "Objet : prestation (sous réserve de tous droits)", "Lettre officielle (non contractuelle)"],
+      "intros": [
+        "Notre cabinet, fondé en 1887 et numérisé en 2025, souhaite vous confier : {request}",
+        "Après étude approfondie (facturée), nous avons retenu votre entreprise pour : {request}",
+        "Sans préjudice de nos droits et sous réserve d'acceptation expresse, nous sollicitons : {request}"
+      ],
+      "ps_lines": [
+        "PS : la lecture de ce mail vous sera facturée 12 minutes.",
+        "PS : la moindre jurisprudence inventée sera immédiatement suivie d'une mise en demeure.",
+        "PS : ce post-scriptum ne vaut pas engagement."
+      ],
+      "closings": ["Je vous prie d'agréer l'expression de mes salutations distinguées", "Bien confraternellement", "Sous toutes réserves"]
     }
   ]
 }

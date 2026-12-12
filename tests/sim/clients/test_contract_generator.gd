@@ -38,5 +38,7 @@ func test_pick_client_respects_weights() -> void:
 	for i: int in 2000:
 		if ContractGenerator.pick_client(clients, rng).id == &"student":
 			students += 1
-	# Étudiants : poids 4 sur 13.
-	assert_almost_eq(students / 2000.0, 4.0 / 13.0, 0.04)
+	var total: float = 0.0
+	for client: ClientProfile in clients:
+		total += client.weight
+	assert_almost_eq(students / 2000.0, _data.clients.find(&"student").weight / total, 0.04)

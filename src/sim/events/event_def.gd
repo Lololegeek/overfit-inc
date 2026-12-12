@@ -4,7 +4,8 @@ extends RefCounted
 ## phrases qui l'annoncent.
 
 const EFFECTS: Array[StringName] = [&"home_outage", &"provider_outage", &"offers_multiplier",
-		&"rent_multiplier", &"rival_penalty", &"reputation", &"cash"]
+		&"rent_multiplier", &"rival_penalty", &"reputation", &"cash", &"pay_multiplier",
+		&"electricity_multiplier", &"rival_boost"]
 ## Effets qui frappent le jour même ; les autres comptent à partir du lendemain.
 const SAME_DAY_EFFECTS: Array[StringName] = [&"home_outage", &"provider_outage"]
 
