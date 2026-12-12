@@ -167,9 +167,10 @@ Chaque jalon a un critère de validation. On ne passe au suivant que si le crit�
 - Critère : tous les tests de `game_clock`, `ledger`, `inference_perf`, `bench_score` passent. Un même seed donne la même partie.
 - Résultat : 104 tests verts, dont un test de déterminisme (même seed = même partie, y compris après sauvegarde et rechargement). Catalogues : 11 GPU, 9 modèles open-weight, 7 quantifications, 4 benchs calibrés sur les scores réels.
 
-**M2 — Contrats et clients**
+**M2 — Contrats et clients** ✅ terminé (v0.52.0)
 - `client_profile`, `contract`, `contract_generator`, `sla_check`, `reputation`.
 - Critère : un contrat généré est satisfait ou non selon les métriques simulées, rémunération et pénalité correctes, test de `sla_check` vert.
+- Résultat : 5 types de clients (`data/clients.json`), réglages économiques (`data/economy.json`), `Company` qui clôt chaque journée, interface de gestion jouable sur le PC du garage. 164 tests verts. Suivi détaillé : `docs/ETAT_AVANCEMENT.md`.
 
 **M3 — Économie et fournisseurs**
 - `provider`, `rental`, `recurring_costs`, `bankruptcy`, `loan`, `employee` (infra et commercial).
