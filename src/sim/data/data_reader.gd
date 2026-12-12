@@ -100,3 +100,37 @@ func read_optional_float_map(data: Dictionary, key: String, context: String) -> 
 		else:
 			add_error(context, "« %s.%s » doit être un nombre" % [key, entry_key])
 	return result
+
+
+## Intervalle obligatoire [min, max] (deux nombres, min <= max), borné à [lower, upper].
+func read_range(data: Dictionary, key: String, context: String,
+		lower: float = -INF, upper: float = INF) -> Vector2:
+	var value: Variant = data.get(key)
+	if not value is Array or (value as Array).size() != 2:
+		add_error(context, "« %s » doit être une liste [min, max]" % key)
+		return Vector2.ZERO
+	var pair: Array = value
+	if not (pair[0] is float or pair[0] is int) or not (pair[1] is float or pair[1] is int):
+		add_error(context, "« %s » doit contenir deux nombres" % key)
+		return Vector2.ZERO
+	var result: Vector2 = Vector2(float(pair[0]), float(pair[1]))
+	if result.x > result.y:
+		add_error(context, "« %s » : le minimum dépasse le maximum" % key)
+	if result.x < lower or result.y > upper:
+		add_error(context, "« %s » = [%s, %s] hors de [%s, %s]" % [key, result.x, result.y, lower, upper])
+	return result
+
+
+## Liste obligatoire et non vide de textes non vides.
+func read_string_list(data: Dictionary, key: String, context: String) -> PackedStringArray:
+	var result: PackedStringArray = PackedStringArray()
+	var value: Variant = data.get(key)
+	if not value is Array or (value as Array).is_empty():
+		add_error(context, "« %s » doit être une liste non vide" % key)
+		return result
+	for entry: Variant in value as Array:
+		if entry is String and not (entry as String).is_empty():
+			result.append(entry)
+		else:
+			add_error(context, "« %s » ne doit contenir que des textes non vides" % key)
+	return result

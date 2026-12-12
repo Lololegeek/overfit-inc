@@ -62,3 +62,25 @@ func test_float_map_reads_numbers_and_rejects_others() -> void:
 	assert_eq(map.get(&"code"), 0.02)
 	assert_false(map.has(&"math"))
 	assert_eq(_reader.errors().size(), 1)
+
+
+func test_read_range_accepts_ordered_pairs() -> void:
+	var reader: DataReader = DataReader.new()
+	assert_eq(reader.read_range({"r": [2, 5.5]}, "r", "ctx", 0.0, 10.0), Vector2(2.0, 5.5))
+	assert_false(reader.has_errors())
+
+
+func test_read_range_rejects_bad_pairs() -> void:
+	var reader: DataReader = DataReader.new()
+	reader.read_range({"r": [5, 2]}, "r", "ctx")
+	reader.read_range({"r": [1]}, "r", "ctx")
+	reader.read_range({"r": [1, 20]}, "r", "ctx", 0.0, 10.0)
+	assert_eq(reader.errors().size(), 3)
+
+
+func test_read_string_list() -> void:
+	var reader: DataReader = DataReader.new()
+	assert_eq(reader.read_string_list({"l": ["a", "b"]}, "l", "ctx"), PackedStringArray(["a", "b"]))
+	reader.read_string_list({"l": []}, "l", "ctx")
+	reader.read_string_list({"l": ["a", 3]}, "l", "ctx")
+	assert_eq(reader.errors().size(), 2)
