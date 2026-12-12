@@ -1,23 +1,149 @@
 extends Node3D
-## Scène de démarrage : le garage de départ en vue orbitale, la version du build
-## et l'état de chargement des données du jeu (y compris dans un build exporté).
+## Scène de jeu : relie le joueur, l'horloge, le HUD, l'écran du PC, le menu
+## pause et les interactions du garage (dormir, s'asseoir au bureau...).
 
-const ERROR_COLOR: Color = Color(0.95, 0.45, 0.4)
+const WAKE_UP_HOUR: int = 7
+const SPEED_KEYS: Dictionary[StringName, TimeScale.Speed] = {
+	InputActions.TIME_SPEED_1: TimeScale.Speed.X1,
+	InputActions.TIME_SPEED_2: TimeScale.Speed.X2,
+	InputActions.TIME_SPEED_3: TimeScale.Speed.X3,
+}
 
-@onready var _version_label: Label = $Hud/VersionLabel
-@onready var _data_label: Label = $Hud/DataLabel
+@onready var _time: GameTime = $GameTime
+@onready var _player: FirstPersonPlayer = $Player
+@onready var _hud: GameHud = $GameHud
+@onready var _computer: ComputerOverlay = $ComputerOverlay
+@onready var _pause_menu: PauseMenu = $PauseMenu
+@onready var _sun: DaylightCycle = $Garage/Lights/WindowSun
+
+var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
+var _sleeping: bool = false
 
 
 func _ready() -> void:
-	_version_label.text = BuildInfo.display_label()
-	_show_data_status(GameData.load_all())
+	InputActions.register()
+	_rng.randomize()
+	_show_build_info()
+	_time.advanced.connect(_on_time_advanced)
+	_time.speed_changed.connect(_hud.set_speed)
+	_player.focus_changed.connect(_hud.set_prompt)
+	_pause_menu.resume_requested.connect(_close_pause_menu)
+	EventBus.interaction_requested.connect(_on_interaction_requested)
+	EventBus.day_started.connect(_on_day_started)
+	_on_time_advanced(_time.clock)
+	_hud.set_speed(_time.speed())
+	_capture_mouse()
 
 
-func _show_data_status(data: GameData) -> void:
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and _player.is_walking() and not _pause_menu.is_open():
+		_open_pause_menu()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed(InputActions.PAUSE_MENU):
+		get_viewport().set_input_as_handled()
+		if _player.state() == FirstPersonPlayer.State.SEATED:
+			_stand_up()
+		elif not _sleeping:
+			_open_pause_menu()
+		return
+	if event.is_action_pressed(InputActions.INTERACT) and _player.state() == FirstPersonPlayer.State.SEATED:
+		get_viewport().set_input_as_handled()
+		_stand_up()
+		return
+	if event.is_action_pressed(InputActions.TIME_TOGGLE_PAUSE):
+		_time.toggle_pause()
+		return
+	for action: StringName in SPEED_KEYS:
+		if event.is_action_pressed(action):
+			_time.set_speed(SPEED_KEYS[action])
+			return
+	var click: InputEventMouseButton = event as InputEventMouseButton
+	if click != null and click.pressed and _player.is_walking():
+		_capture_mouse()
+
+
+func _show_build_info() -> void:
+	var data: GameData = GameData.load_all()
 	if data.is_valid():
-		_data_label.text = "Données : %s" % data.summary()
+		_hud.set_build_info(BuildInfo.display_label(), "Données : %s" % data.summary(), true)
 		return
 	for error: String in data.errors():
 		push_error(error)
-	_data_label.text = "Données invalides : %d erreur(s), voir la console." % data.errors().size()
-	_data_label.add_theme_color_override("font_color", ERROR_COLOR)
+	_hud.set_build_info(BuildInfo.display_label(),
+			"Données invalides : %d erreur(s), voir la console." % data.errors().size(), false)
+
+
+func _on_time_advanced(clock: GameClock) -> void:
+	_hud.set_clock(clock)
+	_sun.apply_clock(clock)
+	if _computer.visible:
+		_computer.set_clock(clock)
+
+
+func _on_day_started(day: int) -> void:
+	_hud.show_toast("Jour %d. Les serveurs ont tenu la nuit. Pour l'instant." % (day + 1))
+
+
+func _on_interaction_requested(action: StringName, source: Node3D) -> void:
+	match action:
+		&"sleep":
+			_sleep()
+		&"use_computer":
+			_sit_at_computer(source as Interactable)
+		_:
+			var line: String = InteractionMessages.pick(action, _rng)
+			if not line.is_empty():
+				_hud.show_toast(line)
+
+
+func _sleep() -> void:
+	if _sleeping:
+		return
+	_sleeping = true
+	_player.set_locked(true)
+	_hud.set_crosshair_visible(false)
+	await _hud.fade(true).finished
+	var slept: int = _time.skip_to(WAKE_UP_HOUR)
+	@warning_ignore("integer_division")
+	_hud.show_toast("Vous avez dormi %d h %02d." % [slept / GameClock.TICKS_PER_HOUR, slept % GameClock.TICKS_PER_HOUR])
+	await _hud.fade(false).finished
+	_player.set_locked(false)
+	_hud.set_crosshair_visible(true)
+	_sleeping = false
+
+
+func _sit_at_computer(source: Interactable) -> void:
+	if source == null or source.view_anchor == null:
+		push_error("Le bureau n'a pas de point de vue assis.")
+		return
+	_player.sit_at(source.view_anchor)
+	_hud.set_crosshair_visible(false)
+	_computer.open(_time.clock)
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+
+func _stand_up() -> void:
+	_computer.close()
+	_player.stand_up()
+	_hud.set_crosshair_visible(true)
+	_capture_mouse()
+
+
+func _open_pause_menu() -> void:
+	_player.set_locked(true)
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	_pause_menu.open()
+
+
+func _close_pause_menu() -> void:
+	_pause_menu.close()
+	_player.set_locked(false)
+	_capture_mouse()
+
+
+func _capture_mouse() -> void:
+	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		_player.notify_mouse_captured()
