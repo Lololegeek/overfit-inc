@@ -2,7 +2,7 @@
 
 Document de passation : il permet à un agent (ou un humain) qui reprend le projet sur une autre machine de continuer sans rien re-découvrir. À mettre à jour à chaque fin de session de travail.
 
-Dernière mise à jour : 12/12/2026, version **v0.52.0** (commit `49c43cf`).
+Dernière mise à jour : 12/12/2026, version **v0.55.1** (commit `b2389d2`), la première avec un APK Android.
 
 ## 1. Le jeu en bref
 
@@ -30,6 +30,8 @@ Décisions de design complètes, jalons et arborescence : `docs/PLAN_MVP.md`. Fo
   - la simulation pure (`RefCounted`) va dans `src/sim/` et ne dépend jamais des scènes.
 - Données d'équilibrage dans `data/*.json`, jamais en dur dans le code.
 - Avant de pousser une modification de `.github/workflows/`, attendre la fin des runs CI en cours, sinon le tag est refusé avec une erreur 403.
+- Pas de branche ni de PR : le joueur veut un push direct sur `main` à chaque commit.
+- Piège : un `class_name` qui porte le nom d'une classe native de Godot 4.8 (par exemple `VirtualJoystick`) casse les tests en silence (GUT ignore le fichier). Chercher `SCRIPT ERROR` dans la sortie des tests, pas seulement le total.
 
 ## 3. Mise en route sur une nouvelle machine
 
@@ -42,7 +44,7 @@ Décisions de design complètes, jalons et arborescence : `docs/PLAN_MVP.md`. Fo
    godot --headless --path . -s addons/gut/gut_cmdln.gd
    ```
 
-   Résultat attendu : **164 tests, tous verts**. GUT 9.7.1 est inclus dans `addons/gut`.
+   Résultat attendu : **environ 200 tests, tous verts**, et aucune ligne `SCRIPT ERROR`. GUT 9.7.1 est inclus dans `addons/gut`.
 4. Lancer le jeu : `godot --path .`. La scène principale est `src/game/main.tscn`.
 5. Équilibrage des contrats en console :
 
@@ -100,34 +102,52 @@ Piège : un script lancé avec `-s` n'a pas les autoloads (`EventBus`). Pour tes
 - Côté jeu :
   - `src/game/game_session.gd` (`GameSession`, nœud de `main.tscn`) relie `Company` aux jours de jeu ;
   - à chaque `day_started`, la journée précédente est close et son bilan s'affiche en notification.
-- Interface actuelle, **à refaire** (voir section 5) : `src/ui/computer/` contient une fenêtre « Overfit OS » centrée avec trois onglets :
-  - Contrats : cartes avec prévision de SLA, boutons Accepter et Résilier (résilier demande deux clics) ;
-  - Machine : choix du modèle et de la quantification, aperçu VRAM, débit et scores, puis déploiement ;
-  - Finances : chiffres clés, bilan de la veille, transactions.
+- Les trois écrans de gestion sont des applications du bureau du PC (voir plus bas) :
+  - ClientHub (contrats) : cartes avec prévision de SLA, boutons Accepter et Résilier (résilier demande deux clics) ;
+  - GPU Manager (machine) : choix du modèle et de la quantification, aperçu VRAM, débit et scores, puis déploiement ;
+  - Banque (finances) : chiffres clés, bilan de la veille, transactions.
 - Équilibrage mesuré avec `tools/contract_balance.gd` : avec Qwan 2.5 7B en Q4 sur la RX 6600, environ 1 500 € deviennent 11 000 à 14 000 € en 30 à 40 jours. La réputation monte à 40–70 puis oscille quand la machine sature. C'est volontaire : la saturation pousse à louer des serveurs (M3).
 
-## 5. Tâche en cours : vraie interface de PC
+### Bureau du PC « Overfit OS » (fait)
 
-Demande du joueur : « fais une vraie UI PC à la PC Building Simulator un peu ». Prévu, rien n'est commencé :
+- S'asseoir au PC ouvre un bureau plein écran (`src/ui/computer/computer_overlay.gd`) :
+  - fond d'écran, icônes à gauche (double-clic, ou un toucher sur téléphone), pastille sur ClientHub quand des offres attendent ;
+  - barre des tâches : menu Démarrer (avec « Se lever du bureau »), une entrée par application ouverte, zone de notification avec vitesse du temps, trésorerie, réputation et horloge ;
+  - fenêtres déplaçables par la barre de titre, réduire, fermer, premier plan au clic, une seule fenêtre par application ;
+  - notifications en bas à droite (bilan du jour, offres en attente).
+- Code : `src/ui/computer/desktop/` (bureau, fenêtres, barre des tâches, menu Démarrer) et `src/ui/computer/apps/` (`OsApps` liste les applications ; chaque page hérite de `OsAppPage`). Ajouter une application = une page + une ligne dans `OsApps`.
+- Les tests ouvrent une application avec `ComputerOverlay.open_app(OsApps.X)`.
 
-- Remplacer la fenêtre centrée par un **bureau plein écran** :
-  - fond d'écran ;
-  - icônes d'applications sur le bureau (double-clic pour ouvrir) ;
-  - **barre des tâches** avec menu Démarrer, applications ouvertes, zone de notification (trésorerie, réputation, horloge).
-- **Fenêtres d'applications** déplaçables par la barre de titre, avec boutons réduire et fermer, et mise au premier plan au clic.
-- Applications :
-  - réutiliser les pages existantes (`ContractsPage`, `MachinePage`, `FinancePage`) comme contenu de fenêtres, par exemple « ClientHub » (contrats), « GPU Manager » (machine) et « Banque » (finances) ;
-  - éventuellement une messagerie où les offres arrivent comme des courriels drôles.
-- Contraintes :
-  - garder `OsStyle` ;
-  - les boutons restent en `focus_mode = FOCUS_NONE` pour qu'Espace reste la pause du temps ;
-  - E ou Échap fait toujours se lever du bureau ;
-  - les tests `tests/game/test_main_scene.gd` cherchent les boutons « Déployer », « Accepter » et « Résilier », et utilisent `ComputerOverlay.show_tab(Tab.X)` : à adapter, par exemple en remplaçant par une fonction d'ouverture d'application.
-- Vérification visuelle : une scène locale `tools/_ui_shot.tscn` (non commitée) qui instancie `main.tscn`, s'assoit au PC et enregistre des PNG de chaque écran.
+### Paramètres graphiques (fait)
+
+- Menu pause → « Graphismes » : préréglage Bas, Moyen, Élevé ou Personnalisé, résolution 3D, anticrénelage, ombres, halo, limite d'images par seconde, synchro verticale.
+- Enregistrés dans `user://settings.cfg`. Par défaut : Élevé sur ordinateur, Moyen et 30 images/s sur téléphone.
+- Code : `src/game/settings/` (`GraphicsSettings`, `GraphicsSettingsStore`, `GraphicsApplier`, `GraphicsController`) et `src/ui/menus/graphics_settings_panel.gd`.
+
+### Téléphone : commandes tactiles et build Android
+
+- Commandes tactiles (`src/ui/touch/`), actives seulement sur téléphone ou tablette : joystick à gauche (pousser au bord pour courir), glisser à droite pour regarder, boutons E, pause du temps, vitesse et Menu. Elles se cachent quand on est assis au PC ou en pause. Pour les essayer sur ordinateur : activer `input_devices/pointing/emulate_touch_from_mouse`.
+- Écran : paysage, `stretch/aspect = expand` pour remplir les écrans 20:9.
+- La CI exporte un APK Android (arm64) avec chaque release (`.github/scripts/export_android.sh`). Si l'export Android échoue, Windows et Web sortent quand même.
+- Signature : sans les secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD` et `ANDROID_KEY_ALIAS`, chaque APK est signé avec une clé jetable, donc il faut désinstaller l'ancienne version avant d'installer la nouvelle (la sauvegarde est perdue). Pour une clé stable :
+
+  ```bash
+  keytool -genkeypair -v -keystore overfit.keystore -alias overfit -keyalg RSA -keysize 2048 -validity 10000
+  base64 -w0 overfit.keystore   # à coller dans le secret ANDROID_KEYSTORE_BASE64
+  ```
+
+  Garder `overfit.keystore` en lieu sûr : sans lui, plus aucune mise à jour possible sur les téléphones.
+
+## 5. Tâche en cours
+
+Rien en cours. Points à vérifier en jouant :
+
+- le bureau du PC, les paramètres graphiques et les commandes tactiles n'ont été vérifiés que par les tests, jamais à l'écran ;
+- l'APK n'a jamais été installé sur un vrai téléphone (performances, taille des boutons, lisibilité du bureau sur petit écran).
 
 ## 6. Prochaines étapes (ordre conseillé)
 
-1. Terminer la vraie interface de PC (section 5).
+1. Essayer le bureau, les graphismes et l'APK pour de vrai (section 5) et corriger ce qui gêne.
 2. **M3, économie et fournisseurs** :
    - location de serveurs chez deux fournisseurs (fiable et cher, ou douteux, drôle et sujet aux pannes) ;
    - coûts récurrents, faillite, prêt ;
@@ -135,7 +155,8 @@ Demande du joueur : « fais une vraie UI PC à la PC Building Simulator un peu �
 3. M6, sauvegarde : `Company` n'a pas encore de `to_dict` et `from_dict` (`Ledger`, `Reputation`, `RngService` et `GameClock` en ont déjà).
 4. M4 (concurrents et classements), puis M5 (événements et paliers), puis M9 (équilibrage et performance).
 5. Dette connue :
-   - le build Windows pèse environ 160 Mo (textures Poly Haven en 1k) ;
+   - le zip Windows pèse environ 90 Mo et l'APK environ 80 Mo (textures Poly Haven en 1k) ;
+   - sur téléphone, le bureau du PC est pensé pour un grand écran : les fenêtres risquent d'être petites ;
    - l'export web n'a jamais été testé dans un navigateur ;
    - les `flavor_text` des GPU et des modèles ne s'affichent que dans l'onglet Machine.
 
@@ -145,10 +166,14 @@ Demande du joueur : « fais une vraie UI PC à la PC Building Simulator un peu �
 |----|------|
 | `src/sim/` | Simulation pure, testable sans scène |
 | `src/game/` | Orchestration : `main.gd`, `GameTime`, `GameSession`, `EventBus` (autoload), `InputActions` |
-| `src/ui/hud/`, `src/ui/menus/`, `src/ui/computer/` | Interfaces |
+| `src/ui/hud/`, `src/ui/menus/` | HUD, menu pause, panneau Graphismes |
+| `src/ui/computer/` | Bureau du PC : `desktop/` (fenêtres, barre des tâches) et `apps/` (ClientHub, GPU Manager, Banque) |
+| `src/ui/touch/` | Commandes tactiles du téléphone |
+| `src/game/settings/` | Paramètres graphiques |
 | `src/world3d/` | Garage, joueur, rack, éclairage, interactions |
 | `data/` | Catalogues et équilibrage JSON |
 | `assets/` | glb, textures, écrans |
 | `art/` | Sources Blender, ignorées par Godot (`.gdignore`) |
+| `.github/scripts/` | Version, notes de release, exports Windows, Web et Android |
 | `tests/` | Tests GUT, rangés comme `src/` |
 | `tools/` | Outils console : `contract_balance.gd`, `bench_table.gd`, `polyhaven_fetch.py` |
