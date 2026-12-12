@@ -27,6 +27,9 @@ D:\Code 2\JeuIA\
 ├─ addons/gut/                     (GUT, testing)
 ├─ data/
 │  ├─ gpus.json                    (GPU fictifs, specs réalistes)
+│  ├─ quantizations.json           (FP16 à Q2 : bits par poids, pénalité de qualité)
+│  ├─ perf_coefficients.json       (équilibrage des formules d'inférence)
+│  ├─ scaling_coefficients.json    (loi d'échelle de Chinchilla)
 │  ├─ providers.json               (fournisseurs vérifiés et bancals)
 │  ├─ open_weight_models.json      (modèles open-weight fictifs)
 │  ├─ benches.json                 (4 benchs MVP : raisonnement, code, maths, langues)
@@ -36,11 +39,18 @@ D:\Code 2\JeuIA\
 ├─ src/
 │  ├─ sim/
 │  │  ├─ core/
-│  │  │  ├─ game_clock.gd          (ticks, jours, vitesse)
+│  │  │  ├─ game_clock.gd          (ticks, jours)
+│  │  │  ├─ time_scale.gd          (temps réel → ticks, pause/x1/x2/x3)
 │  │  │  ├─ rng_service.gd         (RNG seedé)
 │  │  │  └─ game_state.gd          (état complet, sérialisable)
+│  │  ├─ data/
+│  │  │  ├─ data_reader.gd         (lecture validée des champs, erreurs accumulées)
+│  │  │  ├─ json_loader.gd         (chargement des fichiers JSON)
+│  │  │  ├─ catalog_index.gd       (index par identifiant des catalogues)
+│  │  │  └─ game_data.gd           (toutes les données chargées en une fois)
 │  │  ├─ economy/
-│  │  │  ├─ ledger.gd              (trésorerie, transactions)
+│  │  │  ├─ transaction.gd         (ligne du grand livre)
+│  │  │  ├─ ledger.gd              (trésorerie en centimes, transactions)
 │  │  │  ├─ recurring_costs.gd     (électricité, loyers, salaires)
 │  │  │  └─ bankruptcy.gd          (trésorerie à zéro = faillite)
 │  │  ├─ hardware/
@@ -51,14 +61,21 @@ D:\Code 2\JeuIA\
 │  │  │  ├─ provider.gd            (prix, fiabilité, risque d'incident)
 │  │  │  └─ rental.gd              (location horaire d'un serveur)
 │  │  ├─ models/
-│  │  │  ├─ model_spec.gd          (params, quant, archi, contexte)
-│  │  │  └─ model_catalog.gd       (open-weight de départ)
+│  │  │  ├─ model_spec.gd          (params, archi, contexte, données, cache KV)
+│  │  │  ├─ model_catalog.gd       (open-weight de départ)
+│  │  │  ├─ quantization.gd        (format de quantification)
+│  │  │  └─ quantization_catalog.gd
 │  │  ├─ perf/
 │  │  │  ├─ inference_perf.gd      (tokens/s, VRAM, latence, batching)
+│  │  │  ├─ inference_estimate.gd  (résultat d'une estimation)
+│  │  │  ├─ workload.gd            (charge à servir)
 │  │  │  └─ perf_coefficients.gd   (coefficients de jeu)
 │  │  ├─ bench/
 │  │  │  ├─ bench_def.gd           (définition d'un bench)
-│  │  │  └─ bench_score.gd         (score simulé à partir du modèle)
+│  │  │  ├─ bench_catalog.gd
+│  │  │  ├─ scaling_coefficients.gd
+│  │  │  ├─ model_quality.gd       (perte du modèle, loi d'échelle)
+│  │  │  └─ bench_score.gd         (score simulé à partir de la perte)
 │  │  ├─ clients/
 │  │  │  ├─ client_profile.gd      (type de client, budget, exigences)
 │  │  │  ├─ contract.gd            (SLA, rémunération, pénalités, durée)
@@ -86,7 +103,9 @@ D:\Code 2\JeuIA\
 │  │     └─ save_codec.gd          (JSON ⇄ GameState)
 │  ├─ game/
 │  │  ├─ game_controller.gd        (boucle, vitesse, commandes joueur)
-│  │  └─ data_loader.gd            (lecture des JSON, validation)
+│  │  ├─ event_bus.gd              (autoload EventBus)
+│  │  ├─ build_info.gd             (nom et version du build)
+│  │  └─ main.tscn / main.gd       (scène de démarrage)
 │  ├─ ui/
 │  │  ├─ dashboard_panel.gd
 │  │  ├─ contracts_panel.gd
@@ -97,19 +116,15 @@ D:\Code 2\JeuIA\
 │     ├─ office_room.tscn          (bureau, lit)
 │     ├─ server_room.tscn          (racks)
 │     └─ player_character.gd       (sommeil, énergie visibles)
-├─ tests/
-│  ├─ test_game_clock.gd
-│  ├─ test_ledger.gd
-│  ├─ test_inference_perf.gd
-│  ├─ test_bench_score.gd
-│  ├─ test_contracts.gd
-│  ├─ test_sla_check.gd
-│  ├─ test_rankings.gd
-│  ├─ test_save_codec.gd
-│  └─ test_save_migrator.gd
+├─ tests/                          (même arborescence que src/, un test_*.gd par module)
+│  ├─ fixtures/                    (fichiers JSON de test)
+│  └─ sim/...                      (test_game_clock.gd, test_ledger.gd, test_bench_score.gd...)
+├─ tools/
+│  └─ bench_table.gd               (table des scores attendus, pour l'équilibrage)
 └─ docs/
    ├─ PLAN_MVP.md
-   └─ FORMULES.md                  (formules documentées, à créer en M1)
+   ├─ VERSIONING.md                (versions, commits, releases)
+   └─ FORMULES.md                  (formules de simulation documentées)
 ```
 
 ## 4. Périmètre MVP
