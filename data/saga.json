@@ -1,0 +1,255 @@
+{
+  "saga": {
+    "provider_id": "alibubba_cloud",
+    "from_name": "Jean-Michel, Responsable Bonheur Client",
+    "from_address": "bonheur@alibubba-ultra-pro-max.cloud",
+    "hire_name": "Jean-Michel Bonheur",
+    "hire_role": "mlops",
+    "hire_quirk": "ex_alibubba",
+    "hire_salary_eur": 120,
+    "chapters": [
+      {
+        "id": "welcome",
+        "min_day": 3,
+        "min_gap_days": 0,
+        "subject": "🎉 FÉLICITATIONS : vous êtes notre client n°1 (sur 1)",
+        "body": "Cher client précieux,\n\nAlibubba Cloud ULTRA PRO MAX a le plaisir immense de vous annoncer que vous êtes notre client n°1. Nous avons vérifié trois fois : vous êtes aussi notre client n°2 à n°1. Il n'y a que vous.\n\nPour fêter ça, notre service marketing a décidé de vous écrire personnellement, régulièrement, pour toujours. Vous ne pouvez rien y faire et c'est très bien comme ça.\n\nSi vous n'êtes pas encore client, ce n'est pas grave : vous l'êtes dans nos cœurs, et dans notre base de données (qui est un fichier Excel sur le bureau du stagiaire).\n\nAvec un bonheur client que je ressens profondément,\nJean-Michel\nResponsable Bonheur Client, Responsable Client, et Client Test",
+        "choices": [
+          {
+            "id": "thanks",
+            "label": "Merci ?",
+            "reply": "MERCI À VOUS ! J'ai imprimé votre réponse et je l'ai accrochée au frigo de l'open space. Le frigo est aussi notre serveur de secours, donc votre mail est maintenant sauvegardé à 4 °C.",
+            "reputation": 0.1
+          },
+          {
+            "id": "unsubscribe",
+            "label": "Se désabonner",
+            "reply": "Votre demande de désabonnement a bien été traitée comme une demande d'abonnement premium. Aucun frais ne sera prélevé, sauf si notre système de facturation se réveille, ce qui arrive parfois les nuits de pleine lune."
+          }
+        ]
+      },
+      {
+        "id": "goodwill",
+        "min_gap_days": 7,
+        "subject": "Geste commercial suite à une panne (préventive)",
+        "body": "Bonjour client n°1,\n\nNotre système de monitoring prédit qu'une panne va probablement vous toucher un jour. Peut-être hier. Peut-être dans dix ans. Peut-être pendant que vous lisez ce mail (bonjour depuis le passé).\n\nPour nous excuser à l'avance, notre direction a validé un geste commercial exceptionnel. Vous avez le choix entre trois cadeaux, tous d'une valeur sentimentale inestimable et d'une valeur réelle très estimable :\n\n1. Un mug « J'ai survécu à Alibubba » (édition limitée à 40 000 exemplaires)\n2. Un avoir de 0,37 €\n3. Rien, mais avec beaucoup d'émotion\n\nJean-Michel\nResponsable Bonheur Client",
+        "choices": [
+          {
+            "id": "mug",
+            "label": "Le mug",
+            "reply": "Excellent choix ! Le mug part aujourd'hui par cargo lent. Il est livré avec une fissure d'origine, qui fait partie du design. Il ne tient pas le café mais il tient très bien les promesses.",
+            "reputation": 0.3
+          },
+          {
+            "id": "cents",
+            "label": "Les 0,37 €",
+            "reply": "C'est noté ! Les 0,37 € ont été virés. Notre comptable a pleuré, puis a déclaré l'opération « investissement stratégique client ».",
+            "cash_eur": 0.37
+          },
+          {
+            "id": "nothing",
+            "label": "Rien, par principe",
+            "reply": "Je respecte profondément votre intégrité. Pour vous remercier de ne rien demander, nous vous envoyons quand même le mug. Et les 0,37 €. Non, attendez, le comptable dit non pour les 0,37 €.",
+            "reputation": 0.5
+          }
+        ]
+      },
+      {
+        "id": "ultra_plus",
+        "min_gap_days": 8,
+        "subject": "Passez à ULTRA PRO MAX+ (le + veut dire « plus »)",
+        "body": "Client n°1,\n\nVous trouvez ULTRA PRO MAX trop ULTRA PRO et pas assez MAX ? Découvrez ULTRA PRO MAX+, notre nouvelle offre révolutionnaire :\n\n• Serveurs deux fois plus fiables*\n• Une nouvelle couleur de serveurs (rouge vif, comme la passion)\n• Un pigeon en moins dans le ventilateur (il a été relogé dans le ventilateur d'à côté)\n• Un support disponible 24 h/24, 3 jours par semaine\n\nTarif de lancement : 300 € seulement, pour 20 jours de bonheur absolu.\n\n*Deux fois plus fiable que zéro, ça reste à vérifier, mais l'esprit est là.\n\nJean-Michel",
+        "choices": [
+          {
+            "id": "buy",
+            "label": "Payer 300 € pour ULTRA PRO MAX+",
+            "reply": "BIENVENUE DANS LA FAMILLE PLUS ! Vos serveurs Alibubba tomberont deux fois moins en panne pendant 20 jours. Nous ne savons pas encore comment, mais nous y croyons très fort.",
+            "cash_eur": -300,
+            "outage_factor": 0.5,
+            "outage_days": 20,
+            "flag": "upgraded"
+          },
+          {
+            "id": "decline",
+            "label": "Non merci",
+            "reply": "Nous comprenons. Nous vous avons quand même facturé 0 € par erreur, puis remboursé 0 € pour corriger. Votre compte est parfaitement à jour, ce qui est une première chez nous."
+          }
+        ]
+      },
+      {
+        "id": "boat",
+        "min_gap_days": 9,
+        "subject": "Invitation VIP : séminaire « Le Cloud de demain » sur un bateau",
+        "body": "Cher partenaire stratégique,\n\nAlibubba Cloud ULTRA PRO MAX organise son premier séminaire international sur un bateau de luxe. Au programme :\n\n09 h 00 : Keynote « Le cloud, c'est de l'eau en vapeur, comme la mer »\n10 h 30 : Atelier « Réparer un serveur avec une rame »\n12 h 00 : Buffet de baozi (inclus, à volonté, sauf si la mer est agitée)\n14 h 00 : Démo live de notre nouveau datacenter flottant\n\nParticipation aux frais : 150 €, gilet de sauvetage en option (20 €, recommandé, très recommandé).\n\nJean-Michel, organisateur, animateur et capitaine",
+        "choices": [
+          {
+            "id": "go",
+            "label": "J'y vais (150 €)",
+            "reply": "Vous êtes revenu·e en vie ! Le « bateau de luxe » était un pédalo, la keynote a duré 4 minutes avant que le vidéoprojecteur tombe à l'eau, et le datacenter flottant a coulé en direct. Mais tout le monde en parle sur LinkedOut, et votre selfie avec la bouée fait un carton.",
+            "cash_eur": -150,
+            "reputation": 1.2
+          },
+          {
+            "id": "skip",
+            "label": "Je reste à terre",
+            "reply": "Sage décision. Pour info, le bateau était un pédalo et la démo a coulé. Littéralement. Je vous écris depuis l'eau avec un téléphone dans un sac congélation."
+          }
+        ]
+      },
+      {
+        "id": "pigeon_lawsuit",
+        "min_gap_days": 8,
+        "from_name": "Maître Roucoul, avocat du pigeon",
+        "from_address": "cabinet@roucoul-et-associes.avocat",
+        "subject": "Citation à comparaître : Le Pigeon c/ Alibubba Cloud ULTRA PRO MAX",
+        "body": "Madame, Monsieur,\n\nJe représente les intérêts de mon client, un pigeon, ci-après « le Pigeon », résidant dans le ventilateur n°3 de la baie B d'Alibubba Cloud ULTRA PRO MAX depuis maintenant 14 mois.\n\nLe Pigeon a été expulsé sans préavis lors du lancement de l'offre ULTRA PRO MAX+. Il réclame :\n• la restitution de son ventilateur\n• 4 tonnes de graines\n• des excuses publiques, sur Twitter, en majuscules\n\nVous êtes cité·e comme témoin, en votre qualité d'unique client. Votre témoignage sera décisif.\n\nMaître Roucoul\nRoucoul & Associés, cabinet spécialisé en droit aviaire et cloud",
+        "choices": [
+          {
+            "id": "pigeon",
+            "label": "Témoigner pour le pigeon",
+            "reply": "Le Pigeon a gagné ! Il récupère son ventilateur, et Alibubba doit publier ses excuses. Le tribunal a salué « un témoignage courageux, humain, et étonnamment bien documenté ». Vous devenez une icône des défenseurs des oiseaux de datacenter.",
+            "reputation": 1.5
+          },
+          {
+            "id": "alibubba",
+            "label": "Témoigner pour Alibubba",
+            "reply": "Jean-Michel vous remercie avec une « prime de loyauté » de 200 €. Le Pigeon a perdu, mais il a fait appel et a publié un thread de 47 tweets sur vous. Il a beaucoup d'abonnés. Beaucoup trop.",
+            "cash_eur": 200,
+            "reputation": -1.0
+          },
+          {
+            "id": "neutral",
+            "label": "Rester neutre",
+            "reply": "Vous avez déclaré au tribunal « je ne suis qu'un client ». Le juge a demandé « le seul ? ». Toute la salle a ri. Le Pigeon aussi, et c'était assez troublant."
+          }
+        ]
+      },
+      {
+        "id": "repainted",
+        "min_gap_days": 7,
+        "requires_flag": "upgraded",
+        "subject": "Information importante (à ne pas lire)",
+        "body": "Client n°1,\n\nSuite au procès du pigeon, la justice nous oblige à vous révéler une information importante. Merci de ne pas la lire.\n\nLes serveurs ULTRA PRO MAX+ sont exactement les mêmes que les serveurs ULTRA PRO MAX. Nous les avons repeints en rouge. Le stagiaire a aussi collé un autocollant « + » dessus.\n\nCela dit, nos statistiques montrent que les pannes ont vraiment baissé pendant cette période. Notre équipe pense que les serveurs se sont sentis valorisés. On appelle ça l'effet placebo du hardware.\n\nJean-Michel, très gêné",
+        "choices": [
+          {
+            "id": "refund",
+            "label": "Exiger un remboursement",
+            "reply": "Remboursement accepté ! Vous recevez 300 € en avoirs Alibubba, valables uniquement sur ULTRA PRO MAX+. Que nous avons arrêté. Mais vous gardez l'autocollant « + », offert.",
+            "reputation": 0.2
+          },
+          {
+            "id": "keep",
+            "label": "Tant que ça marche…",
+            "reply": "Merci pour votre compréhension ! Comme vous avez été si gentil·le, on repeint vos serveurs en rouge gratuitement, ce qui d'après la science devrait réduire les pannes encore 15 jours.",
+            "outage_factor": 0.6,
+            "outage_days": 15
+          }
+        ]
+      },
+      {
+        "id": "ipo",
+        "min_gap_days": 8,
+        "subject": "🚀 Alibubba entre en Bourse ! (Accès prioritaire client n°1)",
+        "body": "Client n°1,\n\nGrande nouvelle : Alibubba Cloud ULTRA PRO MAX entre en Bourse sur le NASDOQ des Placards, la place financière la plus dynamique du 3e sous-sol de notre immeuble.\n\nEn tant que client fidèle, vous avez un accès prioritaire à l'introduction : 1 000 € pour un paquet d'actions dont la valeur, selon nos projections, ne peut que monter, descendre, ou rester pareille.\n\nNotre ticker : BUBBA. Notre business plan : un dessin de fusée.\n\nJean-Michel\nResponsable Bonheur Client et désormais Relations Investisseurs (même bureau, autre chaise)",
+        "choices": [
+          {
+            "id": "invest",
+            "label": "Investir 1 000 €",
+            "reply": "Félicitations, vous êtes actionnaire d'Alibubba ! Vous êtes aussi notre seul actionnaire extérieur, ce qui fait de vous un membre du conseil d'administration. La prochaine réunion se tient dans le pédalo.",
+            "cash_eur": -1000,
+            "flag": "invested"
+          },
+          {
+            "id": "pass",
+            "label": "Je passe mon tour",
+            "reply": "Pas de souci ! Nous gardons vos actions de côté au cas où. En fait non, nous les avons vendues à un pigeon. Le pigeon. Il a eu un bon avocat."
+          }
+        ]
+      },
+      {
+        "id": "ipo_payout",
+        "min_gap_days": 10,
+        "requires_flag": "invested",
+        "subject": "BUBBA a fait x3,5 (personne ne comprend)",
+        "body": "Cher actionnaire,\n\nContre toute logique, l'action BUBBA a pris 250 % en une semaine. Les analystes l'expliquent par un tweet mal traduit annonçant que nous avions « résolu le problème de la fusion ». Nous parlions de la fusion de deux fichiers Excel.\n\nVotre paquet d'actions vaut maintenant 3 500 €. Nous vous conseillons de vendre avant que quelqu'un lise le tweet en entier.\n\nJean-Michel, Relations Investisseurs",
+        "choices": [
+          {
+            "id": "sell",
+            "label": "Vendre tout (3 500 €)",
+            "reply": "Vendu ! Dix minutes plus tard, quelqu'un a lu le tweet en entier. BUBBA vaut maintenant 0,02 €. Vous êtes officiellement la seule personne à avoir gagné de l'argent avec Alibubba. On va vous faire une statue (en mug).",
+            "cash_eur": 3500,
+            "reputation": 0.5
+          },
+          {
+            "id": "hold",
+            "label": "Garder, ça va monter",
+            "reply": "Audacieux ! Dix minutes plus tard, quelqu'un a lu le tweet en entier. BUBBA vaut 0,02 €. Votre paquet vaut maintenant un mug. On vous envoie le mug.",
+            "reputation": 0.1
+          }
+        ]
+      },
+      {
+        "id": "ceo",
+        "min_gap_days": 8,
+        "subject": "Je suis PDG (c'est une erreur, mais je suis PDG)",
+        "body": "Client n°1,\n\nUn bug dans notre logiciel RH a promu la dernière personne à avoir modifié le fichier Excel des salariés au poste de PDG. C'était moi. J'ajoutais une ligne pour le pigeon.\n\nLe conseil d'administration (vous, si vous avez acheté des actions, sinon personne) n'a pas pu s'y opposer. Je suis donc PDG d'Alibubba Cloud ULTRA PRO MAX.\n\nMa première décision : un open space sans murs. Ma deuxième décision : remettre les murs. Ma troisième décision vous concerne. Que voulez-vous ?\n\nJean-Michel\nPDG (par erreur), Responsable Bonheur Client (par habitude)",
+        "choices": [
+          {
+            "id": "congrats",
+            "label": "Félicitations !",
+            "reply": "Merci ! J'ai fait encadrer votre mail. Le cadre a coûté plus cher que notre budget R&D de l'année, mais c'est le premier mail de félicitations de l'histoire de l'entreprise.",
+            "reputation": 0.3
+          },
+          {
+            "id": "discount",
+            "label": "Moins de pannes, par décret",
+            "reply": "Décret présidentiel n°1 signé : vos serveurs Alibubba tombent 30 % moins en panne pendant 30 jours. J'ai signé avec un stylo qui fuit, mais juridiquement ça compte.",
+            "outage_factor": 0.7,
+            "outage_days": 30
+          }
+        ]
+      },
+      {
+        "id": "resignation",
+        "min_gap_days": 9,
+        "subject": "Je démissionne. Vous embauchez ?",
+        "body": "Client n°1,\n\nAprès 11 jours en tant que PDG, j'ai démissionné. Le poste demandait de lire des contrats, et j'ai découvert que nous avions vendu le datacenter à une chaîne de pressing.\n\nJe cherche donc un nouveau défi. Mon CV :\n• Responsable Bonheur Client (2 ans, 1 client, 100 % de satisfaction ou presque)\n• PDG (11 jours, aucune faillite pendant mon mandat, elle est arrivée le lendemain)\n• Expert en pannes : j'en ai vu plus que n'importe qui sur Terre\n• Ami du pigeon (on s'est réconciliés)\n\nJe sais réparer un serveur avec un mug, une rame et beaucoup d'optimisme. Je demande 120 € par jour et une chaise.\n\nJean-Michel",
+        "choices": [
+          {
+            "id": "hire",
+            "label": "Embaucher Jean-Michel (120 €/jour)",
+            "reply": "Jean-Michel rejoint Overfit Inc. ! Premier jour : arrivée à 6 h avec des baozi, un mug fissuré et un classeur intitulé « Toutes les pannes du monde, classées par odeur ». Vos serveurs ne savent pas encore ce qui les attend.",
+            "hire": true
+          },
+          {
+            "id": "decline",
+            "label": "Décliner poliment",
+            "reply": "Pas de problème ! J'ouvre un food truck de baozi devant votre garage. Le premier baozi est offert, les suivants aussi, je n'ai jamais compris le concept de prix."
+          }
+        ]
+      },
+      {
+        "id": "dry_cleaning",
+        "min_gap_days": 10,
+        "from_name": "Pressing Éclat Ultra Pro Max",
+        "from_address": "service-client@pressing-eclat.cloud",
+        "subject": "Votre cloud est désormais un pressing",
+        "body": "Bonjour,\n\nSuite au rachat d'Alibubba Cloud ULTRA PRO MAX par la chaîne Pressing Éclat, nous vous informons que :\n\n• Vos serveurs ont été lavés à 40 °C (ils fonctionnent beaucoup moins, mais sentent la lavande)\n• Le datacenter devient une laverie. Les GPU servent désormais de sèche-linge, avec des performances excellentes\n• Le pigeon reste, il fait partie du fonds de commerce\n• Les avoirs de 0,37 € sont convertis en un repassage de chemise\n\nNous vous remercions de votre fidélité et vous offrons -10 % sur le nettoyage d'un costume de PDG (taille Jean-Michel).\n\nL'équipe Pressing Éclat\nPS : on a trouvé 40 000 mugs dans un placard, vous en voulez ?",
+        "choices": [
+          {
+            "id": "shirt",
+            "label": "Déposer une chemise",
+            "reply": "Votre chemise est prête ! Elle sent la lavande et légèrement le GPU chaud. Le pigeon l'a validée. Fin de l'aventure Alibubba… pour l'instant.",
+            "reputation": 0.3
+          },
+          {
+            "id": "mugs",
+            "label": "Prendre les 40 000 mugs",
+            "reply": "Livraison prévue demain par 14 camions. Votre garage est plein de mugs. Vous les revendez en « édition collector » et en tirez 400 €. Jean-Michel pleure d'émotion.",
+            "cash_eur": 400
+          }
+        ]
+      }
+    ]
+  }
+}

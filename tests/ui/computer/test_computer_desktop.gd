@@ -264,3 +264,18 @@ func test_linkedout_hires_a_candidate() -> void:
 	assert_eq(session.company.staff.size(), 1)
 	await wait_process_frames(2)
 	assert_not_null(window.find_child("Employee_%d" % candidate.id, true, false))
+
+
+func test_mail_offers_saga_choices_and_shows_the_answer() -> void:
+	var session: GameSession = _main.get_node("GameSession") as GameSession
+	var mail: MailMessage = session.company.saga.tick(session.data.saga, 50)
+	session.company.mailbox.add(mail)
+	var window: OsWindow = _overlay().open_app(OsApps.MAIL)
+	(window.page as MailPage).open_mail(mail.id)
+	window.refresh()
+	var choice: Button = window.find_child("Choice_%s" % mail.choices[0].id, true, false) as Button
+	assert_not_null(choice, "Le mail de Jean-Michel propose des réponses.")
+	choice.pressed.emit()
+	assert_false(mail.answer.is_empty())
+	await wait_process_frames(2)
+	assert_not_null(window.find_child("Answer", true, false))

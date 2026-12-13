@@ -13,6 +13,12 @@ var body: String
 ## Contrat proposé par ce mail, ou NO_CONTRACT.
 var contract_id: int = NO_CONTRACT
 var read: bool = false
+## Réponses proposées (vide pour un mail ordinaire).
+var choices: Array[MailChoice] = []
+## Chapitre de la saga qui a envoyé ce mail (vide sinon).
+var saga_chapter: StringName = &""
+## Réponse donnée et ce qu'on vous a répondu (vide tant qu'on n'a pas répondu).
+var answer: String = ""
 
 
 func _init(sender: String, address: String, title: String, text: String, received_day: int) -> void:
@@ -25,3 +31,15 @@ func _init(sender: String, address: String, title: String, text: String, receive
 
 func is_offer() -> bool:
 	return contract_id != NO_CONTRACT
+
+
+## Le mail attend encore une réponse du joueur.
+func awaits_answer() -> bool:
+	return not choices.is_empty() and answer.is_empty()
+
+
+func find_choice(choice_id: StringName) -> MailChoice:
+	for choice: MailChoice in choices:
+		if choice.id == choice_id:
+			return choice
+	return null

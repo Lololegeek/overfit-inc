@@ -1,0 +1,134 @@
+extends GutTest
+## Saga Alibubba : chapitres dans l'ordre, réponses et leurs effets,
+## chapitres conditionnels, embauche de Jean-Michel et sauvegarde.
+
+var _data: GameData
+var _company: Company
+
+
+func before_all() -> void:
+	_data = GameData.load_all()
+
+
+func before_each() -> void:
+	_company = Company.create(_data, 5)
+	_company.goals.enabled = false
+
+
+## Fait avancer la saga jusqu'au prochain mail (ou null si elle est finie).
+func _next_mail(from_day: int = 0) -> MailMessage:
+	for day: int in range(from_day, from_day + 60):
+		var mail: MailMessage = _company.saga.tick(_data.saga, day)
+		if mail != null:
+			_company.mailbox.add(mail)
+			return mail
+	return null
+
+
+func _answer(mail: MailMessage, choice_id: StringName) -> String:
+	return _company.answer_mail(mail.id, choice_id, _company.saga.last_day, 0)
+
+
+func test_data_loads_the_saga() -> void:
+	assert_true(_data.is_valid(), str(_data.errors()))
+	assert_gte(_data.saga.chapters.size(), 10)
+	assert_not_null(_data.providers.find(_data.saga.provider_id), "La saga parle d'un vrai hébergeur du jeu.")
+	assert_not_null(_data.staff.find_role(_data.saga.hire_role))
+	assert_not_null(_data.staff.find_quirk(_data.saga.hire_quirk))
+	for chapter: SagaChapter in _data.saga.chapters:
+		assert_false(chapter.choices.is_empty(), "%s propose des réponses." % chapter.id)
+
+
+func test_first_chapter_waits_its_day_and_comes_once() -> void:
+	var first: SagaChapter = _data.saga.chapters[0]
+	assert_null(_company.saga.tick(_data.saga, first.min_day - 1))
+	var mail: MailMessage = _company.saga.tick(_data.saga, first.min_day)
+	assert_not_null(mail)
+	assert_eq(mail.saga_chapter, first.id)
+	assert_true(mail.awaits_answer())
+	assert_null(_company.saga.tick(_data.saga, first.min_day), "Un chapitre par jour au plus.")
+
+
+func test_chapters_arrive_through_end_day() -> void:
+	for day: int in 10:
+		_company.end_day(day, day)
+	var saga_mails: Array[MailMessage] = _company.mailbox.messages().filter(
+			func(mail: MailMessage) -> bool: return not mail.saga_chapter.is_empty())
+	assert_gte(saga_mails.size(), 1)
+
+
+func test_answering_applies_cash_and_closes_the_mail() -> void:
+	_next_mail()
+	var goodwill: MailMessage = _next_mail(_company.saga.last_day)
+	assert_eq(goodwill.saga_chapter, &"goodwill")
+	var before: int = _company.ledger.balance_cents()
+	assert_eq(_answer(goodwill, &"cents"), "")
+	assert_eq(_company.ledger.balance_cents(), before + 37)
+	assert_false(goodwill.awaits_answer())
+	assert_true(goodwill.answer.contains("0,37"))
+	assert_ne(_answer(goodwill, &"mug"), "", "On ne répond qu'une fois.")
+
+
+func test_ultra_plus_halves_alibubba_outages_then_the_truth_comes_out() -> void:
+	_next_mail()
+	_next_mail(_company.saga.last_day)
+	var upgrade: MailMessage = _next_mail(_company.saga.last_day)
+	assert_eq(upgrade.saga_chapter, &"ultra_plus")
+	var day: int = _company.saga.last_day
+	assert_eq(_answer(upgrade, &"buy"), "")
+	assert_almost_eq(_company.outage_multipliers(day)[_data.saga.provider_id], 0.5, 0.0001)
+	assert_almost_eq(_company.outage_multipliers(day + 30)[_data.saga.provider_id], 1.0, 0.0001)
+	var seen: Array[StringName] = []
+	var mail: MailMessage = _next_mail(_company.saga.last_day)
+	while mail != null:
+		seen.append(mail.saga_chapter)
+		mail = _next_mail(_company.saga.last_day)
+	assert_true(seen.has(&"repainted"), "La vérité sur les serveurs repeints finit par sortir.")
+	assert_false(seen.has(&"ipo_payout"), "Pas de dividendes sans avoir investi.")
+
+
+func test_without_the_upgrade_the_revelation_is_skipped() -> void:
+	var seen: Array[StringName] = []
+	var mail: MailMessage = _next_mail()
+	while mail != null:
+		seen.append(mail.saga_chapter)
+		if mail.saga_chapter == &"ipo":
+			_company.ledger.credit(100_000_00, &"test", "Héritage", 0)
+			assert_eq(_answer(mail, &"invest"), "")
+		mail = _next_mail(_company.saga.last_day)
+	assert_false(seen.has(&"repainted"))
+	assert_true(seen.has(&"ipo_payout"))
+	assert_true(_company.saga.is_over(_data.saga))
+
+
+func test_a_choice_you_cannot_afford_is_refused() -> void:
+	_next_mail()
+	_next_mail(_company.saga.last_day)
+	var upgrade: MailMessage = _next_mail(_company.saga.last_day)
+	_company.ledger.debit(_company.ledger.balance_cents(), &"test", "Tout dépensé", 0)
+	assert_ne(_answer(upgrade, &"buy"), "")
+	assert_true(upgrade.awaits_answer())
+
+
+func test_jean_michel_can_join_the_team() -> void:
+	var mail: MailMessage = _next_mail()
+	while mail != null and mail.saga_chapter != &"resignation":
+		mail = _next_mail(_company.saga.last_day)
+	assert_not_null(mail)
+	assert_eq(_answer(mail, &"hire"), "")
+	assert_eq(_company.staff.size(), 1)
+	assert_eq(_company.staff.employees[0].quirk_id, _data.saga.hire_quirk)
+	assert_lt(_company.outage_multiplier(), 1.0)
+
+
+func test_saga_and_answers_are_saved() -> void:
+	_next_mail()
+	var goodwill: MailMessage = _next_mail(_company.saga.last_day)
+	_answer(goodwill, &"mug")
+	var restored: Company = CompanyCodec.decode(CompanyCodec.encode(_company), _data)
+	assert_eq(restored.saga.next_index, _company.saga.next_index)
+	assert_eq(restored.saga.last_day, _company.saga.last_day)
+	var saved: MailMessage = restored.mailbox.find(goodwill.id)
+	assert_eq(saved.saga_chapter, &"goodwill")
+	assert_eq(saved.choices.size(), 3)
+	assert_eq(saved.answer, goodwill.answer)

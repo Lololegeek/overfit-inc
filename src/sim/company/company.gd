@@ -35,6 +35,7 @@ var goals: GoalTracker = GoalTracker.new()
 var lab: Lab
 var infra: Infrastructure
 var staff: Staff
+var saga: Saga = Saga.new()
 ## Mode Sandbox : argent illimité, ni faillite ni campagne.
 var sandbox: bool = false
 var _contracts: Array[Contract] = []
@@ -432,6 +433,14 @@ func open_first_day(day: int) -> int:
 	return _generate_offers(day)
 
 
+## Répond à un mail qui propose des choix (la saga Alibubba).
+func answer_mail(mail_id: int, choice_id: StringName, day: int, tick: int) -> String:
+	var mail: MailMessage = mailbox.find(mail_id)
+	if mail == null or mail.saga_chapter.is_empty():
+		return "Ce mail n'attend pas de réponse."
+	return saga.answer(self, mail, choice_id, day, tick)
+
+
 # --- Équipe -------------------------------------------------------------------
 
 func staff_effects() -> StaffEffects:
@@ -489,6 +498,10 @@ func end_day(day: int, tick: int) -> DayReport:
 	staff.end_day(data.staff, ledger, reputation, tick, report)
 	lab.advance(self, day, tick, report)
 	market.end_day(self, data, day, report)
+	var saga_mail: MailMessage = saga.tick(data.saga, day)
+	if saga_mail != null:
+		mailbox.add(saga_mail)
+		report.lines.append("Mail · %s : %s" % [saga_mail.from_name, saga_mail.subject])
 	if market.season.is_last_day(day):
 		mailbox.add(MailWriter.season_mail(market.last_season_lines, day))
 	elif (day + 1) % GAZETTE_EVERY_DAYS == 0 and not market.news.is_empty():
@@ -527,11 +540,11 @@ func outage_multiplier() -> float:
 
 
 ## Multiplicateur de pannes de chaque hébergeur pour la journée `day`.
-func outage_multipliers(_day: int) -> Dictionary[StringName, float]:
+func outage_multipliers(day: int) -> Dictionary[StringName, float]:
 	var result: Dictionary[StringName, float] = {}
 	var base: float = outage_multiplier()
 	for provider: Provider in data.providers.all():
-		result[provider.id] = base
+		result[provider.id] = base * (saga.outage_factor(day) if provider.id == data.saga.provider_id else 1.0)
 	return result
 
 

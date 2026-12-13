@@ -50,7 +50,7 @@ func selected_id() -> int:
 
 
 func _list_item(mail: MailMessage) -> Button:
-	var item: Button = OsStyle.button("%s%s\n%s · jour %d" % ["● " if not mail.read else "", mail.subject,
+	var item: Button = OsStyle.button("%s%s\n%s · jour %d" % [("● " if not mail.read else "") + ("↩ " if mail.awaits_answer() else ""), mail.subject,
 			mail.from_name, mail.day + 1], mail.id == _selected_id)
 	item.name = "Mail_%d" % mail.id
 	item.alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -75,7 +75,29 @@ func _reader(mail: MailMessage) -> PanelContainer:
 	rows.add_child(body)
 	if mail.is_offer():
 		rows.add_child(_offer_actions(mail))
+	if not mail.answer.is_empty():
+		var answer: Label = OsStyle.label(mail.answer, OsStyle.SIZE_BODY, OsStyle.ACCENT, true)
+		answer.name = "Answer"
+		rows.add_child(answer)
+	elif mail.awaits_answer():
+		rows.add_child(_choice_buttons(mail))
 	return card
+
+
+func _choice_buttons(mail: MailMessage) -> Control:
+	var column: VBoxContainer = OsStyle.column(6)
+	column.add_child(OsStyle.label("Votre réponse :", OsStyle.SIZE_SMALL, OsStyle.TEXT_MUTED))
+	for choice: MailChoice in mail.choices:
+		var button: Button = OsStyle.button(choice.label, choice == mail.choices[0])
+		button.name = "Choice_%s" % choice.id
+		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		button.pressed.connect(func() -> void:
+			var error: String = _session.answer_mail(mail.id, choice.id)
+			if not error.is_empty():
+				message.emit(error, true))
+		column.add_child(button)
+	return column
 
 
 func _offer_actions(mail: MailMessage) -> Control:

@@ -83,6 +83,10 @@ func sell_server(deployment_id: StringName) -> String:
 	return _notify(company.sell_server(deployment_id, time.clock.tick()))
 
 
+func answer_mail(mail_id: int, choice_id: StringName) -> String:
+	return _notify(company.answer_mail(mail_id, choice_id, time.clock.day(), time.clock.tick()))
+
+
 func hire(candidate_id: int) -> String:
 	return _notify(company.hire(candidate_id, time.clock.day()))
 
