@@ -136,6 +136,27 @@ func read_string_list(data: Dictionary, key: String, context: String) -> PackedS
 	return result
 
 
+## Liste obligatoire, non vide et croissante de nombres bornés à [min_value, max_value].
+func read_number_list(data: Dictionary, key: String, context: String,
+		min_value: float = -INF, max_value: float = INF) -> PackedFloat64Array:
+	var result: PackedFloat64Array = PackedFloat64Array()
+	var value: Variant = data.get(key)
+	if not value is Array or (value as Array).is_empty():
+		add_error(context, "« %s » doit être une liste de nombres non vide" % key)
+		return result
+	for entry: Variant in value as Array:
+		if not (entry is float or entry is int):
+			add_error(context, "« %s » ne doit contenir que des nombres" % key)
+			continue
+		var number: float = float(entry)
+		if number < min_value or number > max_value:
+			add_error(context, "« %s » : %s hors de [%s, %s]" % [key, number, min_value, max_value])
+		elif not result.is_empty() and number <= result[result.size() - 1]:
+			add_error(context, "« %s » doit être croissante" % key)
+		result.append(number)
+	return result
+
+
 ## Liste obligatoire d'objets (elle peut être vide).
 func read_records(data: Dictionary, key: String, context: String) -> Array[Dictionary]:
 	var result: Array[Dictionary] = []

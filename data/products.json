@@ -1,0 +1,113 @@
+{
+  "products": {
+    "quality_reference": 60,
+    "quality_exponent": 2.0,
+    "history_days": 60,
+    "api": {
+      "name": "Overfit API",
+      "tagline": "Vos modèles, facturés au token. Les devs branchent, vous encaissez.",
+      "min_tier": 0,
+      "reference_price_eur": 2.0,
+      "default_price_eur": 2.0,
+      "price_steps_eur": [0.1, 0.25, 0.5, 1, 1.5, 2, 3, 5, 8, 12, 20, 40],
+      "price_elasticity": 1.5,
+      "base_developers": 40,
+      "tier_growth": 2.0,
+      "adoption_rate": 0.15,
+      "requests_per_developer": 300,
+      "prompt_tokens": 600,
+      "output_tokens": 300,
+      "requests_per_slot": 2000,
+      "quota_steps": [0, 1, 2, 4, 8, 16, 32, 64, 128, 256],
+      "rejection_churn": 0.1,
+      "failure_churn": 0.25,
+      "min_stream_tps": 12,
+      "max_response_s": 30,
+      "failure_reputation": -0.5
+    },
+    "chat": {
+      "name": "Overfit Chat",
+      "tagline": "Le chatbot grand public. Gratuit pour attirer, Pro pour payer le loyer.",
+      "min_tier": 1,
+      "reference_price_eur": 20,
+      "default_price_eur": 20,
+      "price_steps_eur": [5, 8, 10, 15, 20, 25, 30, 50, 100, 200],
+      "free_quota_steps": [3, 5, 10, 20, 50, 100],
+      "default_free_quota": 10,
+      "reference_free_quota": 10,
+      "base_signups": 60,
+      "market_size": 5000,
+      "tier_growth": 2.0,
+      "conversion": 0.002,
+      "price_elasticity": 1.2,
+      "free_churn": 0.03,
+      "pro_churn": 0.01,
+      "failure_churn": 0.15,
+      "free_messages": 12,
+      "pro_messages": 40,
+      "messages_per_slot": 1500,
+      "prompt_tokens": 400,
+      "output_tokens": 350,
+      "min_stream_tps": 10,
+      "max_response_s": 25,
+      "failure_reputation": -0.5
+    },
+    "events": [
+      {
+        "id": "api_wrapper_startup",
+        "product": "api",
+        "chance": 0.04,
+        "effect": "developers",
+        "value": 15,
+        "lines": [
+          "Une startup lève 40 M€ pour « une IA révolutionnaire ». C'est votre API avec un dégradé violet. Ses 15 devs arrivent.",
+          "Un « agent autonome » viral tourne sur votre API. Il boucle à l'infini, mais il paie."
+        ]
+      },
+      {
+        "id": "api_benchmark_thread",
+        "product": "api",
+        "chance": 0.03,
+        "effect": "lose_developers",
+        "value": 0.2,
+        "lines": [
+          "Un thread « J'ai comparé 12 API, voici la pire » fait le tour du web. Devinez qui est 12e.",
+          "Un dev publie votre facture en screenshot. Les commentaires sont cruels."
+        ]
+      },
+      {
+        "id": "chat_influencer",
+        "product": "chat",
+        "chance": 0.04,
+        "effect": "free_users",
+        "value": 400,
+        "lines": [
+          "Un influenceur demande à Overfit Chat d'écrire son discours de mariage. Ça finit en larmes, la vidéo fait 3 millions de vues.",
+          "« Overfit Chat m'a aidé à quitter mon CDI » : la story tourne, les inscriptions explosent."
+        ]
+      },
+      {
+        "id": "chat_students",
+        "product": "chat",
+        "chance": 0.03,
+        "effect": "pro_users",
+        "value": 5,
+        "lines": [
+          "Semaine des partiels : des étudiants passent en Pro « juste pour ce mois-ci ». Ils le disent tous.",
+          "Un prof recommande Overfit Chat en amphi pour « reformuler ». Il ne sait pas ce qu'il vient de faire."
+        ]
+      },
+      {
+        "id": "chat_hallucination",
+        "product": "chat",
+        "chance": 0.03,
+        "effect": "lose_free_users",
+        "value": 0.15,
+        "lines": [
+          "Overfit Chat affirme que la tour Eiffel est à Lyon, avec trois sources inventées. Capture d'écran virale.",
+          "Le chatbot conseille de mettre de la colle sur la pizza. Une partie des utilisateurs gratuits part, l'autre achète de la colle."
+        ]
+      }
+    ]
+  }
+}

@@ -38,6 +38,8 @@ var staff: Staff
 var saga: Saga = Saga.new()
 var street: StreetMarket
 var funding: Funding
+## API au token et chatbot à abonnements.
+var products: Products
 ## Mode Sandbox : argent illimité, ni faillite ni campagne.
 var sandbox: bool = false
 var _contracts: Array[Contract] = []
@@ -65,6 +67,7 @@ static func create(game_data: GameData, seed_value: int) -> Company:
 	company.staff = Staff.create(seed_value)
 	company.funding = Funding.create(game_data.funding, seed_value)
 	company.street = StreetMarket.create(seed_value)
+	company.products = Products.create(game_data.products, seed_value)
 	company.mailbox.add(MailWriter.welcome_mail())
 	var gpu: GpuSpec = game_data.gpus.find(company.settings.starting_gpu)
 	var home: Deployment = Deployment.new(HOME_DEPLOYMENT, HOME_DEPLOYMENT_NAME, gpu, company.settings.starting_gpu_count)
@@ -153,18 +156,19 @@ func _where(predicate: Callable) -> Array[Contract]:
 	return result
 
 
-## Requêtes simultanées servies par un déploiement (contrats actifs).
+## Requêtes simultanées servies par un déploiement (contrats actifs, API et chatbot).
 func concurrent_on(deployment_id: StringName) -> int:
-	var total: int = 0
+	var total: int = products.load_slots_on(deployment_id)
 	for contract: Contract in active_contracts():
 		if contract.deployment_id == deployment_id:
 			total += contract.workload.concurrent_requests
 	return total
 
 
-## Revenu journalier si tous les contrats actifs tiennent leur SLA.
+## Revenu journalier si tous les contrats actifs tiennent leur SLA, plus l'API
+## (dernière journée) et les abonnements en cours.
 func daily_revenue_cents() -> int:
-	var total: int = 0
+	var total: int = products.daily_revenue_cents()
 	for contract: Contract in active_contracts():
 		total += contract.daily_pay_cents
 	return total
@@ -274,6 +278,9 @@ func sell_server(deployment_id: StringName, tick: int) -> String:
 	for contract: Contract in active_contracts():
 		if contract.deployment_id == deployment_id:
 			return "Un contrat tourne encore sur %s : déplacez-le ou résiliez-le d'abord." % deployment.name
+	var product: String = products.product_on(deployment_id, data.products)
+	if not product.is_empty():
+		return "%s tourne sur %s : coupez-le ou changez-le de machine d'abord." % [product, deployment.name]
 	var resale: int = ServerShop.resale_cents(data.infra, deployment)
 	if resale > 0:
 		ledger.credit(resale, &"infra", "Revente : %s" % deployment.name, tick)
@@ -312,6 +319,8 @@ func _predict(contract: Contract, deployment_id: StringName, extra: Contract) ->
 	for counted_contract: Contract in counted:
 		load += counted_contract.workload.concurrent_requests
 		kv_tokens += counted_contract.workload.concurrent_requests * counted_contract.workload.context_tokens()
+	load += products.load_slots_on(deployment_id)
+	kv_tokens += products.kv_tokens_on(deployment_id, data.products)
 	return SlaCheck.evaluate(contract, deployment, load, data, find_model(deployment.model_id), kv_tokens)
 
 
@@ -379,6 +388,9 @@ func release_server(deployment_id: StringName) -> String:
 	for contract: Contract in active_contracts():
 		if contract.deployment_id == deployment_id:
 			return "Un contrat tourne encore sur %s : déplacez-le ou résiliez-le d'abord." % deployment.name
+	var product: String = products.product_on(deployment_id, data.products)
+	if not product.is_empty():
+		return "%s tourne sur %s : coupez-le ou changez-le de machine d'abord." % [product, deployment.name]
 	_deployments.erase(deployment)
 	return ""
 
@@ -521,6 +533,7 @@ func end_day(day: int, tick: int) -> DayReport:
 	_sla_gain_left = settings.max_sla_reputation_gain_per_day
 	for contract: Contract in active_contracts():
 		_settle(contract, day, tick, report)
+	products.end_day(self, tick, report)
 	_pay_fixed_costs(day, tick, report)
 	RentalDesk.charge(_deployments, data.providers, rng, ledger, tick, report)
 	RentalDesk.clear_outages(_deployments)

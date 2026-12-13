@@ -53,6 +53,17 @@ static func texts(data: Dictionary, key: String) -> Array[String]:
 	return result
 
 
+## Liste de nombres (les autres valeurs sont ignorées).
+static func floats(data: Dictionary, key: String) -> Array[float]:
+	var result: Array[float] = []
+	var value: Variant = data.get(key, [])
+	if value is Array:
+		for entry: Variant in value as Array:
+			if entry is float or entry is int:
+				result.append(float(entry))
+	return result
+
+
 static func scores(data: Dictionary, key: String) -> Dictionary[StringName, float]:
 	var result: Dictionary[StringName, float] = {}
 	var raw: Dictionary = dict(data, key)

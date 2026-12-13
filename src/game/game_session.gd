@@ -121,6 +121,31 @@ func cancel_training() -> String:
 	return _notify(company.lab.cancel())
 
 
+## Met en ligne l'API ou le chatbot (Products.API ou Products.CHAT) sur une machine.
+func launch_product(product: StringName, deployment_id: StringName) -> String:
+	return _notify(company.products.launch(company, product, deployment_id))
+
+
+func stop_product(product: StringName) -> String:
+	return _notify(company.products.stop(product))
+
+
+func set_api_price(price_cents: int) -> String:
+	return _notify(company.products.set_api_price(data.products, price_cents))
+
+
+func set_api_quota(quota: int) -> String:
+	return _notify(company.products.set_api_quota(data.products, quota))
+
+
+func set_chat_price(price_cents: int) -> String:
+	return _notify(company.products.set_chat_price(data.products, price_cents))
+
+
+func set_chat_quota(quota: int) -> String:
+	return _notify(company.products.set_chat_quota(data.products, quota))
+
+
 func take_loan(offer_id: StringName) -> String:
 	return _notify(company.take_loan(offer_id, time.clock.tick()))
 
