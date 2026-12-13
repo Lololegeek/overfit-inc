@@ -497,7 +497,10 @@
         "accent": "#ff006e",
         "ref": "coworking",
         "sign": "COWORKING SYNERGIE & KOMBUCHA",
-        "kit": true
+        "kit": true,
+        "people": [
+          {"look": "buzz_intern", "pos": [3.7, 0, 0.45], "anim": "Idle_Talking", "prompt": "Parler à l'accueil", "lines": ["Bienvenue ! Le kombucha est à 9 €, le wifi à 12 €, la synergie est offerte.", "Le badge d'accès ? Il est sur la blockchain. Personne ne l'a retrouvé."]}
+        ]
       },
       {
         "id": "site_tower",
@@ -508,7 +511,10 @@
         "color": "#adb5bd",
         "accent": "#3a86ff",
         "ref": "tower",
-        "sign": "TOUR OVERFIT"
+        "sign": "TOUR OVERFIT",
+        "people": [
+          {"look": "client_suit", "pos": [6.7, 0, 0.45], "anim": "Idle_Talking", "prompt": "Parler à l'accueil", "lines": ["L'ascenseur ne monte qu'aux startups valorisées plus d'un milliard. Prenez l'escalier.", "Votre rendez-vous est au 40e. Le 40e n'existe pas encore."]}
+        ]
       },
       {
         "id": "decor_hlm",
@@ -879,7 +885,10 @@
         "accent": "#ffd60a",
         "rot": 180,
         "ref": "warehouse",
-        "sign": "ENTREPÔT N°7"
+        "sign": "ENTREPÔT N°7",
+        "people": [
+          {"look": "alibubba_clerk", "pos": [7.7, 0, 0.45], "anim": "Idle_Talking", "prompt": "Parler à l'accueil", "lines": ["L'entrepôt ? On y stockait des colis Alibubba. Certains sont encore en transit.", "Attention au chariot élévateur : il a appris à conduire tout seul."]}
+        ]
       },
       {
         "id": "site_bunker",
@@ -903,7 +912,10 @@
         "accent": "#00b4d8",
         "rot": 180,
         "ref": "lake_datacenter",
-        "sign": "DATACENTER DU LAC (LE LAC EST DERRIÈRE, PROMIS)"
+        "sign": "DATACENTER DU LAC (LE LAC EST DERRIÈRE, PROMIS)",
+        "people": [
+          {"look": "client_dev", "pos": [7.7, 0, 0.45], "anim": "Idle_Talking", "prompt": "Parler à l'accueil", "lines": ["Le refroidissement est au lac. Les canards sont en CDI.", "Merci de ne pas nourrir les serveurs."]}
+        ]
       },
       {
         "id": "squat_stealth",

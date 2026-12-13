@@ -4,7 +4,8 @@ extends RefCounted
 ## texturés percés de la porte et des vitrines, dalles, toit, fenêtres et
 ## vitrines en modèles 3D, store, corniche, enseigne et porte. Les boutiques
 ## sont ouvertes : on y entre à pied jusqu'au comptoir (ShopInterior) ; le
-## squat aussi, porte arrachée (SquatInterior).
+## squat aussi, porte arrachée (SquatInterior), et le hall des locaux, dont la
+## porte du fond mène aux bureaux (SiteLobby).
 
 const REF_META: StringName = &"ref"
 const DOOR_ACTIONS: Dictionary[StringName, StringName] = {
@@ -34,6 +35,8 @@ static func build(building: BuildingDef, props: PropCatalog, people: PeopleCatal
 			ShopInterior.build(root, building, layout, props, people)
 		&"squat":
 			SquatInterior.build(root, building, layout, props, people)
+		&"site":
+			SiteLobby.build(root, building, layout, props, people)
 	return root
 
 
@@ -111,7 +114,8 @@ static func _doors(root: Node3D, building: BuildingDef, layout: FacadeLayout) ->
 		# Vantail fermé en retrait dans la baie : on entre par l'action « Entrer ».
 		SceneKit.block(root, Vector3(layout.door.size.x - 0.2, layout.door.size.y - 0.1, 0.06),
 				Vector3(layout.door.get_center().x, layout.door.size.y * 0.5, front - 0.15), CLOSED_DOOR_COLOR)
-	if DOOR_ACTIONS.has(building.kind):
+	# Les locaux posent leur porte au fond du hall (SiteLobby).
+	if DOOR_ACTIONS.has(building.kind) and not layout.has_open_door():
 		var opening: Rect2 = layout.garage_door if layout.garage_door.has_area() else layout.door
 		var area: Interactable = SceneKit.interactable(DOOR_ACTIONS[building.kind], "Entrer",
 				Vector3(opening.get_center().x, 1.2, front + 0.3), Vector3(opening.size.x, 2.4, 0.6))

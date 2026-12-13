@@ -66,7 +66,10 @@ static func _module(layout: FacadeLayout, side: int, level: int, index: int, cou
 	if level == 0:
 		if layout.kind == &"shop":
 			return &"fk_shopdoor" if index == count - 1 else &"fk_shopfront"
-		return &"fk_door" if index == count / 2 else &"fk_window"
+		if index != count / 2:
+			return &"fk_window"
+		# Les locaux ont un hall où l'on entre à pied : porte vitrée ouverte.
+		return &"fk_shopdoor" if layout.has_open_door() else &"fk_door"
 	if level == 1:
 		return &"fk_window_tall"
 	if level == layout.floors() - 1 and layout.floors() >= 4:
@@ -75,8 +78,8 @@ static func _module(layout: FacadeLayout, side: int, level: int, index: int, cou
 
 
 ## Baies du rez-de-chaussée en façade : la porte vitrée des boutiques est un
-## vrai passage ; les devantures laissent voir l'intérieur ; la porte
-## d'immeuble reste fermée (on y entre par l'action « Entrer »).
+## vrai passage (boutiques et locaux) ; les devantures laissent voir
+## l'intérieur ; la porte d'immeuble reste fermée.
 static func _ground_openings(layout: FacadeLayout, module: StringName, x: float, stretch: float) -> void:
 	match module:
 		&"fk_shopdoor":

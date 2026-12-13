@@ -90,9 +90,10 @@ func ground_ceiling() -> float:
 	return FLOOR_HEIGHT if floors() > 1 else top() - 0.3
 
 
-## La porte est une vraie baie ouverte (on entre à pied).
+## La porte est une vraie baie ouverte (on entre à pied) : boutiques, squat,
+## et hall d'entrée des locaux.
 func has_open_door() -> bool:
-	return kind == &"shop" or kind == &"squat"
+	return kind == &"shop" or kind == &"squat" or kind == &"site"
 
 
 ## Fenêtres vitrées, ou condamnées par des planches dans un squat.
