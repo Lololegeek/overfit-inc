@@ -1,0 +1,64 @@
+extends GutTest
+## Passants : les couloirs restent sur les trottoirs et évitent les décors,
+## un passant avance, fait demi-tour au bout de la rue et s'arrête pour
+## parler quand le joueur lui barre la route.
+
+var _world: WorldData
+var _lanes: SidewalkLanes
+
+
+func before_all() -> void:
+	_world = WorldData.load_all()
+	_lanes = SidewalkLanes.plan(_world.street, _world.people.walkers)
+
+
+func test_walkers_config_is_valid() -> void:
+	assert_true(_world.is_valid(), "\n".join(_world.errors()))
+	assert_gt(_world.people.walkers.count, 0)
+
+
+func test_lanes_are_on_the_sidewalks() -> void:
+	var curb: float = _world.street.road_width * 0.5
+	assert_eq(_lanes.lanes.size(), 4)
+	for lane: float in _lanes.lanes:
+		assert_between(absf(lane), curb + 0.3, curb + _world.street.sidewalk_width - 0.3)
+
+
+func test_lamp_posts_block_their_lane_spot() -> void:
+	var lamp: Placement = null
+	for placement: Placement in _world.street.placements:
+		if placement.prop_id == &"lamp_post":
+			lamp = placement
+	assert_not_null(lamp)
+	assert_true(_lanes.blocked(lamp.position.x, lamp.position.z))
+	assert_false(_lanes.blocked(lamp.position.x + 3.0, lamp.position.z + 30.0))
+
+
+func test_walker_walks_turns_and_talks() -> void:
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	rng.seed = 7
+	var walker: StreetWalker = StreetWalker.new()
+	var spot: Vector2 = _lanes.random_spot(rng)
+	walker.setup(_world.people.find(&"walker_jogger"), _lanes, spot, 1.0, 1.4, PackedStringArray(["Pardon."]),
+			0.0, rng)
+	add_child_autofree(walker)
+	var far: Vector3 = Vector3(0, 0, 500)
+	var start_x: float = walker.position.x
+	for step: int in 60:
+		walker.advance(1.0 / 30.0, far)
+	assert_ne(walker.position.x, start_x, "Le passant doit avancer")
+	walker.position.x = _lanes.x_max + 0.5
+	walker.advance(1.0 / 30.0, far)
+	assert_eq(walker.direction, -1.0, "Au bout de la rue, demi-tour")
+	walker.advance(1.0 / 30.0, walker.position + Vector3(-0.9, 0, 0))
+	assert_eq(walker.stage, StreetWalker.Stage.CHAT, "Le joueur devant lui : il s'arrête pour parler")
+	assert_eq((walker.get_node("Line") as Label3D).text, "Pardon.")
+
+
+func test_street_gets_its_walkers() -> void:
+	var walkers: StreetWalkers = StreetWalkers.new()
+	walkers.setup(_world.street, _world.people, 3)
+	add_child_autofree(walkers)
+	assert_eq(walkers.walkers().size(), _world.people.walkers.count)
+	for walker: StreetWalker in walkers.walkers():
+		assert_false(_lanes.blocked(walker.position.x, walker.position.z), "Personne ne naît dans un décor")

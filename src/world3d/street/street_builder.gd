@@ -39,6 +39,10 @@ static func build(street: StreetDef, props: PropCatalog, people: PeopleCatalog =
 		var falls: RoofFallDirector = RoofFallDirector.new()
 		falls.setup(street, people)
 		root.add_child(falls)
+	if people != null and people.walkers != null and people.walkers.count > 0:
+		var walkers: StreetWalkers = StreetWalkers.new()
+		walkers.setup(street, people)
+		root.add_child(walkers)
 	var talks: Node3D = Node3D.new()
 	talks.name = "Talks"
 	root.add_child(talks)

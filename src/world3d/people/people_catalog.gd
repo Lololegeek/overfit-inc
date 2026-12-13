@@ -8,6 +8,8 @@ const ROOT_KEY: String = "people"
 var _looks: Dictionary[StringName, PersonLook] = {}
 ## Le gag des gens qui tombent des toits.
 var falls: RoofFallDef
+## Les passants des trottoirs.
+var walkers: WalkerDef
 
 
 static func load_file(reader: DataReader, path: String = DEFAULT_PATH) -> PeopleCatalog:
@@ -29,6 +31,14 @@ static func from_dict(data: Dictionary, context: String, reader: DataReader) -> 
 				reader.add_error("%s.roof_falls" % context, "allure inconnue « %s »" % id)
 	else:
 		reader.add_error(context, "« roof_falls » manquant")
+	var walking: Variant = data.get("walkers")
+	if walking is Dictionary:
+		catalog.walkers = WalkerDef.from_dict(walking as Dictionary, "%s.walkers" % context, reader)
+		for id: StringName in catalog.walkers.looks:
+			if catalog.find(id) == null:
+				reader.add_error("%s.walkers" % context, "allure inconnue « %s »" % id)
+	else:
+		reader.add_error(context, "« walkers » manquant")
 	return catalog
 
 

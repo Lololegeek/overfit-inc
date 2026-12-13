@@ -200,6 +200,46 @@
         "shirt": "#ff006e",
         "pants": "#3a86ff",
         "shoes": "#111111"
+      },
+      {
+        "id": "walker_jogger",
+        "body": "female",
+        "hair": "Hair_Long",
+        "skin": "#e0ac69",
+        "hair_color": "#1b1b1b",
+        "shirt": "#06d6a0",
+        "pants": "#222222",
+        "shoes": "#ffffff"
+      },
+      {
+        "id": "walker_courier",
+        "body": "male",
+        "hair": "Hair_SimpleParted",
+        "skin": "#8d5524",
+        "hair_color": "#111111",
+        "shirt": "#ff7b00",
+        "pants": "#2b2d42",
+        "shoes": "#111111"
+      },
+      {
+        "id": "walker_tourist",
+        "body": "male",
+        "hair": "none",
+        "skin": "#ffdbac",
+        "hair_color": "#999999",
+        "shirt": "#4cc9f0",
+        "pants": "#d9c5a0",
+        "shoes": "#6b4f3a"
+      },
+      {
+        "id": "walker_student",
+        "body": "female",
+        "hair": "Hair_BuzzedFemale",
+        "skin": "#c68642",
+        "hair_color": "#ff70a6",
+        "shirt": "#7209b7",
+        "pants": "#3a86ff",
+        "shoes": "#ffd60a"
       }
     ],
     "roof_falls": {
@@ -242,6 +282,55 @@
         "Bon. Rollback.",
         "Overfit sur la chute. Généralisation : nulle."
       ]
+    },
+    "walkers": {
+      "count": 16,
+      "min_speed": 1.0,
+      "max_speed": 1.55,
+      "pause_rate": 0.035,
+      "looks": [
+        "walker_jogger",
+        "walker_courier",
+        "walker_tourist",
+        "walker_student",
+        "client_hoodie",
+        "client_dev",
+        "client_suit",
+        "client_runner",
+        "client_grandpa",
+        "client_founder",
+        "client_crypto",
+        "buzz_intern"
+      ],
+      "lines": [
+        "Pardon, je suis en plein sprint. Agile, hein.",
+        "Vous bloquez mon pipeline, là.",
+        "Désolé, je pensais que vous étiez un PNJ.",
+        "Je ne parle qu'aux investisseurs le mardi.",
+        "Excusez-moi, mon modèle m'a dit de tourner à gauche.",
+        "Vous êtes sur mon chemin critique.",
+        "Attention, je suis en train de pivoter.",
+        "Ah, pardon. Je regardais le cours du GPU.",
+        "Faites un fork et passez à côté.",
+        "On se connaît ? Ah non, c'était un deepfake.",
+        "Je vais au kebab. Le modèle 1.0, pas la version prompt.",
+        "Laissez passer, j'ai un stand-up à 14 h... à 14 h 02 maintenant."
+      ],
+      "obstacles": {
+        "bus_stop": 1.9,
+        "bench": 1.1,
+        "dumpster": 1.1,
+        "shopping_cart": 0.55,
+        "scooter": 0.55,
+        "lamp_post": 0.3,
+        "traffic_light": 0.3,
+        "hydrant": 0.3,
+        "street_bin": 0.35,
+        "mailbox": 0.35,
+        "bin_fire": 0.5,
+        "tree": 0.6
+      },
+      "default_obstacle": 0.45
     }
   }
 }

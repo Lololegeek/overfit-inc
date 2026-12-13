@@ -16,8 +16,6 @@ const LEAVE_TIME: float = 4.0
 const GET_UP_MAX: float = 4.0
 const WALK_SPEED: float = 1.3
 const LABEL_HEIGHT: float = 2.25
-const LABEL_COLOR: Color = Color(1.0, 0.95, 0.75)
-const LABEL_PIXEL_SIZE: float = 0.0011
 
 var stage: Stage = Stage.PERCH
 var _spot: RoofFallPlan.Spot
@@ -40,20 +38,7 @@ func setup(look: PersonLook, spot: RoofFallPlan.Spot, shout: String, line: Strin
 	_body = PersonBuilder.build(look, &"Idle_Talking", false)
 	add_child(_body)
 	_player = PersonBuilder.animation_player(_body)
-	_label = Label3D.new()
-	_label.name = "Line"
-	_label.font = SceneKit.SIGN_FONT
-	# Taille fixe à l'écran : lisible même en haut d'un immeuble.
-	_label.font_size = 40
-	_label.fixed_size = true
-	_label.pixel_size = LABEL_PIXEL_SIZE
-	_label.outline_size = 10
-	_label.outline_modulate = Color(0, 0, 0, 0.9)
-	_label.modulate = LABEL_COLOR
-	_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	_label.no_depth_test = true
-	_label.position = Vector3(0, LABEL_HEIGHT, 0)
-	_label.text = shout
+	_label = SpeechLabel.make(LABEL_HEIGHT, shout)
 	add_child(_label)
 
 
