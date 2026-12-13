@@ -19,6 +19,9 @@ var accent: Color
 var sign_text: String
 ## Revêtement des murs (SurfaceLibrary) : briques, enduit, béton...
 var facade: StringName = &"plaster"
+## Façade montée en modules du kit d'immeuble (fenêtres à encadrements,
+## bandeaux, corniche) au lieu de murs simples percés.
+var kit: bool = false
 
 
 static func from_dict(data: Dictionary, context: String, reader: DataReader) -> BuildingDef:
@@ -40,6 +43,9 @@ static func from_dict(data: Dictionary, context: String, reader: DataReader) -> 
 	var facade: String = reader.read_optional_string(data, "facade", own)
 	if not facade.is_empty():
 		building.facade = StringName(facade)
+	building.kit = reader.read_optional_bool(data, "kit", own, false)
+	if building.kit and building.kind == &"garage":
+		reader.add_error(own, "le garage garde son rideau métallique, pas de façade en kit")
 	if not SurfaceLibrary.has(building.facade):
 		reader.add_error(own, "revêtement de façade inconnu « %s »" % building.facade)
 	return building

@@ -32,7 +32,8 @@
         "color": "#6b705c",
         "accent": "#3ddc84",
         "ref": "kevin_gpu",
-        "sign": "KÉVIN GPU · OCCAZ · PAS DE QUESTIONS"
+        "sign": "KÉVIN GPU · OCCAZ · PAS DE QUESTIONS",
+        "kit": true
       },
       {
         "id": "shop_kebab_prompt",
@@ -43,7 +44,8 @@
         "color": "#e9c46a",
         "accent": "#ffd23f",
         "ref": "kebab_prompt",
-        "sign": "KEBAB DU PROMPT · SAUCE GPU · SALADE TOMATE OIGNON TRANSFORMER"
+        "sign": "KEBAB DU PROMPT · SAUCE GPU · SALADE TOMATE OIGNON TRANSFORMER",
+        "kit": true
       },
       {
         "id": "shop_crypto_tabac",
@@ -54,7 +56,8 @@
         "color": "#8ecae6",
         "accent": "#00bbf9",
         "ref": "crypto_tabac",
-        "sign": "TABAC · PRESSE · BLOCKCHAIN · JEUX À GRATTER"
+        "sign": "TABAC · PRESSE · BLOCKCHAIN · JEUX À GRATTER",
+        "kit": true
       },
       {
         "id": "shop_fake_reviews",
@@ -65,7 +68,8 @@
         "color": "#cdb4db",
         "accent": "#9b5de5",
         "ref": "fake_reviews",
-        "sign": "FAUX AVIS & FILS · 5 ÉTOILES DEPUIS 1987"
+        "sign": "FAUX AVIS & FILS · 5 ÉTOILES DEPUIS 1987",
+        "kit": true
       },
       {
         "id": "site_coworking",
@@ -76,7 +80,8 @@
         "color": "#ffc8dd",
         "accent": "#ff006e",
         "ref": "coworking",
-        "sign": "COWORKING SYNERGIE & KOMBUCHA"
+        "sign": "COWORKING SYNERGIE & KOMBUCHA",
+        "kit": true
       },
       {
         "id": "site_tower",
@@ -97,7 +102,8 @@
         "size": [12, 16, 12],
         "color": "#c9ada7",
         "accent": "#4a4e69",
-        "sign": "RÉSIDENCE « LES DATAS »"
+        "sign": "RÉSIDENCE « LES DATAS »",
+        "kit": true
       },
       {
         "id": "decor_mairie",
@@ -107,7 +113,8 @@
         "size": [12, 12, 12],
         "color": "#f2e9e4",
         "accent": "#1d3557",
-        "sign": "MAIRIE · SERVICE DES IA PERDUES"
+        "sign": "MAIRIE · SERVICE DES IA PERDUES",
+        "kit": true
       },
       {
         "id": "site_laundromat",
@@ -131,7 +138,8 @@
         "accent": "#ff7a1a",
         "rot": 180,
         "ref": "alibubba_relay",
-        "sign": "ALIBUBBA · POINT RELAIS · OUVERT 25H/24"
+        "sign": "ALIBUBBA · POINT RELAIS · OUVERT 25H/24",
+        "kit": true
       },
       {
         "id": "site_houseboat",
@@ -155,7 +163,8 @@
         "accent": "#f15bb5",
         "rot": 180,
         "ref": "pressing",
-        "sign": "PRESSING ÉCLAT · SERVEURS · COSTUMES · ÂMES"
+        "sign": "PRESSING ÉCLAT · SERVEURS · COSTUMES · ÂMES",
+        "kit": true
       },
       {
         "id": "shop_buzz_agency",
@@ -167,7 +176,8 @@
         "accent": "#fee440",
         "rot": 180,
         "ref": "buzz_agency",
-        "sign": "BUZZ & BUZZWORDS · AGENCE DE COM' · SYNERGIE"
+        "sign": "BUZZ & BUZZWORDS · AGENCE DE COM' · SYNERGIE",
+        "kit": true
       },
       {
         "id": "site_warehouse",
@@ -214,7 +224,8 @@
         "color": "#ddb892",
         "accent": "#7f5539",
         "rot": 180,
-        "sign": "GARE ROUTIÈRE · PROCHAIN BUS : UN JOUR"
+        "sign": "GARE ROUTIÈRE · PROCHAIN BUS : UN JOUR",
+        "kit": true
       }
     ],
     "props": [
@@ -567,7 +578,10 @@
         "prompt": "Lire les horaires",
         "pos": [12, 1.4, 7.6],
         "size": [3.0, 2.4, 1.4],
-        "lines": ["Horaire du bus : « Passe quand il veut. Ne s'arrête jamais. Merci de votre compréhension. »", "Quelqu'un a écrit au feutre : « Le bus, c'est comme l'AGI : toujours dans 6 mois. »"]
+        "lines": [
+          "Horaire du bus : « Passe quand il veut. Ne s'arrête jamais. Merci de votre compréhension. »",
+          "Quelqu'un a écrit au feutre : « Le bus, c'est comme l'AGI : toujours dans 6 mois. »"
+        ]
       },
       {
         "prompt": "Commander au food truck",
@@ -593,13 +607,19 @@
         "prompt": "Regarder la bouche à incendie",
         "pos": [-50, 0.6, -5.8],
         "size": [0.6, 1.0, 0.6],
-        "lines": ["Les pompiers l'ont étiquetée « réservée au refroidissement des datacenters ».", "Elle fuit un peu. C'est le système de refroidissement le moins cher de la ville."]
+        "lines": [
+          "Les pompiers l'ont étiquetée « réservée au refroidissement des datacenters ».",
+          "Elle fuit un peu. C'est le système de refroidissement le moins cher de la ville."
+        ]
       },
       {
         "prompt": "Glisser une lettre",
         "pos": [-38, 1.0, -8.4],
         "size": [0.6, 1.0, 0.6],
-        "lines": ["La boîte aux lettres refuse ta lettre : « Format non supporté. Merci d'envoyer un prompt. »", "Levée du courrier : quand La Poste aura fini son propre modèle de langage."]
+        "lines": [
+          "La boîte aux lettres refuse ta lettre : « Format non supporté. Merci d'envoyer un prompt. »",
+          "Levée du courrier : quand La Poste aura fini son propre modèle de langage."
+        ]
       },
       {
         "prompt": "Jeter une pièce",

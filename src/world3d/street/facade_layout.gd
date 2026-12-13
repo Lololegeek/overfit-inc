@@ -39,6 +39,9 @@ class Element:
 
 var size: Vector3
 var kind: StringName
+## Façade en modules du kit (FacadeKitPlan) : les murs ne servent plus qu'aux
+## collisions.
+var kit: bool = false
 var walls: Array[Wall] = []
 var elements: Array[Element] = []
 ## Baie de la porte dans le repère du bâtiment (vide : pas de porte).
@@ -53,10 +56,14 @@ static func plan(building: BuildingDef) -> FacadeLayout:
 	var layout: FacadeLayout = FacadeLayout.new()
 	layout.size = building.size
 	layout.kind = building.kind
+	layout.kit = building.kit
 	layout._plan_walls()
-	layout._plan_ground_floor()
-	layout._plan_upper_windows()
-	layout._plan_cornice()
+	if layout.kit:
+		FacadeKitPlan.fill(layout)
+	else:
+		layout._plan_ground_floor()
+		layout._plan_upper_windows()
+		layout._plan_cornice()
 	return layout
 
 
@@ -64,9 +71,23 @@ func floors() -> int:
 	return maxi(1, floori(size.y / FLOOR_HEIGHT))
 
 
+## Haut des murs : un nombre entier d'étages pour une façade en kit.
+func top() -> float:
+	return floors() * FLOOR_HEIGHT if kit else size.y
+
+
+## Trous du mur de façade vus de l'intérieur : passages et vitrines.
+func see_through() -> Array[Rect2]:
+	var result: Array[Rect2] = front().openings.duplicate()
+	for bay: Rect2 in storefronts:
+		if not result.has(bay):
+			result.append(bay)
+	return result
+
+
 ## Hauteur sous plafond du rez-de-chaussée.
 func ground_ceiling() -> float:
-	return FLOOR_HEIGHT if floors() > 1 else size.y - 0.3
+	return FLOOR_HEIGHT if floors() > 1 else top() - 0.3
 
 
 ## La porte est une vraie baie ouverte (on entre à pied).
@@ -77,6 +98,8 @@ func has_open_door() -> bool:
 ## Les boutiques ont une enseigne au-dessus de la vitrine ; les autres
 ## bâtiments au-dessus de la marquise de la porte.
 func sign_height() -> float:
+	if kit and kind == &"shop":
+		return FacadeKitPlan.SHOPFRONT_HEIGHT + 0.18
 	return DOOR_SIZE.y + 0.85
 
 
@@ -96,7 +119,7 @@ func _plan_walls() -> void:
 func _wall(width: float, placement: Transform3D) -> Wall:
 	var wall: Wall = Wall.new()
 	wall.width = width
-	wall.height = size.y
+	wall.height = top()
 	wall.placement = placement
 	return wall
 

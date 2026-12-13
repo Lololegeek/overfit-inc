@@ -4,11 +4,12 @@ extends RefCounted
 ## découpé en quelques blocs texturés qui contournent les trous, chacun avec sa
 ## collision. Repère du mur : x en travers (gauche → droite vu de dehors),
 ## y vers le haut depuis le sol, face extérieure en z = 0 et épaisseur vers -z.
+## Invisible, il ne garde que ses collisions (façade habillée par un kit).
 
 
 ## Pose le mur dans `parent` et renvoie son nœud.
 static func build(parent: Node3D, width: float, height: float, thickness: float, openings: Array[Rect2],
-		placement: Transform3D, surface: StringName, tint: Color) -> Node3D:
+		placement: Transform3D, surface: StringName, tint: Color, visible: bool = true) -> Node3D:
 	var wall: Node3D = Node3D.new()
 	wall.name = "Wall"
 	wall.transform = placement
@@ -16,7 +17,11 @@ static func build(parent: Node3D, width: float, height: float, thickness: float,
 	for piece: Rect2 in pieces(width, height, openings):
 		var size: Vector3 = Vector3(piece.size.x, piece.size.y, thickness)
 		var center: Vector3 = Vector3(piece.get_center().x, piece.get_center().y, -thickness * 0.5)
-		SceneKit.surface_block(wall, size, center, surface, tint)
+		if visible:
+			SceneKit.surface_block(wall, size, center, surface, tint)
+		else:
+			var body: StaticBody3D = PropBuilder.collision_for(AABB(center - size * 0.5, size))
+			wall.add_child(body)
 	return wall
 
 

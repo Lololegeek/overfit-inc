@@ -2586,6 +2586,96 @@
           }
         ],
         "cull": 260
+      },
+      {
+        "id": "fk_wall",
+        "solid": false,
+        "model": "res://assets/models/street/facade/fk_wall.glb",
+        "cull": 0
+      },
+      {
+        "id": "fk_window_tall",
+        "solid": false,
+        "model": "res://assets/models/street/facade/fk_window_tall.glb",
+        "cull": 0
+      },
+      {
+        "id": "fk_window",
+        "solid": false,
+        "model": "res://assets/models/street/facade/fk_window.glb",
+        "cull": 0
+      },
+      {
+        "id": "fk_window_double",
+        "solid": false,
+        "model": "res://assets/models/street/facade/fk_window_double.glb",
+        "cull": 0
+      },
+      {
+        "id": "fk_window_small",
+        "solid": false,
+        "model": "res://assets/models/street/facade/fk_window_small.glb",
+        "cull": 0
+      },
+      {
+        "id": "fk_door",
+        "solid": false,
+        "model": "res://assets/models/street/facade/fk_door.glb",
+        "cull": 0
+      },
+      {
+        "id": "fk_plinth",
+        "solid": false,
+        "model": "res://assets/models/street/facade/fk_plinth.glb",
+        "cull": 140
+      },
+      {
+        "id": "fk_band",
+        "solid": false,
+        "model": "res://assets/models/street/facade/fk_band.glb",
+        "cull": 140
+      },
+      {
+        "id": "fk_crown",
+        "solid": false,
+        "model": "res://assets/models/street/facade/fk_crown.glb",
+        "cull": 0
+      },
+      {
+        "id": "fk_corner",
+        "solid": false,
+        "model": "res://assets/models/street/facade/fk_corner.glb",
+        "cull": 0
+      },
+      {
+        "id": "fk_plinth_corner",
+        "solid": false,
+        "model": "res://assets/models/street/facade/fk_plinth_corner.glb",
+        "cull": 140
+      },
+      {
+        "id": "fk_band_corner",
+        "solid": false,
+        "model": "res://assets/models/street/facade/fk_band_corner.glb",
+        "cull": 140
+      },
+      {
+        "id": "fk_crown_corner",
+        "solid": false,
+        "model": "res://assets/models/street/facade/fk_crown_corner.glb",
+        "cull": 140
+      },
+      {
+        "id": "fk_shopfront",
+        "solid": false,
+        "model": "res://assets/models/street/facade/fk_shopfront.glb",
+        "cull": 140
+      },
+      {
+        "id": "fk_shopdoor",
+        "solid": false,
+        "model": "res://assets/models/street/facade/fk_shopdoor.glb",
+        "cull": 140
       }
     ]
   }

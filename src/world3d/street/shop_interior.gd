@@ -8,13 +8,16 @@ const COUNTER_ACTION: StringName = &"open_shop"
 const COUNTER_PROMPT: String = "Parler au vendeur"
 const LIGHT_COLOR: Color = Color(1.0, 0.93, 0.82)
 const LINING: float = 0.02
+const KIT_SKIN: float = 0.03
 
 
 static func build(root: Node3D, building: BuildingDef, layout: FacadeLayout, props: PropCatalog) -> void:
 	var interior: Node3D = Node3D.new()
 	interior.name = "Interior"
 	root.add_child(interior)
-	var inner: Vector2 = Vector2(building.size.x, building.size.z) - Vector2.ONE * FacadeLayout.WALL * 2.0
+	# En kit, l'intérieur s'étend jusqu'aux modules de façade (murs invisibles).
+	var skin: float = KIT_SKIN if layout.kit else FacadeLayout.WALL
+	var inner: Vector2 = Vector2(building.size.x, building.size.z) - Vector2.ONE * skin * 2.0
 	var ceiling: float = layout.ground_ceiling()
 	var back: float = -inner.y * 0.5
 	_lining(interior, inner, ceiling, layout, building)
@@ -59,7 +62,7 @@ static func _lining(parent: Node3D, inner: Vector2, ceiling: float, layout: Faca
 	front_wall.name = "FrontLining"
 	front_wall.position = Vector3(0, 0, half.y)
 	parent.add_child(front_wall)
-	for piece: Rect2 in WallBuilder.pieces(inner.x, ceiling, layout.front().openings):
+	for piece: Rect2 in WallBuilder.pieces(inner.x, ceiling, layout.see_through()):
 		SceneKit.surface_block(front_wall, Vector3(piece.size.x, piece.size.y, skin),
 				Vector3(piece.get_center().x, piece.get_center().y, -skin * 0.5), &"painted_plaster", paint, false)
 
