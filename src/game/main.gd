@@ -137,6 +137,7 @@ func _setup_graphics() -> void:
 	_world.zones.built.connect(_graphics.apply_to)
 	_pause_menu.set_graphics(_graphics.current())
 	_pause_menu.graphics_changed.connect(_graphics.change)
+	_graphics.changed.connect(_pause_menu.set_graphics)
 
 
 func _setup_touch_controls() -> void:

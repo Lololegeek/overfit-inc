@@ -14,6 +14,7 @@ const TIME_TOGGLE_PAUSE: StringName = &"time_toggle_pause"
 const TIME_SPEED_1: StringName = &"time_speed_1"
 const TIME_SPEED_2: StringName = &"time_speed_2"
 const TIME_SPEED_3: StringName = &"time_speed_3"
+const TOGGLE_FULLSCREEN: StringName = &"toggle_fullscreen"
 
 const BINDINGS: Dictionary[StringName, Array] = {
 	MOVE_FORWARD: [KEY_W, KEY_UP],
@@ -27,6 +28,7 @@ const BINDINGS: Dictionary[StringName, Array] = {
 	TIME_SPEED_1: [KEY_1],
 	TIME_SPEED_2: [KEY_2],
 	TIME_SPEED_3: [KEY_3],
+	TOGGLE_FULLSCREEN: [KEY_F11],
 }
 
 

@@ -1,11 +1,15 @@
 class_name GraphicsApplier
 extends RefCounted
-## Applique des `GraphicsSettings` au moteur : résolution 3D, anti-crénelage,
-## ombres des lumières de la scène, lueur, limite d'images et synchro verticale.
+## Applique des `GraphicsSettings` au moteur : fenêtre, résolution 3D,
+## anti-crénelage, ombres des lumières de la scène, lueur, occlusion ambiante,
+## éclairage indirect, brouillard volumétrique, limite d'images et synchro.
+## Les effets avancés n'existent qu'en rendu Forward+ (ordinateur) : en rendu
+## compatible (téléphone, web), ils sont simplement laissés éteints.
 
 ## Les lumières gardent en métadonnée l'ombre voulue dans la scène : couper puis
 ## rallumer les ombres ne doit pas en ajouter là où il n'y en avait pas.
 const DESIGNED_SHADOW_META: StringName = &"designed_shadow"
+const FORWARD_PLUS: String = "forward_plus"
 const DIRECTIONAL_ATLAS: Dictionary[GraphicsSettings.Shadows, int] = {
 	GraphicsSettings.Shadows.OFF: 1024,
 	GraphicsSettings.Shadows.SUN_ONLY: 2048,
@@ -21,24 +25,67 @@ const MSAA_MODES: Dictionary[int, Viewport.MSAA] = {
 	2: Viewport.MSAA_2X,
 	4: Viewport.MSAA_4X,
 }
+const WINDOW_MODES: Dictionary[GraphicsSettings.WindowMode, DisplayServer.WindowMode] = {
+	GraphicsSettings.WindowMode.WINDOWED: DisplayServer.WINDOW_MODE_MAXIMIZED,
+	GraphicsSettings.WindowMode.FULLSCREEN: DisplayServer.WINDOW_MODE_FULLSCREEN,
+	GraphicsSettings.WindowMode.EXCLUSIVE: DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN,
+}
+## Densité du brouillard volumétrique : un voile léger, pas une purée de pois.
+const VOLUMETRIC_DENSITY: float = 0.012
+
+
+static func is_forward_plus() -> bool:
+	return RenderingServer.get_current_rendering_method() == FORWARD_PLUS
+
+
+## Vrai si la plateforme gère le mode de fenêtre (ordinateur avec une vraie fenêtre).
+static func controls_window() -> bool:
+	return not OS.has_feature("mobile") and not OS.has_feature("web") and DisplayServer.get_name() != "headless"
 
 
 static func apply(settings: GraphicsSettings, viewport: Viewport, scene_root: Node,
 		environment: Environment) -> void:
+	var advanced: bool = is_forward_plus()
 	viewport.scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
 	viewport.scaling_3d_scale = settings.render_scale
 	viewport.msaa_3d = MSAA_MODES[settings.msaa]
+	viewport.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA \
+			if settings.screen_aa == GraphicsSettings.ScreenAA.FXAA else Viewport.SCREEN_SPACE_AA_DISABLED
+	viewport.use_taa = advanced and settings.screen_aa == GraphicsSettings.ScreenAA.TAA
 	viewport.positional_shadow_atlas_size = POSITIONAL_ATLAS[settings.shadows]
 	RenderingServer.directional_shadow_atlas_set_size(DIRECTIONAL_ATLAS[settings.shadows], true)
+	var soft: RenderingServer.ShadowQuality = RenderingServer.SHADOW_QUALITY_SOFT_HIGH \
+			if settings.shadows == GraphicsSettings.Shadows.ALL else RenderingServer.SHADOW_QUALITY_SOFT_LOW
+	RenderingServer.directional_soft_shadow_filter_set_quality(soft)
+	RenderingServer.positional_soft_shadow_filter_set_quality(soft)
 	apply_shadows(settings.shadows, scene_root)
 	if environment != null:
-		environment.glow_enabled = settings.glow
+		apply_environment(settings, environment, advanced)
 	Engine.max_fps = settings.max_fps
 	var window: Window = viewport as Window
 	if window != null:
 		window.content_scale_factor = settings.ui_scale
 	DisplayServer.window_set_vsync_mode(
 			DisplayServer.VSYNC_ENABLED if settings.vsync else DisplayServer.VSYNC_DISABLED)
+	if window != null and controls_window():
+		apply_window_mode(settings.window_mode)
+
+
+static func apply_environment(settings: GraphicsSettings, environment: Environment, advanced: bool) -> void:
+	environment.glow_enabled = settings.glow
+	environment.ssao_enabled = advanced and settings.ambient_occlusion
+	environment.ssao_radius = 1.2
+	environment.ssao_intensity = 1.6
+	environment.ssil_enabled = advanced and settings.indirect_light
+	environment.volumetric_fog_enabled = advanced and settings.volumetric_fog
+	environment.volumetric_fog_density = VOLUMETRIC_DENSITY
+	environment.volumetric_fog_length = 48.0
+
+
+static func apply_window_mode(mode: GraphicsSettings.WindowMode) -> void:
+	var wanted: DisplayServer.WindowMode = WINDOW_MODES[mode]
+	if DisplayServer.window_get_mode() != wanted:
+		DisplayServer.window_set_mode(wanted)
 
 
 static func apply_shadows(shadows: GraphicsSettings.Shadows, scene_root: Node) -> void:

@@ -15,8 +15,17 @@ const GLOW: StringName = &"glow"
 const MAX_FPS: StringName = &"max_fps"
 const VSYNC: StringName = &"vsync"
 const UI_SCALE: StringName = &"ui_scale"
+const WINDOW_MODE: StringName = &"window_mode"
+const SCREEN_AA: StringName = &"screen_aa"
+const AMBIENT_OCCLUSION: StringName = &"ambient_occlusion"
+const INDIRECT_LIGHT: StringName = &"indirect_light"
+const VOLUMETRIC_FOG: StringName = &"volumetric_fog"
+## Réglages qui n'existent qu'en rendu Forward+ (ordinateur).
+const ADVANCED_KEYS: Array[StringName] = [AMBIENT_OCCLUSION, INDIRECT_LIGHT, VOLUMETRIC_FOG]
 
-const PRESET_LABELS: PackedStringArray = ["Bas", "Moyen", "Élevé", "Personnalisé"]
+const PRESET_LABELS: PackedStringArray = ["Bas", "Moyen", "Élevé", "Personnalisé", "Ultra"]
+const WINDOW_LABELS: PackedStringArray = ["Fenêtre", "Plein écran", "Plein écran exclusif"]
+const SCREEN_AA_LABELS: PackedStringArray = ["Désactivé", "FXAA", "TAA"]
 const MSAA_LABELS: PackedStringArray = ["Désactivé", "MSAA 2x", "MSAA 4x"]
 const SHADOW_LABELS: PackedStringArray = ["Désactivées", "Soleil seulement", "Toutes"]
 const TOGGLE_LABELS: PackedStringArray = ["Désactivée", "Activée"]
@@ -25,6 +34,7 @@ const WIDTH: float = 560.0
 
 var _settings: GraphicsSettings = GraphicsSettings.new()
 var _pickers: Dictionary[StringName, OptionButton] = {}
+var _titles: Dictionary[StringName, Label] = {}
 var _syncing: bool = false
 
 
@@ -44,13 +54,19 @@ func _init() -> void:
 	grid.add_theme_constant_override("v_separation", 10)
 	rows.add_child(grid)
 	_add_row(grid, PRESET, "Préréglage", PRESET_LABELS)
+	_add_row(grid, WINDOW_MODE, "Affichage (F11)", WINDOW_LABELS)
 	_add_row(grid, RENDER_SCALE, "Définition 3D", _scale_labels())
 	_add_row(grid, MSAA, "Anti-crénelage", MSAA_LABELS)
+	_add_row(grid, SCREEN_AA, "Lissage de l'image", SCREEN_AA_LABELS)
 	_add_row(grid, SHADOWS, "Ombres", SHADOW_LABELS)
 	_add_row(grid, GLOW, "Lueur des écrans", TOGGLE_LABELS)
+	_add_row(grid, AMBIENT_OCCLUSION, "Occlusion ambiante", TOGGLE_LABELS)
+	_add_row(grid, INDIRECT_LIGHT, "Éclairage indirect", TOGGLE_LABELS)
+	_add_row(grid, VOLUMETRIC_FOG, "Brouillard volumétrique", TOGGLE_LABELS)
 	_add_row(grid, MAX_FPS, "Images par seconde", FPS_LABELS)
 	_add_row(grid, VSYNC, "Synchro verticale", TOGGLE_LABELS)
 	_add_row(grid, UI_SCALE, "Taille de l'interface", _ui_scale_labels())
+	_hide_unsupported()
 	var back: Button = OsStyle.button("Retour")
 	back.name = "Back"
 	back.custom_minimum_size = Vector2(0, 40)
@@ -74,7 +90,9 @@ func choose(key: StringName, index: int) -> void:
 
 
 func _add_row(grid: GridContainer, key: StringName, title: String, labels: PackedStringArray) -> void:
-	grid.add_child(OsStyle.label(title, OsStyle.SIZE_BODY, OsStyle.TEXT))
+	var title_label: Label = OsStyle.label(title, OsStyle.SIZE_BODY, OsStyle.TEXT)
+	grid.add_child(title_label)
+	_titles[key] = title_label
 	var picker: OptionButton = OsStyle.option_button()
 	picker.name = String(key)
 	picker.custom_minimum_size = Vector2(230, 36)
@@ -112,6 +130,20 @@ func _on_selected(key: StringName, index: int) -> void:
 			_settings.vsync = index == 1
 		UI_SCALE:
 			_settings.ui_scale = GraphicsSettings.UI_SCALES[index]
+		WINDOW_MODE:
+			_settings.window_mode = index as GraphicsSettings.WindowMode
+		SCREEN_AA:
+			_settings.screen_aa = index as GraphicsSettings.ScreenAA
+			_settings.preset = GraphicsSettings.Preset.CUSTOM
+		AMBIENT_OCCLUSION:
+			_settings.ambient_occlusion = index == 1
+			_settings.preset = GraphicsSettings.Preset.CUSTOM
+		INDIRECT_LIGHT:
+			_settings.indirect_light = index == 1
+			_settings.preset = GraphicsSettings.Preset.CUSTOM
+		VOLUMETRIC_FOG:
+			_settings.volumetric_fog = index == 1
+			_settings.preset = GraphicsSettings.Preset.CUSTOM
 	_sync_pickers()
 	settings_changed.emit(_settings.duplicate_settings())
 
@@ -126,7 +158,26 @@ func _sync_pickers() -> void:
 	_pickers[MAX_FPS].select(GraphicsSettings.FPS_LIMITS.find(_settings.max_fps))
 	_pickers[VSYNC].select(1 if _settings.vsync else 0)
 	_pickers[UI_SCALE].select(GraphicsSettings.UI_SCALES.find(_settings.ui_scale))
+	_pickers[WINDOW_MODE].select(_settings.window_mode)
+	_pickers[SCREEN_AA].select(_settings.screen_aa)
+	_pickers[AMBIENT_OCCLUSION].select(1 if _settings.ambient_occlusion else 0)
+	_pickers[INDIRECT_LIGHT].select(1 if _settings.indirect_light else 0)
+	_pickers[VOLUMETRIC_FOG].select(1 if _settings.volumetric_fog else 0)
 	_syncing = false
+
+
+## Cache ce que la plateforme ne gère pas : le mode de fenêtre hors ordinateur,
+## les effets avancés et le TAA hors rendu Forward+.
+func _hide_unsupported() -> void:
+	var hidden: Array[StringName] = []
+	if OS.has_feature("mobile") or OS.has_feature("web"):
+		hidden.append(WINDOW_MODE)
+	if not GraphicsApplier.is_forward_plus() and not Engine.is_editor_hint() and DisplayServer.get_name() != "headless":
+		hidden.append_array(ADVANCED_KEYS)
+		_pickers[SCREEN_AA].set_item_disabled(GraphicsSettings.ScreenAA.TAA, true)
+	for key: StringName in hidden:
+		_titles[key].visible = false
+		_pickers[key].visible = false
 
 
 static func _scale_labels() -> PackedStringArray:

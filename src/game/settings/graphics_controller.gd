@@ -11,6 +11,25 @@ var _scene_root: Node
 var _environment: Environment
 
 
+func _ready() -> void:
+	# F11 marche aussi dans les menus et quand le jeu est en pause.
+	process_mode = Node.PROCESS_MODE_ALWAYS
+
+
+func _input(event: InputEvent) -> void:
+	if _settings != null and event.is_action_pressed(InputActions.TOGGLE_FULLSCREEN):
+		get_viewport().set_input_as_handled()
+		toggle_fullscreen()
+
+
+## Bascule entre fenêtre et plein écran (F11).
+func toggle_fullscreen() -> void:
+	var settings: GraphicsSettings = current()
+	settings.window_mode = GraphicsSettings.WindowMode.WINDOWED \
+			if settings.window_mode != GraphicsSettings.WindowMode.WINDOWED else GraphicsSettings.WindowMode.FULLSCREEN
+	change(settings)
+
+
 func setup(scene_root: Node, environment: Environment) -> void:
 	_scene_root = scene_root
 	_environment = environment

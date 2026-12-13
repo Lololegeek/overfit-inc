@@ -47,3 +47,15 @@ func test_apply_sets_viewport_environment_and_frame_cap() -> void:
 	assert_eq(viewport.msaa_3d, Viewport.MSAA_DISABLED)
 	assert_false(environment.glow_enabled)
 	assert_eq(Engine.max_fps, 30)
+
+
+func test_compatibility_renderer_keeps_advanced_effects_off() -> void:
+	var environment: Environment = Environment.new()
+	var settings: GraphicsSettings = GraphicsSettings.from_preset(GraphicsSettings.Preset.ULTRA)
+	GraphicsApplier.apply_environment(settings, environment, false)
+	assert_false(environment.ssao_enabled)
+	assert_false(environment.volumetric_fog_enabled)
+	GraphicsApplier.apply_environment(settings, environment, true)
+	assert_true(environment.ssao_enabled)
+	assert_true(environment.ssil_enabled)
+	assert_true(environment.volumetric_fog_enabled)

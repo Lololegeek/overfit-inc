@@ -4,8 +4,13 @@ extends RefCounted
 ## réglages est le rôle de `GraphicsApplier`, les enregistrer celui de
 ## `GraphicsSettingsStore`. Toute valeur lue est ramenée à un choix autorisé.
 
-enum Preset { LOW, MEDIUM, HIGH, CUSTOM }
+## ULTRA vient après CUSTOM pour garder la valeur des réglages déjà enregistrés.
+enum Preset { LOW, MEDIUM, HIGH, CUSTOM, ULTRA }
 enum Shadows { OFF, SUN_ONLY, ALL }
+## Fenêtre, plein écran sans bordure, plein écran exclusif (ordinateur seulement).
+enum WindowMode { WINDOWED, FULLSCREEN, EXCLUSIVE }
+## Lissage de l'image après le rendu (s'ajoute au MSAA). TAA : ordinateur seulement.
+enum ScreenAA { OFF, FXAA, TAA }
 
 const RENDER_SCALES: Array[float] = [0.5, 0.67, 0.75, 0.85, 1.0]
 const MSAA_LEVELS: Array[int] = [0, 2, 4]
@@ -24,6 +29,12 @@ var glow: bool = true
 var max_fps: int = 0
 var vsync: bool = true
 var ui_scale: float = 1.0
+var window_mode: WindowMode = WindowMode.FULLSCREEN
+var screen_aa: ScreenAA = ScreenAA.OFF
+## Effets du rendu avancé (Forward+, ordinateur) : ignorés en rendu compatible.
+var ambient_occlusion: bool = true
+var indirect_light: bool = false
+var volumetric_fog: bool = false
 
 
 static func from_preset(value: Preset) -> GraphicsSettings:
@@ -32,8 +43,8 @@ static func from_preset(value: Preset) -> GraphicsSettings:
 	return settings
 
 
-## Réglages de départ : Élevé sur ordinateur, Moyen et 30 images/s sur
-## téléphone pour ménager la batterie et la chauffe.
+## Réglages de départ : Élevé et plein écran sur ordinateur, Moyen et
+## 30 images/s sur téléphone pour ménager la batterie et la chauffe.
 static func default_for(is_mobile: bool) -> GraphicsSettings:
 	var settings: GraphicsSettings = from_preset(Preset.MEDIUM if is_mobile else Preset.HIGH)
 	if is_mobile:
@@ -44,7 +55,8 @@ static func default_for(is_mobile: bool) -> GraphicsSettings:
 
 static func from_dict(values: Dictionary) -> GraphicsSettings:
 	var settings: GraphicsSettings = GraphicsSettings.new()
-	settings.preset = clampi(int(values.get("preset", Preset.HIGH)), Preset.LOW, Preset.CUSTOM) as Preset
+	var preset_value: int = int(values.get("preset", Preset.HIGH))
+	settings.preset = (preset_value if Preset.values().has(preset_value) else Preset.CUSTOM) as Preset
 	settings.render_scale = _nearest_float(RENDER_SCALES, float(values.get("render_scale", 1.0)))
 	settings.msaa = _nearest_int(MSAA_LEVELS, int(values.get("msaa", 2)))
 	settings.shadows = clampi(int(values.get("shadows", Shadows.ALL)), Shadows.OFF, Shadows.ALL) as Shadows
@@ -53,6 +65,12 @@ static func from_dict(values: Dictionary) -> GraphicsSettings:
 	settings.max_fps = fps if FPS_LIMITS.has(fps) else 0
 	settings.vsync = bool(values.get("vsync", true))
 	settings.ui_scale = _nearest_float(UI_SCALES, float(values.get("ui_scale", 1.0)))
+	settings.window_mode = clampi(int(values.get("window_mode", WindowMode.FULLSCREEN)),
+			WindowMode.WINDOWED, WindowMode.EXCLUSIVE) as WindowMode
+	settings.screen_aa = clampi(int(values.get("screen_aa", ScreenAA.OFF)), ScreenAA.OFF, ScreenAA.TAA) as ScreenAA
+	settings.ambient_occlusion = bool(values.get("ambient_occlusion", true))
+	settings.indirect_light = bool(values.get("indirect_light", false))
+	settings.volumetric_fog = bool(values.get("volumetric_fog", false))
 	return settings
 
 
@@ -66,6 +84,11 @@ func to_dict() -> Dictionary:
 		"max_fps": max_fps,
 		"vsync": vsync,
 		"ui_scale": ui_scale,
+		"window_mode": window_mode,
+		"screen_aa": screen_aa,
+		"ambient_occlusion": ambient_occlusion,
+		"indirect_light": indirect_light,
+		"volumetric_fog": volumetric_fog,
 	}
 
 
@@ -75,20 +98,25 @@ func apply_preset(value: Preset) -> void:
 	preset = value
 	match value:
 		Preset.LOW:
-			render_scale = 0.67
-			msaa = 0
-			shadows = Shadows.OFF
-			glow = false
+			_set_quality(0.67, 0, Shadows.OFF, false, ScreenAA.OFF, false, false, false)
 		Preset.MEDIUM:
-			render_scale = 0.85
-			msaa = 0
-			shadows = Shadows.SUN_ONLY
-			glow = true
+			_set_quality(0.85, 0, Shadows.SUN_ONLY, true, ScreenAA.FXAA, false, false, false)
 		Preset.HIGH:
-			render_scale = 1.0
-			msaa = 2
-			shadows = Shadows.ALL
-			glow = true
+			_set_quality(1.0, 2, Shadows.ALL, true, ScreenAA.FXAA, true, false, false)
+		Preset.ULTRA:
+			_set_quality(1.0, 4, Shadows.ALL, true, ScreenAA.TAA, true, true, true)
+
+
+func _set_quality(scale: float, msaa_level: int, shadow_level: Shadows, glow_on: bool, aa: ScreenAA,
+		occlusion: bool, indirect: bool, fog: bool) -> void:
+	render_scale = scale
+	msaa = msaa_level
+	shadows = shadow_level
+	glow = glow_on
+	screen_aa = aa
+	ambient_occlusion = occlusion
+	indirect_light = indirect
+	volumetric_fog = fog
 
 
 func duplicate_settings() -> GraphicsSettings:

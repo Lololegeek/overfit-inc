@@ -40,3 +40,25 @@ func test_invalid_values_snap_to_allowed_choices() -> void:
 	assert_true(GraphicsSettings.MSAA_LEVELS.has(settings.msaa))
 	assert_eq(settings.shadows, GraphicsSettings.Shadows.OFF)
 	assert_eq(settings.max_fps, 0)
+
+
+func test_ultra_turns_on_every_effect() -> void:
+	var ultra: GraphicsSettings = GraphicsSettings.from_preset(GraphicsSettings.Preset.ULTRA)
+	assert_eq(ultra.msaa, 4)
+	assert_eq(ultra.screen_aa, GraphicsSettings.ScreenAA.TAA)
+	assert_true(ultra.ambient_occlusion)
+	assert_true(ultra.indirect_light)
+	assert_true(ultra.volumetric_fog)
+	assert_false(GraphicsSettings.from_preset(GraphicsSettings.Preset.LOW).ambient_occlusion)
+
+
+func test_desktop_starts_in_fullscreen_and_window_mode_round_trips() -> void:
+	var settings: GraphicsSettings = GraphicsSettings.default_for(false)
+	assert_eq(settings.window_mode, GraphicsSettings.WindowMode.FULLSCREEN)
+	settings.window_mode = GraphicsSettings.WindowMode.EXCLUSIVE
+	settings.screen_aa = GraphicsSettings.ScreenAA.TAA
+	assert_true(GraphicsSettings.from_dict(settings.to_dict()).equals(settings))
+
+
+func test_old_custom_preset_value_stays_custom() -> void:
+	assert_eq(GraphicsSettings.from_dict({"preset": 3}).preset, GraphicsSettings.Preset.CUSTOM)
