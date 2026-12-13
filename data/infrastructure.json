@@ -39,6 +39,16 @@
         "flavor_text": "Deux prises, une rallonge, un rêve. Le loyer du garage est déjà payé chaque jour."
       },
       {
+        "id": "coworking",
+        "name": "Le coworking « Synergie & Kombucha »",
+        "price_eur": 9000,
+        "upkeep_eur_per_day": 25,
+        "slots": 3,
+        "pue": 1.4,
+        "min_tier": 1,
+        "flavor_text": "Un bureau partagé avec un coach en respiration, trois DJ et une startup de chaussettes connectées. Le kombucha est gratuit, le Wi-Fi beaucoup moins."
+      },
+      {
         "id": "laundromat",
         "name": "La laverie « Lave & Infère »",
         "price_eur": 25000,
@@ -47,6 +57,16 @@
         "pue": 1.35,
         "min_tier": 1,
         "flavor_text": "Les serveurs sont posés sur les sèche-linge. Le programme « coton 90° » sert de test de charge."
+      },
+      {
+        "id": "houseboat",
+        "name": "La péniche-bureau sur le canal",
+        "price_eur": 60000,
+        "upkeep_eur_per_day": 120,
+        "slots": 6,
+        "pue": 1.3,
+        "min_tier": 2,
+        "flavor_text": "Refroidissement à l'eau du canal, gratuit. Le mal de mer, aussi. Les serveurs sont attachés au plafond, au cas où."
       },
       {
         "id": "warehouse",
@@ -67,6 +87,16 @@
         "pue": 1.15,
         "min_tier": 3,
         "flavor_text": "Résiste à une bombe atomique. Ne résiste pas au stagiaire."
+      },
+      {
+        "id": "tower",
+        "name": "La tour Overfit (12 étages, 11 de trop)",
+        "price_eur": 1200000,
+        "upkeep_eur_per_day": 1500,
+        "slots": 40,
+        "pue": 1.1,
+        "min_tier": 4,
+        "flavor_text": "Un hall en marbre, une cascade intérieure, un toboggan entre les étages et un ascenseur qui ne monte qu'au 3e."
       },
       {
         "id": "lake_datacenter",

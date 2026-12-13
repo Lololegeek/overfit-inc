@@ -1,0 +1,127 @@
+class_name OverfitCar
+extends CharacterBody3D
+## La voiture de la boîte, une citadine violette pas très aérodynamique. On
+## monte avec E, on conduit avec les touches de déplacement (ou le joystick),
+## on descend avec E. La caméra suit derrière.
+
+signal crashed(speed_kmh: int)
+signal exit_requested
+
+const BODY_SIZE: Vector3 = Vector3(1.8, 1.3, 3.7)
+const WHEEL_SPOTS: Array[Vector3] = [Vector3(-0.82, 0.31, 1.2), Vector3(0.82, 0.31, 1.2),
+		Vector3(-0.82, 0.31, -1.2), Vector3(0.82, 0.31, -1.2)]
+const CAMERA_OFFSET: Vector3 = Vector3(0.0, 2.6, -6.0)
+const CAMERA_LOOK: Vector3 = Vector3(0.0, 1.0, 3.0)
+const CRASH_MIN_KMH: int = 15
+const EXIT_OFFSET: Vector3 = Vector3(-1.9, 0.1, 0.0)
+const DRIVE_ACTION: StringName = &"drive_car"
+
+var physics: CarPhysics = CarPhysics.new()
+var driving: bool = false
+## Faux pendant un menu : la voiture roule encore sur son élan mais ne lit
+## plus les commandes.
+var controls_enabled: bool = true
+var camera: Camera3D
+var _wheels: Array[Node3D] = []
+var _wheel_spin: float = 0.0
+var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
+var _crash_cooldown: float = 0.0
+
+
+static func create(props: PropCatalog, paint: Color) -> OverfitCar:
+	var car: OverfitCar = OverfitCar.new()
+	car.name = "Car"
+	var body_prop: PropDef = props.find(&"car_body")
+	if body_prop != null:
+		var body: Node3D = PropBuilder.build(body_prop, paint, false)
+		body.name = "Body"
+		car.add_child(body)
+	var wheel_prop: PropDef = props.find(&"wheel")
+	for spot: Vector3 in WHEEL_SPOTS:
+		var wheel: Node3D = PropBuilder.build(wheel_prop, Color(0, 0, 0, 0), false) if wheel_prop != null else Node3D.new()
+		wheel.position = spot
+		car.add_child(wheel, true)
+		car._wheels.append(wheel)
+	var shape: CollisionShape3D = CollisionShape3D.new()
+	# Une gélule couchée plutôt qu'une boîte : son dessous arrondi monte sur
+	# les bordures de trottoir au lieu de s'y cogner.
+	var capsule: CapsuleShape3D = CapsuleShape3D.new()
+	capsule.radius = BODY_SIZE.y * 0.5
+	capsule.height = BODY_SIZE.z
+	shape.shape = capsule
+	shape.rotation_degrees = Vector3(90, 0, 0)
+	shape.position = Vector3(0, capsule.radius, 0)
+	car.add_child(shape)
+	var area: Interactable = SceneKit.interactable(DRIVE_ACTION, "Conduire la voiture",
+			Vector3(0, 0.9, 0), BODY_SIZE + Vector3(0.3, 0.2, 0.3))
+	area.name = "Drive"
+	car.add_child(area)
+	car.camera = Camera3D.new()
+	car.camera.name = "ChaseCamera"
+	car.camera.transform = Transform3D(Basis.looking_at(CAMERA_LOOK - CAMERA_OFFSET, Vector3.UP), CAMERA_OFFSET)
+	car.camera.far = 400.0
+	car.add_child(car.camera)
+	return car
+
+
+func start_driving() -> void:
+	driving = true
+	camera.make_current()
+
+
+func stop_driving() -> void:
+	driving = false
+	physics.speed = 0.0
+	camera.current = false
+
+
+## Où poser le conducteur quand il descend (côté gauche de la voiture).
+func exit_point() -> Vector3:
+	return global_transform * EXIT_OFFSET
+
+
+func kmh() -> int:
+	return physics.kmh()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if driving and controls_enabled and event.is_action_pressed(InputActions.INTERACT):
+		get_viewport().set_input_as_handled()
+		exit_requested.emit()
+
+
+func _physics_process(delta: float) -> void:
+	var throttle: float = 0.0
+	var steer: float = 0.0
+	if driving and controls_enabled:
+		var input: Vector2 = Input.get_vector(InputActions.MOVE_LEFT, InputActions.MOVE_RIGHT,
+				InputActions.MOVE_FORWARD, InputActions.MOVE_BACK)
+		throttle = -input.y
+		steer = input.x
+	drive(throttle, steer, delta)
+
+
+## Un pas de conduite (appelé chaque image physique, et par les tests).
+func drive(throttle: float, steer: float, delta: float) -> void:
+	rotate_y(physics.step(throttle, steer, delta))
+	var forward: Vector3 = global_transform.basis.z
+	velocity.x = forward.x * physics.speed
+	velocity.z = forward.z * physics.speed
+	velocity.y = 0.0 if is_on_floor() else velocity.y - _gravity * delta
+	var before: int = physics.kmh()
+	move_and_slide()
+	_crash_cooldown = maxf(0.0, _crash_cooldown - delta)
+	if is_on_wall() and absf(physics.speed) > 1.0:
+		physics.bounce()
+		if before >= CRASH_MIN_KMH and _crash_cooldown <= 0.0:
+			_crash_cooldown = 1.5
+			crashed.emit(before)
+	_spin_wheels(steer, delta)
+
+
+func _spin_wheels(steer: float, delta: float) -> void:
+	_wheel_spin += physics.speed * delta / 0.31
+	for index: int in _wheels.size():
+		var wheel: Node3D = _wheels[index]
+		var yaw: float = -steer * 0.45 if index < 2 else 0.0
+		wheel.rotation = Vector3(_wheel_spin, yaw, 0.0)

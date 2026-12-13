@@ -284,8 +284,8 @@ shape = SubResource("box_a_garage")
 [node name="FrontDoor" type="Area3D" parent="Interactables"]
 position = Vector3(1.8, 1.03, 3.45)
 script = ExtResource("interactable")
-action = &"front_door"
-prompt = "Sortir"
+action = &"enter_street"
+prompt = "Sortir dans la rue"
 
 [node name="Shape" type="CollisionShape3D" parent="Interactables/FrontDoor"]
 shape = SubResource("box_a_door")

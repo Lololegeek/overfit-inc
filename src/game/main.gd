@@ -1,6 +1,7 @@
 extends Node3D
 ## Scène de jeu : relie le joueur, l'horloge, le HUD, l'écran du PC, le menu
-## pause et les interactions du garage (dormir, s'asseoir au bureau...).
+## pause, les interactions du garage (dormir, s'asseoir au bureau...) et le
+## monde dehors (la rue, les lieux, les boutiques, la voiture).
 
 const WAKE_UP_HOUR: int = 7
 const SPEED_KEYS: Dictionary[StringName, TimeScale.Speed] = {
@@ -23,6 +24,7 @@ static var _skip_title_once: bool = false
 @onready var _pause_menu: PauseMenu = $PauseMenu
 @onready var _sun: DaylightCycle = $Garage/Lights/WindowSun
 @onready var _environment: WorldEnvironment = $WorldEnvironment
+@onready var _garage: Node3D = $Garage
 
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var _graphics: GraphicsController = GraphicsController.new()
@@ -31,12 +33,15 @@ var _sleeping: bool = false
 var _game_over: GameOverOverlay = GameOverOverlay.new()
 var _victory: VictoryOverlay = VictoryOverlay.new()
 var _title: TitleScreen = TitleScreen.new()
+var _world: WorldController = WorldController.new()
+var _world_ready: bool = false
 
 
 func _ready() -> void:
 	InputActions.register()
 	_rng.randomize()
 	_show_build_info()
+	_setup_world()
 	_setup_graphics()
 	_setup_touch_controls()
 	_time.advanced.connect(_on_time_advanced)
@@ -72,7 +77,7 @@ func _ready() -> void:
 
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and _player.is_walking() and not _pause_menu.is_open() \
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and (_player.is_walking() or _player.is_driving()) and not _pause_menu.is_open() \
 			and not _is_blocked_by_overlay():
 		_open_pause_menu()
 
@@ -99,7 +104,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			_time.set_speed(SPEED_KEYS[action])
 			return
 	var click: InputEventMouseButton = event as InputEventMouseButton
-	if click != null and click.pressed and _player.is_walking():
+	if click != null and click.pressed and (_player.is_walking() or _player.is_driving()):
 		_capture_mouse()
 
 
@@ -114,10 +119,22 @@ func _show_build_info() -> void:
 			"Données invalides : %d erreur(s), voir la console." % data.errors().size(), false)
 
 
+func _setup_world() -> void:
+	var world_data: WorldData = WorldData.load_all()
+	for error: String in world_data.errors():
+		push_error(error)
+	_world.name = "World"
+	add_child(_world)
+	_world.setup(world_data, _session, _player, _hud, _garage, _environment.environment)
+	_world.menu_closed.connect(_capture_mouse)
+	_world_ready = world_data.is_valid() and _session.is_ready()
+
+
 func _setup_graphics() -> void:
 	_graphics.name = "Graphics"
 	add_child(_graphics)
 	_graphics.setup(self, _environment.environment)
+	_world.zones.built.connect(_graphics.apply_to)
 	_pause_menu.set_graphics(_graphics.current())
 	_pause_menu.graphics_changed.connect(_graphics.change)
 
@@ -147,6 +164,7 @@ func _cycle_speed() -> void:
 func _on_time_advanced(clock: GameClock) -> void:
 	_hud.set_clock(clock)
 	_sun.apply_clock(clock)
+	_world.apply_clock(clock)
 	if _computer.visible:
 		_computer.set_clock(clock)
 
@@ -162,6 +180,7 @@ func _on_bankrupted(report: DayReport) -> void:
 	_time.set_speed(TimeScale.Speed.PAUSED)
 	if _player.state() == FirstPersonPlayer.State.SEATED:
 		_stand_up()
+	_world.stop_driving()
 	_player.set_locked(true)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_game_over.show_report(report, _session.company)
@@ -216,6 +235,7 @@ func _on_won(_goal: GoalDef) -> void:
 	_time.set_speed(TimeScale.Speed.PAUSED)
 	if _player.state() == FirstPersonPlayer.State.SEATED:
 		_stand_up()
+	_world.stop_driving()
 	_player.set_locked(true)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_victory.show_victory(_session.company, _time.clock.day())
@@ -228,6 +248,8 @@ func _update_cash() -> void:
 
 
 func _on_interaction_requested(action: StringName, source: Node3D) -> void:
+	if _world_ready and _world.handle_interaction(action, source):
+		return
 	match action:
 		&"sleep":
 			_sleep()
@@ -274,6 +296,7 @@ func _stand_up() -> void:
 
 func _open_pause_menu() -> void:
 	_player.set_locked(true)
+	_world.set_paused(true)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_pause_menu.open()
 
@@ -281,6 +304,7 @@ func _open_pause_menu() -> void:
 func _close_pause_menu() -> void:
 	_pause_menu.close()
 	_player.set_locked(false)
+	_world.set_paused(false)
 	_capture_mouse()
 
 

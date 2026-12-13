@@ -1,0 +1,627 @@
+{
+  "version": 1,
+  "street": {
+    "ground": [260, 0, 150],
+    "road_length": 180,
+    "road_width": 10,
+    "sidewalk_width": 4,
+    "ground_color": "#5a8f4e",
+    "bounds": [90, 25, 29],
+    "car": {
+      "pos": [-52, 0.3, 2.5],
+      "rot": 90,
+      "color": "#6d28d9"
+    },
+    "buildings": [
+      {
+        "id": "garage",
+        "kind": "garage",
+        "pos": [-60, 0, -14.0],
+        "size": [10, 5, 10],
+        "color": "#b7b7a4",
+        "accent": "#ffb703",
+        "sign": "OVERFIT INC. · SIÈGE (LE GARAGE DE MAMIE)"
+      },
+      {
+        "id": "shop_kevin_gpu",
+        "kind": "shop",
+        "pos": [-45, 0, -14.0],
+        "size": [8, 6, 10],
+        "color": "#6b705c",
+        "accent": "#3ddc84",
+        "ref": "kevin_gpu",
+        "sign": "KÉVIN GPU · OCCAZ · PAS DE QUESTIONS"
+      },
+      {
+        "id": "shop_kebab_prompt",
+        "kind": "shop",
+        "pos": [-34, 0, -14.0],
+        "size": [8, 6, 10],
+        "color": "#e9c46a",
+        "accent": "#ffd23f",
+        "ref": "kebab_prompt",
+        "sign": "KEBAB DU PROMPT · SAUCE GPU · SALADE TOMATE OIGNON TRANSFORMER"
+      },
+      {
+        "id": "shop_crypto_tabac",
+        "kind": "shop",
+        "pos": [18, 0, -14.0],
+        "size": [8, 6, 10],
+        "color": "#8ecae6",
+        "accent": "#00bbf9",
+        "ref": "crypto_tabac",
+        "sign": "TABAC · PRESSE · BLOCKCHAIN · JEUX À GRATTER"
+      },
+      {
+        "id": "shop_fake_reviews",
+        "kind": "shop",
+        "pos": [29, 0, -14.0],
+        "size": [8, 6, 10],
+        "color": "#cdb4db",
+        "accent": "#9b5de5",
+        "ref": "fake_reviews",
+        "sign": "FAUX AVIS & FILS · 5 ÉTOILES DEPUIS 1987"
+      },
+      {
+        "id": "site_coworking",
+        "kind": "site",
+        "pos": [42, 0, -14.0],
+        "size": [10, 9, 10],
+        "color": "#ffc8dd",
+        "accent": "#ff006e",
+        "ref": "coworking",
+        "sign": "COWORKING SYNERGIE & KOMBUCHA"
+      },
+      {
+        "id": "site_tower",
+        "kind": "site",
+        "pos": [62, 0, -16.0],
+        "size": [16, 40, 14],
+        "color": "#adb5bd",
+        "accent": "#3a86ff",
+        "ref": "tower",
+        "sign": "TOUR OVERFIT"
+      },
+      {
+        "id": "decor_hlm",
+        "kind": "decor",
+        "pos": [-78, 0, -15.0],
+        "size": [12, 16, 12],
+        "color": "#c9ada7",
+        "accent": "#4a4e69",
+        "sign": "RÉSIDENCE « LES DATAS »"
+      },
+      {
+        "id": "decor_mairie",
+        "kind": "decor",
+        "pos": [82, 0, -15.0],
+        "size": [12, 12, 12],
+        "color": "#f2e9e4",
+        "accent": "#1d3557",
+        "sign": "MAIRIE · SERVICE DES IA PERDUES"
+      },
+      {
+        "id": "site_laundromat",
+        "kind": "site",
+        "pos": [-72, 0, 14.0],
+        "size": [10, 4.5, 10],
+        "color": "#caf0f8",
+        "accent": "#0096c7",
+        "rot": 180,
+        "ref": "laundromat",
+        "sign": "LAVERIE LAVE & INFÈRE"
+      },
+      {
+        "id": "shop_alibubba_relay",
+        "kind": "shop",
+        "pos": [-57, 0, 14.0],
+        "size": [10, 6, 10],
+        "color": "#fefae0",
+        "accent": "#ff7a1a",
+        "rot": 180,
+        "ref": "alibubba_relay",
+        "sign": "ALIBUBBA · POINT RELAIS · OUVERT 25H/24"
+      },
+      {
+        "id": "site_houseboat",
+        "kind": "site",
+        "pos": [-42, 0, 13.0],
+        "size": [10, 3.2, 8],
+        "color": "#219ebc",
+        "accent": "#ffb703",
+        "rot": 180,
+        "ref": "houseboat",
+        "sign": "QUAI DE LA PÉNICHE · BUREAUX FLOTTANTS"
+      },
+      {
+        "id": "shop_pressing",
+        "kind": "shop",
+        "pos": [-28, 0, 14.0],
+        "size": [8, 6, 10],
+        "color": "#ffddd2",
+        "accent": "#f15bb5",
+        "rot": 180,
+        "ref": "pressing",
+        "sign": "PRESSING ÉCLAT · SERVEURS · COSTUMES · ÂMES"
+      },
+      {
+        "id": "shop_buzz_agency",
+        "kind": "shop",
+        "pos": [-16, 0, 14.0],
+        "size": [9, 6, 10],
+        "color": "#ffe5ec",
+        "accent": "#fee440",
+        "rot": 180,
+        "ref": "buzz_agency",
+        "sign": "BUZZ & BUZZWORDS · AGENCE DE COM' · SYNERGIE"
+      },
+      {
+        "id": "site_warehouse",
+        "kind": "site",
+        "pos": [2, 0, 16.0],
+        "size": [18, 9, 14],
+        "color": "#8d99ae",
+        "accent": "#ffd60a",
+        "rot": 180,
+        "ref": "warehouse",
+        "sign": "ENTREPÔT N°7"
+      },
+      {
+        "id": "site_bunker",
+        "kind": "site",
+        "pos": [22, 0, 13.0],
+        "size": [8, 3.5, 8],
+        "color": "#6c757d",
+        "accent": "#d00000",
+        "rot": 180,
+        "ref": "bunker",
+        "sign": "ABRI ANTIATOMIQUE · ENTRÉE DES ARTISTES"
+      },
+      {
+        "id": "site_lake_datacenter",
+        "kind": "site",
+        "pos": [42, 0, 16.0],
+        "size": [18, 10, 14],
+        "color": "#f8f9fa",
+        "accent": "#00b4d8",
+        "rot": 180,
+        "ref": "lake_datacenter",
+        "sign": "DATACENTER DU LAC (LE LAC EST DERRIÈRE, PROMIS)"
+      },
+      {
+        "id": "decor_gare",
+        "kind": "decor",
+        "pos": [70, 0, 16.0],
+        "size": [16, 14, 14],
+        "color": "#ddb892",
+        "accent": "#7f5539",
+        "rot": 180,
+        "sign": "GARE ROUTIÈRE · PROCHAIN BUS : UN JOUR"
+      }
+    ],
+    "props": [
+      {
+        "prop": "lamp_post",
+        "pos": [-80, 0, -5.6],
+        "repeat": [9, 20, 0]
+      },
+      {
+        "prop": "lamp_post",
+        "pos": [-70, 0, 5.6],
+        "rot": 180,
+        "repeat": [8, 20, 0]
+      },
+      {
+        "prop": "traffic_light",
+        "pos": [-22, 0, -5.7]
+      },
+      {
+        "prop": "traffic_light",
+        "pos": [-22, 0, 5.7],
+        "rot": 180
+      },
+      {
+        "prop": "crosswalk",
+        "pos": [-22, 0, -2.5]
+      },
+      {
+        "prop": "crosswalk",
+        "pos": [-22, 0, 2.5]
+      },
+      {
+        "prop": "fountain",
+        "pos": [-6, 0, -16]
+      },
+      {
+        "prop": "statue_jm",
+        "pos": [4, 0, -12.5]
+      },
+      {
+        "prop": "tree",
+        "pos": [-22, 0, -13]
+      },
+      {
+        "prop": "tree",
+        "pos": [-14, 0, -20]
+      },
+      {
+        "prop": "tree",
+        "pos": [9, 0, -19]
+      },
+      {
+        "prop": "tree",
+        "pos": [11, 0, -12]
+      },
+      {
+        "prop": "tree",
+        "pos": [-2, 0, -22]
+      },
+      {
+        "prop": "bush",
+        "pos": [-26, 0, -11]
+      },
+      {
+        "prop": "bush",
+        "pos": [12, 0, -15]
+      },
+      {
+        "prop": "bush",
+        "pos": [-18, 0, -10.5]
+      },
+      {
+        "prop": "bench",
+        "pos": [-11, 0, -10.2]
+      },
+      {
+        "prop": "bench",
+        "pos": [-1, 0, -10.2]
+      },
+      {
+        "prop": "bench",
+        "pos": [-6, 0, -21],
+        "rot": 180
+      },
+      {
+        "prop": "pigeon",
+        "pos": [3, 0, -10.6],
+        "rot": 30
+      },
+      {
+        "prop": "pigeon",
+        "pos": [3.8, 0, -10.9],
+        "rot": -40
+      },
+      {
+        "prop": "pigeon",
+        "pos": [5.1, 0, -10.5],
+        "rot": 160
+      },
+      {
+        "prop": "pigeon",
+        "pos": [4.4, 0, -10.2],
+        "rot": 90
+      },
+      {
+        "prop": "pigeon",
+        "pos": [-5.2, 0, -13.4],
+        "rot": 10
+      },
+      {
+        "prop": "duck",
+        "pos": [-18, 0, -17],
+        "rot": 30,
+        "scale": 3.0
+      },
+      {
+        "prop": "billboard",
+        "pos": [-6, 0, -24]
+      },
+      {
+        "prop": "food_truck",
+        "pos": [-24, 0, -18],
+        "rot": 60
+      },
+      {
+        "prop": "hydrant",
+        "pos": [-50, 0, -5.8]
+      },
+      {
+        "prop": "hydrant",
+        "pos": [34, 0, 5.8]
+      },
+      {
+        "prop": "mailbox",
+        "pos": [-38, 0, -8.4]
+      },
+      {
+        "prop": "street_bin",
+        "pos": [-28, 0, -8.5]
+      },
+      {
+        "prop": "street_bin",
+        "pos": [14, 0, 8.5]
+      },
+      {
+        "prop": "street_bin",
+        "pos": [50, 0, -5.8]
+      },
+      {
+        "prop": "bus_stop",
+        "pos": [12, 0, 7.3],
+        "rot": 180
+      },
+      {
+        "prop": "bin_fire",
+        "pos": [-51.5, 0, -7.6]
+      },
+      {
+        "prop": "dumpster",
+        "pos": [-48, 0, 8.2],
+        "rot": 180
+      },
+      {
+        "prop": "shopping_cart",
+        "pos": [-36, 0, 6.4],
+        "rot": 50
+      },
+      {
+        "prop": "scooter",
+        "pos": [30, 0, 6.6],
+        "rot": 25
+      },
+      {
+        "prop": "scooter",
+        "pos": [31, 0, 6.9],
+        "rot": 40,
+        "tint": "#ff6b6b"
+      },
+      {
+        "prop": "bench",
+        "pos": [17.5, 0, 8.6],
+        "rot": 180
+      },
+      {
+        "prop": "parked_car",
+        "pos": [-30, 0, -3.4],
+        "rot": 90,
+        "tint": "#3a86ff"
+      },
+      {
+        "prop": "parked_car",
+        "pos": [8, 0, 3.4],
+        "rot": -90,
+        "tint": "#2a9d8f"
+      },
+      {
+        "prop": "parked_car",
+        "pos": [54, 0, -3.4],
+        "rot": 90,
+        "tint": "#ffbe0b"
+      },
+      {
+        "prop": "parked_car",
+        "pos": [74, 0, 3.4],
+        "rot": -90,
+        "tint": "#adb5bd"
+      },
+      {
+        "prop": "barrier",
+        "pos": [36, 0, -2.2]
+      },
+      {
+        "prop": "barrier",
+        "pos": [38, 0, -2.2]
+      },
+      {
+        "prop": "cone",
+        "pos": [35, 0, -1.0]
+      },
+      {
+        "prop": "cone",
+        "pos": [37, 0, -0.8]
+      },
+      {
+        "prop": "cone",
+        "pos": [39, 0, -1.1]
+      },
+      {
+        "prop": "antenna",
+        "pos": [62, 40, -16],
+        "scale": 2.0
+      },
+      {
+        "prop": "ac_unit",
+        "pos": [-45, 6, -14]
+      },
+      {
+        "prop": "ac_unit",
+        "pos": [18, 6, -13]
+      },
+      {
+        "prop": "solar_panel",
+        "pos": [-34, 6, -13]
+      },
+      {
+        "prop": "billboard",
+        "pos": [22, 3.5, 13],
+        "rot": 180
+      }
+    ],
+    "signs": [
+      {
+        "text": "Square Jean-Michel\n(inauguré par lui-même)",
+        "pos": [-1, 1.6, -9.6],
+        "size": 56,
+        "color": "#ffd60a"
+      },
+      {
+        "text": "ClosedMind GPT-9\nMaintenant 3 % d'hallucinations en moins\n(et 40 % d'aplomb en plus)",
+        "pos": [-6, 6.1, -23.8],
+        "size": 58,
+        "color": "#ffffff"
+      },
+      {
+        "text": "DeepSick Labs\nNotre modèle est open source.\nLes poids sont dans un carton, quelque part.",
+        "pos": [22, 9.6, 12.8],
+        "size": 58,
+        "rot": 180,
+        "color": "#ffffff"
+      },
+      {
+        "text": "RUE DU SURAPPRENTISSAGE",
+        "pos": [-22, 3.9, -6.0],
+        "size": 60,
+        "color": "#e9f5db"
+      },
+      {
+        "text": "Prochain bus : bientôt\n(depuis 2019)",
+        "pos": [12, 1.9, 7.9],
+        "size": 40,
+        "rot": 180,
+        "color": "#ffd60a"
+      },
+      {
+        "text": "TRAVAUX · FIBRE POUR L'IA\nFin prévue : en 2031 (estimation IA)",
+        "pos": [37, 1.7, -2.3],
+        "size": 40,
+        "color": "#ffd60a"
+      },
+      {
+        "text": "2 %",
+        "pos": [30.5, 1.3, 6.6],
+        "size": 60,
+        "rot": 180,
+        "color": "#ff4d4d"
+      }
+    ],
+    "talks": [
+      {
+        "prompt": "Lire la plaque de la statue",
+        "pos": [4, 1.2, -12.5],
+        "size": [1.6, 2.6, 1.6],
+        "lines": [
+          "« À Jean-Michel, hébergeur visionnaire. Statue offerte par Jean-Michel. Livrée avec 3 semaines de retard. »",
+          "La statue tient une boîte de nouilles. Jean-Michel a précisé : « C'est pour la diversification. »",
+          "Gravé en petit sous la plaque : « Garantie 99,9 % de disponibilité. Statue en maintenance le mardi. »"
+        ]
+      },
+      {
+        "prompt": "Écouter les pigeons",
+        "pos": [4, 0.4, -10.6],
+        "size": [2.6, 0.8, 1.2],
+        "lines": [
+          "Les pigeons te regardent. L'un d'eux porte une petite mallette. Maître Roucoul est en rendez-vous.",
+          "« Rrrou. » Traduction juridique : « Vous recevrez notre courrier recommandé. »",
+          "Un pigeon distribue des cartes de visite : « Roucoul & Associés, droit aviaire et cloud. »"
+        ]
+      },
+      {
+        "prompt": "Se réchauffer au feu",
+        "pos": [-51.5, 1.0, -7.6],
+        "size": [1.0, 1.8, 1.0],
+        "lines": [
+          "La poubelle brûle depuis 3 jours. Kévin dit qu'il « teste un refroidissement à l'envers ».",
+          "Tu reconnais un GPU qui fond dedans. C'était peut-être une affaire.",
+          "Ça sent le plastique et l'ambition. Exactement comme une levée de fonds."
+        ]
+      },
+      {
+        "prompt": "Attendre le feu vert",
+        "pos": [-22, 2.0, -5.7],
+        "size": [0.8, 3.4, 0.8],
+        "lines": [
+          "Le feu est rouge depuis 2023. Un panneau dit qu'il est « en phase d'apprentissage ».",
+          "Le feu passe à l'orange, réfléchit, et repasse au rouge. Il hallucine.",
+          "Une voiture attend devant depuis si longtemps qu'elle a une boîte aux lettres."
+        ]
+      },
+      {
+        "prompt": "Demander quand finissent les travaux",
+        "pos": [37, 1.0, -1.5],
+        "size": [5.0, 1.6, 2.0],
+        "lines": [
+          "Les ouvriers posent la fibre pour l'IA. Ils en sont à creuser le trou pour chercher la fibre.",
+          "Un ouvrier : « On attend que le modèle nous dise où creuser. Il a dit : partout. »",
+          "Le chantier a son propre compte LinkedOut. Il a plus d'abonnés que ta boîte."
+        ]
+      },
+      {
+        "prompt": "Lire les horaires",
+        "pos": [12, 1.4, 7.6],
+        "size": [3.0, 2.4, 1.4],
+        "lines": ["Horaire du bus : « Passe quand il veut. Ne s'arrête jamais. Merci de votre compréhension. »", "Quelqu'un a écrit au feutre : « Le bus, c'est comme l'AGI : toujours dans 6 mois. »"]
+      },
+      {
+        "prompt": "Commander au food truck",
+        "pos": [-24, 1.6, -18],
+        "size": [3.0, 2.6, 5.0],
+        "lines": [
+          "Menu du jour : burger « Transformer » (6 couches d'attention, 0 légume).",
+          "Le vendeur te demande si tu veux une frite en plus. Tu dis non. Il t'en met 175 milliards.",
+          "Spécialité : le wrap RAG. Ils vont chercher les ingrédients au moment où tu commandes."
+        ]
+      },
+      {
+        "prompt": "Fouiller la benne",
+        "pos": [-48, 1.0, 8.2],
+        "size": [2.2, 1.6, 1.4],
+        "lines": [
+          "Dans la benne : 400 pitch decks imprimés, des bouteilles de kombucha et un CV de Data Scientist.",
+          "Tu trouves une carte mère presque intacte. Il manque juste… tout.",
+          "Un raton laveur gère la benne. Il te facture l'accès en tokens."
+        ]
+      },
+      {
+        "prompt": "Regarder la bouche à incendie",
+        "pos": [-50, 0.6, -5.8],
+        "size": [0.6, 1.0, 0.6],
+        "lines": ["Les pompiers l'ont étiquetée « réservée au refroidissement des datacenters ».", "Elle fuit un peu. C'est le système de refroidissement le moins cher de la ville."]
+      },
+      {
+        "prompt": "Glisser une lettre",
+        "pos": [-38, 1.0, -8.4],
+        "size": [0.6, 1.0, 0.6],
+        "lines": ["La boîte aux lettres refuse ta lettre : « Format non supporté. Merci d'envoyer un prompt. »", "Levée du courrier : quand La Poste aura fini son propre modèle de langage."]
+      },
+      {
+        "prompt": "Jeter une pièce",
+        "pos": [-6, 0.8, -16],
+        "size": [4.2, 1.6, 4.2],
+        "lines": [
+          "Tu jettes une pièce et souhaites l'AGI. Un message s'affiche dans l'eau : « Quota dépassé. »",
+          "Le fond de la fontaine est plein de pièces et de badges de conférences IA.",
+          "La fontaine parle : « Vous avez fait un vœu. Il sera traité dans 5 à 7 jours ouvrés. »"
+        ]
+      },
+      {
+        "prompt": "Lire l'écran de la trottinette",
+        "pos": [30.5, 0.8, 6.7],
+        "size": [2.0, 1.4, 1.2],
+        "lines": [
+          "Batterie : 2 %. Autonomie estimée : 40 mètres, en descente, avec le vent.",
+          "La trottinette demande une mise à jour de 4 Go avant de démarrer.",
+          "Écrit sur le guidon : « Propriété d'une startup qui a coulé. Servez-vous. »"
+        ]
+      },
+      {
+        "prompt": "Parler au canard géant",
+        "pos": [-18, 2.0, -17],
+        "size": [3.2, 4.0, 3.2],
+        "lines": [
+          "Le canard de debug géant. Tu lui expliques ton bug à voix haute. Tu trouves la solution. Le canard ne dit rien. Le canard sait.",
+          "Plaque : « Offert par les développeurs du quartier. Il a résolu plus de bugs que n'importe quelle IA. »",
+          "Coin. (Ça veut dire « as-tu essayé de redémarrer ? »)"
+        ]
+      },
+      {
+        "prompt": "Lire la mairie",
+        "pos": [82, 2.0, -9.5],
+        "size": [4.0, 3.0, 1.0],
+        "lines": [
+          "Mairie : « Service des IA perdues. Si votre modèle a disparu, merci de remplir le formulaire 27B en 14 exemplaires. »",
+          "Le maire a remplacé son conseil municipal par un chatbot. Les réunions durent 4 secondes."
+        ]
+      }
+    ]
+  }
+}

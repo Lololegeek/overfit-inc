@@ -36,6 +36,7 @@ var lab: Lab
 var infra: Infrastructure
 var staff: Staff
 var saga: Saga = Saga.new()
+var street: StreetMarket
 var funding: Funding
 ## Mode Sandbox : argent illimité, ni faillite ni campagne.
 var sandbox: bool = false
@@ -63,6 +64,7 @@ static func create(game_data: GameData, seed_value: int) -> Company:
 	company.infra = Infrastructure.create(game_data.infra, seed_value)
 	company.staff = Staff.create(seed_value)
 	company.funding = Funding.create(game_data.funding, seed_value)
+	company.street = StreetMarket.create(seed_value)
 	company.mailbox.add(MailWriter.welcome_mail())
 	var gpu: GpuSpec = game_data.gpus.find(company.settings.starting_gpu)
 	var home: Deployment = Deployment.new(HOME_DEPLOYMENT, HOME_DEPLOYMENT_NAME, gpu, company.settings.starting_gpu_count)
@@ -435,6 +437,11 @@ func open_first_day(day: int) -> int:
 	return _generate_offers(day)
 
 
+## Achète un article dans une boutique de la rue.
+func buy_street_item(shop_id: StringName, item_id: StringName, day: int, tick: int) -> StreetOutcome:
+	return street.buy(self, shop_id, item_id, day, tick)
+
+
 ## Répond à un mail qui propose des choix (la saga Alibubba).
 func answer_mail(mail_id: int, choice_id: StringName, day: int, tick: int) -> String:
 	var mail: MailMessage = mailbox.find(mail_id)
@@ -488,7 +495,7 @@ func fire(employee_id: int, tick: int) -> String:
 
 ## Multiplie la vitesse d'entraînement du labo (chercheurs et chercheuses).
 func lab_speed_multiplier() -> float:
-	return maxf(0.1, 1.0 + staff_effects().value(StaffEffects.LAB_SPEED))
+	return maxf(0.1, 1.0 + staff_effects().value(StaffEffects.LAB_SPEED)) * street.lab_factor()
 
 
 ## Clôt la journée `day` : règle les contrats, paie les charges, renouvelle les offres.
@@ -499,7 +506,7 @@ func end_day(day: int, tick: int) -> DayReport:
 	RentalDesk.roll_outages(_deployments, data.providers, rng, day, report, outage_multipliers(day))
 	events.roll(self, day, tick, report)
 	events.apply_outages(_deployments, day)
-	for failed: Deployment in ServerShop.roll_failures(_deployments, data.infra, infra, outage_multiplier(), report):
+	for failed: Deployment in ServerShop.roll_failures(_deployments, data.infra, infra, outage_multiplier() * street.outage_factor(), report):
 		var repair: int = ServerShop.repair_cents(data.infra, failed)
 		if repair > 0:
 			ledger.debit(repair, &"repair", "Réparation : %s" % failed.name, tick)
@@ -519,6 +526,7 @@ func end_day(day: int, tick: int) -> DayReport:
 	RentalDesk.clear_outages(_deployments)
 	loans.pay_day(ledger, tick, report)
 	staff.end_day(data.staff, ledger, reputation, tick, report)
+	street.end_day(day + 1)
 	var released: ModelSpec = lab.advance(self, day, tick, report)
 	market.end_day(self, data, day, report)
 	var saga_mail: MailMessage = saga.tick(data.saga, day)
@@ -568,7 +576,7 @@ func outage_multiplier() -> float:
 ## Multiplicateur de pannes de chaque hébergeur pour la journée `day`.
 func outage_multipliers(day: int) -> Dictionary[StringName, float]:
 	var result: Dictionary[StringName, float] = {}
-	var base: float = outage_multiplier()
+	var base: float = outage_multiplier() * street.outage_factor()
 	for provider: Provider in data.providers.all():
 		result[provider.id] = base * (saga.outage_factor(day) if provider.id == data.saga.provider_id else 1.0)
 	return result

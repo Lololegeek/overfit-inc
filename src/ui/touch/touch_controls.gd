@@ -51,7 +51,7 @@ func bind(player: FirstPersonPlayer) -> void:
 
 
 func _process(_delta: float) -> void:
-	var active: bool = _player != null and _player.is_walking() and not get_tree().paused
+	var active: bool = _player != null and (_player.is_walking() or _player.is_driving()) and not get_tree().paused
 	if visible != active:
 		visible = active
 
