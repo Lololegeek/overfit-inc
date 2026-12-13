@@ -15,6 +15,7 @@ const LAB: StringName = &"lab"
 const MATOS: StringName = &"matos"
 const LINKEDOUT: StringName = &"linkedout"
 const PITCHR: StringName = &"pitchr"
+const OVERFIT_CLOUD: StringName = &"overfit_cloud"
 
 
 static func all() -> Array[OsApp]:
@@ -27,6 +28,8 @@ static func all() -> Array[OsApp]:
 				Color(0.36, 0.56, 0.98), Vector2(980, 700), ContractsPage),
 		OsApp.new(GPU_MANAGER, "GPU Manager", "Machine, modèle et quantification", "GPU",
 				Color(0.32, 0.74, 0.5), Vector2(900, 560), MachinePage),
+		OsApp.new(OVERFIT_CLOUD, "Overfit Cloud", "API au token et chatbot à abonnements", "API",
+				Color(0.3, 0.86, 0.98), Vector2(960, 780), ProductsPage),
 		OsApp.new(LAB, "Labo", "Entraîner vos propres modèles", "LAB",
 				Color(0.4, 0.86, 0.72), Vector2(960, 760), LabPage),
 		OsApp.new(BANK, "Banque", "Trésorerie, bilan et transactions", "€",

@@ -299,3 +299,20 @@ func test_windows_open_full_screen_on_phone() -> void:
 	assert_true(window.maximized, "Sur téléphone, chaque appli prend tout l'écran.")
 	assert_eq(window.size, _windows().size)
 	assert_not_null(window.find_child("Tiles", true, false), "La bannière de l'appli montre ses chiffres.")
+
+
+func test_overfit_cloud_launches_the_api_and_sets_its_price() -> void:
+	var session: GameSession = _main.get_node("GameSession") as GameSession
+	session.deploy(Company.HOME_DEPLOYMENT, &"lama_3_1_8b", &"q4")
+	var window: OsWindow = _overlay().open_app(OsApps.OVERFIT_CLOUD)
+	var launch: Button = window.find_child("Api_Launch", true, false) as Button
+	assert_not_null(launch, "L'API peut être mise en ligne.")
+	launch.pressed.emit()
+	assert_true(session.company.products.api.online)
+	var price: int = session.company.products.api.price_cents
+	(window.find_child("ApiPrice_Up", true, false) as Button).pressed.emit()
+	assert_gt(session.company.products.api.price_cents, price)
+	await wait_process_frames(2)
+	var stop: Button = window.find_child("Api_Stop", true, false) as Button
+	assert_true(stop.visible, "Une fois en ligne, l'API peut être coupée.")
+	assert_not_null(window.find_child("Locked", true, false), "Le chatbot attend le palier Startup.")
