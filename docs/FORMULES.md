@@ -147,6 +147,31 @@ Sur une même machine, tous les contrats en cours partagent la mémoire : la VRA
 - Jour tenu : +0,15 ; jour raté : −1,5 ; contrat terminé : +1,5.
 - Plafonds par jour, tous contrats confondus : perte au plus 5 (`max_sla_reputation_loss_per_day`), gain au plus 1,5 (`max_sla_reputation_gain_per_day`), contrats terminés compris.
 
+## API et abonnements (`ProductMarket`, `ApiService`, `ChatService`, `data/products.json`)
+
+Qualité `q` = score attendu moyen du modèle servi sur tous les benchs. Prix juste = prix de référence × (q / quality_reference)^quality_exponent.
+
+```
+attrait        = (0,5 + réputation/100) × (0,5 + hype/100)              (0,25 à 2,25)
+marché         = (1 + palier)^tier_growth
+facteur prix   = min((prix juste / prix)^élasticité, 3)
+places         = ⌈ requêtes (ou messages) par jour / requêtes par place ⌉
+```
+
+**API** : devs visés = base_developers × attrait × marché × facteur prix ; chaque jour, les devs comblent `adoption_rate` de l'écart. Requêtes = devs × requests_per_developer. Le quota borne les places ; l'excédent est refusé et fait partir `rejection_churn × part refusée` des devs. Revenu = requêtes servies × tokens par requête / 10⁶ × prix. Panne ou lenteur : rien de facturé, `failure_churn` des devs partent, réputation `failure_reputation`.
+
+**Chat** : facteur qualité `fq = min((q/réf)^exp, 2)`, ratio de quota `r = quota gratuit / quota de référence`.
+
+```
+inscrits/jour  = base_signups × attrait × fq × √r × max(0, 1 − utilisateurs / (market_size × marché))
+conversion     = min(conversion × fq / √r × facteur prix, 0,2)          (part des gratuits qui passent Pro)
+messages       = gratuits × min(quota, free_messages) + Pro × pro_messages
+revenu/jour    = Pro × prix mensuel / 30
+départs        = gratuits × (free_churn + panne) ; Pro × (pro_churn × max(1, prix/prix juste) + panne)
+```
+
+La machine d'un produit est vérifiée avec toute sa charge (contrats, API, chatbot) contre `min_stream_tps` et `max_response_s` ; les contrats comptent aussi la charge des produits.
+
 ## Équilibrage vérifié (`tests/sim/balance/test_balance.gd`)
 
 Un joueur automatique prudent (il évite l'hébergeur qui tombe en panne, ne signe que ce qui tient, entraîne des fine-tunings) joue 360 jours sur trois graines. Il doit survivre, atteindre au moins Scale-up, sortir un modèle maison, valider 8 objectifs et ne pas gagner avant le jour 150. Relevé actuel : Hyperscaler vers le jour 120, victoire au jour 180 sur une graine, pas encore sur les deux autres au bout d'un an.

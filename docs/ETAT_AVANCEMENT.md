@@ -279,6 +279,15 @@ Piège : un script lancé avec `-s` n'a pas les autoloads (`EventBus`). Pour tes
 - Chaos : une chute sur trois environ vise la voiture garée (`roof_falls.car_chance`) : bosse, carrosserie tassée, alarme et réplique (`OverfitCar.take_hit`). Les pigeons (`PigeonFlock`, pris parmi les décors `pigeon`) s'envolent quand on approche et reviennent ; juste après un achat au kebab, l'un d'eux emporte l'en-cas.
 - Performance : `tools/street_fps.tscn` mesure la rue depuis six vues (`-- low|medium|high|ultra`, et `--rendering-method gl_compatibility` pour le cas téléphone). Les intérieurs ne sont pas dessinés au-delà de 32 m (`InteriorShell.limit_draw_distance`) ; un décor peut avoir une version de loin (`props.json` `far`, `far_at`), utilisée par les fenêtres. Mesures RX 6600 en 1080p : 150 à 210 images/s en Élevé (Forward+), 250 à 560 en Moyen rendu compatible ; la rue vue en enfilade reste la vue la plus lourde (environ 1 300 à 1 800 appels de dessin, 1,2 à 1,3 million de primitives).
 
+### API au token et abonnements : appli Overfit Cloud (fait)
+
+- Phase 2 du plan : `src/sim/products/` (`Products`, `ApiService`, `ChatService`, `ProductMarket`, `ServiceLevel`), réglages dans `data/products.json`, formules dans `docs/FORMULES.md` (« API et abonnements »).
+- Overfit API (dès le Garage) : prix par million de tokens et quota de requêtes simultanées choisis dans une grille. Les développeurs viennent selon réputation, hype, palier et prix comparé au prix juste du modèle servi ; le quota refuse l'excédent (des devs partent), une panne ou une lenteur ne facture rien.
+- Overfit Chat (palier Startup) : gratuits et abonnés Pro, prix de l'abonnement, quota gratuit (généreux : plus d'inscrits et plus de charge ; radin : plus de conversions). Les abonnés paient un trentième du mois chaque jour, même un jour de panne, mais beaucoup partent.
+- Les produits partagent le débit et le cache KV de leur machine avec les contrats (`Company._predict`, `concurrent_on`) : une API débordée fait rater les SLA. Impossible de rendre ou revendre une machine qui sert un produit.
+- Le revenu des produits compte dans `daily_revenue_cents`, donc dans la valorisation des levées. Coups du sort (`events` : startup qui revend votre API, influenceur, hallucination virale…).
+- Appli Overfit Cloud sur le bureau (`ProductsPage`, `ProductLauncher`, `StepPicker`) : machine, mise en ligne, prix et quotas en boutons − et +, bilan de la veille et courbes.
+
 ## 5. Tâche en cours
 
 Rien en cours. Points à vérifier en jouant :
@@ -290,7 +299,7 @@ Rien en cours. Points à vérifier en jouant :
 ## 6. Prochaines étapes (ordre conseillé)
 
 1. Essayer le jeu pour de vrai (section 5) et corriger ce qui gêne, surtout sur téléphone.
-2. Économie : avec les levées, le bot d'équilibrage dépasse 5 M€ dès le jour 60 puis stagne jusqu'à l'IPO (victoire vers les jours 170 à 200). Ajouter des grosses dépenses de fin de partie ou réduire les levées.
+2. Équilibrer l'API et les abonnements en jouant (aujourd'hui : quelques euros par jour au Garage, 30 à 80 € par jour au palier Startup sur la RX 6600, qui sature vite en VRAM). Économie : avec les levées, le bot d'équilibrage dépasse 5 M€ dès le jour 60 puis stagne jusqu'à l'IPO (victoire vers les jours 170 à 200). Ajouter des grosses dépenses de fin de partie ou réduire les levées.
 3. Monde : façades en kit pour l'entrepôt et le data center (kit Poly Haven « modular_factory_facade » déjà téléchargé), sauvegarder la position du joueur, de la voiture et ses bosses, réglage du volume des sons dans les paramètres, réduire encore les appels de dessin de la rue en enfilade (regrouper en rangées les décors identiques).
 4. Suite de la saga Jean-Michel (nouvelle saison de mails), événements liés à l'équipe.
 5. Mesurer les FPS sur un vrai téléphone (l'outil `tools/street_fps.tscn` existe, les chiffres RX 6600 sont en section 4).
@@ -307,7 +316,7 @@ Rien en cours. Points à vérifier en jouant :
 | `src/game/` | Orchestration : `main.gd`, `GameTime`, `GameSession`, `EventBus` (autoload), `InputActions` |
 | `src/ui/ui_kit.gd` | Palette et composants communs de l'interface |
 | `src/ui/hud/`, `src/ui/menus/` | HUD en cartes, écran titre, menus pause, victoire, faillite, panneau Graphismes |
-| `src/ui/computer/` | Bureau du PC : `desktop/` (fenêtres, barre des tâches) et `apps/` (12 applis, dont Matos, LinkedOut et Pitchr) |
+| `src/ui/computer/` | Bureau du PC : `desktop/` (fenêtres, barre des tâches) et `apps/` (13 applis, dont Matos, LinkedOut, Pitchr et Overfit Cloud) |
 | `src/ui/touch/` | Commandes tactiles du téléphone |
 | `src/game/settings/` | Paramètres graphiques |
 | `src/world3d/` | Garage, joueur, rack, éclairage, interactions ; kit de décors, bureaux, rue, voiture (`kit/`, `offices/`, `street/`, `vehicle/`, `world/`) |

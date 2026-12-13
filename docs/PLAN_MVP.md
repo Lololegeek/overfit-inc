@@ -203,7 +203,7 @@ Chaque jalon a un critère de validation. On ne passe au suivant que si le crit�
 ## 6. Post-MVP (phases suivantes)
 
 - **Phase 1.5** : entraînement de modèles par le joueur (archi, données, budget GPU, échecs), achat de matériel, premier datacenter.
-- **Phase 2** : API, abonnements, quotas, simulation de prix.
+- **Phase 2** : API, abonnements, quotas, simulation de prix. ✅ fait (appli Overfit Cloud, `src/sim/products/`).
 - **Phase 3** : équipe complète (moral, recrutement), plus de concurrents, plus d'événements, export itch.io (web).
 
 ## 7. Risques et points ouverts
