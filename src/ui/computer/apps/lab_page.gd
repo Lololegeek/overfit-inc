@@ -19,7 +19,11 @@ func refresh() -> void:
 		_form.get_parent().remove_child(_form)
 	OsStyle.clear(self)
 	var lab: Lab = _session.company.lab
-	add_child(OsStyle.label("Labo d'entraînement : %d modèle(s) maison" % lab.models.size(), OsStyle.SIZE_SMALL, OsStyle.TEXT_MUTED))
+	var tiles: Array[Control] = [
+		OsStyle.stat_tile("modèles maison", str(lab.models.size()), OsStyle.SUCCESS),
+		OsStyle.stat_tile("vitesse", "×%.2f" % _session.company.lab_speed_multiplier(), OsStyle.ACCENT),
+	]
+	add_child(OsStyle.app_hero(OsApps.LAB, "Ici on brûle des GPU pour gagner trois points sur un bench. C'est la science.", tiles))
 	if lab.is_busy():
 		add_child(_run_card(lab.run))
 	else:

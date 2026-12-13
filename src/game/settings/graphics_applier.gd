@@ -34,6 +34,9 @@ static func apply(settings: GraphicsSettings, viewport: Viewport, scene_root: No
 	if environment != null:
 		environment.glow_enabled = settings.glow
 	Engine.max_fps = settings.max_fps
+	var window: Window = viewport as Window
+	if window != null:
+		window.content_scale_factor = settings.ui_scale
 	DisplayServer.window_set_vsync_mode(
 			DisplayServer.VSYNC_ENABLED if settings.vsync else DisplayServer.VSYNC_DISABLED)
 

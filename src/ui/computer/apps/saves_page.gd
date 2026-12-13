@@ -7,6 +7,7 @@ extends OsAppPage
 func refresh() -> void:
 	OsStyle.clear(self)
 	var active: int = _session.active_slot
+	add_child(OsStyle.app_hero(OsApps.SAVES, "Parce qu'un pigeon peut toujours débrancher le serveur."))
 	var auto_text: String = "Sauvegarde automatique chaque matin dans l'emplacement %d." % active if active > 0 \
 			else "Pas de sauvegarde automatique : enregistrez dans un emplacement pour l'activer."
 	add_child(OsStyle.label(auto_text, OsStyle.SIZE_SMALL, OsStyle.TEXT_MUTED, true))

@@ -9,18 +9,17 @@ const RECENT_TRANSACTIONS: int = 12
 func refresh() -> void:
 	OsStyle.clear(self)
 	var company: Company = _session.company
-	var stats: GridContainer = GridContainer.new()
-	stats.columns = 5
-	stats.add_theme_constant_override("h_separation", 10)
 	var revenue: int = company.daily_revenue_cents()
 	var costs: int = company.daily_costs_cents()
-	stats.add_child(_stat("Trésorerie", Money.format(company.ledger.balance_cents()),
-			OsStyle.SUCCESS if company.ledger.balance_cents() >= 0 else OsStyle.DANGER))
-	stats.add_child(_stat("Réputation", "%.0f · %s" % [company.reputation.value(), company.reputation.label()], OsStyle.ACCENT))
-	stats.add_child(_stat("Palier", company.tier.current(_session.data.tiers).name, OsStyle.WARNING))
-	stats.add_child(_stat("Revenu prévu / jour", Money.format(revenue), OsStyle.TEXT))
-	stats.add_child(_stat("Charges / jour", Money.format(costs), OsStyle.TEXT))
-	add_child(stats)
+	var tiles: Array[Control] = [
+		OsStyle.stat_tile("trésorerie", Money.format(company.ledger.balance_cents()),
+				OsStyle.SUCCESS if company.ledger.balance_cents() >= 0 else OsStyle.DANGER),
+		OsStyle.stat_tile("réputation", "%.0f · %s" % [company.reputation.value(), company.reputation.label()], OsStyle.ACCENT),
+		OsStyle.stat_tile("palier", company.tier.current(_session.data.tiers).name, OsStyle.WARNING),
+		OsStyle.stat_tile("revenu prévu / jour", Money.format(revenue)),
+		OsStyle.stat_tile("charges / jour", Money.format(costs)),
+	]
+	add_child(OsStyle.app_hero(OsApps.BANK, "Votre banquier vous salue. Votre banquier surveille.", tiles))
 	add_child(OsStyle.label("Solde prévu par jour si tous les SLA tiennent : %s (loyer, électricité, serveurs loués, prêts)" % Money.format_signed(revenue - costs),
 			OsStyle.SIZE_SMALL, OsStyle.TEXT_MUTED, true))
 	if company.bankruptcy.days_in_red > 0:
@@ -32,16 +31,6 @@ func refresh() -> void:
 	add_child(_loans_card())
 	add_child(_report_card())
 	add_child(_transactions_card())
-
-
-func _stat(title: String, value: String, color: Color) -> PanelContainer:
-	var card: PanelContainer = OsStyle.card()
-	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var rows: VBoxContainer = OsStyle.column(2)
-	rows.add_child(OsStyle.label(title, OsStyle.SIZE_SMALL, OsStyle.TEXT_FAINT))
-	rows.add_child(OsStyle.label(value, OsStyle.SIZE_TITLE, color))
-	card.add_child(rows)
-	return card
 
 
 func _tier_card(company: Company) -> PanelContainer:

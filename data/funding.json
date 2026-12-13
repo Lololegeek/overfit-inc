@@ -1,0 +1,171 @@
+{
+  "funding": {
+    "starting_hype": 20,
+    "hype_decay_per_day": 0.03,
+    "hype_per_completed_contract": 1.0,
+    "hype_per_model_release": 12,
+    "hype_per_season_podium": 10,
+    "revenue_multiple": 4.0,
+    "max_premium": 2.0,
+    "success_cooldown_days": 10,
+    "failure_cooldown_days": 5,
+    "ticker": "OVFT",
+    "exchange": "NASDOQ des Placards",
+    "shares_outstanding": 100000000,
+    "share_volatility": 0.035,
+    "share_line_chance": 0.15,
+    "rounds": [
+      {
+        "id": "angel",
+        "name": "Love money",
+        "min_tier": 0,
+        "floor_eur": 50000,
+        "dilution": 0.1,
+        "base_chance": 0.7
+      },
+      {
+        "id": "seed",
+        "name": "Seed",
+        "min_tier": 1,
+        "floor_eur": 300000,
+        "dilution": 0.15,
+        "base_chance": 0.55
+      },
+      {
+        "id": "series_a",
+        "name": "Série A",
+        "min_tier": 2,
+        "floor_eur": 2000000,
+        "dilution": 0.2,
+        "base_chance": 0.45
+      },
+      {
+        "id": "series_b",
+        "name": "Série B",
+        "min_tier": 3,
+        "floor_eur": 10000000,
+        "dilution": 0.15,
+        "base_chance": 0.4
+      },
+      {
+        "id": "ipo",
+        "name": "Entrée en Bourse",
+        "min_tier": 4,
+        "floor_eur": 50000000,
+        "dilution": 0.2,
+        "base_chance": 0.5,
+        "ipo": true
+      }
+    ],
+    "investors": [
+      {
+        "id": "tonton_gerard",
+        "name": "Tonton Gérard",
+        "rounds": ["angel"],
+        "valuation_multiplier": 0.8,
+        "chance_bonus": 0.15,
+        "description": "Investit dans tout ce qui a un nom en anglais. A déjà mis de l'argent dans un « Uber des tondeuses ».",
+        "success_lines": ["Tonton Gérard signe le chèque sur le capot de sa voiture. « Tant que c'est pas de la crypto. » C'est un peu de la crypto, mais il n'a pas besoin de le savoir."],
+        "failure_lines": ["Tonton Gérard a tout misé sur un élevage d'escargots connectés hier soir. Il propose de revenir dans quelques jours, « après la récolte »."]
+      },
+      {
+        "id": "pourquoi_combinator",
+        "name": "Pourquoi Combinator",
+        "rounds": ["angel", "seed"],
+        "valuation_multiplier": 1.0,
+        "chance_bonus": 0.0,
+        "description": "Le célèbre accélérateur qui pose une seule question à chaque pitch : « pourquoi ? ». Puis encore « pourquoi ? ».",
+        "success_lines": ["Après 14 « pourquoi ? », vous avez répondu « parce que ». Le jury a trouvé ça visionnaire. Vous êtes pris dans la promo Hiver 2027."],
+        "failure_lines": ["Au 9e « pourquoi ? », vous avez répondu « je sais plus ». Le jury salue votre honnêteté et vous montre la sortie, très gentiment."]
+      },
+      {
+        "id": "sequoia_bonzai",
+        "name": "Séquoia Bonzaï Ventures",
+        "rounds": ["seed", "series_a"],
+        "valuation_multiplier": 1.1,
+        "chance_bonus": -0.05,
+        "description": "Ambitions de séquoia, taille de bonzaï. Leur thèse d'investissement tient sur un post-it, recto verso.",
+        "success_lines": ["Séquoia Bonzaï vous arrose de capital. Littéralement : le chèque était dans un arrosoir. Ils parlent déjà de vous comme d'un « petit arbre qui deviendra grand »."],
+        "failure_lines": ["Séquoia Bonzaï trouve que vous ne poussez pas assez vite. Ils conseillent « plus de soleil et moins de réunions »."]
+      },
+      {
+        "id": "matou_global",
+        "name": "Matou Global",
+        "rounds": ["series_a", "series_b"],
+        "valuation_multiplier": 1.3,
+        "chance_bonus": -0.1,
+        "description": "Investit vite, beaucoup, sans lire. Le comité d'investissement est un chat qui marche sur le clavier.",
+        "success_lines": ["Le chat a marché sur la touche « Entrée » : c'est signé. Matou Global vous valorise beaucoup trop. Ne posez pas de questions, souriez."],
+        "failure_lines": ["Le chat s'est endormi sur le clavier au milieu de votre démo. Pour Matou Global, c'est un non ferme et poilu."]
+      },
+      {
+        "id": "softbanque",
+        "name": "SoftBanque Vision Fund",
+        "rounds": ["series_b", "ipo"],
+        "valuation_multiplier": 1.5,
+        "chance_bonus": -0.05,
+        "description": "Un fonds si grand qu'il a sa propre météo. Investit dans les visions, les rêves, et les bureaux partagés.",
+        "success_lines": ["SoftBanque a une « vision » de votre boîte dans 300 ans. Ils vous valorisent comme si c'était déjà le cas. Leur conseil : « pensez plus grand ». Vous pensez déjà trop grand."],
+        "failure_lines": ["SoftBanque a eu une vision, mais c'était celle d'un concurrent. Ils vous offrent un bureau partagé en lot de consolation."]
+      },
+      {
+        "id": "fonds_souverain",
+        "name": "Fonds Souverain du Pétrole Gazeux",
+        "rounds": ["series_b"],
+        "valuation_multiplier": 1.2,
+        "chance_bonus": 0.05,
+        "description": "Un fonds souverain dont personne ne sait exactement de quel pays il est souverain. Paie en lingots, parfois en chameaux.",
+        "success_lines": ["Le Fonds Souverain signe. Le virement arrive avec une note : « pour l'IA, et pour la gloire du pays ». Vous ne savez toujours pas lequel."],
+        "failure_lines": ["Le Fonds Souverain a investi dans un circuit de F1 sur la Lune ce matin. Plus de budget avant le prochain plein."]
+      },
+      {
+        "id": "grand_public",
+        "name": "Le Grand Public (et ses Livret A)",
+        "rounds": ["ipo"],
+        "valuation_multiplier": 1.0,
+        "chance_bonus": 0.1,
+        "description": "Des millions de petits porteurs qui ont vu « IA » dans le nom et ont vidé leur Livret A. Que pourrait-il arriver de mal ?",
+        "success_lines": ["La cloche du NASDOQ des Placards sonne (c'est une sonnette de vélo). L'action OVFT ouvre à son prix et votre maman achète trois actions. Vous êtes en Bourse !"],
+        "failure_lines": ["L'introduction est reportée : le NASDOQ des Placards a été fermé pour inventaire. Le placard était plein de mugs Alibubba."]
+      }
+    ],
+    "pitch_styles": [
+      {
+        "id": "serious",
+        "name": "Sérieux",
+        "description": "Des chiffres, un plan, un costume. Les investisseurs sont rassurés et un peu déçus.",
+        "chance_bonus": 0.1,
+        "valuation_multiplier": 0.9,
+        "hype_on_success": 3,
+        "hype_on_failure": -2
+      },
+      {
+        "id": "buzzwords",
+        "name": "Buzzwords",
+        "description": "« Agentique », « AGI-ready », « moat », « flywheel ». Moins de chances, mais la valorisation s'envole.",
+        "chance_bonus": -0.05,
+        "valuation_multiplier": 1.3,
+        "hype_on_success": 8,
+        "hype_on_failure": -5
+      },
+      {
+        "id": "live_demo",
+        "name": "Démo live",
+        "description": "Vous lancez le modèle devant tout le monde. Si ça marche, c'est la légende. Si ça hallucine, c'est aussi la légende.",
+        "chance_bonus": 0.0,
+        "valuation_multiplier": 1.1,
+        "hype_on_success": 18,
+        "hype_on_failure": -15
+      }
+    ],
+    "share_lines": [
+      "{ticker} {change} : un analyste a confondu Overfit avec un fabricant de vélos d'appartement.",
+      "{ticker} {change} : une rumeur dit que votre modèle a réussi un CAPTCHA tout seul. C'était le stagiaire.",
+      "{ticker} {change} après un tweet de votre stagiaire : « on a un truc énorme qui arrive ». C'était un carton de pizzas.",
+      "{ticker} {change} : un fonds d'investissement a acheté vos actions par erreur en cherchant « overfit » dans un manuel de statistiques.",
+      "{ticker} {change} : un concurrent a annoncé l'AGI. C'était encore un modèle qui sait compter les r dans « strawberry ».",
+      "{ticker} {change} : les petits porteurs du forum « IA Gains Rapides » ont décidé que vous étiez « la prochaine fusée ».",
+      "{ticker} {change} : Jean-Michel a acheté une action. Les marchés y voient un signal fort."
+    ]
+  }
+}

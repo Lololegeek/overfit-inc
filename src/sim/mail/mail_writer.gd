@@ -40,6 +40,18 @@ static func tier_mail(tier: TierDef, day: int) -> MailMessage:
 	return MailMessage.new("Votre expert-comptable", "compta@cabinet-chiffres.fr", "Félicitations : palier %s" % tier.name, body, day)
 
 
+## Mail de l'investisseur après une levée réussie.
+static func funding_mail(investor: Investor, settings: FundingSettings, funding: Funding, outcome: PitchOutcome, day: int) -> MailMessage:
+	var round_def: FundingRound = settings.rounds[clampi(funding.round_index - 1, 0, settings.rounds.size() - 1)]
+	var stake: String = "Il vous reste %.1f %% du capital." % (funding.ownership * 100.0)
+	if funding.is_public:
+		stake += " Action %s cotée sur le %s à %s." % [settings.ticker, settings.exchange, Money.format(roundi(funding.share_price))]
+	var body: String = "Bonjour,\n\n%s\n\nLe virement de %s est parti. %s\n\nPetit rappel : cet argent sert à grandir, pas à acheter un baby-foot. (Un seul baby-foot, à la rigueur.)\n\n%s" % [
+		outcome.text, Money.format(outcome.raised_cents), stake, investor.name]
+	return MailMessage.new(investor.name, "deals@%s.vc" % String(investor.id).replace("_", "-"),
+			"%s bouclée : %s levés" % [round_def.name, Money.format(outcome.raised_cents)], body, day)
+
+
 static func season_mail(lines: Array[String], day: int) -> MailMessage:
 	var body: String = "Bonjour,\n\nVoici le palmarès officiel de la saison :\n\n%s\n\nLe Comité des Classements (aucun lien avec Bench Maxxers SAS)" % "\n".join(lines)
 	return MailMessage.new("Comité des Classements", "palmares@classements-ia.org", "Palmarès de la saison", body, day)

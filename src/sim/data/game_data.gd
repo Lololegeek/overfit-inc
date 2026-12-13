@@ -22,6 +22,7 @@ var training: TrainingSettings
 var infra: InfraSettings
 var staff: StaffSettings
 var saga: SagaSettings
+var funding: FundingSettings
 var _errors: Array[String] = []
 
 
@@ -47,6 +48,7 @@ static func load_all() -> GameData:
 	data.infra = InfraSettings.load_file(reader)
 	data.staff = StaffSettings.load_file(reader)
 	data.saga = SagaSettings.load_file(reader)
+	data.funding = FundingSettings.load_file(reader)
 	data._errors = reader.errors()
 	return data
 

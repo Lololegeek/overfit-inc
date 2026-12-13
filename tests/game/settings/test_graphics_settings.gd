@@ -18,6 +18,8 @@ func test_mobile_default_is_lighter_and_capped() -> void:
 	assert_eq(mobile.max_fps, 30)
 	assert_eq(desktop.preset, GraphicsSettings.Preset.HIGH)
 	assert_eq(desktop.max_fps, 0)
+	assert_gt(mobile.ui_scale, 1.0, "Interface plus grande sur téléphone.")
+	assert_eq(desktop.ui_scale, 1.0)
 
 
 func test_dict_round_trip_keeps_every_value() -> void:

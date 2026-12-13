@@ -279,3 +279,23 @@ func test_mail_offers_saga_choices_and_shows_the_answer() -> void:
 	assert_false(mail.answer.is_empty())
 	await wait_process_frames(2)
 	assert_not_null(window.find_child("Answer", true, false))
+
+
+func test_pitchr_pitches_an_investor() -> void:
+	var session: GameSession = _main.get_node("GameSession") as GameSession
+	var window: OsWindow = _overlay().open_app(OsApps.PITCHR)
+	var investor: Investor = session.data.funding.investors_for(session.data.funding.rounds[0].id)[0]
+	var pitch: Button = window.find_child("Pitch_%s" % investor.id, true, false) as Button
+	assert_not_null(pitch, "Pitchr propose les investisseurs de la première levée.")
+	pitch.pressed.emit()
+	assert_gt(session.company.funding.cooldown_until_day, 0, "Le pitch a eu lieu, réussi ou raté.")
+	await wait_process_frames(2)
+	assert_not_null(window.find_child("Blocked", true, false), "Après un pitch, il faut attendre.")
+
+
+func test_windows_open_full_screen_on_phone() -> void:
+	_windows().always_maximize = true
+	var window: OsWindow = _overlay().open_app(OsApps.LEADERBOARD)
+	assert_true(window.maximized, "Sur téléphone, chaque appli prend tout l'écran.")
+	assert_eq(window.size, _windows().size)
+	assert_not_null(window.find_child("Tiles", true, false), "La bannière de l'appli montre ses chiffres.")

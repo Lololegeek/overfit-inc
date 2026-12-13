@@ -18,6 +18,8 @@ var page: OsAppPage
 var _title_bar: WindowTitleBar
 var _scroll: ScrollContainer
 var _active: bool = false
+## Fenêtre en plein écran (petits écrans et téléphones) : ni déplaçable ni en cascade.
+var maximized: bool = false
 
 
 static func build(definition: OsApp, content: OsAppPage) -> OsWindow:
@@ -70,6 +72,8 @@ func move_by(delta: Vector2) -> void:
 
 
 func move_to(target: Vector2) -> void:
+	if maximized:
+		return
 	var area: Vector2 = get_parent_area_size()
 	position = Vector2(
 			clampf(target.x, KEEP_VISIBLE - size.x, maxf(0.0, area.x - KEEP_VISIBLE)),
@@ -78,3 +82,10 @@ func move_to(target: Vector2) -> void:
 
 func scroll_to_top() -> void:
 	_scroll.scroll_vertical = 0
+
+
+## Occupe tout le bureau `area` (au-dessus de la barre des tâches).
+func maximize(area: Vector2) -> void:
+	maximized = true
+	position = Vector2.ZERO
+	size = area

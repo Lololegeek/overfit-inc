@@ -28,10 +28,11 @@ func _play(seed_value: int) -> Company:
 		bot.call("play_day", company, day, day * 1440 + 480)
 		var report: DayReport = company.end_day(day, (day + 1) * 1440)
 		if day % 30 == 29 or report.bankrupt or report.victory:
-			gut.p("seed %d jour %d : %s, réputation %.1f, palier %d, %d contrats, %d serveurs, %d modèles, objectifs %d, rangs %s" % [
+			gut.p("seed %d jour %d : %s, réputation %.1f, palier %d, %d contrats, %d serveurs, %d modèles, objectifs %d, rangs %s, levées %d%s" % [
 				seed_value, day + 1, Money.format(company.ledger.balance_cents()), company.reputation.value(),
 				company.tier.index, company.active_contracts().size(), company.rentals().size(),
-				company.lab.models.size(), company.goals.completed, str(_ranks(company))])
+				company.lab.models.size(), company.goals.completed, str(_ranks(company)),
+				company.funding.rounds_done(), " (en Bourse)" if company.funding.is_public else ""])
 		if report.days_in_red > 0 and seed_value == SEEDS[0]:
 			gut.p("  jour %d : +%s -%s, %d SLA tenus, %d ratés, événements %s" % [day + 1, Money.format(report.income_cents),
 				Money.format(report.expenses_cents), report.contracts_met, report.contracts_failed, str(report.events)])

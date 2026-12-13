@@ -10,6 +10,8 @@ enum Shadows { OFF, SUN_ONLY, ALL }
 const RENDER_SCALES: Array[float] = [0.5, 0.67, 0.75, 0.85, 1.0]
 const MSAA_LEVELS: Array[int] = [0, 2, 4]
 const FPS_LIMITS: Array[int] = [30, 60, 0]
+## Taille de l'interface (plus grande sur téléphone, pour lire et toucher).
+const UI_SCALES: Array[float] = [1.0, 1.25, 1.5, 1.75]
 
 var preset: Preset = Preset.HIGH
 ## Part de la définition de l'écran utilisée pour la 3D (l'interface reste nette).
@@ -21,6 +23,7 @@ var glow: bool = true
 ## Images par seconde maximum, 0 pour illimité.
 var max_fps: int = 0
 var vsync: bool = true
+var ui_scale: float = 1.0
 
 
 static func from_preset(value: Preset) -> GraphicsSettings:
@@ -35,6 +38,7 @@ static func default_for(is_mobile: bool) -> GraphicsSettings:
 	var settings: GraphicsSettings = from_preset(Preset.MEDIUM if is_mobile else Preset.HIGH)
 	if is_mobile:
 		settings.max_fps = 30
+		settings.ui_scale = 1.5
 	return settings
 
 
@@ -48,6 +52,7 @@ static func from_dict(values: Dictionary) -> GraphicsSettings:
 	var fps: int = int(values.get("max_fps", 0))
 	settings.max_fps = fps if FPS_LIMITS.has(fps) else 0
 	settings.vsync = bool(values.get("vsync", true))
+	settings.ui_scale = _nearest_float(UI_SCALES, float(values.get("ui_scale", 1.0)))
 	return settings
 
 
@@ -60,6 +65,7 @@ func to_dict() -> Dictionary:
 		"glow": glow,
 		"max_fps": max_fps,
 		"vsync": vsync,
+		"ui_scale": ui_scale,
 	}
 
 

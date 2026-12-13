@@ -16,12 +16,16 @@ var _windows: Dictionary[StringName, OsWindow] = {}
 ## Ordre d'ouverture, pour que les boutons de la barre des tâches ne bougent pas.
 var _order: Array[StringName] = []
 var _opened_count: int = 0
+## Ouvre toujours les fenêtres en plein écran (téléphones). Sur un petit écran,
+## une fenêtre qui ne tient pas s'ouvre aussi en plein écran.
+var always_maximize: bool = GraphicsController.is_mobile()
 
 
 func _init() -> void:
 	name = "Windows"
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	clip_contents = true
+	resized.connect(_fit_maximized)
 
 
 func bind(session: GameSession) -> void:
@@ -46,7 +50,10 @@ func open_app(app_id: StringName) -> OsWindow:
 	window.minimize_requested.connect(minimize)
 	window.close_requested.connect(close_window)
 	add_child(window)
-	window.move_to(_cascade_position())
+	if should_maximize(app.window_size):
+		window.maximize(size)
+	else:
+		window.move_to(_cascade_position())
 	_windows[app_id] = window
 	_order.append(app_id)
 	_opened_count += 1
@@ -138,6 +145,16 @@ func _update_active() -> void:
 	for window_id: StringName in _windows:
 		_windows[window_id].set_active(window_id == active)
 	windows_changed.emit()
+
+
+func should_maximize(window_size: Vector2) -> bool:
+	return always_maximize or window_size.x > size.x or window_size.y > size.y
+
+
+func _fit_maximized() -> void:
+	for window: OsWindow in _windows.values():
+		if window.maximized:
+			window.maximize(size)
 
 
 func _cascade_position() -> Vector2:

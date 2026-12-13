@@ -14,6 +14,7 @@ const SHADOWS: StringName = &"shadows"
 const GLOW: StringName = &"glow"
 const MAX_FPS: StringName = &"max_fps"
 const VSYNC: StringName = &"vsync"
+const UI_SCALE: StringName = &"ui_scale"
 
 const PRESET_LABELS: PackedStringArray = ["Bas", "Moyen", "Élevé", "Personnalisé"]
 const MSAA_LABELS: PackedStringArray = ["Désactivé", "MSAA 2x", "MSAA 4x"]
@@ -49,6 +50,7 @@ func _init() -> void:
 	_add_row(grid, GLOW, "Lueur des écrans", TOGGLE_LABELS)
 	_add_row(grid, MAX_FPS, "Images par seconde", FPS_LABELS)
 	_add_row(grid, VSYNC, "Synchro verticale", TOGGLE_LABELS)
+	_add_row(grid, UI_SCALE, "Taille de l'interface", _ui_scale_labels())
 	var back: Button = OsStyle.button("Retour")
 	back.name = "Back"
 	back.custom_minimum_size = Vector2(0, 40)
@@ -108,6 +110,8 @@ func _on_selected(key: StringName, index: int) -> void:
 			_settings.max_fps = GraphicsSettings.FPS_LIMITS[index]
 		VSYNC:
 			_settings.vsync = index == 1
+		UI_SCALE:
+			_settings.ui_scale = GraphicsSettings.UI_SCALES[index]
 	_sync_pickers()
 	settings_changed.emit(_settings.duplicate_settings())
 
@@ -121,11 +125,19 @@ func _sync_pickers() -> void:
 	_pickers[GLOW].select(1 if _settings.glow else 0)
 	_pickers[MAX_FPS].select(GraphicsSettings.FPS_LIMITS.find(_settings.max_fps))
 	_pickers[VSYNC].select(1 if _settings.vsync else 0)
+	_pickers[UI_SCALE].select(GraphicsSettings.UI_SCALES.find(_settings.ui_scale))
 	_syncing = false
 
 
 static func _scale_labels() -> PackedStringArray:
 	var labels: PackedStringArray = []
 	for factor: float in GraphicsSettings.RENDER_SCALES:
+		labels.append("%d %%" % roundi(factor * 100.0))
+	return labels
+
+
+static func _ui_scale_labels() -> PackedStringArray:
+	var labels: PackedStringArray = []
+	for factor: float in GraphicsSettings.UI_SCALES:
 		labels.append("%d %%" % roundi(factor * 100.0))
 	return labels

@@ -15,9 +15,13 @@ const CASH_EUR: StringName = &"cash_eur"
 const BENCH_RANK: StringName = &"bench_rank"
 const SEASON_RANK: StringName = &"season_rank"
 const TRAINED_MODELS: StringName = &"trained_models"
+const STAFF_HIRED: StringName = &"staff_hired"
+const SERVERS_BUILT: StringName = &"servers_built"
+const FUNDING_ROUNDS: StringName = &"funding_rounds"
+const PUBLIC: StringName = &"public"
 const TYPES: Array[StringName] = [
 	CONTRACTS_SIGNED, CONTRACTS_COMPLETED, DAYS, RENTALS, TIER, REPUTATION, CASH_EUR, BENCH_RANK, SEASON_RANK,
-	TRAINED_MODELS,
+	TRAINED_MODELS, STAFF_HIRED, SERVERS_BUILT, FUNDING_ROUNDS, PUBLIC,
 ]
 
 var type: StringName
@@ -67,6 +71,14 @@ func measure(company: Company) -> float:
 			return company.stats.best_season_rank
 		TRAINED_MODELS:
 			return company.stats.trained_models
+		STAFF_HIRED:
+			return company.stats.staff_hired
+		SERVERS_BUILT:
+			return company.stats.servers_built
+		FUNDING_ROUNDS:
+			return company.funding.rounds_done()
+		PUBLIC:
+			return 1.0 if company.funding.is_public else 0.0
 	return 0.0
 
 
@@ -84,6 +96,8 @@ func progress_text(company: Company) -> String:
 			return "%.0f / %.0f" % [current, value]
 		CASH_EUR:
 			return "%s / %s" % [Money.format(int(current * 100.0)), Money.format(int(value * 100.0))]
+		PUBLIC:
+			return "Cotée en Bourse" if current >= 1.0 else "Pas encore cotée"
 	return "%d / %d" % [int(current), int(value)]
 
 

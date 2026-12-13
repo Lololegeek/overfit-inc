@@ -87,6 +87,13 @@ func answer_mail(mail_id: int, choice_id: StringName) -> String:
 	return _notify(company.answer_mail(mail_id, choice_id, time.clock.day(), time.clock.tick()))
 
 
+func pitch(investor_id: StringName, style_id: StringName) -> PitchOutcome:
+	var outcome: PitchOutcome = company.pitch(investor_id, style_id, time.clock.day(), time.clock.tick())
+	if outcome.error.is_empty():
+		_notify("")
+	return outcome
+
+
 func hire(candidate_id: int) -> String:
 	return _notify(company.hire(candidate_id, time.clock.day()))
 

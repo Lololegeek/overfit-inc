@@ -36,6 +36,7 @@ var lab: Lab
 var infra: Infrastructure
 var staff: Staff
 var saga: Saga = Saga.new()
+var funding: Funding
 ## Mode Sandbox : argent illimité, ni faillite ni campagne.
 var sandbox: bool = false
 var _contracts: Array[Contract] = []
@@ -61,6 +62,7 @@ static func create(game_data: GameData, seed_value: int) -> Company:
 	company.lab = Lab.create(seed_value)
 	company.infra = Infrastructure.create(game_data.infra, seed_value)
 	company.staff = Staff.create(seed_value)
+	company.funding = Funding.create(game_data.funding, seed_value)
 	company.mailbox.add(MailWriter.welcome_mail())
 	var gpu: GpuSpec = game_data.gpus.find(company.settings.starting_gpu)
 	var home: Deployment = Deployment.new(HOME_DEPLOYMENT, HOME_DEPLOYMENT_NAME, gpu, company.settings.starting_gpu_count)
@@ -441,6 +443,26 @@ func answer_mail(mail_id: int, choice_id: StringName, day: int, tick: int) -> St
 	return saga.answer(self, mail, choice_id, day, tick)
 
 
+# --- Levées de fonds -----------------------------------------------------------
+
+## Pitch devant un investisseur pour la prochaine levée.
+func pitch(investor_id: StringName, style_id: StringName, day: int, tick: int) -> PitchOutcome:
+	var outcome: PitchOutcome = funding.pitch(self, investor_id, style_id, day, tick)
+	if outcome.success:
+		var investor: Investor = data.funding.find_investor(investor_id)
+		mailbox.add(MailWriter.funding_mail(investor, data.funding, funding, outcome, day))
+	return outcome
+
+
+func _hype_gain(completed: int, released_model: bool, season_rank: int) -> float:
+	var gain: float = completed * data.funding.hype_per_completed_contract + staff_effects().value(StaffEffects.HYPE_PER_DAY)
+	if released_model:
+		gain += data.funding.hype_per_model_release
+	if season_rank >= 1 and season_rank <= 3:
+		gain += data.funding.hype_per_season_podium
+	return gain
+
+
 # --- Équipe -------------------------------------------------------------------
 
 func staff_effects() -> StaffEffects:
@@ -487,6 +509,7 @@ func end_day(day: int, tick: int) -> DayReport:
 			var provider: Provider = data.providers.find(deployment.rental.provider_id)
 			if provider != null:
 				mailbox.add(MailWriter.outage_mail(provider, deployment, day, mail_rng))
+	var completed_before: int = stats.contracts_completed
 	_sla_loss_left = settings.max_sla_reputation_loss_per_day
 	_sla_gain_left = settings.max_sla_reputation_gain_per_day
 	for contract: Contract in active_contracts():
@@ -496,7 +519,7 @@ func end_day(day: int, tick: int) -> DayReport:
 	RentalDesk.clear_outages(_deployments)
 	loans.pay_day(ledger, tick, report)
 	staff.end_day(data.staff, ledger, reputation, tick, report)
-	lab.advance(self, day, tick, report)
+	var released: ModelSpec = lab.advance(self, day, tick, report)
 	market.end_day(self, data, day, report)
 	var saga_mail: MailMessage = saga.tick(data.saga, day)
 	if saga_mail != null:
@@ -508,7 +531,10 @@ func end_day(day: int, tick: int) -> DayReport:
 		mailbox.add(MailWriter.gazette_mail(market.news, day))
 	if sandbox:
 		_top_up_sandbox(tick)
-	tier.check(ledger.balance_cents(), data.tiers, report)
+	funding.end_day(data.funding, reputation.value(), _hype_gain(stats.contracts_completed - completed_before,
+			released != null, report.season_rank), report)
+	# L'argent levé ne fait pas grandir : seul l'argent gagné compte pour les paliers.
+	tier.check(ledger.balance_cents() - funding.raised_total_cents, data.tiers, report)
 	if report.tier_reached >= 0:
 		mailbox.add(MailWriter.tier_mail(data.tiers.at(report.tier_reached), day))
 	stats.days_played = maxi(stats.days_played, day + 1)

@@ -7,6 +7,8 @@ const QUANT: StringName = &"q4"
 ## Charge type pour choisir un modèle qui tient en mémoire.
 const SIZING_WORKLOAD: Array[int] = [6, 1200, 400]
 const MAX_RENTALS: int = 10
+const MAX_STAFF: int = 3
+const BUILD_GPU: StringName = &"rtx_4090"
 
 var _focus_turn: int = 0
 
@@ -27,6 +29,40 @@ func play_day(company: Company, day: int, tick: int) -> void:
 				company.accept(contract.id, deployment.id)
 				break
 	_train(company, day, tick)
+	_hire(company, day)
+	_build(company, day, tick)
+	_raise(company, day, tick)
+
+
+## Embauche jusqu'à trois personnes quand la trésorerie couvre deux mois de salaires.
+func _hire(company: Company, day: int) -> void:
+	if company.staff.size() >= MAX_STAFF:
+		return
+	for candidate: Employee in company.staff.candidates:
+		var role: StaffRole = company.data.staff.find_role(candidate.role_id)
+		if role.min_tier <= company.tier.index \
+				and company.ledger.balance_cents() > (company.staff.payroll_cents() + candidate.salary_cents) * 60:
+			company.hire(candidate.id, day)
+			return
+
+
+## Monte un serveur à soi dans le garage dès que c'est largement abordable.
+func _build(company: Company, day: int, tick: int) -> void:
+	if company.tier.index < 1 or not company.bought_servers().is_empty():
+		return
+	var gpu: GpuSpec = company.data.gpus.find(BUILD_GPU)
+	if gpu != null and company.ledger.balance_cents() > company.server_price_cents(gpu, 1, day) * 4:
+		company.build_server(company.data.infra.home_site().id, gpu.id, 1, day, tick)
+
+
+## Pitche sérieusement devant le premier investisseur venu dès que possible.
+func _raise(company: Company, day: int, tick: int) -> void:
+	if not company.funding.blocker(company, day).is_empty():
+		return
+	var round_def: FundingRound = company.funding.next_round(company.data.funding)
+	var investors: Array[Investor] = company.data.funding.investors_for(round_def.id)
+	if not investors.is_empty():
+		company.pitch(investors[0].id, &"serious", day, tick)
 
 
 func _reliability(company: Company, deployment: Deployment) -> float:

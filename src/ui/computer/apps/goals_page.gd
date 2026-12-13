@@ -18,7 +18,8 @@ func refresh() -> void:
 		add_child(card)
 		return
 	var goal: GoalDef = company.goals.current(catalog)
-	add_child(OsStyle.label("Objectifs : %d / %d" % [company.goals.completed, catalog.size()], OsStyle.SIZE_SMALL, OsStyle.TEXT_MUTED))
+	var tiles: Array[Control] = [OsStyle.stat_tile("objectifs", "%d / %d" % [company.goals.completed, catalog.size()], OsStyle.WARNING)]
+	add_child(OsStyle.app_hero(OsApps.GOALS, "Du garage au numéro 1 mondial. Une étape à la fois, un café à la fois.", tiles))
 	add_child(_current_card(goal, company))
 	var list: PanelContainer = OsStyle.card()
 	list.name = "Campaign"

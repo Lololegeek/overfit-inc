@@ -140,23 +140,36 @@ static func hero(title: String, subtitle: String, color: Color, tiles: Array[Con
 	box.set_corner_radius_all(14)
 	box.border_width_left = 4
 	container.add_theme_stylebox_override("panel", box)
-	var line: HBoxContainer = row(14)
-	container.add_child(line)
+	var rows: VBoxContainer = column(10)
+	container.add_child(rows)
 	var texts: VBoxContainer = column(2)
-	texts.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var heading: Label = label(title, SIZE_HERO, TEXT)
 	heading.add_theme_font_override("font", UiKit.FONT_BLACK)
 	texts.add_child(heading)
 	texts.add_child(label(subtitle, SIZE_SMALL, Color(color, 1.0).lightened(0.35), true))
-	line.add_child(texts)
-	for tile: Control in tiles:
-		line.add_child(tile)
+	rows.add_child(texts)
+	if not tiles.is_empty():
+		# Les tuiles passent à la ligne sur un écran étroit (téléphone).
+		var flow: HFlowContainer = HFlowContainer.new()
+		flow.name = "Tiles"
+		flow.add_theme_constant_override("h_separation", 10)
+		flow.add_theme_constant_override("v_separation", 10)
+		for tile: Control in tiles:
+			flow.add_child(tile)
+		rows.add_child(flow)
 	return container
+
+
+## Bandeau d'en-tête aux couleurs d'une application d'Overfit OS.
+static func app_hero(app_id: StringName, subtitle: String, tiles: Array[Control] = []) -> PanelContainer:
+	var app: OsApp = OsApps.find(app_id)
+	return hero(app.title if app != null else String(app_id), subtitle, app.icon_color if app != null else ACCENT, tiles)
 
 
 ## Petite tuile « chiffre clé » : une valeur en gros, sa légende en petit.
 static func stat_tile(caption: String, value: String, color: Color = TEXT) -> PanelContainer:
 	var tile: PanelContainer = PanelContainer.new()
+	tile.custom_minimum_size = Vector2(130, 0)
 	tile.add_theme_stylebox_override("panel", panel(Color(0, 0, 0, 0.25), Color(1, 1, 1, 0.08), 10))
 	var rows: VBoxContainer = column(0)
 	tile.add_child(rows)

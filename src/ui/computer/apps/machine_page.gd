@@ -21,6 +21,12 @@ func refresh() -> void:
 	OsStyle.clear(self)
 	_deployment_id = MachinePicker.keep(_session.company, _deployment_id)
 	_deployment = _session.company.find_deployment(_deployment_id)
+	var serving: int = _session.company.deployments().filter(func(d: Deployment) -> bool: return d.is_serving()).size()
+	var tiles: Array[Control] = [
+		OsStyle.stat_tile("machines", str(_session.company.deployments().size()), OsStyle.ACCENT),
+		OsStyle.stat_tile("en service", str(serving), OsStyle.SUCCESS),
+	]
+	add_child(OsStyle.app_hero(OsApps.GPU_MANAGER, "Choisir un modèle, le compresser, prier pour la VRAM.", tiles))
 	add_child(_machine_row())
 	add_child(_hardware_card())
 	add_child(_deploy_card())

@@ -13,8 +13,15 @@ func refresh() -> void:
 	var company: Company = _session.company
 	var market: Market = company.market
 	var day: int = _session.time.clock.day()
-	var header: HBoxContainer = OsStyle.row()
 	var left: int = market.season.days_left(day)
+	var best: int = GoalCondition.best_bench_rank(company)
+	var tiles: Array[Control] = [
+		OsStyle.stat_tile("saison", str(market.season.number(day)), OsStyle.WARNING),
+		OsStyle.stat_tile("jours restants", str(left)),
+		OsStyle.stat_tile("meilleur rang", ("%de" % best) if best > 0 else "—", OsStyle.SUCCESS),
+	]
+	add_child(OsStyle.app_hero(OsApps.LEADERBOARD, "Le seul endroit où « overfit » est un compliment.", tiles))
+	var header: HBoxContainer = OsStyle.row()
 	header.add_child(OsStyle.label("Saison %d · palmarès dans %d jour%s" % [market.season.number(day), left,
 			"s" if left > 1 else ""], OsStyle.SIZE_BODY, OsStyle.TEXT_MUTED))
 	header.add_child(OsStyle.spacer())

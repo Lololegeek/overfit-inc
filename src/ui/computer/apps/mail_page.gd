@@ -13,6 +13,12 @@ func refresh() -> void:
 	OsStyle.clear(self)
 	var mailbox: Mailbox = _session.company.mailbox
 	var messages: Array[MailMessage] = mailbox.messages()
+	var waiting: int = messages.filter(func(mail: MailMessage) -> bool: return mail.awaits_answer()).size()
+	var tiles: Array[Control] = [
+		OsStyle.stat_tile("non lus", str(mailbox.unread_count()), OsStyle.ACCENT),
+		OsStyle.stat_tile("à répondre", str(waiting), OsStyle.WARNING),
+	]
+	add_child(OsStyle.app_hero(OsApps.MAIL, "Clients, hébergeurs, comptable et Jean-Michel. Surtout Jean-Michel.", tiles))
 	var header: HBoxContainer = OsStyle.row()
 	header.add_child(OsStyle.label("Boîte de réception · %d non lu%s" % [mailbox.unread_count(),
 			"s" if mailbox.unread_count() > 1 else ""], OsStyle.SIZE_BODY, OsStyle.TEXT_MUTED))

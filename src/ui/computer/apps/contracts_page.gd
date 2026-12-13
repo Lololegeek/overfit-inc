@@ -13,7 +13,12 @@ func refresh() -> void:
 	var active: Array[Contract] = company.active_contracts()
 	var offers: Array[Contract] = company.offers()
 	_target_id = MachinePicker.keep(company, _target_id)
-
+	var tiles: Array[Control] = [
+		OsStyle.stat_tile("en cours", str(active.size()), OsStyle.ACCENT),
+		OsStyle.stat_tile("offres", str(offers.size())),
+		OsStyle.stat_tile("revenu / jour", Money.format(company.daily_revenue_cents()), OsStyle.SUCCESS),
+	]
+	add_child(OsStyle.app_hero(OsApps.CLIENT_HUB, "Des clients qui veulent tout, tout de suite, pour pas cher. Comme d'habitude.", tiles))
 	add_child(OsStyle.label("En cours (%d)" % active.size(), OsStyle.SIZE_BODY, OsStyle.TEXT_MUTED))
 	if active.is_empty():
 		add_child(OsStyle.label("Aucun contrat. Le garage est calme. Trop calme.", OsStyle.SIZE_SMALL, OsStyle.TEXT_FAINT))

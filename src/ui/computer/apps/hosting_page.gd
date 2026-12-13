@@ -9,6 +9,14 @@ func refresh() -> void:
 	OsStyle.clear(self)
 	var company: Company = _session.company
 	var rentals: Array[Deployment] = company.rentals()
+	var rent: int = 0
+	for deployment: Deployment in rentals:
+		rent += deployment.rental.price_per_day_cents
+	var tiles: Array[Control] = [
+		OsStyle.stat_tile("serveurs loués", str(rentals.size()), OsStyle.ACCENT),
+		OsStyle.stat_tile("loyers / jour", Money.format(rent), OsStyle.WARNING),
+	]
+	add_child(OsStyle.app_hero(OsApps.CLOUD_SHOP, "Les vitrines promettent. Les serveurs tombent. Lisez les petites lignes.", tiles))
 	add_child(OsStyle.label("Mes serveurs loués (%d)" % rentals.size(), OsStyle.SIZE_BODY, OsStyle.TEXT_MUTED))
 	if rentals.is_empty():
 		add_child(OsStyle.label("Aucun serveur loué. Tout repose sur la RX 6600 et sa bonne volonté.",

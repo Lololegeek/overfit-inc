@@ -5,7 +5,10 @@
       "id": "first_contract",
       "title": "Signer un premier client",
       "description": "Ouvrez Mail ou ClientHub et signez une offre que le PC du garage peut tenir. Un client, c'est déjà une entreprise. Deux clients, c'est une levée de fonds.",
-      "condition": {"type": "contracts_signed", "value": 1},
+      "condition": {
+        "type": "contracts_signed",
+        "value": 1
+      },
       "reward_cash_eur": 150,
       "reward_reputation": 1,
       "from_name": "Maman",
@@ -16,7 +19,10 @@
       "id": "survive_week",
       "title": "Tenir une semaine",
       "description": "Survivez sept jours sans fermer boutique. 90 % des startups d'IA meurent avant. Les 10 % restantes meurent après.",
-      "condition": {"type": "days", "value": 7},
+      "condition": {
+        "type": "days",
+        "value": 7
+      },
       "reward_cash_eur": 200,
       "reward_reputation": 1,
       "from_name": "Le propriétaire du garage",
@@ -27,7 +33,10 @@
       "id": "complete_three",
       "title": "Terminer trois contrats",
       "description": "Menez trois contrats jusqu'au bout. Les clients adorent qu'on finisse ce qu'on commence, contrairement aux roadmaps.",
-      "condition": {"type": "contracts_completed", "value": 3},
+      "condition": {
+        "type": "contracts_completed",
+        "value": 3
+      },
       "reward_cash_eur": 400,
       "reward_reputation": 2,
       "from_name": "Le Journal du Garage",
@@ -38,7 +47,10 @@
       "id": "first_rental",
       "title": "Louer un premier serveur",
       "description": "Le PC du garage chauffe. Ouvrez CloudShop et louez un serveur. Oui, même chez Alibubba. Surtout chez Alibubba, pour l'expérience.",
-      "condition": {"type": "rentals", "value": 1},
+      "condition": {
+        "type": "rentals",
+        "value": 1
+      },
       "reward_cash_eur": 300,
       "reward_reputation": 1,
       "from_name": "Programme Cloud Pionniers",
@@ -46,10 +58,27 @@
       "mail_text": "Félicitations pour votre premier serveur dans le cloud ! Le programme européen « Cloud Pionniers » vous rembourse 300 € de frais. Le formulaire fait 46 pages, mais nous l'avons rempli à votre place par erreur.\n\nLe programme"
     },
     {
+      "id": "first_hire",
+      "title": "Embaucher quelqu'un",
+      "description": "Vous faites tout, même le café. Ouvrez LinkedOut et embauchez une première personne. Choisissez bien : certains font du Rust le week-end.",
+      "condition": {
+        "type": "staff_hired",
+        "value": 1
+      },
+      "reward_cash_eur": 400,
+      "reward_reputation": 1,
+      "from_name": "Pôle Emploi des Startups",
+      "from_address": "bienvenue@pole-emploi-startups.fr",
+      "mail_text": "Félicitations pour votre première embauche ! Une aide de 400 € vous est versée. Votre recrue a déjà mis à jour son profil LinkedOut : « Co-fondateur·rice de fait ». On vous laisse gérer ça.\n\nLe Pôle Emploi des Startups"
+    },
+    {
       "id": "tier_startup",
       "title": "Atteindre le palier Startup",
       "description": "Avoir 5 000 € sur le compte. À ce stade, vous avez le droit d'écrire « fondateur » sur LinkedIn.",
-      "condition": {"type": "tier", "value": 1},
+      "condition": {
+        "type": "tier",
+        "value": 1
+      },
       "reward_cash_eur": 0,
       "reward_reputation": 3,
       "from_name": "Un business angel",
@@ -57,10 +86,27 @@
       "mail_text": "Hello !\n\nJ'ai vu votre logo, je crois en vous. Je n'investis pas, mais je crois en vous. +3 de réputation : je vous ai liké.\n\nBenoît, Angel, Speaker, Visionnaire"
     },
     {
+      "id": "first_server",
+      "title": "Monter son propre serveur",
+      "description": "Marre des loyers ? Ouvrez Matos et montez un serveur à vous. Le garage a de la place, si on pousse le vélo.",
+      "condition": {
+        "type": "servers_built",
+        "value": 1
+      },
+      "reward_cash_eur": 800,
+      "reward_reputation": 1,
+      "from_name": "Club des Bricoleurs du GPU",
+      "from_address": "club@bricoleurs-gpu.org",
+      "mail_text": "Bienvenue au Club ! Votre premier serveur fait maison mérite une prime de 800 € et un tournevis d'honneur. Pensez à brancher le ventilateur dans le bon sens, cette fois.\n\nLe Club des Bricoleurs du GPU"
+    },
+    {
       "id": "first_model",
       "title": "Sortir un modèle maison",
       "description": "Entraîner votre propre modèle dans l'appli Labo. Un fine-tuning d'un modèle ouvert suffit : on part de Qwan, on ajoute votre sauce, et on dit « modèle maison ».",
-      "condition": {"type": "trained_models", "value": 1},
+      "condition": {
+        "type": "trained_models",
+        "value": 1
+      },
       "reward_cash_eur": 1000,
       "reward_reputation": 3,
       "from_name": "Votre mère",
@@ -71,7 +117,10 @@
       "id": "reputation_forty",
       "title": "Être pris au sérieux",
       "description": "Atteindre 40 de réputation. Les entreprises sérieuses commencent à répondre à vos mails (avec un template).",
-      "condition": {"type": "reputation", "value": 40},
+      "condition": {
+        "type": "reputation",
+        "value": 40
+      },
       "reward_cash_eur": 800,
       "reward_reputation": 0,
       "from_name": "Chambre de commerce",
@@ -82,7 +131,10 @@
       "id": "bench_podium",
       "title": "Monter sur un podium de bench",
       "description": "Servir un modèle qui se classe dans le top 3 d'au moins un bench. Tous les benchs se valent, surtout ceux où vous êtes bien classé.",
-      "condition": {"type": "bench_rank", "value": 3},
+      "condition": {
+        "type": "bench_rank",
+        "value": 3
+      },
       "reward_cash_eur": 1500,
       "reward_reputation": 3,
       "from_name": "Bench Maxxers",
@@ -93,7 +145,10 @@
       "id": "tier_scaleup",
       "title": "Atteindre le palier Scale-up",
       "description": "Avoir 25 000 € sur le compte. Vous pouvez maintenant dire « on » en parlant de vous.",
-      "condition": {"type": "tier", "value": 2},
+      "condition": {
+        "type": "tier",
+        "value": 2
+      },
       "reward_cash_eur": 2000,
       "reward_reputation": 2,
       "from_name": "BPI (Banque Pour Influenceurs)",
@@ -101,10 +156,27 @@
       "mail_text": "Votre dossier de subvention « IA souveraine de garage » est accepté : 2 000 €. Merci d'apposer notre logo sur le garage, la RX 6600 et vous-même.\n\nLe service des subventions"
     },
     {
+      "id": "first_raise",
+      "title": "Lever des fonds",
+      "description": "Les investisseurs adorent l'IA. Ouvrez Pitchr et convainquez quelqu'un de vous donner de l'argent. Les buzzwords sont autorisés.",
+      "condition": {
+        "type": "funding_rounds",
+        "value": 1
+      },
+      "reward_cash_eur": 0,
+      "reward_reputation": 2,
+      "from_name": "La Gazette des Startups",
+      "from_address": "redaction@gazette-startups.fr",
+      "mail_text": "« Overfit Inc. lève des fonds ! » Votre levée fait la une de notre newsletter (lue par 12 personnes, dont 9 investisseurs). Votre réputation grimpe.\n\nLa Gazette des Startups"
+    },
+    {
       "id": "complete_twentyfive",
       "title": "Terminer vingt-cinq contrats",
       "description": "Vingt-cinq clients satisfaits jusqu'au bout. À ce rythme, vous allez devoir embaucher quelqu'un pour répondre au téléphone (le jeu ne le permet pas encore, désolé).",
-      "condition": {"type": "contracts_completed", "value": 25},
+      "condition": {
+        "type": "contracts_completed",
+        "value": 25
+      },
       "reward_cash_eur": 5000,
       "reward_reputation": 4,
       "from_name": "Un client fidèle",
@@ -115,7 +187,10 @@
       "id": "tier_licorne",
       "title": "Devenir une licorne en carton",
       "description": "Avoir 120 000 € sur le compte. Dans votre tableur, ça fait un milliard de valorisation. Personne ne relit votre tableur.",
-      "condition": {"type": "tier", "value": 3},
+      "condition": {
+        "type": "tier",
+        "value": 3
+      },
       "reward_cash_eur": 0,
       "reward_reputation": 5,
       "from_name": "Forbes du Pauvre",
@@ -126,7 +201,10 @@
       "id": "bench_first",
       "title": "Être premier sur un bench",
       "description": "Prendre la première place d'un bench. Astuce : un modèle spécialisé (maths, code…) peut battre les géants sur leur propre terrain.",
-      "condition": {"type": "bench_rank", "value": 1},
+      "condition": {
+        "type": "bench_rank",
+        "value": 1
+      },
       "reward_cash_eur": 10000,
       "reward_reputation": 5,
       "from_name": "Le Comité des Classements",
@@ -137,7 +215,10 @@
       "id": "season_podium",
       "title": "Finir une saison sur le podium",
       "description": "Terminer une saison dans le top 3 du classement général. Il faut que votre meilleur modèle tienne la comparaison avec ceux des grands labos le dernier jour de la saison.",
-      "condition": {"type": "season_rank", "value": 3},
+      "condition": {
+        "type": "season_rank",
+        "value": 3
+      },
       "reward_cash_eur": 10000,
       "reward_reputation": 5,
       "from_name": "ClosedMind",
@@ -148,7 +229,10 @@
       "id": "tier_hyperscaler",
       "title": "Devenir Hyperscaler",
       "description": "Avoir 600 000 € sur le compte. Le garage est trop petit, mais vous refusez de déménager par superstition.",
-      "condition": {"type": "tier", "value": 4},
+      "condition": {
+        "type": "tier",
+        "value": 4
+      },
       "reward_cash_eur": 0,
       "reward_reputation": 5,
       "from_name": "Le Ministère du Numérique",
@@ -156,10 +240,27 @@
       "mail_text": "Monsieur le Ministre souhaite visiter le garage pour une photo. Merci de ranger le lit de camp et de cacher Alibubba.\n\nLe cabinet"
     },
     {
+      "id": "ipo",
+      "title": "Entrer en Bourse",
+      "description": "Le grand saut : une introduction en Bourse sur le NASDOQ des Placards. Il faut être Hyperscaler et avoir déjà fait le tour des investisseurs.",
+      "condition": {
+        "type": "public",
+        "value": 1
+      },
+      "reward_cash_eur": 0,
+      "reward_reputation": 3,
+      "from_name": "NASDOQ des Placards",
+      "from_address": "cloche@nasdoq-placards.fin",
+      "mail_text": "Overfit Inc. est cotée ! Vous avez sonné la cloche (une sonnette de vélo), signé le registre (un cahier Clairefontaine) et posé pour la photo officielle devant le placard. Bienvenue chez les grands.\n\nLe NASDOQ des Placards"
+    },
+    {
       "id": "season_winner",
       "title": "Devenir n°1 mondial",
       "description": "Finir une saison premier du classement général, devant ClosedMind et tous les autres. C'est la fin du jeu : après, vous pouvez continuer en mode libre.",
-      "condition": {"type": "season_rank", "value": 1},
+      "condition": {
+        "type": "season_rank",
+        "value": 1
+      },
       "reward_cash_eur": 50000,
       "reward_reputation": 10,
       "from_name": "Le Comité des Classements",

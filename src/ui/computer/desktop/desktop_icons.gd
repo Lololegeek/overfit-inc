@@ -1,6 +1,9 @@
 class_name DesktopIcons
-extends VBoxContainer
-## Colonne d'icônes en haut à gauche du bureau, une par application installée.
+extends VFlowContainer
+## Icônes du bureau, une par application installée, en colonnes depuis le coin
+## en haut à gauche : quand une colonne est pleine, la suivante commence à côté.
+
+const MARGIN: float = 24.0
 
 signal app_requested(app_id: StringName)
 
@@ -10,8 +13,14 @@ var _group: ButtonGroup = ButtonGroup.new()
 
 func _init() -> void:
 	name = "Icons"
-	add_theme_constant_override("separation", 8)
-	position = Vector2(24, 24)
+	add_theme_constant_override("v_separation", 8)
+	add_theme_constant_override("h_separation", 8)
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	set_anchors_preset(Control.PRESET_LEFT_WIDE)
+	offset_left = MARGIN
+	offset_top = MARGIN
+	offset_right = MARGIN + DesktopIcon.SIZE.x
+	offset_bottom = -(Taskbar.HEIGHT + MARGIN)
 	for app: OsApp in OsApps.all():
 		var item: DesktopIcon = DesktopIcon.build(app, _group)
 		item.activated.connect(func(app_id: StringName) -> void: app_requested.emit(app_id))

@@ -14,6 +14,7 @@ const GOALS: StringName = &"goals"
 const LAB: StringName = &"lab"
 const MATOS: StringName = &"matos"
 const LINKEDOUT: StringName = &"linkedout"
+const PITCHR: StringName = &"pitchr"
 
 
 static func all() -> Array[OsApp]:
@@ -36,6 +37,8 @@ static func all() -> Array[OsApp]:
 				Color(0.98, 0.56, 0.3), Vector2(980, 760), InfraPage),
 		OsApp.new(LINKEDOUT, "LinkedOut", "Embaucher (et parfois regretter)", "in",
 				Color(0.36, 0.62, 1.0), Vector2(900, 760), StaffPage),
+		OsApp.new(PITCHR, "Pitchr", "Lever des fonds et entrer en Bourse", "$",
+				Color(0.95, 0.4, 0.72), Vector2(920, 780), FundingPage),
 		OsApp.new(LEADERBOARD, "Classements", "Benchs, concurrents et palmarès de la saison", "#1",
 				Color(0.96, 0.78, 0.3), Vector2(940, 700), LeaderboardPage),
 		OsApp.new(SAVES, "Sauvegardes", "Enregistrer et charger la partie", "SAV",
