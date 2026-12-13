@@ -35,5 +35,12 @@ func change(settings: GraphicsSettings) -> void:
 	changed.emit(current())
 
 
+## Applique les ombres choisies à une partie de la scène construite plus tard
+## (la rue, un bureau visité pour la première fois).
+func apply_to(root: Node) -> void:
+	if _settings != null:
+		GraphicsApplier.apply_shadows(_settings.shadows, root)
+
+
 func _apply() -> void:
 	GraphicsApplier.apply(_settings, _scene_root.get_viewport(), _scene_root, _environment)

@@ -1,0 +1,285 @@
+class_name WorldController
+extends Node3D
+## Le monde hors du garage : sortir dans la rue, entrer dans les lieux (les
+## siens ou ceux à vendre), les boutiques bancales, les objets qui parlent et
+## la voiture. Reçoit les interactions avant la scène principale et dit si
+## elle s'en est chargée.
+
+signal zone_changed(zone: StringName)
+## Un menu du monde (comptoir de boutique) vient de se fermer.
+signal menu_closed
+
+const GARAGE_SPAWN: Vector3 = Vector3(1.8, 0.05, 2.3)
+const STATUS_OWNED: Color = Color(0.45, 1.0, 0.6)
+const STATUS_FOR_SALE: Color = Color(1.0, 0.85, 0.3)
+const CRASH_LINES: Array[String] = [
+	"BOUM à %d km/h. L'assurance a répondu « lol ».",
+	"Accident à %d km/h. La voiture va bien, le trottoir porte plainte.",
+	"%d km/h dans le décor. Le GPS te félicite pour ton « approche disruptive ».",
+	"Choc à %d km/h. Un pigeon a tout filmé. Maître Roucoul te contactera.",
+	"Tu as testé le mur à %d km/h. Le mur passe le benchmark.",
+]
+const PRIVATE_PC_LINES: Array[String] = [
+	"Ce PC n'est pas à vous. Achetez le lieu dans l'appli Matos, ou au moins demandez avant.",
+	"Mot de passe demandé : « Achète-moi d'abord ». Le lieu est à vendre dans l'appli Matos.",
+	"L'écran affiche : « Visite libre. Ne touchez à rien. Surtout pas au clavier. »",
+]
+
+## Faux dans les tests : les passages de porte sont instantanés.
+var fades: bool = true
+var zones: WorldZones = WorldZones.new()
+var look: OutdoorLook
+var shop_panel: StreetShopPanel = StreetShopPanel.new()
+var _session: GameSession
+var _player: FirstPersonPlayer
+var _hud: GameHud
+var _car: OverfitCar = null
+var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
+var _busy: bool = false
+var _shown_kmh: int = -1
+
+
+func setup(world_data: WorldData, session: GameSession, player: FirstPersonPlayer, hud: GameHud,
+		garage: Node3D, environment: Environment) -> void:
+	_session = session
+	_player = player
+	_hud = hud
+	_rng.randomize()
+	zones.name = "Zones"
+	zones.setup(world_data, garage)
+	zones.built.connect(_on_zone_built)
+	add_child(zones)
+	look = OutdoorLook.create(environment)
+	add_child(look.sun)
+	shop_panel.name = "ShopPanel"
+	add_child(shop_panel)
+	shop_panel.closed.connect(_on_shop_closed)
+	_session.changed.connect(_on_session_changed)
+
+
+func zone() -> StringName:
+	return zones.current
+
+
+func is_driving() -> bool:
+	return _car != null and _car.driving
+
+
+func is_busy() -> bool:
+	return _busy or shop_panel.visible
+
+
+## La voiture de la rue (la rue est construite au besoin).
+func car() -> OverfitCar:
+	zones.street()
+	return _car
+
+
+## Menus du jeu ouverts : la voiture ne lit plus les commandes.
+func set_paused(paused: bool) -> void:
+	if _car != null:
+		_car.controls_enabled = not paused
+
+
+func apply_clock(clock: GameClock) -> void:
+	look.apply_clock(clock)
+
+
+## Renvoie vrai si l'action concerne le monde et a été traitée ici.
+func handle_interaction(action: StringName, source: Node3D) -> bool:
+	match action:
+		&"enter_street":
+			go_to_street_from(zones.data.street.find_kind(&"garage")[0])
+		&"enter_garage":
+			_travel(WorldZones.GARAGE, GARAGE_SPAWN, 0.0)
+		&"enter_site":
+			enter_site(_ref_of(source))
+		&"leave_office":
+			_leave_office()
+		&"open_shop":
+			open_shop(_ref_of(source))
+		&"talk":
+			_talk(source)
+		&"drive_car":
+			start_driving()
+		&"use_computer":
+			return _refuse_foreign_computer(source)
+		_:
+			return false
+	return true
+
+
+func go_to_street_from(building: BuildingDef) -> void:
+	zones.street()
+	var front: Vector3 = building.door_front()
+	var outward: Vector3 = Basis(Vector3.UP, deg_to_rad(building.rotation_y)) * Vector3.BACK
+	_travel(WorldZones.STREET, zones.street_point(front + Vector3(0.0, 0.05, 0.0)), atan2(-outward.x, -outward.z))
+
+
+func enter_site(site_id: StringName) -> void:
+	var site: SiteDef = _session.data.infra.find_site(site_id)
+	if site == null or zones.office(site_id, site.name) == null:
+		_hud.show_toast("Fermé pour inventaire. Depuis 2009.")
+		return
+	var office: OfficeDef = zones.data.offices.find(site_id)
+	_travel(WorldZones.office_zone(site_id), zones.office_origin(site_id) + office.spawn_position(), 0.0)
+	if not _owns(site_id):
+		_hud.show_toast("Visite libre : %s est à vendre dans l'appli Matos (%s)." % [site.name, Money.format(site.price_cents)])
+
+
+func open_shop(shop_id: StringName) -> void:
+	var shop: StreetShop = _session.data.street.find_shop(shop_id)
+	if shop == null or not _session.is_ready():
+		_hud.show_toast("Rideau baissé. Un mot : « Parti en séminaire blockchain ».")
+		return
+	_player.set_locked(true)
+	_hud.set_crosshair_visible(false)
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	shop_panel.open(shop, _session, _rng)
+
+
+func start_driving() -> void:
+	var vehicle: OverfitCar = car()
+	if vehicle == null or not _player.is_walking():
+		return
+	_player.set_driving(true)
+	vehicle.start_driving()
+	_hud.set_crosshair_visible(false)
+	_shown_kmh = -1
+	_update_speed_prompt()
+
+
+func stop_driving() -> void:
+	if not is_driving():
+		return
+	_car.stop_driving()
+	var yaw: float = _car.global_rotation.y + PI
+	_player.teleport(_car.exit_point(), yaw)
+	_player.set_driving(false)
+	_hud.set_prompt("")
+	_hud.set_crosshair_visible(true)
+
+
+## Met à jour les panneaux des lieux : « À VOUS » ou « À VENDRE » avec le prix.
+func refresh_sites() -> void:
+	if not zones.has_street() or not _session.is_ready():
+		return
+	var buildings: Node = zones.street().get_node("Buildings")
+	for building: BuildingDef in zones.data.street.find_kind(&"site"):
+		var node: Node = buildings.get_node_or_null("Building_%s" % building.id)
+		var site: SiteDef = _session.data.infra.find_site(building.ref)
+		if node == null or site == null:
+			continue
+		var owned: bool = _owns(building.ref)
+		var status: Label3D = node.get_node_or_null("Status") as Label3D
+		if status != null:
+			status.text = "À VOUS" if owned else "À VENDRE · %s" % Money.format(site.price_cents)
+			status.modulate = STATUS_OWNED if owned else STATUS_FOR_SALE
+		var door: Interactable = node.get_node_or_null("Door") as Interactable
+		if door != null:
+			door.prompt = "Entrer (chez vous)" if owned else "Visiter (à vendre)"
+
+
+func _process(_delta: float) -> void:
+	if is_driving():
+		_update_speed_prompt()
+
+
+func _update_speed_prompt() -> void:
+	var speed: int = absi(_car.kmh())
+	if speed == _shown_kmh:
+		return
+	_shown_kmh = speed
+	_hud.set_prompt("%d km/h · E (ou main) pour descendre" % speed)
+
+
+func _travel(target_zone: StringName, target: Vector3, yaw: float) -> void:
+	if _busy or not _player.is_walking():
+		return
+	_busy = true
+	_player.set_locked(true)
+	if fades:
+		await _hud.fade(true).finished
+	zones.show_zone(target_zone)
+	look.set_outdoor(target_zone == WorldZones.STREET)
+	_player.teleport(target, yaw)
+	if target_zone == WorldZones.STREET:
+		refresh_sites()
+	if fades:
+		await _hud.fade(false).finished
+	_player.set_locked(false)
+	_busy = false
+	zone_changed.emit(target_zone)
+
+
+func _leave_office() -> void:
+	var building: BuildingDef = zones.data.street.find_ref(&"site", zones.current_site())
+	if building == null:
+		building = zones.data.street.find_kind(&"garage")[0]
+	go_to_street_from(building)
+
+
+func _talk(source: Node3D) -> void:
+	if source == null or not source.has_meta(SceneKit.LINES_META):
+		return
+	var lines: PackedStringArray = source.get_meta(SceneKit.LINES_META)
+	if not lines.is_empty():
+		_hud.show_toast(lines[_rng.randi_range(0, lines.size() - 1)])
+
+
+func _refuse_foreign_computer(source: Node3D) -> bool:
+	if source == null or not source.has_meta(OfficeBuilder.SITE_META):
+		return false
+	var site_id: StringName = source.get_meta(OfficeBuilder.SITE_META)
+	if _owns(site_id):
+		return false
+	_hud.show_toast(PRIVATE_PC_LINES[_rng.randi_range(0, PRIVATE_PC_LINES.size() - 1)])
+	return true
+
+
+func _owns(site_id: StringName) -> bool:
+	return _session.is_ready() and _session.company.infra.owns(site_id)
+
+
+func _ref_of(source: Node3D) -> StringName:
+	if source == null or not source.has_meta(BuildingBuilder.REF_META):
+		return &""
+	return source.get_meta(BuildingBuilder.REF_META)
+
+
+func _on_zone_built(root: Node3D) -> void:
+	if root.name != "Street":
+		return
+	_car = OverfitCar.create(zones.data.props, zones.data.street.car_color)
+	_car.position = zones.data.street.car_position
+	_car.rotation_degrees.y = zones.data.street.car_rotation
+	root.add_child(_car)
+	_car.crashed.connect(_on_car_crashed)
+	_car.exit_requested.connect(stop_driving)
+	var buildings: Node = root.get_node("Buildings")
+	for building: BuildingDef in zones.data.street.buildings:
+		var door: Interactable = buildings.get_node_or_null("Building_%s/Door" % building.id) as Interactable
+		if door == null:
+			continue
+		match building.kind:
+			&"garage":
+				door.prompt = "Rentrer au garage"
+			&"shop":
+				var shop: StreetShop = _session.data.street.find_shop(building.ref)
+				door.prompt = "Entrer chez %s" % shop.name if shop != null else "Entrer"
+	refresh_sites()
+
+
+func _on_car_crashed(speed_kmh: int) -> void:
+	_hud.show_toast(CRASH_LINES[_rng.randi_range(0, CRASH_LINES.size() - 1)] % speed_kmh)
+
+
+func _on_shop_closed() -> void:
+	_player.set_locked(false)
+	_hud.set_crosshair_visible(true)
+	menu_closed.emit()
+
+
+func _on_session_changed() -> void:
+	if zones.current == WorldZones.STREET:
+		refresh_sites()

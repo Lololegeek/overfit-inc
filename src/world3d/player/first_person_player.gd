@@ -7,7 +7,7 @@ extends CharacterBody3D
 
 signal focus_changed(prompt: String)
 
-enum State { WALKING, SEATED, LOCKED }
+enum State { WALKING, SEATED, LOCKED, DRIVING }
 
 const WALK_SPEED: float = 2.4
 const SPRINT_SPEED: float = 4.2
@@ -34,6 +34,7 @@ var _bob_time: float = 0.0
 var _camera_rest: Vector3 = Vector3.ZERO
 var _tween: Tween = null
 var _look_enabled_frame: int = 0
+var _saved_layers: Vector2i = Vector2i(1, 1)
 
 
 func _ready() -> void:
@@ -47,6 +48,42 @@ func state() -> State:
 
 func is_walking() -> bool:
 	return _state == State.WALKING
+
+
+## Au volant : le corps disparaît et ne bloque plus rien, la caméra de la
+## voiture prend le relais.
+func is_driving() -> bool:
+	return _state == State.DRIVING
+
+
+func set_driving(value: bool) -> void:
+	if value and _state == State.WALKING:
+		_state = State.DRIVING
+		_set_focus(null)
+		velocity = Vector3.ZERO
+		visible = false
+		_saved_layers = Vector2i(collision_layer, collision_mask)
+		collision_layer = 0
+		collision_mask = 0
+	elif not value and _state == State.DRIVING:
+		_state = State.WALKING
+		visible = true
+		collision_layer = _saved_layers.x
+		collision_mask = _saved_layers.y
+		make_camera_current()
+
+
+func make_camera_current() -> void:
+	_camera.make_current()
+
+
+## Déplace le joueur d'un coup (passage d'une porte) et l'oriente : `yaw`
+## en radians, 0 regarde vers -z.
+func teleport(target: Vector3, yaw: float) -> void:
+	global_position = target
+	rotation.y = yaw
+	_head.rotation.x = 0.0
+	velocity = Vector3.ZERO
 
 
 ## À appeler quand la souris vient d'être capturée.
@@ -124,6 +161,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if _state == State.DRIVING:
+		return
 	if not is_on_floor():
 		velocity.y -= _gravity * delta
 	var wish: Vector3 = Vector3.ZERO

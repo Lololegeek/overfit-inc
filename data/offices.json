@@ -1,0 +1,893 @@
+{
+  "version": 1,
+  "offices": {
+    "offices": [
+      {
+        "site": "coworking",
+        "size": [14, 3.2, 10],
+        "floor": "#e9dcc9",
+        "wall": "#f6e7f0",
+        "ceiling": "#fffaf3",
+        "light": "#ffe8d6",
+        "light_energy": 1.3,
+        "window": "#bde0fe",
+        "computer": {
+          "pos": [-5, 0, -3.6]
+        },
+        "door_x": 4.5,
+        "props": [
+          {
+            "prop": "standing_desk",
+            "pos": [-1.5, 0, -3.6]
+          },
+          {
+            "prop": "standing_desk",
+            "pos": [1.0, 0, -3.6]
+          },
+          {
+            "prop": "laptop",
+            "pos": [-1.5, 1.08, -3.6]
+          },
+          {
+            "prop": "laptop",
+            "pos": [1.0, 1.08, -3.6]
+          },
+          {
+            "prop": "kombucha_tap",
+            "pos": [5.5, 0, -4.3]
+          },
+          {
+            "prop": "beanbag",
+            "pos": [3.5, 0, 1.5],
+            "rot": 200,
+            "tint": "#ff6b6b"
+          },
+          {
+            "prop": "beanbag",
+            "pos": [5.0, 0, 1.0],
+            "rot": 160,
+            "tint": "#4ecdc4"
+          },
+          {
+            "prop": "beanbag",
+            "pos": [4.2, 0, 2.6],
+            "rot": 190,
+            "tint": "#ffe66d"
+          },
+          {
+            "prop": "yoga_ball",
+            "pos": [-4.5, 0, 1.5],
+            "tint": "#ff70a6"
+          },
+          {
+            "prop": "yoga_ball",
+            "pos": [-3.6, 0, 2.2],
+            "tint": "#70d6ff"
+          },
+          {
+            "prop": "ping_pong",
+            "pos": [-0.5, 0, 0.8],
+            "rot": 90
+          },
+          {
+            "prop": "gong",
+            "pos": [6.2, 0, -1.5],
+            "rot": -90
+          },
+          {
+            "prop": "rug",
+            "pos": [4.3, 0, 1.8],
+            "tint": "#cdb4db"
+          },
+          {
+            "prop": "plant",
+            "pos": [-6.3, 0, -4.2]
+          },
+          {
+            "prop": "plant",
+            "pos": [6.3, 0, 3.9]
+          },
+          {
+            "prop": "cactus",
+            "pos": [2.4, 0, -4.4]
+          },
+          {
+            "prop": "neon_bar",
+            "pos": [0, 2.6, -4.85],
+            "tint": "#ff70a6"
+          },
+          {
+            "prop": "coffee_machine",
+            "pos": [6.0, 0, -2.9]
+          },
+          {
+            "prop": "whiteboard",
+            "pos": [3.2, 0, -4.85]
+          },
+          {
+            "prop": "lava_lamp",
+            "pos": [-1.5, 1.08, -3.4]
+          }
+        ],
+        "signs": [
+          {
+            "text": "ICI ON DISRUPTE\n(le silence)",
+            "pos": [3.2, 2.85, -4.86],
+            "size": 46,
+            "color": "#ff006e"
+          },
+          {
+            "text": "Kombucha à volonté\n(il fermente depuis 2019)",
+            "pos": [5.5, 2.1, -4.86],
+            "size": 34,
+            "color": "#3a0ca3"
+          },
+          {
+            "text": "Réunion « synergie » tous les jours à 10h\nPrésence obligatoire, contenu facultatif",
+            "pos": [-6.88, 2.2, 0],
+            "size": 36,
+            "rot": 90,
+            "color": "#3a0ca3"
+          }
+        ],
+        "talks": [
+          {
+            "prompt": "Taper le gong",
+            "pos": [6.2, 1.2, -1.5],
+            "size": [0.8, 1.6, 1.2],
+            "lines": [
+              "GONNNNG. Tout l'open space applaudit. Personne ne sait pourquoi, mais c'est la culture.",
+              "Le gong signifie : quelqu'un a levé des fonds. Ou a fini son kombucha. Pareil.",
+              "Tu tapes le gong. Un freelance en sweat se réveille et pivote sa startup par réflexe."
+            ]
+          },
+          {
+            "prompt": "Parler au kombucha",
+            "pos": [5.5, 1.0, -4.3],
+            "size": [1.0, 1.5, 0.8],
+            "lines": [
+              "Le kombucha bouge tout seul. Il a sûrement une meilleure valo que toi.",
+              "Étiquette : « Saveur : Série A ». Ça a le goût d'un pitch deck mouillé.",
+              "Le robinet goutte en morse : « b-e-s-o-i-n d-e f-u-n-d-i-n-g »."
+            ]
+          },
+          {
+            "prompt": "Regarder le baby-ping",
+            "pos": [-0.5, 1.0, 0.8],
+            "size": [2.8, 1.2, 1.6],
+            "lines": ["Le ping-pong est réservé aux « moments de créativité ». Planning complet jusqu'en 2031.", "Score affiché : Product 21, Tech 0. La Tech est en réunion depuis mardi."]
+          }
+        ]
+      },
+      {
+        "site": "laundromat",
+        "size": [12, 3, 9],
+        "floor": "#d8f3dc",
+        "wall": "#caf0f8",
+        "ceiling": "#f1faee",
+        "light": "#e0fbfc",
+        "light_energy": 1.1,
+        "window": "#90e0ef",
+        "computer": {
+          "pos": [3.8, 0, -3.0]
+        },
+        "door_x": -4.0,
+        "props": [
+          {
+            "prop": "washing_machine",
+            "pos": [-5.2, 0, -4.0],
+            "repeat": [6, 0.75, 0]
+          },
+          {
+            "prop": "dryer_server",
+            "pos": [-5.2, 0, 3.0],
+            "rot": 180,
+            "repeat": [5, 0.75, 0]
+          },
+          {
+            "prop": "vending_machine",
+            "pos": [5.3, 0, 2.6],
+            "rot": -90,
+            "tint": "#ff006e"
+          },
+          {
+            "prop": "bench",
+            "pos": [-1.5, 0, -0.6]
+          },
+          {
+            "prop": "shopping_cart",
+            "pos": [1.2, 0, 1.3],
+            "rot": 35
+          },
+          {
+            "prop": "trash_bin",
+            "pos": [5.4, 0, -1.2]
+          },
+          {
+            "prop": "box_pile",
+            "pos": [1.8, 0, -3.9]
+          },
+          {
+            "prop": "crt_tv",
+            "pos": [5.4, 1.3, 0.0],
+            "rot": -90
+          },
+          {
+            "prop": "server_tower",
+            "pos": [2.6, 0, -3.6]
+          },
+          {
+            "prop": "neon_bar",
+            "pos": [-2.0, 2.5, -4.38],
+            "tint": "#00f5d4"
+          }
+        ],
+        "signs": [
+          {
+            "text": "LAVERIE · DATACENTER\nLavage 3 € · Inférence 5 €",
+            "pos": [-2.0, 2.15, -4.37],
+            "size": 48,
+            "color": "#023e8a"
+          },
+          {
+            "text": "Ne pas mettre de GPU\nen programme 90°C\n(merci Gérard)",
+            "pos": [-5.9, 1.9, 1.5],
+            "size": 34,
+            "rot": 90,
+            "color": "#d00000"
+          },
+          {
+            "text": "Les sèche-linge chauffent\nle modèle. Et inversement.",
+            "pos": [5.88, 2.1, -2.5],
+            "size": 34,
+            "rot": -90,
+            "color": "#023e8a"
+          }
+        ],
+        "talks": [
+          {
+            "prompt": "Ouvrir un sèche-linge",
+            "pos": [-3.0, 0.8, 3.0],
+            "size": [3.6, 1.4, 0.8],
+            "lines": [
+              "Dans le tambour : un serveur, deux chaussettes et un pull qui sent le ventilateur chaud.",
+              "Le sèche-linge affiche 82°C et 98 % de charge GPU. Ton jean est entraîné à reconnaître des chats.",
+              "Tu trouves une chaussette seule. Elle est devenue un modèle de langage. Elle parle de sa sœur disparue."
+            ]
+          },
+          {
+            "prompt": "Regarder la télé",
+            "pos": [5.4, 1.6, 0.0],
+            "size": [0.6, 0.6, 0.8],
+            "lines": ["Télé-achat à 3h du matin : « Le GPU qui fait aussi gaufrier ! Deux en un ! »", "Le présentateur météo annonce 40°C dans la laverie. Il ne parle que de toi."]
+          }
+        ]
+      },
+      {
+        "site": "houseboat",
+        "size": [14, 2.6, 5],
+        "floor": "#9c6644",
+        "wall": "#ddb892",
+        "ceiling": "#b08968",
+        "light": "#ffd6a5",
+        "light_energy": 1.0,
+        "window": "#4cc9f0",
+        "computer": {
+          "pos": [-5.0, 0, -1.4]
+        },
+        "door_x": 5.5,
+        "props": [
+          {
+            "prop": "hammock",
+            "pos": [1.0, 0, -1.0]
+          },
+          {
+            "prop": "kayak",
+            "pos": [4.2, 0, -1.6],
+            "rot": 90
+          },
+          {
+            "prop": "sofa",
+            "pos": [-1.5, 0, 1.4],
+            "rot": 180,
+            "tint": "#2a9d8f"
+          },
+          {
+            "prop": "coffee_table",
+            "pos": [-1.5, 0, 0.3]
+          },
+          {
+            "prop": "plant",
+            "pos": [6.4, 0, -1.9]
+          },
+          {
+            "prop": "rack",
+            "pos": [-2.8, 0, -1.9],
+            "repeat": [2, 0.7, 0]
+          },
+          {
+            "prop": "fridge",
+            "pos": [6.3, 0, 0.8],
+            "rot": -90
+          },
+          {
+            "prop": "duck",
+            "pos": [3.2, 0, 1.5],
+            "rot": 200,
+            "scale": 0.45
+          },
+          {
+            "prop": "lava_lamp",
+            "pos": [-1.6, 0.43, 0.3],
+            "tint": "#4cc9f0"
+          },
+          {
+            "prop": "rug",
+            "pos": [-1.5, 0, 0.6],
+            "tint": "#e76f51"
+          }
+        ],
+        "signs": [
+          {
+            "text": "Bienvenue à bord\nLe datacenter le plus mouillé de France",
+            "pos": [1.0, 2.0, -2.37],
+            "size": 42,
+            "color": "#003049"
+          },
+          {
+            "text": "Si ça tangue,\nc'est le modèle qui réfléchit",
+            "pos": [-6.88, 1.7, 0],
+            "size": 38,
+            "rot": 90,
+            "color": "#003049"
+          }
+        ],
+        "talks": [
+          {
+            "prompt": "Regarder par le hublot",
+            "pos": [6.88, 1.5, -1.0],
+            "size": [0.3, 1.0, 1.8],
+            "lines": [
+              "Un canard te fixe à travers le hublot. Il a l'air d'avoir un meilleur score MMLU que ton modèle.",
+              "Une péniche concurrente passe. Il y a écrit « ClosedMind » dessus. Ils font des vagues exprès.",
+              "Le niveau de l'eau monte. Ou alors c'est la péniche qui descend. Personne ne veut vérifier."
+            ]
+          },
+          {
+            "prompt": "S'allonger dans le hamac",
+            "pos": [1.0, 0.8, -1.0],
+            "size": [2.0, 0.8, 0.8],
+            "lines": ["Tu t'allonges. Le hamac grince « fine-tuning en cours ». Tu dors 12 secondes, comme un vrai fondateur.", "Le hamac a été facturé 900 € en « mobilier ergonomique d'innovation »."]
+          }
+        ]
+      },
+      {
+        "site": "warehouse",
+        "size": [22, 6, 16],
+        "floor": "#adb5bd",
+        "wall": "#8d99ae",
+        "ceiling": "#6c757d",
+        "light": "#fff3b0",
+        "light_energy": 1.6,
+        "window": "#bde0fe",
+        "computer": {
+          "pos": [-8.5, 0, 5.0],
+          "rot": 0
+        },
+        "door_x": -5.0,
+        "props": [
+          {
+            "prop": "rack",
+            "pos": [-7.0, 0, -5.5],
+            "rot": 90,
+            "repeat": [10, 1.2, 0]
+          },
+          {
+            "prop": "rack",
+            "pos": [-7.0, 0, -2.5],
+            "rot": -90,
+            "repeat": [10, 1.2, 0]
+          },
+          {
+            "prop": "mattress_stack",
+            "pos": [5.5, 0, -6.3],
+            "repeat": [3, 2.0, 0]
+          },
+          {
+            "prop": "mattress_stack",
+            "pos": [7.5, 0, 1.0],
+            "rot": 30
+          },
+          {
+            "prop": "pallet",
+            "pos": [3.0, 0, 2.5],
+            "repeat": [4, 0, 1.3]
+          },
+          {
+            "prop": "forklift",
+            "pos": [0.5, 0, 3.0],
+            "rot": 120
+          },
+          {
+            "prop": "box_pile",
+            "pos": [9.5, 0, 4.5]
+          },
+          {
+            "prop": "box_pile",
+            "pos": [8.6, 0, 5.3],
+            "rot": 40
+          },
+          {
+            "prop": "box_pile",
+            "pos": [-1.5, 0, 6.6]
+          },
+          {
+            "prop": "cone",
+            "pos": [1.5, 0, 0.5]
+          },
+          {
+            "prop": "cone",
+            "pos": [2.5, 0, 0.2]
+          },
+          {
+            "prop": "barrier",
+            "pos": [-1.0, 0, 0.6]
+          },
+          {
+            "prop": "vending_machine",
+            "pos": [10.4, 0, -1.0],
+            "rot": -90,
+            "tint": "#2b9348"
+          },
+          {
+            "prop": "pizza_stack",
+            "pos": [-8.0, 0.77, 5.0]
+          },
+          {
+            "prop": "filing_cabinet",
+            "pos": [-10.4, 0, 2.0],
+            "rot": 90
+          }
+        ],
+        "signs": [
+          {
+            "text": "ENTREPÔT N°7\nMatelas · GPU · Matelas",
+            "pos": [0, 4.6, -7.86],
+            "size": 110,
+            "color": "#ffd60a"
+          },
+          {
+            "text": "Zone de sieste stratégique",
+            "pos": [7.5, 3.0, -7.86],
+            "size": 56,
+            "color": "#fefae0"
+          },
+          {
+            "text": "Vitesse max chariot : 6 km/h\nRecord actuel : 47 km/h (Kevin)",
+            "pos": [10.88, 2.6, 2.0],
+            "size": 46,
+            "rot": -90,
+            "color": "#ffd60a"
+          }
+        ],
+        "talks": [
+          {
+            "prompt": "Grimper sur les matelas",
+            "pos": [7.5, 1.0, -6.3],
+            "size": [6.2, 1.6, 1.6],
+            "lines": [
+              "Ancien stock d'un vendeur de matelas en faillite. Tes serveurs dorment mieux que toi.",
+              "Un matelas porte l'étiquette « ne pas retirer sous peine de poursuites ». Tu la retires. Rien ne se passe. Pour l'instant.",
+              "Tu sautes sur la pile. Trois GPU tombent du rack d'à côté. Ça s'appelle du load balancing."
+            ]
+          },
+          {
+            "prompt": "Démarrer le chariot",
+            "pos": [0.5, 1.0, 3.0],
+            "size": [1.4, 1.6, 2.0],
+            "lines": ["Le chariot élévateur ne démarre pas. Il attend un abonnement « Chariot+ » à 9,99 €/mois.", "Un post-it sur le volant : « Kevin, PLUS JAMAIS. »"]
+          }
+        ]
+      },
+      {
+        "site": "bunker",
+        "size": [14, 2.8, 12],
+        "floor": "#495057",
+        "wall": "#6c757d",
+        "ceiling": "#343a40",
+        "light": "#ff8080",
+        "light_energy": 1.0,
+        "window": "#d00000",
+        "computer": {
+          "pos": [0, 0, -4.4]
+        },
+        "door_x": -4.5,
+        "props": [
+          {
+            "prop": "blast_door",
+            "pos": [4.5, 0, -5.75]
+          },
+          {
+            "prop": "bunk_bed",
+            "pos": [-6.0, 0, -3.5]
+          },
+          {
+            "prop": "bunk_bed",
+            "pos": [-6.0, 0, -0.8]
+          },
+          {
+            "prop": "canned_food",
+            "pos": [6.3, 0, 2.0],
+            "rot": -90
+          },
+          {
+            "prop": "canned_food",
+            "pos": [6.3, 0, 3.4],
+            "rot": -90
+          },
+          {
+            "prop": "crt_tv",
+            "pos": [-2.0, 0.75, -5.4]
+          },
+          {
+            "prop": "filing_cabinet",
+            "pos": [-2.0, 0, -5.4]
+          },
+          {
+            "prop": "rack",
+            "pos": [3.0, 0, 0],
+            "repeat": [3, 0, 1.2]
+          },
+          {
+            "prop": "rack",
+            "pos": [4.5, 0, 0],
+            "rot": 180,
+            "repeat": [3, 0, 1.2]
+          },
+          {
+            "prop": "neon_bar",
+            "pos": [0, 2.3, -5.85],
+            "tint": "#ff0000"
+          },
+          {
+            "prop": "water_cooler",
+            "pos": [-6.3, 0, 3.5]
+          },
+          {
+            "prop": "can_pyramid",
+            "pos": [0.6, 0.77, -4.45]
+          },
+          {
+            "prop": "trash_bin",
+            "pos": [-3.0, 0, 4.8]
+          }
+        ],
+        "signs": [
+          {
+            "text": "BUNKER ANTI-RÉGULATION\nNiveau -3",
+            "pos": [-2.0, 2.0, -5.86],
+            "size": 48,
+            "color": "#ff4d4d"
+          },
+          {
+            "text": "En cas d'AGI : rester calme\net renommer le dossier en « v2 »",
+            "pos": [-6.88, 1.8, 2.0],
+            "size": 36,
+            "rot": 90,
+            "color": "#ffd60a"
+          },
+          {
+            "text": "Stock : 400 boîtes de raviolis\n2 GPU · 0 plan B",
+            "pos": [6.88, 2.3, 2.7],
+            "size": 36,
+            "rot": -90,
+            "color": "#ffd60a"
+          }
+        ],
+        "talks": [
+          {
+            "prompt": "Appuyer sur le gros bouton rouge",
+            "pos": [4.5, 1.3, -5.6],
+            "size": [2.6, 2.6, 0.6],
+            "lines": [
+              "Tu appuies. Une voix dit : « Mode survie activé ». Le distributeur de raviolis se met en route.",
+              "Le bouton rouge commande une pizza. Livraison estimée : la fin du monde + 30 min.",
+              "Le gros bouton rouge est relié à… rien. C'est le bouton « placebo ». Le stagiaire appuie dessus pour se calmer."
+            ]
+          },
+          {
+            "prompt": "Allumer la vieille télé",
+            "pos": [-2.0, 1.0, -5.4],
+            "size": [0.7, 0.6, 0.6],
+            "lines": ["La télé ne capte qu'une chaîne : un direct de Jean-Michel qui mange des nouilles en promo.", "Flash spécial : « L'IA a pris le contrôle… du grille-pain d'une famille à Limoges. »"]
+          }
+        ]
+      },
+      {
+        "site": "tower",
+        "size": [24, 5, 18],
+        "floor": "#f8f9fa",
+        "wall": "#e9ecef",
+        "ceiling": "#ffffff",
+        "light": "#ffffff",
+        "light_energy": 1.5,
+        "window": "#a2d2ff",
+        "computer": {
+          "pos": [0, 0, -6.5]
+        },
+        "door_x": 0,
+        "props": [
+          {
+            "prop": "marble_desk",
+            "pos": [-6.0, 0, 6.0],
+            "rot": 180
+          },
+          {
+            "prop": "big_screen",
+            "pos": [0, 0, -8.85],
+            "tint": "#7209b7"
+          },
+          {
+            "prop": "fountain_indoor",
+            "pos": [0, 0, 1.5]
+          },
+          {
+            "prop": "statue_ai",
+            "pos": [-6.0, 0, -5.5]
+          },
+          {
+            "prop": "slide",
+            "pos": [9.5, 0, -4.5]
+          },
+          {
+            "prop": "ball_pit",
+            "pos": [9.5, 0, -1.5]
+          },
+          {
+            "prop": "arcade",
+            "pos": [-10.8, 0, -5.0],
+            "rot": 90,
+            "repeat": [4, 0, 1.1]
+          },
+          {
+            "prop": "rack_rgb",
+            "pos": [6.5, 0, 4.0],
+            "rot": 180,
+            "repeat": [5, 1.0, 0]
+          },
+          {
+            "prop": "rack_rgb",
+            "pos": [-10.5, 0, 4.5],
+            "rot": 180,
+            "tint": "#00f5d4",
+            "repeat": [5, 1.0, 0]
+          },
+          {
+            "prop": "sofa",
+            "pos": [-5.0, 0, 0.5],
+            "rot": 90,
+            "tint": "#212529"
+          },
+          {
+            "prop": "sofa",
+            "pos": [5.0, 0, 0.5],
+            "rot": -90,
+            "tint": "#212529"
+          },
+          {
+            "prop": "coffee_table",
+            "pos": [0, 0, -2.5]
+          },
+          {
+            "prop": "trophy_shelf",
+            "pos": [-3.5, 0, -8.85]
+          },
+          {
+            "prop": "plant",
+            "pos": [-11.4, 0, -8.4]
+          },
+          {
+            "prop": "plant",
+            "pos": [11.4, 0, -8.4]
+          },
+          {
+            "prop": "plant",
+            "pos": [-11.4, 0, 8.4]
+          },
+          {
+            "prop": "plant",
+            "pos": [11.4, 0, 8.4]
+          },
+          {
+            "prop": "flamingo",
+            "pos": [6.0, 0, -7.5],
+            "rot": 200
+          },
+          {
+            "prop": "gong",
+            "pos": [-6.0, 0, -8.3]
+          },
+          {
+            "prop": "rug",
+            "pos": [0, 0, 1.5],
+            "tint": "#ffd60a",
+            "scale": 2.0
+          },
+          {
+            "prop": "neon_bar",
+            "pos": [-6.0, 4.2, -8.88],
+            "tint": "#7209b7"
+          },
+          {
+            "prop": "neon_bar",
+            "pos": [6.0, 4.2, -8.88],
+            "tint": "#00f5d4"
+          }
+        ],
+        "signs": [
+          {
+            "text": "SIÈGE MONDIAL\n(12 étages, on en utilise un)",
+            "pos": [0, 4.4, -8.86],
+            "size": 70,
+            "color": "#3a0ca3"
+          },
+          {
+            "text": "Toboggan réservé\naux licornes",
+            "pos": [9.5, 3.6, -8.86],
+            "size": 46,
+            "color": "#ff006e"
+          },
+          {
+            "text": "Mur des valeurs :\nAudace · Bienveillance · Clause de non-concurrence",
+            "pos": [-11.88, 3.0, 0],
+            "size": 46,
+            "rot": 90,
+            "color": "#3a0ca3"
+          }
+        ],
+        "talks": [
+          {
+            "prompt": "Regarder la statue",
+            "pos": [-6.0, 1.2, -5.5],
+            "size": [1.0, 2.4, 1.0],
+            "lines": [
+              "Statue « L'IA bienveillante ». Ses yeux rouges te suivent. Elle a coûté plus cher que les serveurs.",
+              "Plaque : « Offerte par nous-mêmes à nous-mêmes, pour nous-mêmes ».",
+              "La statue cligne des yeux. C'est une LED en panne. Ou pas."
+            ]
+          },
+          {
+            "prompt": "Descendre le toboggan",
+            "pos": [9.5, 1.2, -4.5],
+            "size": [1.0, 2.4, 3.0],
+            "lines": ["WOUHOU ! Tu atterris dans la piscine à balles. Un investisseur dedans te tend sa carte.", "Le toboggan a été validé par le service juridique, à condition de dire « wouhou » de façon responsable."]
+          },
+          {
+            "prompt": "Jeter une pièce",
+            "pos": [0, 0.6, 1.5],
+            "size": [2.0, 1.2, 2.0],
+            "lines": ["Tu fais un vœu : « une série B ». La fontaine te répond « valo trop haute ».", "Au fond de la fontaine : des pièces, un badge de stagiaire et une clé USB « NE PAS OUVRIR (secrets) »."]
+          }
+        ]
+      },
+      {
+        "site": "lake_datacenter",
+        "size": [26, 5, 20],
+        "floor": "#f1f3f5",
+        "wall": "#ffffff",
+        "ceiling": "#e9ecef",
+        "light": "#e0fbfc",
+        "light_energy": 1.5,
+        "window": "#48cae4",
+        "computer": {
+          "pos": [-10.5, 0, 7.5],
+          "rot": 180
+        },
+        "door_x": 6.0,
+        "props": [
+          {
+            "prop": "rack",
+            "pos": [-9.0, 0, -7.5],
+            "repeat": [15, 1.2, 0]
+          },
+          {
+            "prop": "rack",
+            "pos": [-9.0, 0, -4.5],
+            "rot": 180,
+            "repeat": [15, 1.2, 0]
+          },
+          {
+            "prop": "rack",
+            "pos": [-9.0, 0, -1.5],
+            "repeat": [15, 1.2, 0]
+          },
+          {
+            "prop": "rack",
+            "pos": [-9.0, 0, 1.5],
+            "rot": 180,
+            "repeat": [15, 1.2, 0]
+          },
+          {
+            "prop": "aquarium",
+            "pos": [11.5, 0, 5.0],
+            "rot": -90
+          },
+          {
+            "prop": "aquarium",
+            "pos": [11.5, 0, 7.5],
+            "rot": -90
+          },
+          {
+            "prop": "big_screen",
+            "pos": [0, 0, -9.85],
+            "tint": "#00b4d8"
+          },
+          {
+            "prop": "water_cooler",
+            "pos": [-12.3, 0, 4.0]
+          },
+          {
+            "prop": "plant",
+            "pos": [-12.3, 0, 9.4]
+          },
+          {
+            "prop": "statue_ai",
+            "pos": [2.0, 0, 6.5],
+            "rot": 180
+          },
+          {
+            "prop": "duck",
+            "pos": [8.0, 0, 6.5],
+            "rot": 210,
+            "scale": 0.6
+          },
+          {
+            "prop": "solar_panel",
+            "pos": [-4.0, 0, 7.5],
+            "repeat": [3, 2.0, 0]
+          }
+        ],
+        "signs": [
+          {
+            "text": "REFROIDI AU LAC\nTruites certifiées ISO 27001",
+            "pos": [0, 4.4, -9.86],
+            "size": 80,
+            "color": "#0077b6"
+          },
+          {
+            "text": "Merci de ne pas nourrir les truites\navec des tokens",
+            "pos": [12.88, 2.8, 6.2],
+            "size": 42,
+            "rot": -90,
+            "color": "#0077b6"
+          },
+          {
+            "text": "Consommation : 1 lac / mois",
+            "pos": [-12.88, 3.2, 0],
+            "size": 46,
+            "rot": 90,
+            "color": "#0077b6"
+          }
+        ],
+        "talks": [
+          {
+            "prompt": "Saluer les truites",
+            "pos": [11.5, 1.3, 6.2],
+            "size": [0.8, 1.6, 5.0],
+            "lines": [
+              "Les truites refroidissent les GPU. Elles demandent une mutuelle et des tickets resto.",
+              "Une truite fait des bulles en forme de graphe de perte. Il descend. Elle est meilleure que ton équipe ML.",
+              "Le syndicat des truites a déposé un préavis de grève pour « eau trop tiède »."
+            ]
+          },
+          {
+            "prompt": "Écouter les serveurs",
+            "pos": [0, 1.2, -3.0],
+            "size": [18.0, 2.4, 1.0],
+            "lines": ["Le ronronnement des serveurs ressemble à un chœur grégorien qui calcule des gradients.", "Un serveur fait un bruit bizarre. Le technicien lui parle doucement. Ça marche."]
+          }
+        ]
+      }
+    ]
+  }
+}
