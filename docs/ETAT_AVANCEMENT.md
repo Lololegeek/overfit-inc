@@ -253,7 +253,15 @@ Piège : un script lancé avec `-s` n'a pas les autoloads (`EventBus`). Pour tes
   - les poses répétées 3 fois ou plus passent en `MultiMeshInstance3D` (`PropBuilder.build_row`), comme les lampes des plafonds ;
   - `visibility_range_end` par décor (`cull`), pas d'ombre pour les petites pièces et les lumières ;
   - lampes de bureau sans ombre ; seul le soleil de la rue en projette (45 m), et le réglage Ombres s'applique aussi aux zones construites plus tard ;
-  - ciel recalculé au plus une fois par quart d'heure de jeu (`Sky.RADIANCE_SIZE_32`).
+  - ciel recalculé au plus une fois par quart d'heure de jeu (`Sky.RADIANCE_SIZE_128`).
+
+### Rue réaliste : façades en kit, matières PBR, boutiques où l'on entre (fait)
+
+- Matières : `SurfaceLibrary` (`src/world3d/kit/surface_library.gd`) donne des matériaux PBR triplanaires (scans Poly Haven 1K dans `assets/textures/surfaces/`, copiés par `tools/surface_textures.py`) : chaussée, trottoirs, pelouse, briques, enduits, béton, carrelage. `SceneKit.surface_block` pose un bloc avec l'une d'elles. Chaque bâtiment a un `facade` dans `street.json`.
+- Ciel : ciel physique le jour (`OutdoorLook`), ambiance tirée du ciel, perspective atmosphérique, ombres du soleil à 80 m.
+- Bâtiments : `FacadeLayout` (plan pur) + `WallBuilder` (murs percés, ou seulement leurs collisions). Les bâtiments marqués `"kit": true` sont habillés par `FacadeKitPlan` avec les modules `fk_*` (kit Poly Haven « Modular Urban Apartments Facade » recentré par `art/blender/facade_kit.py`) : fenêtres à encadrements, porte d'immeuble, bandeaux, corniche, piliers d'angle ; le crépi (matériau « Plaster ») est remplacé en jeu par la matière `facade` du bâtiment. Les autres (garage, tour, entrepôt, bunker, péniche, laverie, data center) gardent les murs simples.
+- Boutiques : devanture en bois peint (`fk_shopfront`, `fk_shopdoor`, teinte = accent assombri), porte vitrée ouverte, enseigne sur le bandeau. On entre à pied ; on parle au vendeur au comptoir (zone `Interior/Vendor`, action `open_shop`). Le mobilier de chaque boutique est dans `street.json` (`interior`, x depuis l'axe, z depuis le mur du fond), modèles scannés dans `assets/models/street/shop/` (`art/blender/shop_furniture.py`).
+- Outil de capture local (non versionné) : `tools/_street_shot.tscn` enregistre des vues de la rue en PNG ; rediriger sa sortie vers un fichier (avec un pipe, Godot quitte sans rien enregistrer).
 
 ## 5. Tâche en cours
 
@@ -267,7 +275,7 @@ Rien en cours. Points à vérifier en jouant :
 
 1. Essayer le jeu pour de vrai (section 5) et corriger ce qui gêne, surtout sur téléphone.
 2. Économie : avec les levées, le bot d'équilibrage dépasse 5 M€ dès le jour 60 puis stagne jusqu'à l'IPO (victoire vers les jours 170 à 200). Ajouter des grosses dépenses de fin de partie ou réduire les levées.
-3. Monde : des PNJ qui marchent dans la rue, des intérieurs pour les boutiques, des klaxons et sons de moteur, sauvegarder la position du joueur et de la voiture.
+3. Monde : lieux (sites) où l'on entre à pied comme les boutiques (aujourd'hui la porte téléporte vers `offices.json`), façades en kit pour l'entrepôt et le data center (kit Poly Haven « modular_factory_facade » déjà téléchargé), murs intérieurs des boutiques plus variés, des PNJ qui marchent dans la rue, des klaxons et sons de moteur, sauvegarder la position du joueur et de la voiture.
 4. Suite de la saga Jean-Michel (nouvelle saison de mails), événements liés à l'équipe.
 5. Mesurer les FPS sur RX 6600.
 6. Dette connue :
