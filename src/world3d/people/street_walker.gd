@@ -3,7 +3,8 @@ extends Node3D
 ## Un passant : il suit son couloir de trottoir (SidewalkLanes), change de
 ## couloir devant un obstacle, fait demi-tour au bout de la rue, s'arrête
 ## parfois regarder son téléphone, et quand le joueur lui barre la route il
-## s'arrête, se tourne vers lui et lâche une réplique. Repère : celui de la rue.
+## s'arrête, se tourne vers lui et lâche une réplique. Un livreur pressé
+## (`rush`) sprinte sans s'arrêter et crie en passant. Repère : celui de la rue.
 
 enum Stage { WALK, PAUSE, CHAT }
 
@@ -16,12 +17,18 @@ const CHAT_COOLDOWN: float = 14.0
 ## Le joueur est « sur le chemin » à moins de cette distance, devant.
 const BUMP_DISTANCE: float = 1.5
 const LABEL_HEIGHT: float = 2.15
+## Vitesse à laquelle les animations de marche et de sprint sont jouées telles quelles.
+const WALK_ANIM_SPEED: float = 1.3
+const SPRINT_ANIM_SPEED: float = 4.0
+const SHOUT_TIME: float = 2.5
 
 var stage: Stage = Stage.WALK
 ## Sens de marche le long de la route : 1 vers +x, -1 vers -x.
 var direction: float = 1.0
 var speed: float = 1.2
 var lane: float = 0.0
+## Livreur pressé : sprint, jamais d'arrêt, il crie au lieu de discuter.
+var rush: bool = false
 
 var _lanes: SidewalkLanes
 var _lines: PackedStringArray
@@ -32,6 +39,7 @@ var _cooldown: float = 0.0
 var _body: Node3D
 var _player: AnimationPlayer
 var _label: Label3D
+var _gait: StringName = &"Walk"
 
 
 func setup(look: PersonLook, lanes: SidewalkLanes, spot: Vector2, walk_direction: float, walk_speed: float,
@@ -46,13 +54,19 @@ func setup(look: PersonLook, lanes: SidewalkLanes, spot: Vector2, walk_direction
 	lane = spot.y
 	position = Vector3(spot.x, 0.05, spot.y)
 	rotation.y = _heading()
-	_body = PersonBuilder.build(look, &"Walk", false)
+	_body = PersonBuilder.build(look, _gait, false)
 	add_child(_body)
 	_player = PersonBuilder.animation_player(_body)
 	if _player != null:
-		_player.speed_scale = speed / 1.3
+		_player.speed_scale = speed / (SPRINT_ANIM_SPEED if rush else WALK_ANIM_SPEED)
 	_label = SpeechLabel.make(LABEL_HEIGHT)
 	add_child(_label)
+
+
+## En fait un livreur pressé ; à appeler avant setup().
+func make_courier() -> void:
+	rush = true
+	_gait = &"Sprint"
 
 
 ## Avance de `delta` secondes ; `player` est la position du joueur dans le
@@ -62,6 +76,9 @@ func advance(delta: float, player: Vector3) -> void:
 	_timer -= delta
 	match stage:
 		Stage.WALK:
+			if rush:
+				_rush(delta, player)
+				return
 			if _in_the_way(player):
 				_chat(player)
 				return
@@ -92,6 +109,21 @@ func _walk(delta: float) -> void:
 	_face(Vector2(direction * speed, lane - position.z), delta)
 
 
+## Le livreur ne s'arrête jamais : il crie en doublant le joueur.
+func _rush(delta: float, player: Vector3) -> void:
+	if _timer <= 0.0 and not _label.text.is_empty():
+		_label.text = ""
+	if _in_the_way(player) or (_cooldown <= 0.0 and _near(player, BUMP_DISTANCE * 2.0)):
+		_cooldown = CHAT_COOLDOWN * 0.5
+		_timer = SHOUT_TIME
+		_label.text = _lines[_rng.randi() % _lines.size()]
+	_walk(delta)
+
+
+func _near(player: Vector3, distance: float) -> bool:
+	return Vector2(player.x - position.x, player.z - position.z).length() < distance
+
+
 func _in_the_way(player: Vector3) -> bool:
 	if _cooldown > 0.0:
 		return false
@@ -110,7 +142,7 @@ func _chat(player: Vector3) -> void:
 
 func _resume() -> void:
 	stage = Stage.WALK
-	_animate(&"Walk")
+	_animate(_gait)
 
 
 func _animate(animation: StringName) -> void:

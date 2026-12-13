@@ -15,6 +15,8 @@ var lines: PackedStringArray = []
 ## `default_obstacle`.
 var obstacles: Dictionary[StringName, float] = {}
 var default_obstacle: float = 0.45
+## Livreurs au sprint (aucun si absent).
+var courier: CourierDef = CourierDef.new()
 
 
 static func from_dict(data: Dictionary, context: String, reader: DataReader) -> WalkerDef:
@@ -32,6 +34,11 @@ static func from_dict(data: Dictionary, context: String, reader: DataReader) -> 
 		reader.add_error(context, "il faut des allures et des répliques")
 	walkers.default_obstacle = reader.read_optional_float(data, "default_obstacle", context, 0.45, 0.0, 5.0)
 	walkers.obstacles = reader.read_optional_float_map(data, "obstacles", context)
+	if data.has("courier"):
+		if data["courier"] is Dictionary:
+			walkers.courier = CourierDef.from_dict(data["courier"], context + ".courier", reader)
+		else:
+			reader.add_error(context, "« courier » doit être un objet")
 	return walkers
 
 

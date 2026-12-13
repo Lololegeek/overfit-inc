@@ -1,7 +1,8 @@
 extends GutTest
 ## Passants : les couloirs restent sur les trottoirs et évitent les décors,
 ## un passant avance, fait demi-tour au bout de la rue et s'arrête pour
-## parler quand le joueur lui barre la route.
+## parler quand le joueur lui barre la route ; les livreurs sprintent et
+## crient sans s'arrêter.
 
 var _world: WorldData
 var _lanes: SidewalkLanes
@@ -59,6 +60,28 @@ func test_street_gets_its_walkers() -> void:
 	var walkers: StreetWalkers = StreetWalkers.new()
 	walkers.setup(_world.street, _world.people, 3)
 	add_child_autofree(walkers)
-	assert_eq(walkers.walkers().size(), _world.people.walkers.count)
+	assert_eq(walkers.walkers().size(), _world.people.walkers.count + _world.people.walkers.courier.count)
 	for walker: StreetWalker in walkers.walkers():
 		assert_false(_lanes.blocked(walker.position.x, walker.position.z), "Personne ne naît dans un décor")
+
+
+func test_couriers_sprint_and_shout_without_stopping() -> void:
+	var courier: CourierDef = _world.people.walkers.courier
+	assert_gt(courier.count, 0)
+	var walkers: StreetWalkers = StreetWalkers.new()
+	add_child_autofree(walkers)
+	walkers.setup(_world.street, _world.people, 7)
+	var runners: Array[StreetWalker] = []
+	for walker: StreetWalker in walkers.walkers():
+		if walker.rush:
+			runners.append(walker)
+	assert_eq(runners.size(), courier.count)
+	var runner: StreetWalker = runners[0]
+	assert_almost_eq(runner.speed, courier.speed, 0.001)
+	var start: float = runner.position.x
+	var ahead: Vector3 = Vector3(runner.position.x + runner.direction * 1.0, 1.7, runner.position.z)
+	runner.advance(0.1, ahead)
+	assert_eq(runner.stage, StreetWalker.Stage.WALK, "Un livreur ne s'arrête jamais")
+	var label: Label3D = runner.get_node("Line") as Label3D
+	assert_true(courier.shouts.has(label.text), "Il crie en doublant le joueur")
+	assert_ne(runner.position.x, start, "Il continue de courir")

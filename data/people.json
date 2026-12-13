@@ -331,7 +331,19 @@
         "bin_fire": 0.5,
         "tree": 0.6
       },
-      "default_obstacle": 0.45
+      "default_obstacle": 0.45,
+      "courier": {
+        "count": 2,
+        "look": "walker_courier",
+        "speed": 4.2,
+        "shouts": [
+          "PARDON ! COLIS ALIBUBBA EXPRESS !",
+          "LIVRÉ EN 400 JOURS OUVRÉS, MAIS LÀ JE SUIS EN RETARD !",
+          "ATTENTION ! CARTON FRAGILE ! (C'EST UN GPU) !",
+          "JE PEUX PAS M'ARRÊTER, MON ALGO ME NOTE !",
+          "SIGNEZ ICI ! TROP TARD, C'EST SIGNÉ !"
+        ]
+      }
     }
   }
 }

@@ -37,6 +37,9 @@ static func from_dict(data: Dictionary, context: String, reader: DataReader) -> 
 		for id: StringName in catalog.walkers.looks:
 			if catalog.find(id) == null:
 				reader.add_error("%s.walkers" % context, "allure inconnue « %s »" % id)
+		var courier: CourierDef = catalog.walkers.courier
+		if courier.count > 0 and catalog.find(courier.look) == null:
+			reader.add_error("%s.walkers.courier" % context, "allure inconnue « %s »" % courier.look)
 	else:
 		reader.add_error(context, "« walkers » manquant")
 	return catalog

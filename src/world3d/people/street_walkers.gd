@@ -25,6 +25,24 @@ func setup(street: StreetDef, catalog: PeopleCatalog, seed_value: int = -1) -> v
 				rng.randf_range(config.min_speed, config.max_speed), config.lines, config.pause_rate, rng)
 		add_child(walker)
 		_walkers.append(walker)
+	_spawn_couriers(config.courier, catalog, lanes, rng)
+
+
+func _spawn_couriers(courier: CourierDef, catalog: PeopleCatalog, lanes: SidewalkLanes,
+		rng: RandomNumberGenerator) -> void:
+	var look: PersonLook = catalog.find(courier.look)
+	if look == null:
+		return
+	for index: int in courier.count:
+		var spot: Vector2 = lanes.random_spot(rng)
+		if is_nan(spot.x):
+			continue
+		var runner: StreetWalker = StreetWalker.new()
+		runner.make_courier()
+		runner.setup(look, lanes, spot, 1.0 if index % 2 == 0 else -1.0, courier.speed, courier.shouts, 0.0, rng)
+		runner.name = "Courier"
+		add_child(runner, true)
+		_walkers.append(runner)
 
 
 func walkers() -> Array[StreetWalker]:
