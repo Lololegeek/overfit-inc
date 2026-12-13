@@ -11,6 +11,24 @@ Chaque asset tiers utilisé dans le jeu est listé ici avec sa source et sa lice
 | Tool Cart | `assets/models/furniture/tool_cart.glb` | [Poly Haven](https://polyhaven.com/a/tool_cart) | Savva Zakharov | CC0 |
 | Hanging Industrial Lamp | `assets/models/lighting/hanging_industrial_lamp.glb` | [Poly Haven](https://polyhaven.com/a/hanging_industrial_lamp) | Kuutti Siitonen | CC0 |
 | Desk Lamp Arm 01 | `assets/models/lighting/desk_lamp_arm_01.glb` | [Poly Haven](https://polyhaven.com/a/desk_lamp_arm_01) | Yann Kervran, Kuutti Siitonen | CC0 |
+| Street Lamp 01 | `assets/models/street/lamp_post.glb` | [Poly Haven](https://polyhaven.com/a/street_lamp_01) | Josh Dean | CC0 |
+| Metal Trash Can | `assets/models/street/street_bin.glb` | [Poly Haven](https://polyhaven.com/a/metal_trash_can) | GurJas Studios | CC0 |
+| Fire Hydrant | `assets/models/street/hydrant.glb` | [Poly Haven](https://polyhaven.com/a/fire_hydrant) | Dimitrios Savva | CC0 |
+| Concrete Road Barrier 02 | `assets/models/street/barrier.glb` | [Poly Haven](https://polyhaven.com/a/concrete_road_barrier_02) | Amal Kumar | CC0 |
+| Exterior Aircon Unit | `assets/models/street/ac_unit.glb` | [Poly Haven](https://polyhaven.com/a/exterior_aircon_unit) | Kuutti Siitonen | CC0 |
+| Modular Street Seating | `assets/models/street/bench.glb` | [Poly Haven](https://polyhaven.com/a/modular_street_seating) | Stuart Attenborrow | CC0 |
+| Shrub 03 | `assets/models/street/bush.glb` | [Poly Haven](https://polyhaven.com/a/shrub_03) | Rico Cilliers | CC0 |
+| Cash Register 01 | `assets/models/street/cash_register.glb` | [Poly Haven](https://polyhaven.com/a/CashRegister_01) | Poly Haven | CC0 |
+| Shelf 01 | `assets/models/street/shelf.glb` | [Poly Haven](https://polyhaven.com/a/Shelf_01) | Poly Haven | CC0 |
+| Cardboard Box 01 | `assets/models/street/cardboard_box.glb` | [Poly Haven](https://polyhaven.com/a/cardboard_box_01) | Poly Haven | CC0 |
+| Rubber Duck Toy | `assets/models/street/duck.glb` | [Poly Haven](https://polyhaven.com/a/rubber_duck_toy) | Poly Haven | CC0 |
+| Barrel 03 | `assets/models/street/barrel.glb` | [Poly Haven](https://polyhaven.com/a/barrel_03) | Poly Haven | CC0 |
+| Planter Box 01 | `assets/models/street/planter.glb` | [Poly Haven](https://polyhaven.com/a/planter_box_01) | Poly Haven | CC0 |
+| Trashbag | `assets/models/street/trashbag.glb` | [Poly Haven](https://polyhaven.com/a/trashbag) | Benny Weimer | CC0 |
+| Outdoor Table Chair Set 01 | `assets/models/street/terrace_set.glb` | [Poly Haven](https://polyhaven.com/a/outdoor_table_chair_set_01) | Poly Haven | CC0 |
+| Wooden Crate 01 | `assets/models/street/crate.glb` | [Poly Haven](https://polyhaven.com/a/wooden_crate_01) | Poly Haven | CC0 |
+| Plastic Crate 01 | `assets/models/street/plastic_crate.glb` | [Poly Haven](https://polyhaven.com/a/plastic_crate_01) | PierreB3D | CC0 |
+| Street Rat | `assets/models/street/rat.glb` | [Poly Haven](https://polyhaven.com/a/street_rat) | Poly Haven | CC0 |
 | Mounted Fluorescent Lights | `assets/models/lighting/mounted_fluorescent_lights.glb` | [Poly Haven](https://polyhaven.com/a/mounted_fluorescent_lights) | Ulan Cabanilla | CC0 |
 | Potted Plant 04 | `assets/models/decor/potted_plant_04.glb` | [Poly Haven](https://polyhaven.com/a/potted_plant_04) | James Ray Cock | CC0 |
 | Power Box 01 | `assets/models/decor/power_box_01.glb` | [Poly Haven](https://polyhaven.com/a/power_box_01) | Rico Cilliers, Yann Kervran | CC0 |
@@ -28,6 +46,8 @@ Chaque asset tiers utilisé dans le jeu est listé ici avec sa source et sa lice
 ## Modèles du projet
 
 Modélisés pour Overfit Inc. dans `art/blender/garage.blend` : baie 42U et ses équipements, PC tour, écran 27", clavier et souris, chaise de bureau, lit sur palettes, coque du garage. Les images d'écran sont générées par script.
+
+Décors de rue faits main (arbre, voitures, feux, abribus, panneau, food truck, fontaine, statue...) : générés par `art/blender/street_models.py` avec `art/blender/street_kit.py`, exportés dans `assets/models/street/`.
 
 ## Polices
 

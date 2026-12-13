@@ -1,0 +1,85 @@
+class_name ModelCache
+extends RefCounted
+## Modèles glb des décors, chargés une fois et découpés en morceaux simples
+## (maillage + position dans le modèle) : chaque copie posée réutilise les mêmes
+## maillages, et une rangée de copies devient une MultiMesh par morceau.
+## Un matériau dont le nom commence par « Paint » prend la teinte de la pose
+## (carrosserie d'une voiture, store d'une boutique...).
+
+const PAINT_PREFIX: String = "Paint"
+
+
+## Un morceau d'un modèle : un maillage, sa place, et ses surfaces à teinter.
+class Piece:
+	var mesh: Mesh
+	var transform: Transform3D
+	var paint_surfaces: PackedInt32Array = []
+
+
+static var _pieces: Dictionary[String, Array] = {}
+static var _bounds: Dictionary[String, AABB] = {}
+static var _painted: Dictionary[String, Material] = {}
+
+
+static func exists(path: String) -> bool:
+	return ResourceLoader.exists(path)
+
+
+## Morceaux du modèle (vide si le fichier manque).
+static func pieces(path: String) -> Array:
+	if _pieces.has(path):
+		return _pieces[path]
+	var result: Array = []
+	var bounds: AABB = AABB()
+	var scene: PackedScene = load(path) as PackedScene if exists(path) else null
+	if scene != null:
+		var root: Node = scene.instantiate()
+		var first: bool = true
+		for node: Node in root.find_children("*", "MeshInstance3D", true, false):
+			var instance: MeshInstance3D = node as MeshInstance3D
+			if instance.mesh == null:
+				continue
+			var piece: Piece = Piece.new()
+			piece.mesh = instance.mesh
+			piece.transform = _relative_transform(instance, root)
+			for surface: int in instance.mesh.get_surface_count():
+				var material: Material = instance.mesh.surface_get_material(surface)
+				if material != null and material.resource_name.begins_with(PAINT_PREFIX):
+					piece.paint_surfaces.append(surface)
+			result.append(piece)
+			var box: AABB = piece.transform * instance.mesh.get_aabb()
+			bounds = box if first else bounds.merge(box)
+			first = false
+		root.free()
+	_pieces[path] = result
+	_bounds[path] = bounds
+	return result
+
+
+## Boîte englobante du modèle entier, dans son repère.
+static func bounds(path: String) -> AABB:
+	pieces(path)
+	return _bounds.get(path, AABB())
+
+
+## Matériau « peint » d'une surface, teinté et partagé entre les copies de même couleur.
+static func painted(material: Material, tint: Color) -> Material:
+	var key: String = "%d:%s" % [material.get_instance_id(), tint.to_html()]
+	if _painted.has(key):
+		return _painted[key]
+	var copy: Material = material.duplicate()
+	var standard: BaseMaterial3D = copy as BaseMaterial3D
+	if standard != null:
+		standard.albedo_color = tint
+	_painted[key] = copy
+	return copy
+
+
+static func _relative_transform(node: Node3D, root: Node) -> Transform3D:
+	var result: Transform3D = node.transform
+	var parent: Node = node.get_parent()
+	while parent != null and parent != root:
+		if parent is Node3D:
+			result = (parent as Node3D).transform * result
+		parent = parent.get_parent()
+	return result

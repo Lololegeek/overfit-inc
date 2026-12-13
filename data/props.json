@@ -1121,38 +1121,7 @@
       {
         "id": "duck",
         "solid": true,
-        "parts": [
-          {
-            "shape": "sphere",
-            "size": [0.9, 0.9, 0.9],
-            "pos": [0, 0.45, 0],
-            "color": "#ffd23f"
-          },
-          {
-            "shape": "sphere",
-            "size": [0.55, 0.55, 0.55],
-            "pos": [0, 1.0, 0.2],
-            "color": "#ffd23f"
-          },
-          {
-            "shape": "box",
-            "size": [0.3, 0.1, 0.25],
-            "pos": [0, 0.95, 0.52],
-            "color": "#ff8a1a"
-          },
-          {
-            "shape": "sphere",
-            "size": [0.08, 0.08, 0.08],
-            "pos": [0.15, 1.08, 0.42],
-            "color": "#15161a"
-          },
-          {
-            "shape": "sphere",
-            "size": [0.08, 0.08, 0.08],
-            "pos": [-0.15, 1.08, 0.42],
-            "color": "#15161a"
-          }
-        ],
+        "model": "res://assets/models/street/duck.glb",
         "cull": 50
       },
       {
@@ -2303,25 +2272,13 @@
       {
         "id": "lamp_post",
         "solid": true,
+        "model": "res://assets/models/street/lamp_post.glb",
         "parts": [
           {
             "shape": "cylinder",
             "size": [0.12, 4.5, 0.12],
             "pos": [0, 2.25, 0],
             "color": "#2b2d36"
-          },
-          {
-            "shape": "box",
-            "size": [0.08, 0.08, 1.0],
-            "pos": [0, 4.45, 0.45],
-            "color": "#2b2d36"
-          },
-          {
-            "shape": "box",
-            "size": [0.4, 0.12, 0.25],
-            "pos": [0, 4.4, 0.95],
-            "color": "#fff3bf",
-            "emit": 3.0
           }
         ],
         "cull": 120
@@ -2329,24 +2286,13 @@
       {
         "id": "tree",
         "solid": true,
+        "model": "res://assets/models/street/tree.glb",
         "parts": [
           {
             "shape": "cylinder",
             "size": [0.3, 2.2, 0.3],
             "pos": [0, 1.1, 0],
             "color": "#7f5539"
-          },
-          {
-            "shape": "sphere",
-            "size": [2.2, 2.2, 2.2],
-            "pos": [0, 3.0, 0],
-            "color": "#2b9348"
-          },
-          {
-            "shape": "sphere",
-            "size": [1.5, 1.5, 1.5],
-            "pos": [0.6, 3.6, 0.3],
-            "color": "#55a630"
           }
         ],
         "cull": 110
@@ -2354,132 +2300,37 @@
       {
         "id": "bush",
         "solid": false,
-        "parts": [
-          {
-            "shape": "sphere",
-            "size": [1.1, 1.1, 1.1],
-            "pos": [0, 0.45, 0],
-            "color": "#2b9348"
-          },
-          {
-            "shape": "sphere",
-            "size": [0.8, 0.8, 0.8],
-            "pos": [0.45, 0.4, 0.2],
-            "color": "#55a630"
-          }
-        ],
+        "model": "res://assets/models/street/bush.glb",
         "cull": 60
       },
       {
         "id": "bench",
         "solid": true,
-        "parts": [
-          {
-            "shape": "box",
-            "size": [1.8, 0.06, 0.45],
-            "pos": [0, 0.45, 0],
-            "color": "#b98a5e"
-          },
-          {
-            "shape": "box",
-            "size": [1.8, 0.4, 0.05],
-            "pos": [0, 0.7, -0.22],
-            "color": "#b98a5e"
-          },
-          {
-            "shape": "box",
-            "size": [0.06, 0.45, 0.45],
-            "pos": [-0.8, 0.22, 0],
-            "color": "#2b2d36"
-          },
-          {
-            "shape": "box",
-            "size": [0.06, 0.45, 0.45],
-            "pos": [0.8, 0.22, 0],
-            "color": "#2b2d36"
-          }
-        ],
+        "model": "res://assets/models/street/bench.glb",
         "cull": 60
       },
       {
         "id": "street_bin",
         "solid": true,
-        "parts": [
-          {
-            "shape": "cylinder",
-            "size": [0.5, 0.9, 0.5],
-            "pos": [0, 0.45, 0],
-            "color": "#2d6a4f"
-          },
-          {
-            "shape": "cylinder",
-            "size": [0.55, 0.06, 0.55],
-            "pos": [0, 0.92, 0],
-            "color": "#2b2d36"
-          }
-        ],
+        "model": "res://assets/models/street/street_bin.glb",
         "cull": 50
       },
       {
         "id": "hydrant",
         "solid": true,
-        "parts": [
-          {
-            "shape": "cylinder",
-            "size": [0.25, 0.6, 0.25],
-            "pos": [0, 0.3, 0],
-            "color": "#ff4d4d"
-          },
-          {
-            "shape": "sphere",
-            "size": [0.25, 0.25, 0.25],
-            "pos": [0, 0.62, 0],
-            "color": "#ff4d4d"
-          },
-          {
-            "shape": "cylinder",
-            "size": [0.12, 0.3, 0.12],
-            "pos": [0, 0.4, 0],
-            "color": "#ff4d4d",
-            "rot": [0, 0, 90]
-          }
-        ],
+        "model": "res://assets/models/street/hydrant.glb",
         "cull": 40
       },
       {
         "id": "traffic_light",
         "solid": true,
+        "model": "res://assets/models/street/traffic_light.glb",
         "parts": [
           {
             "shape": "cylinder",
             "size": [0.12, 3.0, 0.12],
             "pos": [0, 1.5, 0],
             "color": "#2b2d36"
-          },
-          {
-            "shape": "box",
-            "size": [0.35, 0.9, 0.3],
-            "pos": [0, 3.3, 0],
-            "color": "#15161a"
-          },
-          {
-            "shape": "sphere",
-            "size": [0.2, 0.2, 0.2],
-            "pos": [0, 3.6, 0.15],
-            "color": "#ff4d4d",
-            "emit": 3.0
-          },
-          {
-            "shape": "sphere",
-            "size": [0.2, 0.2, 0.2],
-            "pos": [0, 3.3, 0.15],
-            "color": "#5c4d00"
-          },
-          {
-            "shape": "sphere",
-            "size": [0.2, 0.2, 0.2],
-            "pos": [0, 3.0, 0.15],
-            "color": "#0b3d1e"
           }
         ],
         "cull": 100
@@ -2487,939 +2338,205 @@
       {
         "id": "bus_stop",
         "solid": true,
-        "parts": [
-          {
-            "shape": "box",
-            "size": [3.0, 0.08, 1.4],
-            "pos": [0, 2.4, 0],
-            "color": "#8a919c"
-          },
-          {
-            "shape": "box",
-            "size": [3.0, 2.3, 0.05],
-            "pos": [0, 1.2, -0.65],
-            "color": "#a5d8ff"
-          },
-          {
-            "shape": "box",
-            "size": [0.08, 2.4, 0.08],
-            "pos": [-1.45, 1.2, 0.6],
-            "color": "#8a919c"
-          },
-          {
-            "shape": "box",
-            "size": [0.08, 2.4, 0.08],
-            "pos": [1.45, 1.2, 0.6],
-            "color": "#8a919c"
-          },
-          {
-            "shape": "box",
-            "size": [2.0, 0.06, 0.4],
-            "pos": [0, 0.5, -0.4],
-            "color": "#b98a5e"
-          },
-          {
-            "shape": "box",
-            "size": [1.2, 1.6, 0.04],
-            "pos": [-0.8, 1.3, -0.6],
-            "color": "paint",
-            "emit": 1.2
-          }
-        ],
+        "model": "res://assets/models/street/bus_stop.glb",
         "paint": "#9b5de5",
         "cull": 90
       },
       {
         "id": "mailbox",
         "solid": true,
-        "parts": [
-          {
-            "shape": "box",
-            "size": [0.45, 0.7, 0.4],
-            "pos": [0, 0.95, 0],
-            "color": "#ffd23f"
-          },
-          {
-            "shape": "cylinder",
-            "size": [0.1, 0.6, 0.1],
-            "pos": [0, 0.3, 0],
-            "color": "#2b2d36"
-          }
-        ],
+        "model": "res://assets/models/street/mailbox.glb",
         "cull": 40
       },
       {
         "id": "cone",
         "solid": true,
-        "parts": [
-          {
-            "shape": "cone",
-            "size": [0.35, 0.6, 0.35],
-            "pos": [0, 0.3, 0],
-            "color": "#ff8a1a"
-          },
-          {
-            "shape": "box",
-            "size": [0.45, 0.04, 0.45],
-            "pos": [0, 0.02, 0],
-            "color": "#ff8a1a"
-          }
-        ],
+        "model": "res://assets/models/street/cone.glb",
         "cull": 40
       },
       {
         "id": "barrier",
         "solid": true,
-        "parts": [
-          {
-            "shape": "box",
-            "size": [1.6, 0.25, 0.06],
-            "pos": [0, 0.9, 0],
-            "color": "#ff4d4d"
-          },
-          {
-            "shape": "box",
-            "size": [0.08, 1.0, 0.08],
-            "pos": [-0.7, 0.5, 0],
-            "color": "#e9ecef"
-          },
-          {
-            "shape": "box",
-            "size": [0.08, 1.0, 0.08],
-            "pos": [0.7, 0.5, 0],
-            "color": "#e9ecef"
-          }
-        ],
+        "model": "res://assets/models/street/barrier.glb",
         "cull": 60
       },
       {
         "id": "dumpster",
         "solid": true,
-        "parts": [
-          {
-            "shape": "box",
-            "size": [2.0, 1.2, 1.2],
-            "pos": [0, 0.65, 0],
-            "color": "#2d6a4f"
-          },
-          {
-            "shape": "box",
-            "size": [2.05, 0.08, 1.25],
-            "pos": [0, 1.3, -0.1],
-            "color": "#1b4332",
-            "rot": [-15, 0, 0]
-          },
-          {
-            "shape": "cylinder",
-            "size": [0.2, 0.1, 0.2],
-            "pos": [-0.8, 0.05, -0.45],
-            "color": "#15161a",
-            "rot": [0, 0, 90]
-          },
-          {
-            "shape": "cylinder",
-            "size": [0.2, 0.1, 0.2],
-            "pos": [-0.8, 0.05, 0.45],
-            "color": "#15161a",
-            "rot": [0, 0, 90]
-          },
-          {
-            "shape": "cylinder",
-            "size": [0.2, 0.1, 0.2],
-            "pos": [0.8, 0.05, -0.45],
-            "color": "#15161a",
-            "rot": [0, 0, 90]
-          },
-          {
-            "shape": "cylinder",
-            "size": [0.2, 0.1, 0.2],
-            "pos": [0.8, 0.05, 0.45],
-            "color": "#15161a",
-            "rot": [0, 0, 90]
-          }
-        ],
+        "model": "res://assets/models/street/dumpster.glb",
         "cull": 70
       },
       {
         "id": "bin_fire",
         "solid": true,
-        "parts": [
-          {
-            "shape": "cylinder",
-            "size": [0.6, 0.9, 0.6],
-            "pos": [0, 0.45, 0],
-            "color": "#495057"
-          },
-          {
-            "shape": "cone",
-            "size": [0.5, 0.7, 0.5],
-            "pos": [0, 1.15, 0],
-            "color": "#ff8a1a",
-            "emit": 4.0
-          },
-          {
-            "shape": "cone",
-            "size": [0.3, 0.5, 0.3],
-            "pos": [0.1, 1.25, 0.05],
-            "color": "#ffd23f",
-            "emit": 5.0
-          }
-        ],
+        "model": "res://assets/models/street/bin_fire.glb",
         "cull": 80
       },
       {
         "id": "pigeon",
         "solid": false,
-        "parts": [
-          {
-            "shape": "sphere",
-            "size": [0.25, 0.25, 0.25],
-            "pos": [0, 0.15, 0],
-            "color": "#868e96"
-          },
-          {
-            "shape": "sphere",
-            "size": [0.14, 0.14, 0.14],
-            "pos": [0, 0.3, 0.1],
-            "color": "#495057"
-          },
-          {
-            "shape": "cone",
-            "size": [0.05, 0.08, 0.05],
-            "pos": [0, 0.3, 0.19],
-            "color": "#ff8a1a",
-            "rot": [90, 0, 0]
-          },
-          {
-            "shape": "cylinder",
-            "size": [0.02, 0.06, 0.02],
-            "pos": [0.05, 0.03, 0],
-            "color": "#ff8a1a"
-          },
-          {
-            "shape": "cylinder",
-            "size": [0.02, 0.06, 0.02],
-            "pos": [-0.05, 0.03, 0],
-            "color": "#ff8a1a"
-          }
-        ],
+        "model": "res://assets/models/street/pigeon.glb",
         "cull": 35
       },
       {
         "id": "statue_jm",
         "solid": true,
-        "parts": [
-          {
-            "shape": "box",
-            "size": [1.4, 1.0, 1.4],
-            "pos": [0, 0.5, 0],
-            "color": "#adb5bd"
-          },
-          {
-            "shape": "cylinder",
-            "size": [0.5, 1.2, 0.5],
-            "pos": [0, 1.6, 0],
-            "color": "#b08d57"
-          },
-          {
-            "shape": "sphere",
-            "size": [0.45, 0.45, 0.45],
-            "pos": [0, 2.4, 0],
-            "color": "#b08d57"
-          },
-          {
-            "shape": "cylinder",
-            "size": [0.12, 0.9, 0.12],
-            "pos": [0.4, 2.2, 0],
-            "color": "#b08d57",
-            "rot": [0, 0, -40]
-          },
-          {
-            "shape": "cylinder",
-            "size": [0.3, 0.25, 0.3],
-            "pos": [0.72, 2.6, 0],
-            "color": "#e9ecef"
-          },
-          {
-            "shape": "box",
-            "size": [0.8, 0.3, 0.02],
-            "pos": [0, 0.6, 0.71],
-            "color": "#ffd700"
-          }
-        ],
+        "model": "res://assets/models/street/statue_jm.glb",
         "cull": 90
       },
       {
         "id": "fountain",
         "solid": true,
-        "parts": [
-          {
-            "shape": "cylinder",
-            "size": [4.0, 0.6, 4.0],
-            "pos": [0, 0.3, 0],
-            "color": "#adb5bd"
-          },
-          {
-            "shape": "cylinder",
-            "size": [3.7, 0.05, 3.7],
-            "pos": [0, 0.55, 0],
-            "color": "#4cc9f0",
-            "emit": 0.3
-          },
-          {
-            "shape": "cylinder",
-            "size": [0.5, 1.6, 0.5],
-            "pos": [0, 1.1, 0],
-            "color": "#adb5bd"
-          },
-          {
-            "shape": "cylinder",
-            "size": [1.4, 0.2, 1.4],
-            "pos": [0, 1.9, 0],
-            "color": "#adb5bd"
-          },
-          {
-            "shape": "sphere",
-            "size": [0.4, 0.4, 0.4],
-            "pos": [0, 2.2, 0],
-            "color": "#4cc9f0",
-            "emit": 0.4
-          }
-        ],
+        "model": "res://assets/models/street/fountain.glb",
         "cull": 100
       },
       {
         "id": "billboard",
         "solid": true,
-        "parts": [
-          {
-            "shape": "cylinder",
-            "size": [0.3, 5.0, 0.3],
-            "pos": [-2.0, 2.5, 0],
-            "color": "#2b2d36"
-          },
-          {
-            "shape": "cylinder",
-            "size": [0.3, 5.0, 0.3],
-            "pos": [2.0, 2.5, 0],
-            "color": "#2b2d36"
-          },
-          {
-            "shape": "box",
-            "size": [6.0, 3.0, 0.2],
-            "pos": [0, 6.0, 0],
-            "color": "#e9ecef"
-          },
-          {
-            "shape": "box",
-            "size": [5.7, 2.7, 0.05],
-            "pos": [0, 6.0, 0.12],
-            "color": "paint",
-            "emit": 1.0
-          }
-        ],
+        "model": "res://assets/models/street/billboard.glb",
         "paint": "#3a86ff",
         "cull": 160
       },
       {
         "id": "food_truck",
         "solid": true,
-        "parts": [
-          {
-            "shape": "box",
-            "size": [2.2, 2.2, 4.5],
-            "pos": [0, 1.4, 0],
-            "color": "paint"
-          },
-          {
-            "shape": "box",
-            "size": [0.05, 0.9, 2.4],
-            "pos": [1.12, 1.6, 0.2],
-            "color": "#15161a"
-          },
-          {
-            "shape": "box",
-            "size": [0.5, 0.06, 2.6],
-            "pos": [1.35, 1.1, 0.2],
-            "color": "#adb5bd"
-          },
-          {
-            "shape": "box",
-            "size": [2.0, 0.8, 1.0],
-            "pos": [0, 1.1, 2.6],
-            "color": "paint"
-          },
-          {
-            "shape": "cylinder",
-            "size": [0.7, 0.3, 0.7],
-            "pos": [-1.0, 0.35, -1.5],
-            "color": "#15161a",
-            "rot": [0, 0, 90]
-          },
-          {
-            "shape": "cylinder",
-            "size": [0.7, 0.3, 0.7],
-            "pos": [-1.0, 0.35, 1.8],
-            "color": "#15161a",
-            "rot": [0, 0, 90]
-          },
-          {
-            "shape": "cylinder",
-            "size": [0.7, 0.3, 0.7],
-            "pos": [1.0, 0.35, -1.5],
-            "color": "#15161a",
-            "rot": [0, 0, 90]
-          },
-          {
-            "shape": "cylinder",
-            "size": [0.7, 0.3, 0.7],
-            "pos": [1.0, 0.35, 1.8],
-            "color": "#15161a",
-            "rot": [0, 0, 90]
-          }
-        ],
+        "model": "res://assets/models/street/food_truck.glb",
         "paint": "#ffd23f",
         "cull": 110
       },
       {
         "id": "scooter",
         "solid": false,
-        "parts": [
-          {
-            "shape": "box",
-            "size": [0.15, 0.05, 1.0],
-            "pos": [0, 0.12, 0],
-            "color": "paint"
-          },
-          {
-            "shape": "cylinder",
-            "size": [0.04, 1.0, 0.04],
-            "pos": [0, 0.6, 0.45],
-            "color": "#2b2d36",
-            "rot": [-10, 0, 0]
-          },
-          {
-            "shape": "box",
-            "size": [0.5, 0.04, 0.04],
-            "pos": [0, 1.08, 0.52],
-            "color": "#2b2d36"
-          },
-          {
-            "shape": "cylinder",
-            "size": [0.2, 0.05, 0.2],
-            "pos": [0, 0.1, 0.48],
-            "color": "#15161a",
-            "rot": [0, 0, 90]
-          },
-          {
-            "shape": "cylinder",
-            "size": [0.2, 0.05, 0.2],
-            "pos": [0, 0.1, -0.45],
-            "color": "#15161a",
-            "rot": [0, 0, 90]
-          }
-        ],
+        "model": "res://assets/models/street/scooter.glb",
         "paint": "#3ddc84",
         "cull": 40
       },
       {
         "id": "shopping_cart",
         "solid": true,
-        "parts": [
-          {
-            "shape": "box",
-            "size": [0.6, 0.5, 0.9],
-            "pos": [0, 0.75, 0],
-            "color": "#8a919c"
-          },
-          {
-            "shape": "cylinder",
-            "size": [0.12, 0.05, 0.12],
-            "pos": [0.25, 0.06, 0.35],
-            "color": "#15161a",
-            "rot": [0, 0, 90]
-          },
-          {
-            "shape": "cylinder",
-            "size": [0.12, 0.05, 0.12],
-            "pos": [-0.25, 0.06, 0.35],
-            "color": "#15161a",
-            "rot": [0, 0, 90]
-          },
-          {
-            "shape": "cylinder",
-            "size": [0.12, 0.05, 0.12],
-            "pos": [0.25, 0.06, -0.35],
-            "color": "#15161a",
-            "rot": [0, 0, 90]
-          },
-          {
-            "shape": "box",
-            "size": [0.6, 0.04, 0.04],
-            "pos": [0, 1.05, -0.5],
-            "color": "#ff4d4d"
-          }
-        ],
+        "model": "res://assets/models/street/shopping_cart.glb",
         "cull": 40
       },
       {
         "id": "parked_car",
         "solid": true,
-        "parts": [
-          {
-            "shape": "box",
-            "size": [1.8, 0.6, 4.0],
-            "pos": [0, 0.55, 0],
-            "color": "paint"
-          },
-          {
-            "shape": "box",
-            "size": [1.6, 0.55, 2.0],
-            "pos": [0, 1.12, -0.2],
-            "color": "paint"
-          },
-          {
-            "shape": "box",
-            "size": [1.5, 0.45, 0.05],
-            "pos": [0, 1.12, 0.8],
-            "color": "#a5d8ff",
-            "rot": [-25, 0, 0]
-          },
-          {
-            "shape": "box",
-            "size": [0.3, 0.15, 0.05],
-            "pos": [-0.65, 0.6, 2.0],
-            "color": "#fff3bf",
-            "emit": 2.0
-          },
-          {
-            "shape": "box",
-            "size": [0.3, 0.15, 0.05],
-            "pos": [0.65, 0.6, 2.0],
-            "color": "#fff3bf",
-            "emit": 2.0
-          },
-          {
-            "shape": "cylinder",
-            "size": [0.65, 0.3, 0.65],
-            "pos": [-0.85, 0.33, -1.3],
-            "color": "#15161a",
-            "rot": [0, 0, 90]
-          },
-          {
-            "shape": "cylinder",
-            "size": [0.65, 0.3, 0.65],
-            "pos": [-0.85, 0.33, 1.3],
-            "color": "#15161a",
-            "rot": [0, 0, 90]
-          },
-          {
-            "shape": "cylinder",
-            "size": [0.65, 0.3, 0.65],
-            "pos": [0.85, 0.33, -1.3],
-            "color": "#15161a",
-            "rot": [0, 0, 90]
-          },
-          {
-            "shape": "cylinder",
-            "size": [0.65, 0.3, 0.65],
-            "pos": [0.85, 0.33, 1.3],
-            "color": "#15161a",
-            "rot": [0, 0, 90]
-          }
-        ],
+        "model": "res://assets/models/street/parked_car.glb",
         "paint": "#e63946",
         "cull": 120
       },
       {
         "id": "car_body",
         "solid": false,
-        "parts": [
-          {
-            "shape": "box",
-            "size": [1.7, 0.5, 3.6],
-            "pos": [0, 0.5, 0],
-            "color": "paint"
-          },
-          {
-            "shape": "box",
-            "size": [1.5, 0.5, 1.7],
-            "pos": [0, 0.98, -0.25],
-            "color": "paint"
-          },
-          {
-            "shape": "box",
-            "size": [1.4, 0.42, 0.05],
-            "pos": [0, 0.98, 0.62],
-            "color": "#a5d8ff",
-            "rot": [-28, 0, 0]
-          },
-          {
-            "shape": "box",
-            "size": [1.4, 0.42, 0.05],
-            "pos": [0, 0.98, -1.12],
-            "color": "#a5d8ff",
-            "rot": [28, 0, 0]
-          },
-          {
-            "shape": "box",
-            "size": [0.32, 0.14, 0.05],
-            "pos": [-0.6, 0.55, 1.8],
-            "color": "#fff3bf",
-            "emit": 2.5
-          },
-          {
-            "shape": "box",
-            "size": [0.32, 0.14, 0.05],
-            "pos": [0.6, 0.55, 1.8],
-            "color": "#fff3bf",
-            "emit": 2.5
-          },
-          {
-            "shape": "box",
-            "size": [0.32, 0.12, 0.05],
-            "pos": [-0.6, 0.55, -1.8],
-            "color": "#ff4d4d",
-            "emit": 2.0
-          },
-          {
-            "shape": "box",
-            "size": [0.32, 0.12, 0.05],
-            "pos": [0.6, 0.55, -1.8],
-            "color": "#ff4d4d",
-            "emit": 2.0
-          },
-          {
-            "shape": "box",
-            "size": [1.0, 0.06, 0.3],
-            "pos": [0, 1.27, -0.25],
-            "color": "#ffd23f"
-          },
-          {
-            "shape": "box",
-            "size": [0.6, 0.25, 0.05],
-            "pos": [0, 0.35, 1.82],
-            "color": "#15161a"
-          }
-        ],
+        "model": "res://assets/models/street/car_body.glb",
         "paint": "#6d28d9"
       },
       {
         "id": "wheel",
         "solid": false,
-        "parts": [
-          {
-            "shape": "cylinder",
-            "size": [0.62, 0.26, 0.62],
-            "pos": [0, 0, 0],
-            "color": "#15161a",
-            "rot": [0, 0, 90]
-          },
-          {
-            "shape": "cylinder",
-            "size": [0.32, 0.27, 0.32],
-            "pos": [0, 0, 0],
-            "color": "#8a919c",
-            "rot": [0, 0, 90]
-          }
-        ]
+        "model": "res://assets/models/street/wheel.glb"
       },
       {
         "id": "crosswalk",
         "solid": false,
-        "parts": [
-          {
-            "shape": "box",
-            "size": [0.6, 0.01, 5.0],
-            "pos": [-3.0, 0.01, 0],
-            "color": "#e9ecef"
-          },
-          {
-            "shape": "box",
-            "size": [0.6, 0.01, 5.0],
-            "pos": [-1.8, 0.01, 0],
-            "color": "#e9ecef"
-          },
-          {
-            "shape": "box",
-            "size": [0.6, 0.01, 5.0],
-            "pos": [-0.6, 0.01, 0],
-            "color": "#e9ecef"
-          },
-          {
-            "shape": "box",
-            "size": [0.6, 0.01, 5.0],
-            "pos": [0.6, 0.01, 0],
-            "color": "#e9ecef"
-          },
-          {
-            "shape": "box",
-            "size": [0.6, 0.01, 5.0],
-            "pos": [1.8, 0.01, 0],
-            "color": "#e9ecef"
-          },
-          {
-            "shape": "box",
-            "size": [0.6, 0.01, 5.0],
-            "pos": [3.0, 0.01, 0],
-            "color": "#e9ecef"
-          }
-        ],
+        "model": "res://assets/models/street/crosswalk.glb",
         "cull": 80
       },
       {
         "id": "antenna",
         "solid": true,
-        "parts": [
-          {
-            "shape": "cylinder",
-            "size": [0.1, 3.0, 0.1],
-            "pos": [0, 1.5, 0],
-            "color": "#8a919c"
-          },
-          {
-            "shape": "sphere",
-            "size": [0.6, 0.6, 0.6],
-            "pos": [0, 3.2, 0],
-            "color": "#e9ecef"
-          },
-          {
-            "shape": "box",
-            "size": [0.05, 0.05, 0.05],
-            "pos": [0, 3.55, 0],
-            "color": "#ff4d4d",
-            "emit": 5.0
-          }
-        ],
+        "model": "res://assets/models/street/antenna.glb",
         "cull": 150
       },
       {
         "id": "solar_panel",
         "solid": true,
-        "parts": [
-          {
-            "shape": "box",
-            "size": [1.6, 0.05, 1.0],
-            "pos": [0, 0.6, 0],
-            "color": "#1d3557",
-            "rot": [25, 0, 0]
-          },
-          {
-            "shape": "box",
-            "size": [0.08, 0.6, 0.08],
-            "pos": [0, 0.3, 0],
-            "color": "#8a919c"
-          }
-        ],
+        "model": "res://assets/models/street/solar_panel.glb",
         "cull": 80
       },
       {
         "id": "ac_unit",
         "solid": true,
-        "parts": [
-          {
-            "shape": "box",
-            "size": [1.0, 0.8, 0.6],
-            "pos": [0, 0.4, 0],
-            "color": "#dee2e6"
-          },
-          {
-            "shape": "cylinder",
-            "size": [0.6, 0.05, 0.6],
-            "pos": [0, 0.45, 0.31],
-            "color": "#2b2d36",
-            "rot": [90, 0, 0]
-          }
-        ],
+        "model": "res://assets/models/street/ac_unit.glb",
         "cull": 70
       },
       {
         "id": "kebab_spit",
         "solid": true,
-        "parts": [
-          {
-            "shape": "cylinder",
-            "size": [0.05, 1.0, 0.05],
-            "pos": [0, 0.5, 0],
-            "color": "#8a919c"
-          },
-          {
-            "shape": "cylinder",
-            "size": [0.45, 0.6, 0.45],
-            "pos": [0, 0.55, 0],
-            "color": "#b5651d"
-          },
-          {
-            "shape": "box",
-            "size": [0.5, 0.7, 0.1],
-            "pos": [0, 0.5, -0.35],
-            "color": "#ff4d4d",
-            "emit": 2.0
-          }
-        ],
+        "model": "res://assets/models/street/kebab_spit.glb",
         "cull": 30
       },
       {
         "id": "counter",
         "solid": true,
-        "parts": [
-          {
-            "shape": "box",
-            "size": [2.4, 1.0, 0.6],
-            "pos": [0, 0.5, 0],
-            "color": "paint"
-          },
-          {
-            "shape": "box",
-            "size": [2.5, 0.05, 0.7],
-            "pos": [0, 1.02, 0],
-            "color": "#b98a5e"
-          }
-        ],
+        "model": "res://assets/models/street/counter.glb",
         "paint": "#495057",
         "cull": 40
       },
       {
         "id": "shelf_goods",
         "solid": true,
-        "parts": [
-          {
-            "shape": "box",
-            "size": [1.6, 1.8, 0.4],
-            "pos": [0, 0.9, -0.0],
-            "color": "#8a919c"
-          },
-          {
-            "shape": "box",
-            "size": [0.18, 0.22, 0.2],
-            "pos": [-0.6, 0.35, 0.05],
-            "color": "#ff4d4d"
-          },
-          {
-            "shape": "box",
-            "size": [0.18, 0.22, 0.2],
-            "pos": [-0.35, 0.35, 0.05],
-            "color": "#2e86de"
-          },
-          {
-            "shape": "box",
-            "size": [0.18, 0.22, 0.2],
-            "pos": [-0.1, 0.35, 0.05],
-            "color": "#ffd23f"
-          },
-          {
-            "shape": "box",
-            "size": [0.18, 0.22, 0.2],
-            "pos": [0.15, 0.35, 0.05],
-            "color": "#3ddc84"
-          },
-          {
-            "shape": "box",
-            "size": [0.18, 0.22, 0.2],
-            "pos": [0.4, 0.35, 0.05],
-            "color": "#ff5aa8"
-          },
-          {
-            "shape": "box",
-            "size": [0.18, 0.22, 0.2],
-            "pos": [0.65, 0.35, 0.05],
-            "color": "#ff8a1a"
-          },
-          {
-            "shape": "box",
-            "size": [0.18, 0.22, 0.2],
-            "pos": [-0.6, 0.85, 0.05],
-            "color": "#ff4d4d"
-          },
-          {
-            "shape": "box",
-            "size": [0.18, 0.22, 0.2],
-            "pos": [-0.35, 0.85, 0.05],
-            "color": "#2e86de"
-          },
-          {
-            "shape": "box",
-            "size": [0.18, 0.22, 0.2],
-            "pos": [-0.1, 0.85, 0.05],
-            "color": "#ffd23f"
-          },
-          {
-            "shape": "box",
-            "size": [0.18, 0.22, 0.2],
-            "pos": [0.15, 0.85, 0.05],
-            "color": "#3ddc84"
-          },
-          {
-            "shape": "box",
-            "size": [0.18, 0.22, 0.2],
-            "pos": [0.4, 0.85, 0.05],
-            "color": "#ff5aa8"
-          },
-          {
-            "shape": "box",
-            "size": [0.18, 0.22, 0.2],
-            "pos": [0.65, 0.85, 0.05],
-            "color": "#ff8a1a"
-          },
-          {
-            "shape": "box",
-            "size": [0.18, 0.22, 0.2],
-            "pos": [-0.6, 1.35, 0.05],
-            "color": "#ff4d4d"
-          },
-          {
-            "shape": "box",
-            "size": [0.18, 0.22, 0.2],
-            "pos": [-0.35, 1.35, 0.05],
-            "color": "#2e86de"
-          },
-          {
-            "shape": "box",
-            "size": [0.18, 0.22, 0.2],
-            "pos": [-0.1, 1.35, 0.05],
-            "color": "#ffd23f"
-          },
-          {
-            "shape": "box",
-            "size": [0.18, 0.22, 0.2],
-            "pos": [0.15, 1.35, 0.05],
-            "color": "#3ddc84"
-          },
-          {
-            "shape": "box",
-            "size": [0.18, 0.22, 0.2],
-            "pos": [0.4, 1.35, 0.05],
-            "color": "#ff5aa8"
-          },
-          {
-            "shape": "box",
-            "size": [0.18, 0.22, 0.2],
-            "pos": [0.65, 1.35, 0.05],
-            "color": "#ff8a1a"
-          }
-        ],
+        "model": "res://assets/models/street/shelf_goods.glb",
         "cull": 35
       },
       {
         "id": "cash_register",
         "solid": false,
-        "parts": [
-          {
-            "shape": "box",
-            "size": [0.4, 0.25, 0.35],
-            "pos": [0, 0.12, 0],
-            "color": "#2b2d36"
-          },
-          {
-            "shape": "box",
-            "size": [0.3, 0.15, 0.02],
-            "pos": [0, 0.32, -0.08],
-            "color": "#77ff99",
-            "rot": [-20, 0, 0],
-            "emit": 1.5
-          }
-        ],
+        "model": "res://assets/models/street/cash_register.glb",
         "cull": 20
+      },
+      {
+        "id": "barrel",
+        "solid": true,
+        "model": "res://assets/models/street/barrel.glb",
+        "cull": 40
+      },
+      {
+        "id": "crate",
+        "solid": true,
+        "model": "res://assets/models/street/crate.glb",
+        "cull": 35
+      },
+      {
+        "id": "plastic_crate",
+        "solid": true,
+        "model": "res://assets/models/street/plastic_crate.glb",
+        "cull": 30
+      },
+      {
+        "id": "cardboard_box",
+        "solid": true,
+        "model": "res://assets/models/street/cardboard_box.glb",
+        "cull": 30
+      },
+      {
+        "id": "trashbag",
+        "solid": false,
+        "model": "res://assets/models/street/trashbag.glb",
+        "cull": 30
+      },
+      {
+        "id": "planter",
+        "solid": true,
+        "model": "res://assets/models/street/planter.glb",
+        "cull": 50
+      },
+      {
+        "id": "terrace_set",
+        "solid": true,
+        "model": "res://assets/models/street/terrace_set.glb",
+        "cull": 50
+      },
+      {
+        "id": "rat",
+        "solid": false,
+        "model": "res://assets/models/street/rat.glb",
+        "cull": 20
+      },
+      {
+        "id": "shelf",
+        "solid": true,
+        "model": "res://assets/models/street/shelf.glb",
+        "cull": 35
       }
     ]
   }
