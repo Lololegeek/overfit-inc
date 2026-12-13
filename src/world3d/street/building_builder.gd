@@ -18,7 +18,7 @@ const CLOSED_DOOR_COLOR: Color = Color(0.1, 0.12, 0.14)
 const SLAB_SURFACE: StringName = &"concrete"
 
 
-static func build(building: BuildingDef, props: PropCatalog) -> Node3D:
+static func build(building: BuildingDef, props: PropCatalog, people: PeopleCatalog = null) -> Node3D:
 	var root: Node3D = Node3D.new()
 	root.name = "Building_%s" % building.id
 	root.position = building.position
@@ -29,7 +29,7 @@ static func build(building: BuildingDef, props: PropCatalog) -> Node3D:
 	_doors(root, building, layout)
 	_signs(root, building, layout)
 	if building.kind == &"shop":
-		ShopInterior.build(root, building, layout, props)
+		ShopInterior.build(root, building, layout, props, people)
 	return root
 
 

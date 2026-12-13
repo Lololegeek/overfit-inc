@@ -114,6 +114,30 @@
             "pos": [-3.65, 0.6, 5.8],
             "rot": 90
           }
+        ],
+        "people": [
+          {
+            "look": "kevin",
+            "pos": [-0.6, 0, 1.5],
+            "anim": "Idle_Talking",
+            "prompt": "Parler à Kévin",
+            "lines": [
+              "Elle a jamais miné, frère. Enfin, presque jamais.",
+              "Facture ? Quelle facture ?",
+              "Garantie : tant que t'as pas passé la porte."
+            ]
+          },
+          {
+            "look": "client_hoodie",
+            "pos": [0.4, 0, 4.0],
+            "rot": 200,
+            "anim": "Idle",
+            "prompt": "Parler au client",
+            "lines": [
+              "J'attends ma 4090. Kévin dit qu'elle « arrive du camion ».",
+              "Le carton était déjà ouvert. Normal, non ?"
+            ]
+          }
         ]
       },
       {
@@ -168,6 +192,38 @@
             "prop": "potted_plant",
             "pos": [-3.5, 0, 0.5]
           }
+        ],
+        "people": [
+          {
+            "look": "kebab_chef",
+            "pos": [-0.6, 0, 1.5],
+            "anim": "Idle_Talking",
+            "prompt": "Parler au patron",
+            "lines": [
+              "Sauce GPU ? Elle est bien chaude, elle tourne à 90 degrés.",
+              "Salade, tomate, oignon, transformer. Le classique.",
+              "Je fine-tune la broche depuis 1998."
+            ]
+          },
+          {
+            "look": "client_founder",
+            "pos": [0.2, 0, 3.9],
+            "rot": 185,
+            "anim": "Idle",
+            "prompt": "Parler au client",
+            "lines": ["Je déjeune ici pour la culture d'entreprise.", "Mon board pense que c'est un repas d'affaires."]
+          },
+          {
+            "look": "client_dev",
+            "pos": [-3.1, 0, 6.2],
+            "rot": -90,
+            "anim": "Idle_Talking",
+            "prompt": "Parler à la cliente",
+            "lines": [
+              "Mon modèle a halluciné une sauce blanche. Elle existait pas.",
+              "Je mange en debuggant. Ou l'inverse."
+            ]
+          }
         ]
       },
       {
@@ -219,6 +275,38 @@
             "pos": [3.3, 0, 1.6],
             "rot": 10
           }
+        ],
+        "people": [
+          {
+            "look": "tabac_lady",
+            "pos": [-0.6, 0, 1.5],
+            "anim": "Idle_Talking",
+            "prompt": "Parler à la buraliste",
+            "lines": [
+              "Un Millionnaire, un Bitcoin et le Figaro ?",
+              "On ne rend pas la monnaie en NFT, mon petit.",
+              "Le Loto, au moins, c'est honnête sur les chances."
+            ]
+          },
+          {
+            "look": "client_grandpa",
+            "pos": [0.6, 0, 4.2],
+            "rot": 195,
+            "anim": "Idle_Talking",
+            "prompt": "Parler au monsieur",
+            "lines": [
+              "J'ai gratté un ticket, j'ai gagné un token. Qu'est-ce que j'en fais ?",
+              "De mon temps, le cloud c'était la météo."
+            ]
+          },
+          {
+            "look": "client_crypto",
+            "pos": [1.9, 0, 6.4],
+            "rot": 150,
+            "anim": "Idle",
+            "prompt": "Parler à la cliente",
+            "lines": ["Je suis venue acheter le creux.", "Mon portefeuille est froid. Comme mon café."]
+          }
         ]
       },
       {
@@ -266,6 +354,29 @@
           {
             "prop": "crt_tv",
             "pos": [-1.7, 1.05, 2.4]
+          }
+        ],
+        "people": [
+          {
+            "look": "review_father",
+            "pos": [-0.6, 0, 1.5],
+            "anim": "Idle_Talking",
+            "prompt": "Parler au patron",
+            "lines": [
+              "Cinq étoiles depuis 1987. Même avant Internet.",
+              "Mon fils écrit les avis. Moi je les relis… vite fait."
+            ]
+          },
+          {
+            "look": "review_son",
+            "pos": [1.7, 0, 4.3],
+            "rot": 180,
+            "anim": "Interact",
+            "prompt": "Parler au fils",
+            "lines": [
+              "« Service impeccable, je recommande » : j'en ai tapé 400 ce matin.",
+              "Si tu veux des avis négatifs sur un concurrent, c'est l'offre Premium."
+            ]
           }
         ]
       },
@@ -420,6 +531,36 @@
             "pos": [-4.6, 1.1, 4.4],
             "rot": 85
           }
+        ],
+        "people": [
+          {
+            "look": "alibubba_clerk",
+            "pos": [-0.6, 0, 1.5],
+            "anim": "Idle_Talking",
+            "prompt": "Parler à la vendeuse",
+            "lines": [
+              "Votre colis ? Il est quelque part entre ici et Shenzhen.",
+              "Signez là. Non, pas là. Bon, là ça ira."
+            ]
+          },
+          {
+            "look": "client_runner",
+            "pos": [0.3, 0, 4.1],
+            "rot": 190,
+            "anim": "Idle",
+            "prompt": "Parler à la cliente",
+            "lines": [
+              "J'ai commandé un GPU, j'ai reçu un tapis de souris.",
+              "Le suivi dit « livré ». Je suis le colis, apparemment."
+            ]
+          },
+          {
+            "look": "client_hoodie",
+            "pos": [-1.0, 0, 7.6],
+            "rot": 160,
+            "anim": "PickUp_Table",
+            "prompt": "Parler au client"
+          }
         ]
       },
       {
@@ -486,6 +627,29 @@
             "prop": "potted_plant",
             "pos": [-3.4, 0, 9.0]
           }
+        ],
+        "people": [
+          {
+            "look": "pressing_lady",
+            "pos": [-0.6, 0, 1.5],
+            "anim": "Idle_Talking",
+            "prompt": "Parler à la gérante",
+            "lines": [
+              "On lave les costumes, les serveurs et parfois les âmes.",
+              "Votre baie de calcul sera prête jeudi. Repassée."
+            ]
+          },
+          {
+            "look": "client_suit",
+            "pos": [2.8, 0, 6.0],
+            "rot": -90,
+            "anim": "Sitting_Idle",
+            "prompt": "Parler au client",
+            "lines": [
+              "J'attends mon costume de levée de fonds.",
+              "Il y avait une clé USB dans la poche. Avec le modèle dessus."
+            ]
+          }
         ]
       },
       {
@@ -538,6 +702,37 @@
           {
             "prop": "chalkboard",
             "pos": [-3.2, 0, 8.9]
+          }
+        ],
+        "people": [
+          {
+            "look": "buzz_ceo",
+            "pos": [-0.6, 0, 1.5],
+            "anim": "Idle_Talking",
+            "prompt": "Parler au fondateur",
+            "lines": [
+              "On ne fait pas de la com', on fait de la synergie disruptive.",
+              "Ton logo ? Il lui manque un dégradé et de l'IA.",
+              "Notre slogan : « Plus de buzz que de mots »."
+            ]
+          },
+          {
+            "look": "buzz_intern",
+            "pos": [0.4, 0, 6.9],
+            "rot": 120,
+            "anim": "Sitting_Talking",
+            "prompt": "Parler à la stagiaire",
+            "lines": [
+              "Je suis stagiaire, mais en mode « head of vibes ».",
+              "J'ai posté 14 fois sur LinkedOut aujourd'hui. Record."
+            ]
+          },
+          {
+            "look": "client_founder",
+            "pos": [3.0, 0, 5.3],
+            "rot": -60,
+            "anim": "Sitting_Idle",
+            "prompt": "Parler au client"
           }
         ]
       },

@@ -42,7 +42,7 @@ func has_street() -> bool:
 
 func street() -> Node3D:
 	if _street == null:
-		_street = StreetBuilder.build(data.street, data.props)
+		_street = StreetBuilder.build(data.street, data.props, data.people)
 		_street.position = STREET_ORIGIN
 		_street.visible = current == STREET
 		add_child(_street)

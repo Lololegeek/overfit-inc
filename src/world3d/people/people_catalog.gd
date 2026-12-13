@@ -1,0 +1,41 @@
+class_name PeopleCatalog
+extends RefCounted
+## Les allures des personnages (data/people.json), par identifiant.
+
+const DEFAULT_PATH: String = "res://data/people.json"
+const ROOT_KEY: String = "people"
+
+var _looks: Dictionary[StringName, PersonLook] = {}
+
+
+static func load_file(reader: DataReader, path: String = DEFAULT_PATH) -> PeopleCatalog:
+	return from_dict(DataReader.settings_root(path, ROOT_KEY, reader), path, reader)
+
+
+static func from_dict(data: Dictionary, context: String, reader: DataReader) -> PeopleCatalog:
+	var catalog: PeopleCatalog = PeopleCatalog.new()
+	for record: Dictionary in reader.read_records(data, "looks", context):
+		var look: PersonLook = PersonLook.from_dict(record, "%s.looks" % context, reader)
+		if catalog._looks.has(look.id):
+			reader.add_error(context, "allure en double « %s »" % look.id)
+		catalog._looks[look.id] = look
+	return catalog
+
+
+func find(id: StringName) -> PersonLook:
+	return _looks.get(id)
+
+
+func size() -> int:
+	return _looks.size()
+
+
+func ids() -> Array[StringName]:
+	return _looks.keys()
+
+
+## Note une erreur pour chaque personnage dont l'allure n'existe pas.
+func check(people: Array[PersonDef], context: String, reader: DataReader) -> void:
+	for person: PersonDef in people:
+		if find(person.look) == null:
+			reader.add_error(context, "allure inconnue « %s »" % person.look)

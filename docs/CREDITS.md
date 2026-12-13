@@ -49,6 +49,8 @@ Chaque asset tiers utilisé dans le jeu est listé ici avec sa source et sa lice
 | Potted Plant 04 | `assets/models/street/shop/potted_plant.glb` | [Poly Haven](https://polyhaven.com/a/potted_plant_04) | James Ray Cock | CC0 |
 | Wet Floor Sign 01 | `assets/models/street/shop/wet_floor_sign.glb` | [Poly Haven](https://polyhaven.com/a/WetFloorSign_01) | Fran Calvente | CC0 |
 | Wall Clock | `assets/models/decor/wall_clock.glb` | [Poly Haven](https://polyhaven.com/a/wall_clock) | PierreB3D | CC0 |
+| Universal Base Characters (corps, coiffures) | `assets/models/people/person_*.glb` | [quaternius.itch.io](https://quaternius.itch.io/universal-base-characters) | Quaternius | CC0 |
+| Universal Animation Library (animations) | `assets/models/people/person_*.glb` | [quaternius.itch.io](https://quaternius.itch.io/universal-animation-library) | Quaternius | CC0 |
 
 ## Textures
 
@@ -89,4 +91,4 @@ Décors de rue faits main (arbre, voitures, feux, abribus, panneau, food truck, 
 
 Logo, emblème et icônes Android (`assets/branding/`) dessinés pour Overfit Inc. par script : une courbe d'entraînement qui descend sagement et une courbe de validation qui remonte, l'overfitting en personne. Le mot-symbole utilise Inter Display Black.
 
-Les textures de surface de la rue sont copiées en 1K dans `assets/textures/surfaces/` par `tools/surface_textures.py`. Fenêtres, vitrines, portes, stores et corniches de la rue sont modélisés dans `art/blender/street_models.py`. Les modules de façade d'immeuble (kit Poly Haven recentré, crépi remplacé en jeu par la matière du bâtiment) et les devantures en bois peint des boutiques sont produits par `art/blender/facade_kit.py`. Le mobilier des boutiques est allégé et exporté par `art/blender/shop_furniture.py`.
+Les textures de surface de la rue sont copiées en 1K dans `assets/textures/surfaces/` par `tools/surface_textures.py`. Fenêtres, vitrines, portes, stores et corniches de la rue sont modélisés dans `art/blender/street_models.py`. Les modules de façade d'immeuble (kit Poly Haven recentré, crépi remplacé en jeu par la matière du bâtiment) et les devantures en bois peint des boutiques sont produits par `art/blender/facade_kit.py`. Le mobilier des boutiques est allégé et exporté par `art/blender/shop_furniture.py`. Les personnages (corps Quaternius habillés d'un t-shirt, d'un pantalon et de chaussures, coiffures et animations) sont produits par `art/blender/people_kit.py`.

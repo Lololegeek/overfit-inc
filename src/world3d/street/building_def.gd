@@ -25,6 +25,8 @@ var kit: bool = false
 ## Mobilier d'une boutique, en plus du comptoir : x depuis l'axe, z depuis
 ## le mur du fond (vers la vitrine).
 var interior: Array[Placement] = []
+## Personnages à l'intérieur (vendeur, clients), dans le même repère que `interior`.
+var people: Array[PersonDef] = []
 
 
 static func from_dict(data: Dictionary, context: String, reader: DataReader) -> BuildingDef:
@@ -50,6 +52,7 @@ static func from_dict(data: Dictionary, context: String, reader: DataReader) -> 
 	if data.has("interior"):
 		for record: Dictionary in reader.read_records(data, "interior", own):
 			building.interior.append(Placement.from_dict(record, "%s.interior" % own, reader, null))
+	building.people = PersonDef.read_list(data, own, reader)
 	if building.kit and building.kind == &"garage":
 		reader.add_error(own, "le garage garde son rideau métallique, pas de façade en kit")
 	if not SurfaceLibrary.has(building.facade):

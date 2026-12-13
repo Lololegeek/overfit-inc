@@ -11,7 +11,8 @@ const LINING: float = 0.02
 const KIT_SKIN: float = 0.03
 
 
-static func build(root: Node3D, building: BuildingDef, layout: FacadeLayout, props: PropCatalog) -> void:
+static func build(root: Node3D, building: BuildingDef, layout: FacadeLayout, props: PropCatalog,
+		people: PeopleCatalog = null) -> void:
 	var interior: Node3D = Node3D.new()
 	interior.name = "Interior"
 	root.add_child(interior)
@@ -24,6 +25,11 @@ static func build(root: Node3D, building: BuildingDef, layout: FacadeLayout, pro
 	_place(interior, props, &"counter", Vector3(-0.6, 0, back + 2.4), 0.0, building.accent)
 	_place(interior, props, &"cash_register", Vector3(0.1, 1.05, back + 2.4), 180.0)
 	_furnish(interior, building, props, inner, back)
+	var staff: Node3D = Node3D.new()
+	staff.name = "People"
+	staff.position = Vector3(0, 0, back)
+	interior.add_child(staff)
+	PersonBuilder.place_all(staff, building.people, people)
 	var counter: Interactable = SceneKit.interactable(COUNTER_ACTION, COUNTER_PROMPT,
 			Vector3(-0.6, 1.1, back + 2.4), Vector3(2.8, 1.4, 1.8))
 	counter.name = "Vendor"

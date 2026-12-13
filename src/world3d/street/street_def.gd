@@ -22,6 +22,8 @@ var buildings: Array[BuildingDef] = []
 var placements: Array[Placement] = []
 var signs: Array[SignDef] = []
 var talks: Array[TalkDef] = []
+## Passants posés dans la rue.
+var people: Array[PersonDef] = []
 
 
 static func load_file(reader: DataReader, props: PropCatalog, path: String = DEFAULT_PATH) -> StreetDef:
@@ -60,7 +62,16 @@ static func from_dict(data: Dictionary, context: String, reader: DataReader, pro
 		street.signs.append(SignDef.from_dict(record, "%s.signs" % context, reader))
 	for record: Dictionary in reader.read_records(data, "talks", context):
 		street.talks.append(TalkDef.from_dict(record, "%s.talks" % context, reader))
+	street.people = PersonDef.read_list(data, context, reader)
 	return street
+
+
+## Tous les personnages de la rue, dehors et dans les bâtiments.
+func all_people() -> Array[PersonDef]:
+	var result: Array[PersonDef] = people.duplicate()
+	for building: BuildingDef in buildings:
+		result.append_array(building.people)
+	return result
 
 
 func find_kind(kind: StringName) -> Array[BuildingDef]:

@@ -1,0 +1,175 @@
+{
+  "version": 1,
+  "people": {
+    "looks": [
+      {
+        "id": "kevin",
+        "body": "male",
+        "hair": "Hair_Buzzed",
+        "beard": true,
+        "skin": "#f1d2bf",
+        "hair_color": "#3b2a1d",
+        "shirt": "#3a3f4b",
+        "pants": "#2f4a6b",
+        "shoes": "#e8e8e8"
+      },
+      {
+        "id": "kebab_chef",
+        "body": "male",
+        "hair": "Hair_Buzzed",
+        "beard": true,
+        "skin": "#c99b78",
+        "hair_color": "#1c1410",
+        "shirt": "#f4f4f2",
+        "pants": "#1e1e22",
+        "shoes": "#151515",
+        "height": 1.04
+      },
+      {
+        "id": "tabac_lady",
+        "body": "female",
+        "hair": "Hair_Buns",
+        "skin": "#f3d6c6",
+        "hair_color": "#a8a8ad",
+        "shirt": "#7b2d43",
+        "pants": "#2c2c34",
+        "shoes": "#3a2418",
+        "height": 0.94
+      },
+      {
+        "id": "review_father",
+        "body": "male",
+        "hair": "Hair_SimpleParted",
+        "skin": "#efcfb8",
+        "hair_color": "#c9c9c9",
+        "shirt": "#e9e3d0",
+        "pants": "#8a7a5e",
+        "shoes": "#4a2f1d"
+      },
+      {
+        "id": "review_son",
+        "body": "male",
+        "hair": "Hair_Long",
+        "skin": "#efcfb8",
+        "hair_color": "#6b4a2b",
+        "shirt": "#d4a373",
+        "pants": "#3d405b",
+        "shoes": "#1b1b1b",
+        "height": 0.97
+      },
+      {
+        "id": "pressing_lady",
+        "body": "female",
+        "hair": "Hair_Long",
+        "skin": "#b9835f",
+        "hair_color": "#1a1210",
+        "shirt": "#4c9a8a",
+        "pants": "#f0f0ea",
+        "shoes": "#f0f0ea"
+      },
+      {
+        "id": "alibubba_clerk",
+        "body": "female",
+        "hair": "Hair_BuzzedFemale",
+        "skin": "#e7c3a4",
+        "hair_color": "#e85d04",
+        "shirt": "#ff7a1a",
+        "pants": "#22223b",
+        "shoes": "#ff7a1a"
+      },
+      {
+        "id": "buzz_ceo",
+        "body": "male",
+        "hair": "Hair_Long",
+        "skin": "#f2d4c0",
+        "hair_color": "#e9d8a6",
+        "shirt": "#151515",
+        "pants": "#2a2a2a",
+        "shoes": "#ffffff"
+      },
+      {
+        "id": "buzz_intern",
+        "body": "female",
+        "hair": "Hair_Buns",
+        "skin": "#8d5a3b",
+        "hair_color": "#120c0a",
+        "shirt": "#ff4fa0",
+        "pants": "#3a86ff",
+        "shoes": "#ffffff",
+        "height": 0.96
+      },
+      {
+        "id": "client_hoodie",
+        "body": "male",
+        "hair": "Hair_SimpleParted",
+        "skin": "#f0cdb4",
+        "hair_color": "#2b1d14",
+        "shirt": "#c0392b",
+        "pants": "#2d3436",
+        "shoes": "#f5f5f5"
+      },
+      {
+        "id": "client_dev",
+        "body": "female",
+        "hair": "Hair_Long",
+        "skin": "#f4d9c8",
+        "hair_color": "#6c3a1e",
+        "shirt": "#6c5ce7",
+        "pants": "#1e272e",
+        "shoes": "#111111"
+      },
+      {
+        "id": "client_suit",
+        "body": "male",
+        "hair": "Hair_SimpleParted",
+        "skin": "#a8714f",
+        "hair_color": "#0f0b09",
+        "shirt": "#2d3436",
+        "pants": "#2d3436",
+        "shoes": "#0b0b0b"
+      },
+      {
+        "id": "client_runner",
+        "body": "female",
+        "hair": "Hair_Buns",
+        "skin": "#e2b593",
+        "hair_color": "#b5651d",
+        "shirt": "#00b894",
+        "pants": "#2f3640",
+        "shoes": "#fdcb6e"
+      },
+      {
+        "id": "client_grandpa",
+        "body": "male",
+        "hair": "none",
+        "beard": true,
+        "skin": "#f2d0bd",
+        "hair_color": "#dcdcdc",
+        "shirt": "#7f8c5a",
+        "pants": "#5d4e3c",
+        "shoes": "#2a1d12",
+        "height": 0.95
+      },
+      {
+        "id": "client_founder",
+        "body": "male",
+        "hair": "Hair_Buzzed",
+        "skin": "#d9a882",
+        "hair_color": "#2a1c12",
+        "shirt": "#f39c12",
+        "pants": "#34495e",
+        "shoes": "#ecf0f1"
+      },
+      {
+        "id": "client_crypto",
+        "body": "female",
+        "hair": "Hair_BuzzedFemale",
+        "skin": "#f1cbb0",
+        "hair_color": "#9b5de5",
+        "shirt": "#f7b801",
+        "pants": "#111111",
+        "shoes": "#9b5de5"
+      }
+    ]
+  }
+}

@@ -15,7 +15,7 @@ const SKYLINE_WINDOW: StringName = &"window_far"
 const SKYLINE_SURFACES: Array[StringName] = [&"concrete", &"facade_tiles", &"red_brick", &"plaster"]
 
 
-static func build(street: StreetDef, props: PropCatalog) -> Node3D:
+static func build(street: StreetDef, props: PropCatalog, people: PeopleCatalog = null) -> Node3D:
 	var root: Node3D = Node3D.new()
 	root.name = "Street"
 	_ground(root, street)
@@ -25,12 +25,16 @@ static func build(street: StreetDef, props: PropCatalog) -> Node3D:
 	buildings.name = "Buildings"
 	root.add_child(buildings)
 	for building: BuildingDef in street.buildings:
-		buildings.add_child(BuildingBuilder.build(building, props))
+		buildings.add_child(BuildingBuilder.build(building, props, people))
 	var decor: Node3D = Node3D.new()
 	decor.name = "Decor"
 	root.add_child(decor)
 	SceneKit.place_all(decor, street.placements, props)
 	SceneKit.add_signs(decor, street.signs)
+	var passers_by: Node3D = Node3D.new()
+	passers_by.name = "People"
+	root.add_child(passers_by)
+	PersonBuilder.place_all(passers_by, street.people, people)
 	var talks: Node3D = Node3D.new()
 	talks.name = "Talks"
 	root.add_child(talks)
