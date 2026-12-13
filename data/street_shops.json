@@ -1,0 +1,263 @@
+{
+  "version": 1,
+  "street_shops": {
+    "shops": [
+      {
+        "id": "kevin_gpu",
+        "name": "GPU d'occasion chez Kévin",
+        "sign": "KÉVIN GPU · OCCAZ · PAS DE QUESTIONS",
+        "color": "#3ddc84",
+        "greetings": [
+          "Salut l'ami·e ! Tout est garanti trois minutes, ou jusqu'à ce que tu passes la porte.",
+          "Tout vient d'un minage de crypto qui a « mal tourné ». Les cartes ont vu des choses.",
+          "Pas de facture, pas de souci. Pas de garantie non plus, mais ça c'est un détail."
+        ],
+        "items": [
+          {
+            "id": "rtx_falling",
+            "name": "RTX 4090 « tombée du camion »",
+            "description": "Labo 40 % plus rapide pendant 10 jours. Probablement.",
+            "price_eur": 900,
+            "effect": "lab_speed",
+            "value": 0.4,
+            "fail_chance": 0.3,
+            "success_lines": ["Elle marche ! Elle sent un peu le brûlé, mais elle marche.", "Le labo ronronne. La carte aussi. Un peu trop fort."],
+            "fail_lines": ["C'était une GT 710 repeinte au feutre doré.", "Le carton contenait deux briques et un mot : « désolé »."],
+            "days": 10
+          },
+          {
+            "id": "thermal_paste",
+            "name": "Pâte thermique (Nutella bio)",
+            "description": "Moins de pannes pendant 5 jours.",
+            "price_eur": 15,
+            "effect": "outage",
+            "value": 0.85,
+            "fail_chance": 0.15,
+            "success_lines": ["Les serveurs refroidissent. Et sentent la noisette.", "Application réussie. Le stagiaire a léché la spatule."],
+            "fail_lines": ["Les fourmis ont tout mangé pendant la nuit."],
+            "days": 5
+          },
+          {
+            "id": "mystery_box",
+            "name": "Carton mystère « lot de matériel »",
+            "description": "Peut contenir n'importe quoi. Vraiment n'importe quoi.",
+            "price_eur": 60,
+            "effect": "cash",
+            "value": 400,
+            "fail_chance": 0.7,
+            "success_lines": ["Une carte réseau 100 Gb neuve dedans ! Revendue 400 € sur Leboncoin.", "Un vieux disque dur avec un portefeuille Bitcoin oublié : 400 € !"],
+            "fail_lines": ["Dedans : 300 câbles VGA et une souris à boule.", "Le carton contenait un autre carton. Et un chat, qui est reparti."]
+          }
+        ]
+      },
+      {
+        "id": "alibubba_relay",
+        "name": "Alibubba Point Relais",
+        "sign": "ALIBUBBA · POINT RELAIS · OUVERT 25H/24",
+        "color": "#ff7a1a",
+        "greetings": [
+          "Bienvenue ! Je suis le cousin de Jean-Michel. Lui aussi s'appelle Jean-Michel.",
+          "Les colis arrivent en 2 à 400 jours ouvrés. Les jours ouvrés d'Alibubba ont 9 heures.",
+          "Ici tout est Ultra Pro Max. Même les sacs plastiques."
+        ],
+        "items": [
+          {
+            "id": "cloud_bag",
+            "name": "Sachet de crédit cloud en vrac (1 kg)",
+            "description": "Moins de pannes chez tous les hébergeurs pendant 7 jours.",
+            "price_eur": 120,
+            "effect": "outage",
+            "value": 0.75,
+            "fail_chance": 0.35,
+            "success_lines": ["Les crédits sont versés. Les serveurs ont peur de vous décevoir.", "Ça marche ! Le sachet était même scellé, presque."],
+            "fail_lines": ["Le sachet contenait de la farine. Bon, au moins on peut faire des crêpes.", "Crédits expirés en 2019. Jean-Michel s'excuse en 14 langues."],
+            "days": 7
+          },
+          {
+            "id": "rebate",
+            "name": "Bon de réduction plastifié",
+            "description": "Un remboursement de 150 €, si le bon est valide.",
+            "price_eur": 30,
+            "effect": "cash",
+            "value": 150,
+            "fail_chance": 0.5,
+            "success_lines": ["Le bon est valide ! 150 € reviennent. Personne n'y croit, surtout pas le cousin.", "Remboursement accepté après seulement 3 tampons et une chanson."],
+            "fail_lines": ["Le bon n'était valable que le 30 février.", "Le bon est valide, mais uniquement en dollars de Monopoly."]
+          },
+          {
+            "id": "mug_pack",
+            "name": "Pack de 12 mugs « Bonheur Client »",
+            "description": "Un peu de réputation. Les clients adorent les mugs.",
+            "price_eur": 25,
+            "effect": "reputation",
+            "value": 1.5,
+            "fail_chance": 0.2,
+            "success_lines": ["Les clients ont reçu leur mug. Trois ont pleuré de joie.", "Mugs livrés. Un client en a fait sa photo de profil."],
+            "fail_lines": ["Les mugs fuient. Les clients aussi."],
+            "fail_value": -1.0
+          }
+        ]
+      },
+      {
+        "id": "kebab_prompt",
+        "name": "Kebab du Prompt",
+        "sign": "KEBAB DU PROMPT · SAUCE GPU · SALADE TOMATE OIGNON TRANSFORMER",
+        "color": "#ffd23f",
+        "greetings": ["Salade, tomate, oignon, attention multi-têtes ?", "Ici le kebab est fine-tuné maison depuis 1998.", "Le patron dit que sa broche tourne plus vite que vos serveurs. Il a raison."],
+        "items": [
+          {
+            "id": "gpu_kebab",
+            "name": "Kebab sauce GPU pour toute l'équipe",
+            "description": "Labo 15 % plus rapide pendant 2 jours.",
+            "price_eur": 8,
+            "effect": "lab_speed",
+            "value": 0.15,
+            "fail_chance": 0.1,
+            "success_lines": ["L'équipe carbure. Quelqu'un a codé en mangeant, sans les mains.", "Tout le monde code plus vite, pour pouvoir aller faire la sieste."],
+            "fail_lines": ["Indigestion générale. Le labo tourne au ralenti et à la menthe."],
+            "days": 2
+          },
+          {
+            "id": "menu_xxl",
+            "name": "Menu XXL « Context Window 1M »",
+            "description": "De la hype : tout le quartier en parle.",
+            "price_eur": 14,
+            "effect": "hype",
+            "value": 3,
+            "fail_chance": 0.2,
+            "success_lines": ["Une photo du menu fait le tour des réseaux. On parle d'Overfit !", "Un influenceur a goûté. Il a parlé de vous entre deux bouchées."],
+            "fail_lines": ["L'influenceur a parlé surtout de la sauce, pas de vous."]
+          }
+        ]
+      },
+      {
+        "id": "fake_reviews",
+        "name": "Faux Avis & Fils",
+        "sign": "FAUX AVIS & FILS · 5 ÉTOILES DEPUIS 1987",
+        "color": "#9b5de5",
+        "greetings": ["Nos avis sont écrits par de vrais humains. Enfin, par Gérard. Gérard est humain.", "Chez nous, la satisfaction est garantie. Pour les avis, c'est plus compliqué."],
+        "items": [
+          {
+            "id": "five_stars",
+            "name": "Pack de 500 avis 5 étoiles",
+            "description": "De la réputation, sauf si quelqu'un regarde de trop près.",
+            "price_eur": 200,
+            "effect": "reputation",
+            "value": 4,
+            "fail_chance": 0.35,
+            "success_lines": ["Les avis tombent. « Meilleure IA de ma vie » — Bernadette, 94 ans.", "500 avis publiés. Un client dit que vous avez sauvé son mariage."],
+            "fail_lines": ["Tous les avis sont signés « Maman ». La presse a remarqué.", "Les avis parlent tous d'une pizzeria. Gérard s'est trompé de client."],
+            "fail_value": -6
+          },
+          {
+            "id": "fake_award",
+            "name": "Trophée « Startup de l'année » (en plastique)",
+            "description": "De la hype, tant que personne ne retourne le trophée.",
+            "price_eur": 80,
+            "effect": "hype",
+            "value": 8,
+            "fail_chance": 0.3,
+            "success_lines": ["Le trophée trône sur le bureau. Les investisseurs sont impressionnés.", "Photo avec le trophée : 3 000 likes."],
+            "fail_lines": ["Quelqu'un a lu l'étiquette sous le trophée : « Made in Alibubba »."]
+          }
+        ]
+      },
+      {
+        "id": "crypto_tabac",
+        "name": "Tabac-Presse-Crypto du Coin",
+        "sign": "TABAC · PRESSE · BLOCKCHAIN · JEUX À GRATTER",
+        "color": "#00bbf9",
+        "greetings": ["Un ticket, un NFT, un paquet de chewing-gums ? Tout s'achète en Bitcoin, sauf les chewing-gums.", "La buraliste a miné un bloc en 2011. Elle en parle encore tous les jours."],
+        "items": [
+          {
+            "id": "scratch",
+            "name": "Ticket à gratter « Blockchain Millions »",
+            "description": "4 % de chances de gagner 250 €.",
+            "price_eur": 5,
+            "effect": "cash",
+            "value": 250,
+            "fail_chance": 0.96,
+            "success_lines": ["GAGNÉ ! 250 € ! La buraliste demande si vous voulez réinvestir en NFT.", "Jackpot ! Enfin, mini-jackpot. 250 €."],
+            "fail_lines": ["Perdu. Le ticket dit « Retentez votre chance (et votre réseau) ».", "Perdu. Sous la case, un QR code vers une pub d'Alibubba.", "Perdu, mais vous avez gagné un ticket de « fidélité » sans valeur."]
+          },
+          {
+            "id": "pigeon_nft",
+            "name": "NFT de pigeon (rare, il cligne des yeux)",
+            "description": "De la hype chez les cryptobros, une chance sur deux.",
+            "price_eur": 40,
+            "effect": "hype",
+            "value": 5,
+            "fail_chance": 0.5,
+            "success_lines": ["Le NFT est devenu un mème. Le pigeon a son fan-club.", "Un cryptobro veut racheter le pigeon. Vous refusez, par principe."],
+            "fail_lines": ["Le NFT est le même que 10 000 autres pigeons. Personne n'a remarqué le vôtre."]
+          }
+        ]
+      },
+      {
+        "id": "pressing",
+        "name": "Pressing Éclat",
+        "sign": "PRESSING ÉCLAT · SERVEURS · COSTUMES · ÂMES",
+        "color": "#f15bb5",
+        "greetings": ["Vous revenez pour les mugs ? Nous lavons toujours tout, même les données.", "Notre programme « Serveur délicat, 30 °C » est très demandé."],
+        "items": [
+          {
+            "id": "dry_clean",
+            "name": "Nettoyage de serveur à sec",
+            "description": "Moins de pannes sur vos serveurs pendant 7 jours.",
+            "price_eur": 60,
+            "effect": "outage",
+            "value": 0.7,
+            "fail_chance": 0.2,
+            "success_lines": ["Les serveurs sont propres et sentent la lavande.", "Nettoyage parfait. On a retrouvé un stagiaire dans un ventilateur."],
+            "fail_lines": ["Le serveur a rétréci au lavage. Il tient maintenant dans une poche."],
+            "days": 7
+          },
+          {
+            "id": "suit",
+            "name": "Costume de PDG (taille unique, trop grand)",
+            "description": "Un peu de réputation en rendez-vous client.",
+            "price_eur": 45,
+            "effect": "reputation",
+            "value": 2,
+            "fail_chance": 0.15,
+            "success_lines": ["Vous avez l'air sérieux·se. Les clients signent sans lire.", "Le costume impressionne. Il cache surtout le t-shirt « Je ❤ les GPU »."],
+            "fail_lines": ["Le costume avait encore l'étiquette « 9,99 € ». Le client l'a vue."],
+            "fail_value": -1
+          }
+        ]
+      },
+      {
+        "id": "buzz_agency",
+        "name": "Agence « Buzz & Buzzwords »",
+        "sign": "BUZZ & BUZZWORDS · AGENCE DE COM' · SYNERGIE",
+        "color": "#fee440",
+        "greetings": ["Nous transformons votre storytelling en brand content disruptif à forte valeur synergique.", "Votre IA mérite un rebranding. Nous proposons : « Overfit, mais en mieux »."],
+        "items": [
+          {
+            "id": "viral_tweet",
+            "name": "Tweet viral « garanti »",
+            "description": "Beaucoup de hype, si l'algorithme est de bonne humeur.",
+            "price_eur": 300,
+            "effect": "hype",
+            "value": 12,
+            "fail_chance": 0.4,
+            "success_lines": ["Le tweet explose : 2 millions de vues, dont 1,9 de bots. Ça compte quand même.", "Viral ! Même votre tante l'a partagé."],
+            "fail_lines": ["Le tweet a fait 4 likes, dont l'agence et sa mère.", "Le tweet est devenu viral, mais à cause d'une faute d'orthographe."]
+          },
+          {
+            "id": "rebrand",
+            "name": "Nouveau logo (le même, mais en dégradé)",
+            "description": "Un peu de réputation et de hype.",
+            "price_eur": 150,
+            "effect": "reputation",
+            "value": 2.5,
+            "fail_chance": 0.25,
+            "success_lines": ["Le nouveau logo a « une vraie énergie ». Personne ne voit la différence. Tout le monde adore.", "Rebranding réussi : le logo est le même, avec plus de violet."],
+            "fail_lines": ["Le nouveau logo ressemble à celui d'une marque de couches."],
+            "fail_value": -1.5
+          }
+        ]
+      }
+    ]
+  }
+}

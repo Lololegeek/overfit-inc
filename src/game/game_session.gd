@@ -94,6 +94,13 @@ func pitch(investor_id: StringName, style_id: StringName) -> PitchOutcome:
 	return outcome
 
 
+func buy_street_item(shop_id: StringName, item_id: StringName) -> StreetOutcome:
+	var outcome: StreetOutcome = company.buy_street_item(shop_id, item_id, time.clock.day(), time.clock.tick())
+	if outcome.error.is_empty():
+		_notify("")
+	return outcome
+
+
 func hire(candidate_id: int) -> String:
 	return _notify(company.hire(candidate_id, time.clock.day()))
 
