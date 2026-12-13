@@ -59,3 +59,31 @@ func test_a_fall_lands_on_the_sidewalk_then_walks_away() -> void:
 	assert_true(landed, "Il doit atterrir sur le trottoir.")
 	assert_true(not is_instance_valid(faller) or faller.is_queued_for_deletion(), "Il doit repartir puis disparaître.")
 	assert_eq(street.find_children("*", "AudioStreamPlayer3D", false, false).size(), 1, "Le choc au sol s'entend.")
+
+
+func test_a_fall_onto_the_parked_car_dents_it() -> void:
+	var car: OverfitCar = OverfitCar.create(_world.props, Color.PURPLE)
+	var street: Node3D = Node3D.new()
+	add_child_autofree(street)
+	street.add_child(car)
+	watch_signals(car)
+	var spots: Array[RoofFallPlan.Spot] = RoofFallPlan.spots(_world.street.buildings)
+	assert_null(RoofFallPlan.onto(spots, Vector3(500, 1.3, 0), 13.0), "Trop loin de tout toit")
+	var spot: RoofFallPlan.Spot = RoofFallPlan.Spot.new(Vector3(0, 9, -3), car.roof_point())
+	var faller: RoofFaller = RoofFaller.new()
+	faller.setup(_world.people.find(&"client_dev"), spot, "CHUTE !", "Pivot réussi.")
+	faller.target_car = car
+	street.add_child(faller)
+	var lowest: float = 100.0
+	for frame: int in 60 * 20:
+		if not is_instance_valid(faller) or faller.stage == RoofFaller.Stage.DONE:
+			break
+		faller.advance(1.0 / 60.0)
+		if faller.stage == RoofFaller.Stage.LIE:
+			assert_almost_eq(faller.position.y, OverfitCar.ROOF_HEIGHT, 0.01, "Il reste sur le toit de la voiture")
+		if faller.stage == RoofFaller.Stage.LEAVE:
+			lowest = minf(lowest, faller.position.y)
+	assert_eq(car.dents, 1)
+	assert_signal_emitted_with_parameters(car, "dented", [1])
+	assert_lt(car.get_node("Body").scale.y, 1.0, "La carrosserie est tassée")
+	assert_almost_eq(lowest, RoofFaller.STREET_LEVEL, 0.01, "Il redescend sur la chaussée")

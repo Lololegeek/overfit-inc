@@ -37,6 +37,20 @@ static func spots(buildings: Array[BuildingDef]) -> Array[Spot]:
 	return result
 
 
+## Le bord de toit le plus proche de `target` (à moins de `reach` à plat),
+## avec `target` pour point d'arrivée : la voiture garée, par exemple. Null
+## si aucun toit n'est assez près.
+static func onto(candidates: Array[Spot], target: Vector3, reach: float) -> Spot:
+	var best: Spot = null
+	var best_distance: float = reach
+	for spot: Spot in candidates:
+		var distance: float = Vector2(spot.top.x - target.x, spot.top.z - target.z).length()
+		if distance <= best_distance:
+			best_distance = distance
+			best = spot
+	return Spot.new(best.top, target) if best != null else null
+
+
 ## Le bord de toit le mieux placé pour être vu, ou null.
 static func choose(candidates: Array[Spot], eye: Vector3, forward: Vector3, falls: RoofFallDef,
 		rng: RandomNumberGenerator) -> Spot:

@@ -247,6 +247,7 @@
       "max_delay": 90,
       "min_distance": 9,
       "max_distance": 38,
+      "car_chance": 0.35,
       "looks": [
         "client_hoodie",
         "client_dev",

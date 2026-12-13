@@ -19,6 +19,11 @@ const CRASH_LINES: Array[String] = [
 	"Choc à %d km/h. Un pigeon a tout filmé. Maître Roucoul te contactera.",
 	"Tu as testé le mur à %d km/h. Le mur passe le benchmark.",
 ]
+const DENT_LINES: Array[String] = [
+	"Quelqu'un est tombé sur la voiture. Bosse n°%d. Il dit que c'était « un pivot ».",
+	"Atterrissage sur le toit de la voiture. Bosses : %d. L'alarme, elle, va très bien.",
+	"Un stagiaire en chute libre a cabossé la voiture (%d bosses). Il a laissé sa carte de visite.",
+]
 const PRIVATE_PC_LINES: Array[String] = [
 	"Ce PC n'est pas à vous. Achetez le lieu dans l'appli Matos, ou au moins demandez avant.",
 	"Mot de passe demandé : « Achète-moi d'abord ». Le lieu est à vendre dans l'appli Matos.",
@@ -255,6 +260,7 @@ func _on_zone_built(root: Node3D) -> void:
 	_car.rotation_degrees.y = zones.data.street.car_rotation
 	root.add_child(_car)
 	_car.crashed.connect(_on_car_crashed)
+	_car.dented.connect(_on_car_dented)
 	_car.exit_requested.connect(stop_driving)
 	var buildings: Node = root.get_node("Buildings")
 	for building: BuildingDef in zones.data.street.buildings:
@@ -272,6 +278,10 @@ func _on_zone_built(root: Node3D) -> void:
 
 func _on_car_crashed(speed_kmh: int) -> void:
 	_hud.show_toast(CRASH_LINES[_rng.randi_range(0, CRASH_LINES.size() - 1)] % speed_kmh)
+
+
+func _on_car_dented(count: int) -> void:
+	_hud.show_toast(DENT_LINES[_rng.randi_range(0, DENT_LINES.size() - 1)] % count)
 
 
 func _on_shop_closed() -> void:

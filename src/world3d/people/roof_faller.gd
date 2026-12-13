@@ -16,8 +16,11 @@ const LEAVE_TIME: float = 4.0
 const GET_UP_MAX: float = 4.0
 const WALK_SPEED: float = 1.3
 const LABEL_HEIGHT: float = 2.25
+const STREET_LEVEL: float = 0.05
 
 var stage: Stage = Stage.PERCH
+## Voiture sur laquelle il atterrit (null : le trottoir).
+var target_car: OverfitCar
 var _spot: RoofFallPlan.Spot
 var _velocity: Vector3 = Vector3.ZERO
 var _timer: float = 0.0
@@ -67,6 +70,8 @@ func advance(delta: float) -> void:
 				var street: Node3D = get_parent_node_3d()
 				if street != null:
 					SoundLibrary.play_at(street, &"thud", position, 0.0, 40.0)
+				if is_instance_valid(target_car):
+					target_car.take_hit()
 				_enter(Stage.LIE, &"Death01")
 		Stage.LIE:
 			if _timer >= LIE_TIME:
@@ -81,6 +86,8 @@ func advance(delta: float) -> void:
 				_enter(Stage.LEAVE, &"Walk")
 		Stage.LEAVE:
 			position += Basis(Vector3.UP, rotation.y).z * WALK_SPEED * delta
+			# Descendu du toit de la voiture, il retombe sur la chaussée.
+			position.y = move_toward(position.y, STREET_LEVEL, GRAVITY * 0.4 * delta)
 			if _timer >= LEAVE_TIME:
 				stage = Stage.DONE
 				queue_free()

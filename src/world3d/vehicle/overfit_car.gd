@@ -6,6 +6,8 @@ extends CharacterBody3D
 ## tourne tant qu'on conduit et monte dans les tours avec la vitesse.
 
 signal crashed(speed_kmh: int)
+## Quelqu'un est tombé d'un toit sur la voiture garée.
+signal dented(count: int)
 signal exit_requested
 
 const BODY_SIZE: Vector3 = Vector3(1.8, 1.3, 3.7)
@@ -16,6 +18,12 @@ const CAMERA_LOOK: Vector3 = Vector3(0.0, 1.0, 3.0)
 const CRASH_MIN_KMH: int = 15
 const EXIT_OFFSET: Vector3 = Vector3(-1.9, 0.1, 0.0)
 const DRIVE_ACTION: StringName = &"drive_car"
+const GROUP: StringName = &"overfit_car"
+## Hauteur du toit, où atterrissent les gens qui tombent dessus.
+const ROOF_HEIGHT: float = 1.32
+## Chaque bosse tasse un peu la carrosserie, jusqu'à cette limite.
+const DENT_SQUASH: float = 0.05
+const MIN_BODY_SCALE: float = 0.8
 const ENGINE_DB: float = -10.0
 ## Hauteur du moteur au ralenti, et ce qu'elle gagne par km/h.
 const ENGINE_IDLE_PITCH: float = 0.8
@@ -32,6 +40,8 @@ var _wheel_spin: float = 0.0
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var _crash_cooldown: float = 0.0
 var _engine: LoopingSound
+var dents: int = 0
+var _body: Node3D
 
 
 static func create(props: PropCatalog, paint: Color) -> OverfitCar:
@@ -42,6 +52,7 @@ static func create(props: PropCatalog, paint: Color) -> OverfitCar:
 		var body: Node3D = PropBuilder.build(body_prop, paint, false)
 		body.name = "Body"
 		car.add_child(body)
+		car._body = body
 	var wheel_prop: PropDef = props.find(&"wheel")
 	for spot: Vector3 in WHEEL_SPOTS:
 		var wheel: Node3D = PropBuilder.build(wheel_prop, Color(0, 0, 0, 0), false) if wheel_prop != null else Node3D.new()
@@ -71,6 +82,7 @@ static func create(props: PropCatalog, paint: Color) -> OverfitCar:
 	car._engine.position = Vector3(0, 0.6, 1.4)
 	car._engine.enabled = false
 	car.add_child(car._engine)
+	car.add_to_group(GROUP)
 	return car
 
 
@@ -85,6 +97,20 @@ func stop_driving() -> void:
 	physics.speed = 0.0
 	camera.current = false
 	_engine.set_enabled(false)
+
+
+## Point d'arrivée sur le toit (repère du monde).
+func roof_point() -> Vector3:
+	return global_position + Vector3(0, ROOF_HEIGHT, 0)
+
+
+## Quelqu'un vient de tomber sur le toit : une bosse de plus et l'alarme.
+func take_hit() -> void:
+	dents += 1
+	if _body != null:
+		_body.scale.y = maxf(MIN_BODY_SCALE, _body.scale.y - DENT_SQUASH)
+	SoundLibrary.play_at(self, &"car_alarm", Vector3(0, 0.8, 0), -4.0, 45.0)
+	dented.emit(dents)
 
 
 func honk() -> void:

@@ -8,6 +8,8 @@ var min_delay: float = 25.0
 var max_delay: float = 70.0
 var min_distance: float = 10.0
 var max_distance: float = 40.0
+## Chance que la chute vise la voiture garée quand elle est bien placée.
+var car_chance: float = 0.3
 var looks: Array[StringName] = []
 var shouts: PackedStringArray = []
 var lines: PackedStringArray = []
@@ -27,6 +29,7 @@ static func from_dict(data: Dictionary, context: String, reader: DataReader) -> 
 		falls.looks.append(StringName(id))
 	falls.shouts = reader.read_string_list(data, "shouts", context)
 	falls.lines = reader.read_string_list(data, "lines", context)
+	falls.car_chance = reader.read_optional_float(data, "car_chance", context, 0.3, 0.0, 1.0)
 	if falls.looks.is_empty() or falls.shouts.is_empty() or falls.lines.is_empty():
 		reader.add_error(context, "il faut des allures, des cris et des répliques")
 	return falls

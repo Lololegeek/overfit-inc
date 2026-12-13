@@ -127,7 +127,7 @@ Décors de rue faits main (arbre, voitures, feux, abribus, panneau, food truck, 
 
 ## Sons
 
-Tous les sons (`assets/audio/`) sont synthétisés pour Overfit Inc. par `tools/make_sounds.py` (numpy, scipy), sans enregistrement extérieur : rumeur de la ville, feu qui crépite, boucle du DJ du squat, klaxon, moteur, cri de chute et choc au sol.
+Tous les sons (`assets/audio/`) sont synthétisés pour Overfit Inc. par `tools/make_sounds.py` (numpy, scipy), sans enregistrement extérieur : rumeur de la ville, feu qui crépite, boucle du DJ du squat, klaxon, moteur, cri de chute, choc au sol et alarme de voiture.
 
 ## Polices
 
