@@ -921,27 +921,27 @@
         "tags": [
           {
             "text": "ICI ON FAIT DU DEEP LEARNING",
-            "pos": [-2.4, 1.5, 5.03],
-            "size": 76,
+            "pos": [0.0, 3.15, 5.03],
+            "size": 84,
             "color": "#ff4fa3"
           },
           {
-            "text": "STARTUP EN STEALTH MODE",
-            "pos": [2.5, 2.3, 5.03],
-            "size": 64,
-            "color": "#3ae0ff"
+            "text": "LOYER : 0 €   RUNWAY : INFINI",
+            "pos": [0.0, 6.15, 5.03],
+            "size": 84,
+            "color": "#ffd23f"
           },
           {
-            "text": "NO GPU NO PEACE",
-            "pos": [-2.6, 4.7, 5.03],
-            "size": 84,
+            "text": "NO GPU\nNO PEACE",
+            "pos": [3.65, 1.7, 5.03],
+            "size": 64,
             "color": "#9dff3a"
           },
           {
-            "text": "LOYER : 0 €   RUNWAY : INFINI",
-            "pos": [0.4, 7.3, 5.03],
-            "size": 92,
-            "color": "#ffd23f"
+            "text": "STEALTH\nMODE",
+            "pos": [-3.65, 1.7, 5.03],
+            "size": 64,
+            "color": "#3ae0ff"
           },
           {
             "text": "PIVOT N°47",
@@ -1111,14 +1111,15 @@
           },
           {
             "look": "squat_hacker",
-            "pos": [0.6, 0, 3.9],
+            "pos": [-0.35, 0, 4.5],
             "anim": "Crouch_Idle",
             "prompt": "Parler à la squatteuse",
             "lines": [
               "Je chauffe la pièce avec des cartes graphiques. Et au poêle quand elles plantent.",
               "Notre data center, c'est ce bidon.",
               "On a levé zéro euro. Mais avec beaucoup de conviction."
-            ]
+            ],
+            "rot": 90
           },
           {
             "look": "squat_dj",

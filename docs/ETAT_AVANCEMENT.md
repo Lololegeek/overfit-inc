@@ -263,19 +263,26 @@ Piège : un script lancé avec `-s` n'a pas les autoloads (`EventBus`). Pour tes
 - Boutiques : devanture en bois peint (`fk_shopfront`, `fk_shopdoor`, teinte = accent assombri), porte vitrée ouverte, enseigne sur le bandeau. On entre à pied ; on parle au vendeur au comptoir (zone `Interior/Vendor`, action `open_shop`). Le mobilier de chaque boutique est dans `street.json` (`interior`, x depuis l'axe, z depuis le mur du fond), modèles scannés dans `assets/models/street/shop/` (`art/blender/shop_furniture.py`).
 - Outil de capture local (non versionné) : `tools/_street_shot.tscn` enregistre des vues de la rue en PNG ; rediriger sa sortie vers un fichier (avec un pipe, Godot quitte sans rien enregistrer).
 
+### Gens, boutiques garnies et squat (fait)
+
+- Personnages : corps Quaternius (CC0) habillés et animés par `art/blender/people_kit.py` (`assets/models/people/person_*.glb`). Allures dans `data/people.json` (`looks`), personnes placées dans `street.json` (`people` de chaque bâtiment : `look`, `pos`, `rot`, `anim`, `prompt`, `lines`). `PersonBuilder` teinte peau, cheveux et vêtements, joue l'animation (en pause hors écran) et ajoute une zone pour parler si la personne a des répliques. Chaque boutique a un vendeur derrière le comptoir et des clients.
+- Chutes de toit : `RoofFallDirector` (nœud `RoofFalls` de la rue) fait tomber de temps en temps quelqu'un d'un toit devant le joueur (`RoofFallPlan` choisit le toit, `RoofFaller` joue cri, saut, chute, relevé et réplique). Réglages dans `people.json` (`roof_falls`).
+- Boutiques : comptoir en bois et vieille caisse (`ShopInterior.COUNTER_AT`, `COUNTER_TOP`), rayons garnis exportés par `art/blender/shop_dressing.py` (les produits sont posés automatiquement sur chaque étagère), revêtements propres à chaque boutique via la clé `inside` (`floor`, `wall`, `wainscot`, lue par `InteriorStyle`). `InteriorShell` partage murs, mobilier, personnages et lumières.
+- Squat « Stealth Labs » (sorte `squat`, côté sud près de la gare) : porte arrachée, fenêtres condamnées (`boarded_window`), graffitis (clé `tags` d'un bâtiment, textes dans son repère), intérieur décrépi meublé par `art/blender/squat_props.py`, ampoule nue et lueur du poêle (`SquatInterior`), trois squatteurs qui parlent.
+
 ## 5. Tâche en cours
 
 Rien en cours. Points à vérifier en jouant :
 
 - le nouveau HUD, l'écran titre, le bureau du PC, les paramètres graphiques, les commandes tactiles et les applications (Labo compris) n'ont été vérifiés que par les tests, jamais à l'écran ;
 - l'APK n'a jamais été installé sur un vrai téléphone (performances, taille des boutons, lisibilité du bureau sur petit écran) ;
-- la rue, les bureaux 3D, la conduite et le comptoir des boutiques n'ont été vérifiés que par les tests : à régler à l'œil (hauteur des textes, couleurs du ciel la nuit, sensation de conduite, sortie de voiture contre un mur), et à mesurer en FPS sur téléphone, surtout dans le datacenter du lac (60 baies).
+- la rue, les bureaux 3D et la conduite n'ont été vérifiés que par les tests et des captures ; les boutiques et le squat l'ont été par captures, pas manette en main : à régler à l'œil (hauteur des textes, couleurs du ciel la nuit, sensation de conduite, sortie de voiture contre un mur), et à mesurer en FPS sur téléphone, surtout dans le datacenter du lac (60 baies).
 
 ## 6. Prochaines étapes (ordre conseillé)
 
 1. Essayer le jeu pour de vrai (section 5) et corriger ce qui gêne, surtout sur téléphone.
 2. Économie : avec les levées, le bot d'équilibrage dépasse 5 M€ dès le jour 60 puis stagne jusqu'à l'IPO (victoire vers les jours 170 à 200). Ajouter des grosses dépenses de fin de partie ou réduire les levées.
-3. Monde : lieux (sites) où l'on entre à pied comme les boutiques (aujourd'hui la porte téléporte vers `offices.json`), façades en kit pour l'entrepôt et le data center (kit Poly Haven « modular_factory_facade » déjà téléchargé), murs intérieurs des boutiques plus variés, des PNJ qui marchent dans la rue, des klaxons et sons de moteur, sauvegarder la position du joueur et de la voiture.
+3. Monde : lieux (sites) où l'on entre à pied comme les boutiques (aujourd'hui la porte téléporte vers `offices.json`), façades en kit pour l'entrepôt et le data center (kit Poly Haven « modular_factory_facade » déjà téléchargé), des PNJ qui marchent dans la rue (les corps et l'animation Walk existent déjà), des klaxons et sons de moteur, sauvegarder la position du joueur et de la voiture.
 4. Suite de la saga Jean-Michel (nouvelle saison de mails), événements liés à l'équipe.
 5. Mesurer les FPS sur RX 6600.
 6. Dette connue :

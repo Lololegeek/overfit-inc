@@ -43,6 +43,20 @@ Chaque asset tiers utilisé dans le jeu est listé ici avec sa source et sa lice
 | Dartboard | `assets/models/street/shop/` (Cibles de fléchettes) | [Poly Haven](https://polyhaven.com/a/dartboard) | Satyaki Mandal | CC0 |
 | Security Camera 01 | `assets/models/street/shop/` (Caméras de surveillance) | [Poly Haven](https://polyhaven.com/a/security_camera_01) | Alexander Otterbeck, Yann Kervran | CC0 |
 | Boombox | `assets/models/street/shop/` (Radio-cassette) | [Poly Haven](https://polyhaven.com/a/boombox) | Thomas Paul Mouilleron | CC0 |
+| Sofa 03 | `assets/models/street/squat/` (Canapé du squat) | [Poly Haven](https://polyhaven.com/a/sofa_03) | Fran Calvente | CC0 |
+| Old Bed Frame | `assets/models/street/squat/` (Lit en fer du squat) | [Poly Haven](https://polyhaven.com/a/old_bed_frame) | Luca B | CC0 |
+| Trashbag | `assets/models/street/squat/` (Sacs poubelle) | [Poly Haven](https://polyhaven.com/a/trashbag) | Benny Weimer | CC0 |
+| Old Tyre | `assets/models/street/squat/` (Vieux pneus) | [Poly Haven](https://polyhaven.com/a/old_tyre) | MP | CC0 |
+| Barrel Stove | `assets/models/street/squat/` (Poêle dans un bidon) | [Poly Haven](https://polyhaven.com/a/barrel_stove) | MP | CC0 |
+| Plastic Monobloc Chair 01 | `assets/models/street/squat/` (Chaises en plastique) | [Poly Haven](https://polyhaven.com/a/plastic_monobloc_chair_01) | Kuutti Siitonen | CC0 |
+| Spray Paint Bottles | `assets/models/street/squat/` (Bombes de peinture) | [Poly Haven](https://polyhaven.com/a/spray_paint_bottles) | James Ray Cock | CC0 |
+| Cement Bag | `assets/models/street/squat/` (Sacs de ciment) | [Poly Haven](https://polyhaven.com/a/cement_bag) | PierreB3D | CC0 |
+| Portable Generator | `assets/models/street/squat/` (Groupe électrogène) | [Poly Haven](https://polyhaven.com/a/portable_generator) | James Ray Cock | CC0 |
+| Pull Chain Light Socket | `assets/models/street/squat/` (Ampoule nue) | [Poly Haven](https://polyhaven.com/a/pull_chain_light_socket) | Josh Dean | CC0 |
+| Compost Bag 02 | `assets/models/street/squat/` (Sacs de gravats) | [Poly Haven](https://polyhaven.com/a/compost_bag_02) | Satyaki Mandal | CC0 |
+| Wooden Crate 02 | `assets/models/street/squat/` (Caisses en bois) | [Poly Haven](https://polyhaven.com/a/wooden_crate_02) | James Ray Cock, Jurita Burger | CC0 |
+| Plastic Bottle Gallon | `assets/models/street/squat/` (Bidons d'eau) | [Poly Haven](https://polyhaven.com/a/plastic_bottle_gallon) | Rahul Chaudhary | CC0 |
+| Can Rusted | `assets/models/street/squat/` (Canettes rouillées) | [Poly Haven](https://polyhaven.com/a/can_rusted) | Rahul Chaudhary | CC0 |
 | Shelf 01 | `assets/models/street/shelf.glb` | [Poly Haven](https://polyhaven.com/a/Shelf_01) | Gabriel Radić | CC0 |
 | Cardboard Box 01 | `assets/models/street/cardboard_box.glb` | [Poly Haven](https://polyhaven.com/a/cardboard_box_01) | Rahul Chaudhary | CC0 |
 | Rubber Duck Toy | `assets/models/street/duck.glb` | [Poly Haven](https://polyhaven.com/a/rubber_duck_toy) | Plat251 | CC0 |
@@ -121,4 +135,4 @@ Décors de rue faits main (arbre, voitures, feux, abribus, panneau, food truck, 
 
 Logo, emblème et icônes Android (`assets/branding/`) dessinés pour Overfit Inc. par script : une courbe d'entraînement qui descend sagement et une courbe de validation qui remonte, l'overfitting en personne. Le mot-symbole utilise Inter Display Black.
 
-Les textures de surface de la rue sont copiées en 1K dans `assets/textures/surfaces/` par `tools/surface_textures.py`. Fenêtres, vitrines, portes, stores et corniches de la rue sont modélisés dans `art/blender/street_models.py`. Les modules de façade d'immeuble (kit Poly Haven recentré, crépi remplacé en jeu par la matière du bâtiment) et les devantures en bois peint des boutiques sont produits par `art/blender/facade_kit.py`. Le mobilier des boutiques est allégé et exporté par `art/blender/shop_furniture.py` ; les rayons garnis (produits posés automatiquement sur chaque étagère), le comptoir, la cuisine du kebab et le décor mural par `art/blender/shop_dressing.py`. Les personnages (corps Quaternius habillés d'un t-shirt, d'un pantalon et de chaussures, coiffures et animations) sont produits par `art/blender/people_kit.py`.
+Les textures de surface de la rue sont copiées en 1K dans `assets/textures/surfaces/` par `tools/surface_textures.py`. Fenêtres, vitrines, portes, stores et corniches de la rue sont modélisés dans `art/blender/street_models.py`. Les modules de façade d'immeuble (kit Poly Haven recentré, crépi remplacé en jeu par la matière du bâtiment) et les devantures en bois peint des boutiques sont produits par `art/blender/facade_kit.py`. Le mobilier des boutiques est allégé et exporté par `art/blender/shop_furniture.py` ; les rayons garnis (produits posés automatiquement sur chaque étagère), le comptoir, la cuisine du kebab et le décor mural par `art/blender/shop_dressing.py`. Le mobilier du squat est allégé et exporté par `art/blender/squat_props.py` ; ses fenêtres condamnées et le matelas sont des décors en blocs (`data/props.json`). Les personnages (corps Quaternius habillés d'un t-shirt, d'un pantalon et de chaussures, coiffures et animations) sont produits par `art/blender/people_kit.py`.
