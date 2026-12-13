@@ -58,3 +58,32 @@ func test_tabac_interior_builds_counter_register_and_wainscot() -> void:
 	assert_not_null(interior.find_child("CashRegister*", false, false), "La caisse doit être posée")
 	assert_eq(tabac.inside.wainscot, &"wood_panels")
 	assert_eq(interior.get_node("Furniture").get_child_count(), tabac.interior.size())
+
+
+func test_interiors_are_not_drawn_from_afar() -> void:
+	for building: BuildingDef in _world.street.find_kind(&"shop"):
+		var root: Node3D = BuildingBuilder.build(building, _world.props, _world.people)
+		add_child_autofree(root)
+		for node: Node in root.get_node("Interior").find_children("*", "GeometryInstance3D", true, false):
+			var geometry: GeometryInstance3D = node as GeometryInstance3D
+			assert_between(geometry.visibility_range_end, 0.1, InteriorShell.DRAW_DISTANCE,
+					"%s : %s dessiné de trop loin" % [building.id, geometry.name])
+		return
+
+
+func test_windows_switch_to_a_simple_version_far_away() -> void:
+	var window: PropDef = _world.props.find(&"window")
+	assert_eq(window.far, &"window_far")
+	var building: BuildingDef = _world.street.find_kind(&"site")[1]
+	var root: Node3D = BuildingBuilder.build(building, _world.props, _world.people)
+	add_child_autofree(root)
+	var near: Node3D = root.get_node_or_null("WindowRow") as Node3D
+	var far: Node3D = root.get_node_or_null("WindowFarRow") as Node3D
+	assert_not_null(near, building.id)
+	assert_not_null(far, building.id)
+	if near == null or far == null:
+		return
+	var near_piece: GeometryInstance3D = near.get_child(0) as GeometryInstance3D
+	var far_piece: GeometryInstance3D = far.get_child(0) as GeometryInstance3D
+	assert_eq(near_piece.visibility_range_end, window.far_at)
+	assert_eq(far_piece.visibility_range_begin, window.far_at)

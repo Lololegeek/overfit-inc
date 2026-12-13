@@ -19,6 +19,9 @@ static func from_dict(data: Dictionary, context: String, reader: DataReader) -> 
 		if catalog._props.has(prop.id):
 			reader.add_error(context, "décor en double « %s »" % prop.id)
 		catalog._props[prop.id] = prop
+	for prop: PropDef in catalog._props.values():
+		if not prop.far.is_empty() and not catalog._props.has(prop.far):
+			reader.add_error(context, "version de loin inconnue « %s » pour « %s »" % [prop.far, prop.id])
 	return catalog
 
 

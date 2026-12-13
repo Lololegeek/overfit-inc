@@ -6,6 +6,10 @@ extends RefCounted
 
 const LINING: float = 0.02
 const KIT_SKIN: float = 0.03
+## Au-delà, l'intérieur n'est plus dessiné : on ne le voit que de près, par
+## la porte et les vitrines.
+const DRAW_DISTANCE: float = 32.0
+const DRAW_MARGIN: float = 2.0
 
 
 ## Surface libre au sol : en kit, l'intérieur s'étend jusqu'aux modules de
@@ -97,3 +101,16 @@ static func place(parent: Node3D, props: PropCatalog, prop_id: StringName, at: V
 	node.position = at
 	node.rotation_degrees.y = yaw
 	parent.add_child(node, true)
+
+
+## Limite la distance d'affichage de tout ce qui est dessiné dans `interior`
+## (murs, mobilier, gens, étiquettes) : de loin, la rue n'a plus à dessiner
+## des centaines d'objets cachés derrière les façades.
+static func limit_draw_distance(interior: Node) -> void:
+	if interior == null:
+		return
+	for node: Node in interior.find_children("*", "GeometryInstance3D", true, false):
+		var geometry: GeometryInstance3D = node as GeometryInstance3D
+		if geometry.visibility_range_end <= 0.0 or geometry.visibility_range_end > DRAW_DISTANCE:
+			geometry.visibility_range_end = DRAW_DISTANCE
+			geometry.visibility_range_end_margin = DRAW_MARGIN

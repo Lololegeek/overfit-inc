@@ -75,6 +75,16 @@ static func build_row(prop: PropDef, tint: Color, placements: Array[Transform3D]
 	return root
 
 
+## Dessine `node` (et tout ce qu'il contient) seulement entre `begin` et `end`
+## mètres de la caméra (0 : sans limite).
+static func set_draw_range(node: Node, begin: float, end: float) -> void:
+	for child: Node in node.find_children("*", "GeometryInstance3D", true, false):
+		var geometry: GeometryInstance3D = child as GeometryInstance3D
+		geometry.visibility_range_begin = begin
+		if end > 0.0:
+			geometry.visibility_range_end = end
+
+
 static func _add_model_row(root: Node3D, prop: PropDef, paint: Color, placements: Array[Transform3D]) -> void:
 	var pieces: Array = ModelCache.pieces(prop.model_path)
 	for index: int in pieces.size():

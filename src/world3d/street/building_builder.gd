@@ -37,6 +37,7 @@ static func build(building: BuildingDef, props: PropCatalog, people: PeopleCatal
 			SquatInterior.build(root, building, layout, props, people)
 		&"site":
 			SiteLobby.build(root, building, layout, props, people)
+	InteriorShell.limit_draw_distance(root.get_node_or_null("Interior"))
 	return root
 
 
@@ -77,6 +78,13 @@ static func _elements(root: Node3D, building: BuildingDef, layout: FacadeLayout,
 		var row: Node3D = PropBuilder.build_row(prop, _element_tint(building, prop_id), placements, false)
 		_apply_facade(row, building)
 		root.add_child(row, true)
+		var far: PropDef = props.find(prop.far) if not prop.far.is_empty() else null
+		if far != null:
+			# De loin, la version simplifiée prend le relais.
+			PropBuilder.set_draw_range(row, 0.0, prop.far_at)
+			var far_row: Node3D = PropBuilder.build_row(far, Color(0, 0, 0, 0), placements, false)
+			PropBuilder.set_draw_range(far_row, prop.far_at, far.cull_distance)
+			root.add_child(far_row, true)
 
 
 static func _element_tint(building: BuildingDef, prop_id: StringName) -> Color:

@@ -2546,6 +2546,8 @@
         "id": "window",
         "solid": false,
         "model": "res://assets/models/street/window.glb",
+        "far": "window_far",
+        "far_at": 40,
         "cull": 110
       },
       {

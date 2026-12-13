@@ -16,6 +16,10 @@ var parts: Array[PropPart] = []
 ## Les pièces restent la boîte de collision et la solution de secours si le
 ## fichier manque.
 var model_path: String = ""
+## Version simplifiée dessinée de loin à sa place (vide : aucune), au-delà
+## de `far_at` mètres : une fenêtre détaillée devient un simple rectangle.
+var far: StringName = &""
+var far_at: float = 40.0
 ## Son en boucle émis par le décor (vide : muet) : feu, musique...
 var sound: StringName = &""
 var sound_volume: float = 0.0
@@ -35,6 +39,8 @@ static func from_dict(data: Dictionary, context: String, reader: DataReader) -> 
 	if data.has("parts") or prop.model_path.is_empty():
 		for record: Dictionary in reader.read_records(data, "parts", part_context):
 			prop.parts.append(PropPart.from_dict(record, part_context, reader))
+	prop.far = StringName(reader.read_optional_string(data, "far", part_context))
+	prop.far_at = reader.read_optional_float(data, "far_at", part_context, 40.0, 5.0, 1000.0)
 	if data.has("sound"):
 		_read_sound(prop, data, part_context, reader)
 	if prop.parts.is_empty() and prop.model_path.is_empty():
