@@ -110,7 +110,7 @@ func advance(company: Company, day: int, tick: int, report: DayReport) -> ModelS
 	if cost > 0:
 		company.ledger.debit(cost, &"training", "Labo : %s" % cluster.name, tick)
 		report.add_expense(cost, "Labo, location de calcul : %s" % Money.format_signed(-cost))
-	run.progress_pf_days += cluster.pf_days_per_day
+	run.progress_pf_days += cluster.pf_days_per_day * company.lab_speed_multiplier()
 	if not run.is_done() and rng.chance(cluster.incident_chance_per_day):
 		run.progress_pf_days = maxf(0.0, run.progress_pf_days - cluster.pf_days_per_day * rng.next_int_range(1, 2))
 		report.lines.append("Labo · %s" % Provider.pick_line(settings.incident_lines, rng))

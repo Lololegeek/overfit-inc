@@ -250,3 +250,17 @@ func test_matos_builds_a_server_in_the_garage() -> void:
 	assert_eq(session.company.bought_servers().size(), 1)
 	await wait_process_frames(2)
 	assert_not_null(window.find_child("Site_garage", true, false))
+
+
+func test_linkedout_hires_a_candidate() -> void:
+	var session: GameSession = _main.get_node("GameSession") as GameSession
+	var window: OsWindow = _overlay().open_app(OsApps.LINKEDOUT)
+	var candidate: Employee = session.company.staff.candidates[0]
+	session.company.tier.index = 4
+	window.refresh()
+	var hire: Button = window.find_child("Hire_%d" % candidate.id, true, false) as Button
+	assert_not_null(hire, "Les candidats de la semaine sont proposés.")
+	hire.pressed.emit()
+	assert_eq(session.company.staff.size(), 1)
+	await wait_process_frames(2)
+	assert_not_null(window.find_child("Employee_%d" % candidate.id, true, false))

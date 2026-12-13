@@ -19,12 +19,12 @@ static func open(offer: ServerOffer, provider: Provider, number: int, day: int, 
 
 ## Tire les pannes du jour, avant que les contrats soient réglés.
 static func roll_outages(deployments: Array[Deployment], providers: ProviderCatalog, rng: RngService,
-		day: int, report: DayReport) -> void:
+		day: int, report: DayReport, multipliers: Dictionary[StringName, float] = {}) -> void:
 	for deployment: Deployment in deployments:
 		if not deployment.is_rented():
 			continue
 		var provider: Provider = providers.find(deployment.rental.provider_id)
-		if provider == null or not rng.chance(provider.outage_chance_per_day):
+		if provider == null or not rng.chance(provider.outage_chance_per_day * float(multipliers.get(provider.id, 1.0))):
 			continue
 		var reason: String = Provider.pick_line(provider.outage_lines, rng)
 		deployment.down_reason = reason

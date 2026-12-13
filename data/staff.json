@@ -1,0 +1,192 @@
+{
+  "version": 1,
+  "staff": {
+    "max_staff": 20,
+    "candidates": 4,
+    "refresh_days": 7,
+    "severance_days": 3,
+    "event_chance_per_day": 0.3,
+    "first_names": ["Kévin", "Jessica", "Mathis", "Inès", "Jean-Kévin", "Chloé", "Bryan", "Léa", "Enzo", "Manon", "Yanis", "Camille", "Dylan", "Sarah", "Théo", "Océane", "Nathan", "Jade", "Lucas", "Maëlys"],
+    "last_names": [
+      "Gradient",
+      "Tensor",
+      "Backprop",
+      "Softmax",
+      "Embedding",
+      "Dropout",
+      "Lagrange",
+      "Overfit",
+      "Batchnorm",
+      "Token",
+      "Prompt",
+      "Latence",
+      "Cuda",
+      "Pipeline",
+      "Benchmark",
+      "Transformer",
+      "Logit",
+      "Epoch"
+    ],
+    "roles": [
+      {
+        "id": "intern",
+        "name": "Stagiaire",
+        "salary_eur": [25, 45],
+        "min_tier": 0,
+        "effects": { "offers_bonus": 0.15 },
+        "description": "Fait le café, les slides, et parfois la mise en production.",
+        "lines": [
+          "{name} a mis la prod à jour un vendredi à 17 h 59. Tout le monde l'a applaudi, puis tout le monde a pleuré.",
+          "{name} a demandé où était le bouton « IA ». On lui a montré la prise.",
+          "{name} a imprimé Internet pour le lire dans le train.",
+          "{name} a rangé le garage. On ne retrouve plus le serveur."
+        ]
+      },
+      {
+        "id": "community",
+        "name": "Community manager",
+        "salary_eur": [90, 150],
+        "min_tier": 0,
+        "effects": { "hype_per_day": 0.8 },
+        "description": "Fait monter la hype. Personne ne sait comment, surtout pas lui.",
+        "lines": [
+          "{name} a posté « on cuisine un truc 👀 ». On ne cuisine rien. La hype monte quand même.",
+          "{name} a répondu à un milliardaire sur les réseaux. 40 000 likes, zéro client, beaucoup de fierté.",
+          "{name} a lancé un compte à rebours. Personne ne sait vers quoi."
+        ]
+      },
+      {
+        "id": "mlops",
+        "name": "Ingé MLOps",
+        "salary_eur": [160, 240],
+        "min_tier": 1,
+        "effects": { "outage_reduction": 0.2 },
+        "description": "Surveille les serveurs, éteint les incendies, parfois littéralement. Moins de pannes.",
+        "lines": [
+          "{name} a reçu 214 alertes cette nuit. 213 étaient des fausses alertes. La 214e aussi, mais elle l'a inquiété.",
+          "{name} a écrit un script qui redémarre les serveurs tout seul. Il redémarre aussi la machine à café, sans raison.",
+          "{name} a passé la journée à expliquer que « ça marche sur ma machine » n'est pas un plan."
+        ]
+      },
+      {
+        "id": "researcher",
+        "name": "Chercheur·se en IA",
+        "salary_eur": [260, 420],
+        "min_tier": 1,
+        "effects": { "lab_speed": 0.15 },
+        "description": "Accélère les entraînements du labo. Publie des papiers que personne ne lit, sauf les autres chercheurs.",
+        "lines": [
+          "{name} a trouvé une astuce qui fait gagner 0,3 point sur un bench. Grosse fête, petit gâteau.",
+          "{name} a soumis un papier intitulé « Attention is all you need, et un café aussi ».",
+          "{name} a passé la journée à regarder une courbe de perte. Elle descend. On pense que c'est bon signe."
+        ]
+      },
+      {
+        "id": "sales",
+        "name": "Commercial·e",
+        "salary_eur": [140, 220],
+        "min_tier": 1,
+        "effects": { "offers_bonus": 0.6, "pay_bonus": 0.03 },
+        "description": "Ramène des clients et négocie les prix. Promet parfois des fonctionnalités qui n'existent pas.",
+        "lines": [
+          "{name} a promis à un client une IA « consciente d'ici jeudi ». On est mercredi.",
+          "{name} a vendu un contrat en disant « c'est comme ChatGPT mais en mieux ». Sans préciser en quoi.",
+          "{name} a fait un déjeuner d'affaires de 4 heures. Note de frais : un menu enfant et un tiramisu."
+        ]
+      },
+      {
+        "id": "lawyer",
+        "name": "Juriste",
+        "salary_eur": [220, 320],
+        "min_tier": 2,
+        "effects": { "reputation_per_day": 0.05 },
+        "description": "Relit les contrats, éteint les scandales et dit « non » de façon très convaincante.",
+        "lines": ["{name} a ajouté 14 pages de conditions générales. Personne ne les lira, c'est le but.", "{name} a reçu une mise en demeure d'un pigeon. On ne sait pas comment il a eu notre adresse."]
+      }
+    ],
+    "quirks": [
+      {
+        "id": "hallucinates",
+        "name": "Hallucine plus que vos modèles",
+        "productivity": 0.9,
+        "effects": {},
+        "lines": ["{name} a cité en réunion une étude de 2031. Avec un résumé très convaincant. Elle n'existe pas."]
+      },
+      {
+        "id": "buzzwords",
+        "name": "Ne parle qu'en buzzwords",
+        "productivity": 0.85,
+        "effects": { "hype_per_day": 0.3 },
+        "lines": ["{name} a dit « synergie agentique multimodale » trois fois avant midi. Les investisseurs adorent."]
+      },
+      {
+        "id": "scooter",
+        "name": "Débranche les serveurs pour recharger sa trottinette",
+        "productivity": 1.0,
+        "effects": { "outage_reduction": -0.05 },
+        "lines": ["{name} débarque en trottinette chargée à 100 %. Le serveur, lui, est à 0 %."]
+      },
+      {
+        "id": "workaholic",
+        "name": "Travaille 20 heures par jour (inquiétant)",
+        "productivity": 1.4,
+        "effects": {},
+        "lines": ["{name} a encore dormi sous le rack : « le ventilateur berce très bien »."]
+      },
+      {
+        "id": "crypto",
+        "name": "Fan de crypto",
+        "productivity": 0.95,
+        "effects": { "hype_per_day": 0.2, "reputation_per_day": -0.02 },
+        "lines": ["{name} propose de payer les salaires en GPUcoin. Le GPUcoin vaut 0,0003 €. Il a baissé pendant la phrase."]
+      },
+      {
+        "id": "ex_gogol",
+        "name": "Ancien de chez Gogol",
+        "productivity": 1.2,
+        "effects": {},
+        "lines": ["{name} demande où sont les toboggans et le chef sushi. Il y a une bouilloire."]
+      },
+      {
+        "id": "rust",
+        "name": "Réécrit tout en Rust",
+        "productivity": 1.1,
+        "effects": {},
+        "lines": ["{name} a réécrit la machine à café en Rust. Le café est sûr en mémoire, mais il met 4 minutes à compiler."]
+      },
+      {
+        "id": "no_meetings",
+        "name": "Allergique aux réunions",
+        "productivity": 1.15,
+        "effects": {},
+        "lines": ["{name} a quitté une réunion en criant « ça aurait pu être un mail ». Standing ovation."]
+      },
+      {
+        "id": "gpu_whisperer",
+        "name": "Parle à son GPU",
+        "productivity": 1.0,
+        "effects": { "outage_reduction": 0.05 },
+        "lines": ["{name} a chuchoté des encouragements au GPU toute la nuit. Il n'a pas planté. Coïncidence ?"]
+      },
+      {
+        "id": "suspiciously_normal",
+        "name": "Parfaitement normal (suspect)",
+        "productivity": 1.0,
+        "effects": {},
+        "lines": ["{name} : rien à signaler, comportement parfaitement normal. Personne ne lui fait confiance."]
+      },
+      {
+        "id": "ex_alibubba",
+        "name": "Ex-support d'Alibubba Cloud",
+        "productivity": 1.0,
+        "hidden": true,
+        "effects": { "outage_reduction": 0.25, "hype_per_day": 0.2 },
+        "lines": [
+          "{name} a anticipé une panne : il a reconnu le bruit d'un pigeon qui approche.",
+          "{name} a répondu à un client « votre ticket est très important pour nous ». Excuses immédiates : c'était un réflexe.",
+          "{name} a proposé une offre « ULTRA PRO MAX+ » au livreur de pizzas. Le livreur a signé."
+        ]
+      }
+    ]
+  }
+}

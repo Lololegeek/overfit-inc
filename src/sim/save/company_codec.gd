@@ -35,6 +35,7 @@ static func encode(company: Company) -> Dictionary:
 		"lab": LabCodec.encode(company.lab),
 		"sandbox": company.sandbox,
 		"infra": company.infra.to_dict(),
+		"staff": company.staff.to_dict(),
 	}
 
 
@@ -77,4 +78,6 @@ static func decode(data: Dictionary, game_data: GameData) -> Company:
 	company.goals = GoalTracker.from_dict(SaveRead.dict(data, "goals"))
 	LabCodec.decode_into(company.lab, SaveRead.dict(data, "lab"))
 	company.infra.load_dict(SaveRead.dict(data, "infra"))
+	if data.has("staff"):
+		company.staff.load_dict(SaveRead.dict(data, "staff"))
 	return company

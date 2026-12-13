@@ -20,6 +20,7 @@ var mail: MailTemplateCatalog
 var goals: GoalCatalog
 var training: TrainingSettings
 var infra: InfraSettings
+var staff: StaffSettings
 var _errors: Array[String] = []
 
 
@@ -43,6 +44,7 @@ static func load_all() -> GameData:
 	data.goals = GoalCatalog.load_file(reader)
 	data.training = TrainingSettings.load_file(reader)
 	data.infra = InfraSettings.load_file(reader)
+	data.staff = StaffSettings.load_file(reader)
 	data._errors = reader.errors()
 	return data
 

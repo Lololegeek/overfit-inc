@@ -34,6 +34,7 @@ var stats: CompanyStats = CompanyStats.new()
 var goals: GoalTracker = GoalTracker.new()
 var lab: Lab
 var infra: Infrastructure
+var staff: Staff
 ## Mode Sandbox : argent illimité, ni faillite ni campagne.
 var sandbox: bool = false
 var _contracts: Array[Contract] = []
@@ -58,6 +59,7 @@ static func create(game_data: GameData, seed_value: int) -> Company:
 	company.mail_rng = RngService.new(seed_value ^ MAIL_SEED_SALT)
 	company.lab = Lab.create(seed_value)
 	company.infra = Infrastructure.create(game_data.infra, seed_value)
+	company.staff = Staff.create(seed_value)
 	company.mailbox.add(MailWriter.welcome_mail())
 	var gpu: GpuSpec = game_data.gpus.find(company.settings.starting_gpu)
 	var home: Deployment = Deployment.new(HOME_DEPLOYMENT, HOME_DEPLOYMENT_NAME, gpu, company.settings.starting_gpu_count)
@@ -173,7 +175,7 @@ func daily_costs_cents() -> int:
 			total += deployment.rental.price_per_day_cents
 	for site_id: StringName in infra.sites:
 		total += data.infra.find_site(site_id).upkeep_cents_per_day
-	return total
+	return total + staff.payroll_cents()
 
 
 # --- Matériel possédé ---------------------------------------------------------
@@ -426,7 +428,36 @@ func check_goals(day: int, tick: int) -> Array[GoalDef]:
 
 ## Offres du premier jour de partie.
 func open_first_day(day: int) -> int:
+	staff.refresh_candidates(data.staff, tier.index, day)
 	return _generate_offers(day)
+
+
+# --- Équipe -------------------------------------------------------------------
+
+func staff_effects() -> StaffEffects:
+	return staff.effects(data.staff)
+
+
+## Embauche un candidat de la semaine (son palier doit être atteint).
+func hire(candidate_id: int, day: int) -> String:
+	var candidate: Employee = staff.find_candidate(candidate_id)
+	if candidate != null:
+		var role: StaffRole = data.staff.find_role(candidate.role_id)
+		if role != null and role.min_tier > tier.index:
+			return "Ce profil attend une boîte plus grosse (palier %d)." % (role.min_tier + 1)
+	var error: String = staff.hire(candidate_id, data.staff, day)
+	if error.is_empty():
+		stats.staff_hired += 1
+	return error
+
+
+func fire(employee_id: int, tick: int) -> String:
+	return staff.fire(employee_id, data.staff, ledger, tick)
+
+
+## Multiplie la vitesse d'entraînement du labo (chercheurs et chercheuses).
+func lab_speed_multiplier() -> float:
+	return maxf(0.1, 1.0 + staff_effects().value(StaffEffects.LAB_SPEED))
 
 
 ## Clôt la journée `day` : règle les contrats, paie les charges, renouvelle les offres.
@@ -434,7 +465,7 @@ func end_day(day: int, tick: int) -> DayReport:
 	var report: DayReport = DayReport.new()
 	report.day = day
 	var reputation_before: float = reputation.value()
-	RentalDesk.roll_outages(_deployments, data.providers, rng, day, report)
+	RentalDesk.roll_outages(_deployments, data.providers, rng, day, report, outage_multipliers(day))
 	events.roll(self, day, tick, report)
 	events.apply_outages(_deployments, day)
 	for failed: Deployment in ServerShop.roll_failures(_deployments, data.infra, infra, outage_multiplier(), report):
@@ -455,6 +486,7 @@ func end_day(day: int, tick: int) -> DayReport:
 	RentalDesk.charge(_deployments, data.providers, rng, ledger, tick, report)
 	RentalDesk.clear_outages(_deployments)
 	loans.pay_day(ledger, tick, report)
+	staff.end_day(data.staff, ledger, reputation, tick, report)
 	lab.advance(self, day, tick, report)
 	market.end_day(self, data, day, report)
 	if market.season.is_last_day(day):
@@ -483,14 +515,24 @@ func end_day(day: int, tick: int) -> DayReport:
 		if contract.offer_expires_day <= day:
 			contract.status = Contract.Status.EXPIRED
 	_prune_finished()
+	staff.refresh_candidates(data.staff, tier.index, day + 1)
 	report.new_offers = _generate_offers(day + 1)
 	report.reputation_delta = reputation.value() - reputation_before
 	return report
 
 
-## Multiplie les chances de panne (serveurs loués et achetés).
+## Multiplie les chances de panne (serveurs loués et achetés) : l'équipe MLOps les réduit.
 func outage_multiplier() -> float:
-	return 1.0
+	return staff_effects().outage_factor()
+
+
+## Multiplicateur de pannes de chaque hébergeur pour la journée `day`.
+func outage_multipliers(_day: int) -> Dictionary[StringName, float]:
+	var result: Dictionary[StringName, float] = {}
+	var base: float = outage_multiplier()
+	for provider: Provider in data.providers.all():
+		result[provider.id] = base
+	return result
 
 
 func _settle(contract: Contract, day: int, tick: int, report: DayReport) -> void:
@@ -499,7 +541,8 @@ func _settle(contract: Contract, day: int, tick: int, report: DayReport) -> void
 	contract.days_served += 1
 	if result.ok:
 		report.contracts_met += 1
-		var pay: int = roundi(contract.daily_pay_cents * events.multiplier(&"pay_multiplier", day))
+		var pay: int = roundi(contract.daily_pay_cents * events.multiplier(&"pay_multiplier", day)
+				* (1.0 + staff_effects().value(StaffEffects.PAY_BONUS)))
 		ledger.credit(pay, &"contract", "Contrat : %s" % contract.client_name, tick)
 		report.add_income(pay, "%s : SLA tenu, %s" % [contract.client_name, Money.format_signed(pay)])
 		_sla_gain_left -= reputation.change(minf(settings.reputation_per_good_day, _sla_gain_left))
@@ -535,7 +578,8 @@ func _pay_fixed_costs(day: int, tick: int, report: DayReport) -> void:
 
 
 func _generate_offers(day: int) -> int:
-	var expected: float = (settings.offers_per_day(reputation.value()) + tier.current(data.tiers).offers_bonus) \
+	var expected: float = (settings.offers_per_day(reputation.value()) + tier.current(data.tiers).offers_bonus
+			+ staff_effects().value(StaffEffects.OFFERS_BONUS)) \
 			* events.multiplier(&"offers_multiplier", day)
 	var count: int = int(expected) + (1 if rng.chance(expected - int(expected)) else 0)
 	var room: int = settings.max_open_offers - offers().size()
