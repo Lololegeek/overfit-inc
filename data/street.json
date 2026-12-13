@@ -33,7 +33,88 @@
         "accent": "#3ddc84",
         "ref": "kevin_gpu",
         "sign": "KÉVIN GPU · OCCAZ · PAS DE QUESTIONS",
-        "kit": true
+        "kit": true,
+        "interior": [
+          {
+            "prop": "steel_shelves",
+            "pos": [1.4, 0, 0.3]
+          },
+          {
+            "prop": "steel_shelves",
+            "pos": [2.6, 0, 0.3]
+          },
+          {
+            "prop": "steel_shelves",
+            "pos": [-3.65, 0, 4.6],
+            "rot": 90
+          },
+          {
+            "prop": "steel_shelves",
+            "pos": [-3.65, 0, 5.8],
+            "rot": 90
+          },
+          {
+            "prop": "tool_cart",
+            "pos": [3.2, 0, 4.6],
+            "rot": -90
+          },
+          {
+            "prop": "crt_tv",
+            "pos": [-1.7, 1.05, 2.4]
+          },
+          {
+            "prop": "laptop",
+            "pos": [-0.9, 1.05, 2.3],
+            "rot": 15
+          },
+          {
+            "prop": "cardboard_box",
+            "pos": [3.3, 0, 1.5],
+            "rot": 20
+          },
+          {
+            "prop": "cardboard_box",
+            "pos": [3.0, 0, 2.0],
+            "rot": -10
+          },
+          {
+            "prop": "plastic_crate",
+            "pos": [-3.4, 0, 7.6],
+            "rot": 5
+          },
+          {
+            "prop": "potted_plant",
+            "pos": [3.4, 0, 8.9]
+          },
+          {
+            "prop": "cardboard_box",
+            "pos": [1.4, 0.6, 0.35],
+            "rot": 10
+          },
+          {
+            "prop": "cardboard_box",
+            "pos": [2.6, 1.1, 0.35],
+            "rot": -15
+          },
+          {
+            "prop": "crt_tv",
+            "pos": [1.4, 1.1, 0.35]
+          },
+          {
+            "prop": "plastic_crate",
+            "pos": [2.6, 0.6, 0.35]
+          },
+          {
+            "prop": "cardboard_box",
+            "pos": [-3.65, 1.1, 4.6],
+            "rot": 80
+          },
+          {
+            "prop": "plastic_crate",
+            "pos": [-3.65, 0.6, 5.8],
+            "rot": 90
+          }
+        ]
       },
       {
         "id": "shop_kebab_prompt",
@@ -45,7 +126,49 @@
         "accent": "#ffd23f",
         "ref": "kebab_prompt",
         "sign": "KEBAB DU PROMPT · SAUCE GPU · SALADE TOMATE OIGNON TRANSFORMER",
-        "kit": true
+        "kit": true,
+        "interior": [
+          {
+            "prop": "coffee_cart",
+            "pos": [2.3, 0, 0.65]
+          },
+          {
+            "prop": "wall_ledge",
+            "pos": [-3.75, 0, 6.2],
+            "rot": 90
+          },
+          {
+            "prop": "bar_stool",
+            "pos": [-3.1, 0, 5.2],
+            "rot": 90
+          },
+          {
+            "prop": "bar_stool",
+            "pos": [-3.1, 0, 6.2],
+            "rot": 90
+          },
+          {
+            "prop": "bar_stool",
+            "pos": [-3.1, 0, 7.2],
+            "rot": 90
+          },
+          {
+            "prop": "metal_stool",
+            "pos": [3.4, 0, 5.2]
+          },
+          {
+            "prop": "metal_stool",
+            "pos": [3.4, 0, 6.0]
+          },
+          {
+            "prop": "chalkboard",
+            "pos": [-2.8, 0, 9.3]
+          },
+          {
+            "prop": "potted_plant",
+            "pos": [-3.5, 0, 0.5]
+          }
+        ]
       },
       {
         "id": "shop_crypto_tabac",
@@ -57,7 +180,46 @@
         "accent": "#00bbf9",
         "ref": "crypto_tabac",
         "sign": "TABAC · PRESSE · BLOCKCHAIN · JEUX À GRATTER",
-        "kit": true
+        "kit": true,
+        "interior": [
+          {
+            "prop": "display_shelves",
+            "pos": [1.3, 0, 0.25]
+          },
+          {
+            "prop": "display_shelves",
+            "pos": [2.5, 0, 0.25]
+          },
+          {
+            "prop": "display_shelves",
+            "pos": [-3.75, 0, 4.2],
+            "rot": 90
+          },
+          {
+            "prop": "display_shelves",
+            "pos": [-3.75, 0, 5.4],
+            "rot": 90
+          },
+          {
+            "prop": "display_shelves",
+            "pos": [-3.75, 0, 6.6],
+            "rot": 90
+          },
+          {
+            "prop": "crt_tv",
+            "pos": [-1.7, 1.05, 2.4]
+          },
+          {
+            "prop": "wet_floor_sign",
+            "pos": [1.6, 0, 7.0],
+            "rot": 30
+          },
+          {
+            "prop": "cardboard_box",
+            "pos": [3.3, 0, 1.6],
+            "rot": 10
+          }
+        ]
       },
       {
         "id": "shop_fake_reviews",
@@ -69,7 +231,43 @@
         "accent": "#9b5de5",
         "ref": "fake_reviews",
         "sign": "FAUX AVIS & FILS · 5 ÉTOILES DEPUIS 1987",
-        "kit": true
+        "kit": true,
+        "interior": [
+          {
+            "prop": "office_desk",
+            "pos": [1.7, 0, 5.2]
+          },
+          {
+            "prop": "laptop",
+            "pos": [1.4, 0.79, 5.1]
+          },
+          {
+            "prop": "laptop",
+            "pos": [2.2, 0.79, 5.2],
+            "rot": -10
+          },
+          {
+            "prop": "armchair",
+            "pos": [-2.6, 0, 6.9],
+            "rot": 40
+          },
+          {
+            "prop": "potted_plant",
+            "pos": [3.4, 0, 0.5]
+          },
+          {
+            "prop": "potted_plant",
+            "pos": [-3.4, 0, 9.0]
+          },
+          {
+            "prop": "steel_shelves",
+            "pos": [2.4, 0, 0.3]
+          },
+          {
+            "prop": "crt_tv",
+            "pos": [-1.7, 1.05, 2.4]
+          }
+        ]
       },
       {
         "id": "site_coworking",
@@ -139,7 +337,90 @@
         "rot": 180,
         "ref": "alibubba_relay",
         "sign": "ALIBUBBA · POINT RELAIS · OUVERT 25H/24",
-        "kit": true
+        "kit": true,
+        "interior": [
+          {
+            "prop": "steel_shelves",
+            "pos": [1.2, 0, 0.3]
+          },
+          {
+            "prop": "steel_shelves",
+            "pos": [2.4, 0, 0.3]
+          },
+          {
+            "prop": "steel_shelves",
+            "pos": [3.6, 0, 0.3]
+          },
+          {
+            "prop": "steel_shelves",
+            "pos": [-4.6, 0, 4.4],
+            "rot": 90
+          },
+          {
+            "prop": "steel_shelves",
+            "pos": [-4.6, 0, 5.6],
+            "rot": 90
+          },
+          {
+            "prop": "cardboard_box",
+            "pos": [3.8, 0, 2.0],
+            "rot": 15
+          },
+          {
+            "prop": "cardboard_box",
+            "pos": [3.3, 0, 2.4],
+            "rot": -20
+          },
+          {
+            "prop": "cardboard_box",
+            "pos": [4.1, 0, 2.9],
+            "rot": 5
+          },
+          {
+            "prop": "cardboard_box",
+            "pos": [-1.0, 0, 6.8],
+            "rot": 30
+          },
+          {
+            "prop": "plastic_crate",
+            "pos": [4.2, 0, 4.5]
+          },
+          {
+            "prop": "plastic_crate",
+            "pos": [4.2, 0, 5.0],
+            "rot": 10
+          },
+          {
+            "prop": "tool_cart",
+            "pos": [2.0, 0, 6.5],
+            "rot": 90
+          },
+          {
+            "prop": "laptop",
+            "pos": [-0.9, 1.05, 2.3],
+            "rot": 15
+          },
+          {
+            "prop": "cardboard_box",
+            "pos": [1.2, 0.6, 0.35],
+            "rot": 5
+          },
+          {
+            "prop": "cardboard_box",
+            "pos": [2.4, 1.1, 0.35],
+            "rot": -8
+          },
+          {
+            "prop": "cardboard_box",
+            "pos": [3.6, 0.6, 0.35],
+            "rot": 12
+          },
+          {
+            "prop": "cardboard_box",
+            "pos": [-4.6, 1.1, 4.4],
+            "rot": 85
+          }
+        ]
       },
       {
         "id": "site_houseboat",
@@ -164,7 +445,48 @@
         "rot": 180,
         "ref": "pressing",
         "sign": "PRESSING ÉCLAT · SERVEURS · COSTUMES · ÂMES",
-        "kit": true
+        "kit": true,
+        "interior": [
+          {
+            "prop": "display_shelves",
+            "pos": [-3.75, 0, 4.2],
+            "rot": 90
+          },
+          {
+            "prop": "display_shelves",
+            "pos": [-3.75, 0, 5.4],
+            "rot": 90
+          },
+          {
+            "prop": "steel_shelves",
+            "pos": [1.4, 0, 0.3]
+          },
+          {
+            "prop": "steel_shelves",
+            "pos": [2.6, 0, 0.3]
+          },
+          {
+            "prop": "metal_stool",
+            "pos": [2.8, 0, 6.0]
+          },
+          {
+            "prop": "metal_stool",
+            "pos": [2.8, 0, 6.8]
+          },
+          {
+            "prop": "wet_floor_sign",
+            "pos": [0.8, 0, 7.5],
+            "rot": -20
+          },
+          {
+            "prop": "plastic_crate",
+            "pos": [3.3, 0, 1.6]
+          },
+          {
+            "prop": "potted_plant",
+            "pos": [-3.4, 0, 9.0]
+          }
+        ]
       },
       {
         "id": "shop_buzz_agency",
@@ -177,7 +499,47 @@
         "rot": 180,
         "ref": "buzz_agency",
         "sign": "BUZZ & BUZZWORDS · AGENCE DE COM' · SYNERGIE",
-        "kit": true
+        "kit": true,
+        "interior": [
+          {
+            "prop": "round_table",
+            "pos": [1.8, 0, 6.2]
+          },
+          {
+            "prop": "armchair",
+            "pos": [0.4, 0, 6.9],
+            "rot": 120
+          },
+          {
+            "prop": "armchair",
+            "pos": [3.0, 0, 5.3],
+            "rot": -60
+          },
+          {
+            "prop": "office_desk",
+            "pos": [2.4, 0, 0.8]
+          },
+          {
+            "prop": "laptop",
+            "pos": [2.2, 0.79, 0.8]
+          },
+          {
+            "prop": "potted_plant",
+            "pos": [-3.9, 0, 0.5]
+          },
+          {
+            "prop": "potted_plant",
+            "pos": [3.9, 0, 9.0]
+          },
+          {
+            "prop": "potted_plant",
+            "pos": [-3.9, 0, 9.0]
+          },
+          {
+            "prop": "chalkboard",
+            "pos": [-3.2, 0, 8.9]
+          }
+        ]
       },
       {
         "id": "site_warehouse",

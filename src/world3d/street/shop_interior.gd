@@ -2,7 +2,7 @@ class_name ShopInterior
 extends RefCounted
 ## Intérieur d'une boutique de la rue, au rez-de-chaussée : carrelage, murs
 ## peints, comptoir face à la porte (on y parle au vendeur, ce qui ouvre la
-## boutique), étagères de marchandises, caisse et néons.
+## boutique), mobilier propre à chaque boutique, caisse et néons.
 
 const COUNTER_ACTION: StringName = &"open_shop"
 const COUNTER_PROMPT: String = "Parler au vendeur"
@@ -23,11 +23,7 @@ static func build(root: Node3D, building: BuildingDef, layout: FacadeLayout, pro
 	_lining(interior, inner, ceiling, layout, building)
 	_place(interior, props, &"counter", Vector3(-0.6, 0, back + 2.4), 0.0, building.accent)
 	_place(interior, props, &"cash_register", Vector3(0.1, 1.05, back + 2.4), 180.0)
-	_place(interior, props, &"shelf_goods", Vector3(-0.8, 0, back + 0.3), 0.0)
-	_place(interior, props, &"shelf_goods", Vector3(-inner.x * 0.5 + 0.3, 0, back + 3.6), 90.0)
-	_place(interior, props, &"shelf_goods", Vector3(-inner.x * 0.5 + 0.3, 0, back + 5.6), 90.0)
-	_place(interior, props, &"cardboard_box", Vector3(inner.x * 0.5 - 0.6, 0, back + 0.6), 15.0)
-	_place(interior, props, &"plastic_crate", Vector3(inner.x * 0.5 - 0.5, 0, back + 1.4), -10.0)
+	_furnish(interior, building, props, inner, back)
 	var counter: Interactable = SceneKit.interactable(COUNTER_ACTION, COUNTER_PROMPT,
 			Vector3(-0.6, 1.1, back + 2.4), Vector3(2.8, 1.4, 1.8))
 	counter.name = "Vendor"
@@ -65,6 +61,21 @@ static func _lining(parent: Node3D, inner: Vector2, ceiling: float, layout: Faca
 	for piece: Rect2 in WallBuilder.pieces(inner.x, ceiling, layout.see_through()):
 		SceneKit.surface_block(front_wall, Vector3(piece.size.x, piece.size.y, skin),
 				Vector3(piece.get_center().x, piece.get_center().y, -skin * 0.5), &"painted_plaster", paint, false)
+
+
+## Mobilier propre à la boutique (street.json), posé depuis le mur du fond ;
+## à défaut, des étagères de marchandises.
+static func _furnish(parent: Node3D, building: BuildingDef, props: PropCatalog, inner: Vector2, back: float) -> void:
+	if building.interior.is_empty():
+		_place(parent, props, &"shelf_goods", Vector3(-0.8, 0, back + 0.3), 0.0)
+		_place(parent, props, &"shelf_goods", Vector3(-inner.x * 0.5 + 0.3, 0, back + 3.6), 90.0)
+		_place(parent, props, &"cardboard_box", Vector3(inner.x * 0.5 - 0.6, 0, back + 0.6), 15.0)
+		return
+	var furniture: Node3D = Node3D.new()
+	furniture.name = "Furniture"
+	furniture.position = Vector3(0, 0, back)
+	parent.add_child(furniture)
+	SceneKit.place_all(furniture, building.interior, props)
 
 
 static func _place(parent: Node3D, props: PropCatalog, prop_id: StringName, at: Vector3, yaw: float,

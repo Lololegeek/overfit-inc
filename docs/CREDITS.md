@@ -34,6 +34,20 @@ Chaque asset tiers utilisé dans le jeu est listé ici avec sa source et sa lice
 | Power Box 01 | `assets/models/decor/power_box_01.glb` | [Poly Haven](https://polyhaven.com/a/power_box_01) | Rico Cilliers, Yann Kervran | CC0 |
 | Tree Small 02 | `assets/models/street/tree.glb` | [Poly Haven](https://polyhaven.com/a/tree_small_02) | Rico Cilliers | CC0 |
 | Modular Urban Apartments Facade | `assets/models/street/facade/fk_*.glb` | [Poly Haven](https://polyhaven.com/a/modular_urban_apartments_facade) | James Ray Cock | CC0 |
+| Wooden Display Shelves 01 | `assets/models/street/shop/display_shelves.glb` | [Poly Haven](https://polyhaven.com/a/wooden_display_shelves_01) | James Ray Cock | CC0 |
+| Steel Frame Shelves 01 | `assets/models/street/shop/steel_shelves.glb` | [Poly Haven](https://polyhaven.com/a/steel_frame_shelves_01) | James Ray Cock | CC0 |
+| Bar Chair Round 01 | `assets/models/street/shop/bar_stool.glb` | [Poly Haven](https://polyhaven.com/a/bar_chair_round_01) | Dairon Sanchez | CC0 |
+| Metal Stool 01 | `assets/models/street/shop/metal_stool.glb` | [Poly Haven](https://polyhaven.com/a/metal_stool_01) | Ulan Cabanilla | CC0 |
+| Coffee Cart 01 | `assets/models/street/shop/coffee_cart.glb` | [Poly Haven](https://polyhaven.com/a/CoffeeCart_01) | Joe Seabuhr | CC0 |
+| Modern Arm Chair 01 | `assets/models/street/shop/armchair.glb` | [Poly Haven](https://polyhaven.com/a/modern_arm_chair_01) | Vibrant Nordic | CC0 |
+| Television 01 | `assets/models/street/shop/crt_tv.glb` | [Poly Haven](https://polyhaven.com/a/Television_01) | Gabriel Radić | CC0 |
+| Classic Laptop | `assets/models/street/shop/laptop.glb` | [Poly Haven](https://polyhaven.com/a/classic_laptop) | Arrangemonk | CC0 |
+| Standing Chalkboard 01 | `assets/models/street/shop/chalkboard.glb` | [Poly Haven](https://polyhaven.com/a/standing_chalkboard_01) | ParzivalCG | CC0 |
+| Coffee Table Round 01 | `assets/models/street/shop/round_table.glb` | [Poly Haven](https://polyhaven.com/a/coffee_table_round_01) | Ulan Cabanilla | CC0 |
+| Metal Office Desk | `assets/models/street/shop/office_desk.glb` | [Poly Haven](https://polyhaven.com/a/metal_office_desk) | Ulan Cabanilla | CC0 |
+| Tool Cart | `assets/models/street/shop/tool_cart.glb` | [Poly Haven](https://polyhaven.com/a/tool_cart) | Savva Zakharov | CC0 |
+| Potted Plant 04 | `assets/models/street/shop/potted_plant.glb` | [Poly Haven](https://polyhaven.com/a/potted_plant_04) | James Ray Cock | CC0 |
+| Wet Floor Sign 01 | `assets/models/street/shop/wet_floor_sign.glb` | [Poly Haven](https://polyhaven.com/a/WetFloorSign_01) | Fran Calvente | CC0 |
 | Wall Clock | `assets/models/decor/wall_clock.glb` | [Poly Haven](https://polyhaven.com/a/wall_clock) | PierreB3D | CC0 |
 
 ## Textures
@@ -75,4 +89,4 @@ Décors de rue faits main (arbre, voitures, feux, abribus, panneau, food truck, 
 
 Logo, emblème et icônes Android (`assets/branding/`) dessinés pour Overfit Inc. par script : une courbe d'entraînement qui descend sagement et une courbe de validation qui remonte, l'overfitting en personne. Le mot-symbole utilise Inter Display Black.
 
-Les textures de surface de la rue sont copiées en 1K dans `assets/textures/surfaces/` par `tools/surface_textures.py`. Fenêtres, vitrines, portes, stores et corniches de la rue sont modélisés dans `art/blender/street_models.py`. Les modules de façade d'immeuble (kit Poly Haven recentré, crépi remplacé en jeu par la matière du bâtiment) et les devantures en bois peint des boutiques sont produits par `art/blender/facade_kit.py`.
+Les textures de surface de la rue sont copiées en 1K dans `assets/textures/surfaces/` par `tools/surface_textures.py`. Fenêtres, vitrines, portes, stores et corniches de la rue sont modélisés dans `art/blender/street_models.py`. Les modules de façade d'immeuble (kit Poly Haven recentré, crépi remplacé en jeu par la matière du bâtiment) et les devantures en bois peint des boutiques sont produits par `art/blender/facade_kit.py`. Le mobilier des boutiques est allégé et exporté par `art/blender/shop_furniture.py`.

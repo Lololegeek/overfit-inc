@@ -22,6 +22,9 @@ var facade: StringName = &"plaster"
 ## Façade montée en modules du kit d'immeuble (fenêtres à encadrements,
 ## bandeaux, corniche) au lieu de murs simples percés.
 var kit: bool = false
+## Mobilier d'une boutique, en plus du comptoir : x depuis l'axe, z depuis
+## le mur du fond (vers la vitrine).
+var interior: Array[Placement] = []
 
 
 static func from_dict(data: Dictionary, context: String, reader: DataReader) -> BuildingDef:
@@ -44,6 +47,9 @@ static func from_dict(data: Dictionary, context: String, reader: DataReader) -> 
 	if not facade.is_empty():
 		building.facade = StringName(facade)
 	building.kit = reader.read_optional_bool(data, "kit", own, false)
+	if data.has("interior"):
+		for record: Dictionary in reader.read_records(data, "interior", own):
+			building.interior.append(Placement.from_dict(record, "%s.interior" % own, reader, null))
 	if building.kit and building.kind == &"garage":
 		reader.add_error(own, "le garage garde son rideau métallique, pas de façade en kit")
 	if not SurfaceLibrary.has(building.facade):

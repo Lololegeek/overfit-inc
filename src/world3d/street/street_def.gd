@@ -45,6 +45,9 @@ static func from_dict(data: Dictionary, context: String, reader: DataReader, pro
 	var ids: Dictionary[StringName, bool] = {}
 	for record: Dictionary in reader.read_records(data, "buildings", context):
 		var building: BuildingDef = BuildingDef.from_dict(record, "%s.buildings" % context, reader)
+		for placement: Placement in building.interior:
+			if props != null and props.find(placement.prop_id) == null:
+				reader.add_error("%s.buildings.%s" % [context, building.id], "décor inconnu « %s »" % placement.prop_id)
 		if ids.has(building.id):
 			reader.add_error(context, "bâtiment en double « %s »" % building.id)
 		ids[building.id] = true
