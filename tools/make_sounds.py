@@ -1,6 +1,6 @@
 """Synthétise les sons du jeu (aucun enregistrement extérieur, donc aucune
 licence à suivre) dans assets/audio/ : ambiance de rue, feu qui crépite,
-boucle du DJ du squat, klaxon, moteur, cri de chute, choc au sol et alarme de voiture.
+boucle du DJ du squat, klaxon, moteur, cri de chute, choc au sol, alarme de voiture et envol de pigeons.
 
     python tools/make_sounds.py
 
@@ -216,7 +216,25 @@ def car_alarm() -> np.ndarray:
     return normalize(tone * envelope(len(t), 0.01, 0.1), 0.75)
 
 
+def wings() -> np.ndarray:
+    """Envol de pigeons : battements d'ailes de plus en plus lointains."""
+    duration = 1.6
+    out = np.zeros(int(duration * RATE))
+    local = np.random.default_rng(7)
+    at = 0.0
+    gain = 1.0
+    while at < duration - 0.1:
+        size = int(0.05 * RATE)
+        flap = bandpass(local.standard_normal(size), 300.0, 2500.0) * np.hanning(size) * gain
+        idx = int(at * RATE)
+        out[idx:idx + size] += flap[: len(out) - idx]
+        at += local.uniform(0.06, 0.1)
+        gain *= 0.93
+    return normalize(out, 0.8)
+
+
 if __name__ == "__main__":
     for sound_name, maker in [("city_loop", city), ("fire_loop", fire), ("dj_loop", dj), ("horn", horn),
-                              ("engine_loop", engine), ("scream", scream), ("thud", thud), ("car_alarm", car_alarm)]:
+                              ("engine_loop", engine), ("scream", scream), ("thud", thud), ("car_alarm", car_alarm),
+                              ("wings", wings)]:
         write(sound_name, maker())

@@ -5,6 +5,8 @@ extends CanvasLayer
 ## Échap ou « Repartir » referme le comptoir.
 
 signal closed
+## Un achat a été tenté (réussi, raté ou refusé : voir `outcome`).
+signal purchased(shop_id: StringName, item_id: StringName, outcome: StreetOutcome)
 
 const LAYER: int = 30
 const PANEL_WIDTH: float = 660.0
@@ -60,6 +62,7 @@ func buy(item_id: StringName) -> StreetOutcome:
 		_result.text = outcome.text
 		_result.add_theme_color_override("font_color", UiKit.MINT if outcome.success else UiKit.GOLD)
 	_fill_rows()
+	purchased.emit(_shop.id, item_id, outcome)
 	return outcome
 
 

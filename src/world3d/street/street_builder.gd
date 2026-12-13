@@ -31,7 +31,10 @@ static func build(street: StreetDef, props: PropCatalog, people: PeopleCatalog =
 	var decor: Node3D = Node3D.new()
 	decor.name = "Decor"
 	root.add_child(decor)
-	SceneKit.place_all(decor, street.placements, props)
+	SceneKit.place_all(decor, PigeonFlock.without_pigeons(street.placements), props)
+	var flock: PigeonFlock = PigeonFlock.new()
+	flock.setup(PigeonFlock.take_pigeons(street.placements), props)
+	root.add_child(flock)
 	SceneKit.add_signs(decor, street.signs)
 	var passers_by: Node3D = Node3D.new()
 	passers_by.name = "People"

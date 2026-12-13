@@ -4,7 +4,7 @@ extends GutTest
 ## n'a son moteur que pendant qu'on conduit.
 
 const SOUNDS: Array[StringName] = [&"city_loop", &"fire_loop", &"dj_loop", &"engine_loop", &"horn", &"scream",
-		&"thud", &"car_alarm"]
+		&"thud", &"car_alarm", &"wings"]
 
 
 func test_every_sound_exists_and_loops_when_named_so() -> void:

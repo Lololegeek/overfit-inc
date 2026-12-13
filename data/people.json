@@ -318,6 +318,7 @@
         "Laissez passer, j'ai un stand-up à 14 h... à 14 h 02 maintenant."
       ],
       "obstacles": {
+        "pigeon": 0.0,
         "bus_stop": 1.9,
         "bench": 1.1,
         "dumpster": 1.1,

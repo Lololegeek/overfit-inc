@@ -24,6 +24,15 @@ const DENT_LINES: Array[String] = [
 	"Atterrissage sur le toit de la voiture. Bosses : %d. L'alarme, elle, va très bien.",
 	"Un stagiaire en chute libre a cabossé la voiture (%d bosses). Il a laissé sa carte de visite.",
 ]
+const SNACK_LINES: Array[String] = [
+	"Un pigeon t'a volé ton kebab. Il a l'air très fier de lui.",
+	"Le pigeon est reparti avec ton kebab. Il ne paiera pas la sauce.",
+	"Vol à l'arraché : un pigeon et ton kebab. Maître Roucoul plaide la faim.",
+]
+## Boutique dont les achats donnent un en-cas que les pigeons convoitent.
+const SNACK_SHOP: StringName = &"kebab_prompt"
+## Durée pendant laquelle on a l'en-cas en main (millisecondes).
+const SNACK_MSEC: int = 180_000
 const PRIVATE_PC_LINES: Array[String] = [
 	"Ce PC n'est pas à vous. Achetez le lieu dans l'appli Matos, ou au moins demandez avant.",
 	"Mot de passe demandé : « Achète-moi d'abord ». Le lieu est à vendre dans l'appli Matos.",
@@ -42,6 +51,8 @@ var _car: OverfitCar = null
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var _busy: bool = false
 var _shown_kmh: int = -1
+## Instant (ms) jusqu'auquel on tient un kebab (0 : rien en main).
+var _snack_until: int = 0
 
 
 func setup(world_data: WorldData, session: GameSession, player: FirstPersonPlayer, hud: GameHud,
@@ -59,6 +70,7 @@ func setup(world_data: WorldData, session: GameSession, player: FirstPersonPlaye
 	shop_panel.name = "ShopPanel"
 	add_child(shop_panel)
 	shop_panel.closed.connect(_on_shop_closed)
+	shop_panel.purchased.connect(_on_purchased)
 	_session.changed.connect(_on_session_changed)
 
 
@@ -261,6 +273,9 @@ func _on_zone_built(root: Node3D) -> void:
 	root.add_child(_car)
 	_car.crashed.connect(_on_car_crashed)
 	_car.dented.connect(_on_car_dented)
+	var flock: PigeonFlock = root.get_node_or_null("Pigeons") as PigeonFlock
+	if flock != null:
+		flock.scattered.connect(_on_pigeons_scattered.bind(flock))
 	_car.exit_requested.connect(stop_driving)
 	var buildings: Node = root.get_node("Buildings")
 	for building: BuildingDef in zones.data.street.buildings:
@@ -282,6 +297,21 @@ func _on_car_crashed(speed_kmh: int) -> void:
 
 func _on_car_dented(count: int) -> void:
 	_hud.show_toast(DENT_LINES[_rng.randi_range(0, DENT_LINES.size() - 1)] % count)
+
+
+func _on_purchased(shop_id: StringName, _item_id: StringName, outcome: StreetOutcome) -> void:
+	if shop_id == SNACK_SHOP and outcome.error.is_empty():
+		_snack_until = Time.get_ticks_msec() + SNACK_MSEC
+
+
+func has_snack() -> bool:
+	return Time.get_ticks_msec() < _snack_until
+
+
+func _on_pigeons_scattered(flock: PigeonFlock) -> void:
+	if has_snack() and flock.carry_snack():
+		_snack_until = 0
+		_hud.show_toast(SNACK_LINES[_rng.randi_range(0, SNACK_LINES.size() - 1)])
 
 
 func _on_shop_closed() -> void:
