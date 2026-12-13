@@ -2,14 +2,17 @@ class_name StreetBuilder
 extends RefCounted
 ## Construit la rue : sol, route et ses pointillés, trottoirs, bâtiments,
 ## silhouettes d'immeubles au loin, limites invisibles, décors, textes et
-## objets drôles. Tout est fait de formes simples pour tourner sur téléphone.
+## objets drôles. Les grandes surfaces sont texturées (SurfaceLibrary).
 
-const ROAD_COLOR: Color = Color(0.17, 0.17, 0.19)
-const SIDEWALK_COLOR: Color = Color(0.58, 0.57, 0.55)
+const CURB_WIDTH: float = 0.3
+const CURB_TINT: Color = Color(0.92, 0.92, 0.9)
 const LINE_COLOR: Color = Color(0.95, 0.9, 0.7)
 const DASH_LENGTH: float = 3.0
 const DASH_GAP: float = 4.0
 const SKYLINE_COLOR: Color = Color(0.32, 0.34, 0.42)
+const SKYLINE_DEPTH: float = 14.0
+const SKYLINE_WINDOW: StringName = &"window_far"
+const SKYLINE_SURFACES: Array[StringName] = [&"concrete", &"facade_tiles", &"red_brick", &"plaster"]
 
 
 static func build(street: StreetDef, props: PropCatalog) -> Node3D:
@@ -17,12 +20,12 @@ static func build(street: StreetDef, props: PropCatalog) -> Node3D:
 	root.name = "Street"
 	_ground(root, street)
 	_bounds(root, street)
-	_skyline(root, street)
+	_skyline(root, street, props)
 	var buildings: Node3D = Node3D.new()
 	buildings.name = "Buildings"
 	root.add_child(buildings)
 	for building: BuildingDef in street.buildings:
-		buildings.add_child(BuildingBuilder.build(building))
+		buildings.add_child(BuildingBuilder.build(building, props))
 	var decor: Node3D = Node3D.new()
 	decor.name = "Decor"
 	root.add_child(decor)
@@ -39,13 +42,16 @@ static func _ground(root: Node3D, street: StreetDef) -> void:
 	var ground: Node3D = Node3D.new()
 	ground.name = "Ground"
 	root.add_child(ground)
-	SceneKit.block(ground, Vector3(street.ground_size.x, 0.2, street.ground_size.y), Vector3(0, -0.1, 0),
-			street.ground_color)
-	SceneKit.block(ground, Vector3(street.road_length, 0.02, street.road_width), Vector3(0, 0.01, 0), ROAD_COLOR, false)
+	SceneKit.surface_block(ground, Vector3(street.ground_size.x, 0.2, street.ground_size.y), Vector3(0, -0.1, 0),
+			&"grass", Color.WHITE.lerp(street.ground_color, 0.25))
+	SceneKit.surface_block(ground, Vector3(street.road_length, 0.02, street.road_width), Vector3(0, 0.01, 0),
+			&"asphalt", Color.WHITE, false)
 	var walk_z: float = (street.road_width + street.sidewalk_width) * 0.5
 	for side: float in [-1.0, 1.0]:
-		SceneKit.block(ground, Vector3(street.road_length, 0.05, street.sidewalk_width),
-				Vector3(0, 0.025, side * walk_z), SIDEWALK_COLOR)
+		SceneKit.surface_block(ground, Vector3(street.road_length, 0.05, street.sidewalk_width - CURB_WIDTH),
+				Vector3(0, 0.025, side * (walk_z + CURB_WIDTH * 0.5)), &"pavement")
+		SceneKit.surface_block(ground, Vector3(street.road_length, 0.07, CURB_WIDTH),
+				Vector3(0, 0.035, side * (street.road_width * 0.5 + CURB_WIDTH * 0.5)), &"concrete", CURB_TINT)
 	var x: float = -street.road_length * 0.5 + DASH_GAP
 	while x < street.road_length * 0.5 - DASH_LENGTH:
 		SceneKit.block(ground, Vector3(DASH_LENGTH, 0.025, 0.18), Vector3(x + DASH_LENGTH * 0.5, 0.02, 0),
@@ -81,18 +87,34 @@ static func _bounds(root: Node3D, street: StreetDef) -> void:
 				Color(0.18, 0.4, 0.2), false)
 
 
-static func _skyline(root: Node3D, street: StreetDef) -> void:
+static func _skyline(root: Node3D, street: StreetDef, props: PropCatalog) -> void:
 	var skyline: Node3D = Node3D.new()
 	skyline.name = "Skyline"
 	root.add_child(skyline)
 	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 	rng.seed = 0x0F17
 	var rect: Rect2 = street.bounds
+	var windows: Array[Transform3D] = []
 	for z: float in [rect.position.y - 22.0, rect.end.y + 22.0]:
+		# Les immeubles du fond regardent la rue.
+		var facing: float = 1.0 if z < 0.0 else -1.0
+		var basis: Basis = Basis.IDENTITY if facing > 0.0 else Basis(Vector3.UP, PI)
 		var x: float = rect.position.x - 20.0
 		while x < rect.end.x + 20.0:
 			var width: float = rng.randf_range(10.0, 22.0)
 			var height: float = rng.randf_range(12.0, 45.0)
 			var tone: Color = SKYLINE_COLOR.lightened(rng.randf_range(-0.12, 0.12))
-			SceneKit.block(skyline, Vector3(width, height, 14.0), Vector3(x + width * 0.5, height * 0.5, z), tone, false)
+			SceneKit.surface_block(skyline, Vector3(width, height, SKYLINE_DEPTH), Vector3(x + width * 0.5, height * 0.5, z),
+					SKYLINE_SURFACES[rng.randi() % SKYLINE_SURFACES.size()], tone.lightened(0.45), false)
+			var front: float = z + facing * SKYLINE_DEPTH * 0.5
+			var columns: int = floori((width - 1.5) / FacadeLayout.WINDOW_STEP)
+			var y: float = FacadeLayout.WINDOW_SILL
+			while y + FacadeLayout.WINDOW_SIZE.y < height - 0.6:
+				for column: int in columns:
+					var offset: float = (float(column) - float(columns - 1) * 0.5) * FacadeLayout.WINDOW_STEP
+					windows.append(Transform3D(basis, Vector3(x + width * 0.5 + offset, y, front)))
+				y += FacadeLayout.FLOOR_HEIGHT
 			x += width + rng.randf_range(2.0, 8.0)
+	var window_prop: PropDef = props.find(SKYLINE_WINDOW)
+	if window_prop != null and not windows.is_empty():
+		skyline.add_child(PropBuilder.build_row(window_prop, Color(0, 0, 0, 0), windows, false))

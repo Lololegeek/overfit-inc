@@ -67,12 +67,12 @@ func test_office_has_a_computer_and_a_way_out() -> void:
 	assert_gt(office.get_node("Talks").get_child_count(), 0)
 
 
-func test_street_builds_with_doors_and_talks() -> void:
+func test_street_builds_with_doors_counters_and_talks() -> void:
 	var street: Node3D = StreetBuilder.build(_world.street, _world.props)
 	add_child_autofree(street)
 	var garage: Interactable = street.get_node("Buildings/Building_garage/Door") as Interactable
 	assert_eq(garage.action, &"enter_garage")
-	var shop: Interactable = street.get_node("Buildings/Building_shop_kebab_prompt/Door") as Interactable
+	var shop: Interactable = street.get_node("Buildings/Building_shop_kebab_prompt/Interior/Vendor") as Interactable
 	assert_eq(shop.action, &"open_shop")
 	assert_eq(shop.get_meta(BuildingBuilder.REF_META), &"kebab_prompt")
 	assert_gte(street.get_node("Talks").get_child_count(), 10)

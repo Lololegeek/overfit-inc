@@ -17,6 +17,8 @@ var rotation_y: float
 var color: Color
 var accent: Color
 var sign_text: String
+## Revêtement des murs (SurfaceLibrary) : briques, enduit, béton...
+var facade: StringName = &"plaster"
 
 
 static func from_dict(data: Dictionary, context: String, reader: DataReader) -> BuildingDef:
@@ -35,7 +37,18 @@ static func from_dict(data: Dictionary, context: String, reader: DataReader) -> 
 	building.color = KitReader.color(data, "color", own, reader, Color(0.7, 0.68, 0.62))
 	building.accent = KitReader.color(data, "accent", own, reader, Color(0.9, 0.5, 0.2))
 	building.sign_text = reader.read_optional_string(data, "sign", own)
+	var facade: String = reader.read_optional_string(data, "facade", own)
+	if not facade.is_empty():
+		building.facade = StringName(facade)
+	if not SurfaceLibrary.has(building.facade):
+		reader.add_error(own, "revêtement de façade inconnu « %s »" % building.facade)
 	return building
+
+
+## Teinte légère des murs : la couleur du bâtiment, adoucie pour garder la
+## matière de la texture.
+func wall_tint() -> Color:
+	return Color.WHITE.lerp(color, 0.3)
 
 
 ## Point devant la porte, côté rue, dans le repère du monde de la rue.

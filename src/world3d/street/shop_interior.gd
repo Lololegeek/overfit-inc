@@ -1,0 +1,75 @@
+class_name ShopInterior
+extends RefCounted
+## Intérieur d'une boutique de la rue, au rez-de-chaussée : carrelage, murs
+## peints, comptoir face à la porte (on y parle au vendeur, ce qui ouvre la
+## boutique), étagères de marchandises, caisse et néons.
+
+const COUNTER_ACTION: StringName = &"open_shop"
+const COUNTER_PROMPT: String = "Parler au vendeur"
+const LIGHT_COLOR: Color = Color(1.0, 0.93, 0.82)
+const LINING: float = 0.02
+
+
+static func build(root: Node3D, building: BuildingDef, layout: FacadeLayout, props: PropCatalog) -> void:
+	var interior: Node3D = Node3D.new()
+	interior.name = "Interior"
+	root.add_child(interior)
+	var inner: Vector2 = Vector2(building.size.x, building.size.z) - Vector2.ONE * FacadeLayout.WALL * 2.0
+	var ceiling: float = layout.ground_ceiling()
+	var back: float = -inner.y * 0.5
+	_lining(interior, inner, ceiling, layout, building)
+	_place(interior, props, &"counter", Vector3(-0.6, 0, back + 2.4), 0.0, building.accent)
+	_place(interior, props, &"cash_register", Vector3(0.1, 1.05, back + 2.4), 180.0)
+	_place(interior, props, &"shelf_goods", Vector3(-0.8, 0, back + 0.3), 0.0)
+	_place(interior, props, &"shelf_goods", Vector3(-inner.x * 0.5 + 0.3, 0, back + 3.6), 90.0)
+	_place(interior, props, &"shelf_goods", Vector3(-inner.x * 0.5 + 0.3, 0, back + 5.6), 90.0)
+	_place(interior, props, &"cardboard_box", Vector3(inner.x * 0.5 - 0.6, 0, back + 0.6), 15.0)
+	_place(interior, props, &"plastic_crate", Vector3(inner.x * 0.5 - 0.5, 0, back + 1.4), -10.0)
+	var counter: Interactable = SceneKit.interactable(COUNTER_ACTION, COUNTER_PROMPT,
+			Vector3(-0.6, 1.1, back + 2.4), Vector3(2.8, 1.4, 1.8))
+	counter.name = "Vendor"
+	counter.set_meta(BuildingBuilder.REF_META, building.ref)
+	interior.add_child(counter)
+	for z: float in [back + 2.0, back + inner.y * 0.65]:
+		_place(interior, props, &"ceiling_lamp", Vector3(0, ceiling - 0.05, z), 0.0)
+	var light: OmniLight3D = OmniLight3D.new()
+	light.name = "ShopLight"
+	light.position = Vector3(0, ceiling - 0.4, 0)
+	light.light_color = LIGHT_COLOR
+	light.light_energy = 1.6
+	light.omni_range = maxf(inner.x, inner.y) * 0.9
+	light.distance_fade_enabled = true
+	light.distance_fade_begin = 35.0
+	light.distance_fade_length = 10.0
+	interior.add_child(light)
+
+
+## Murs intérieurs peints, posés juste devant la maçonnerie (la façade, percée
+## de la vitrine et de la porte, garde ses trous).
+static func _lining(parent: Node3D, inner: Vector2, ceiling: float, layout: FacadeLayout, building: BuildingDef) -> void:
+	var paint: Color = Color.WHITE.lerp(building.accent, 0.12)
+	var half: Vector2 = inner * 0.5
+	var skin: float = LINING
+	SceneKit.surface_block(parent, Vector3(inner.x, ceiling, skin), Vector3(0, ceiling * 0.5, -half.y + skin * 0.5),
+			&"painted_plaster", paint, false)
+	for side: float in [-1.0, 1.0]:
+		SceneKit.surface_block(parent, Vector3(skin, ceiling, inner.y - skin * 2.0),
+				Vector3(side * (half.x - skin * 0.5), ceiling * 0.5, 0), &"painted_plaster", paint, false)
+	var front_wall: Node3D = Node3D.new()
+	front_wall.name = "FrontLining"
+	front_wall.position = Vector3(0, 0, half.y)
+	parent.add_child(front_wall)
+	for piece: Rect2 in WallBuilder.pieces(inner.x, ceiling, layout.front().openings):
+		SceneKit.surface_block(front_wall, Vector3(piece.size.x, piece.size.y, skin),
+				Vector3(piece.get_center().x, piece.get_center().y, -skin * 0.5), &"painted_plaster", paint, false)
+
+
+static func _place(parent: Node3D, props: PropCatalog, prop_id: StringName, at: Vector3, yaw: float,
+		tint: Color = Color(0, 0, 0, 0)) -> void:
+	var prop: PropDef = props.find(prop_id)
+	if prop == null:
+		return
+	var node: Node3D = PropBuilder.build(prop, tint)
+	node.position = at
+	node.rotation_degrees.y = yaw
+	parent.add_child(node, true)

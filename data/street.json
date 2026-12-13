@@ -16,6 +16,7 @@
       {
         "id": "garage",
         "kind": "garage",
+        "facade": "concrete",
         "pos": [-60, 0, -14.0],
         "size": [10, 5, 10],
         "color": "#b7b7a4",
@@ -25,6 +26,7 @@
       {
         "id": "shop_kevin_gpu",
         "kind": "shop",
+        "facade": "painted_brick",
         "pos": [-45, 0, -14.0],
         "size": [8, 6, 10],
         "color": "#6b705c",
@@ -35,6 +37,7 @@
       {
         "id": "shop_kebab_prompt",
         "kind": "shop",
+        "facade": "yellow_plaster",
         "pos": [-34, 0, -14.0],
         "size": [8, 6, 10],
         "color": "#e9c46a",
@@ -45,6 +48,7 @@
       {
         "id": "shop_crypto_tabac",
         "kind": "shop",
+        "facade": "red_brick",
         "pos": [18, 0, -14.0],
         "size": [8, 6, 10],
         "color": "#8ecae6",
@@ -55,6 +59,7 @@
       {
         "id": "shop_fake_reviews",
         "kind": "shop",
+        "facade": "plaster",
         "pos": [29, 0, -14.0],
         "size": [8, 6, 10],
         "color": "#cdb4db",
@@ -65,6 +70,7 @@
       {
         "id": "site_coworking",
         "kind": "site",
+        "facade": "white_brick",
         "pos": [42, 0, -14.0],
         "size": [10, 9, 10],
         "color": "#ffc8dd",
@@ -75,6 +81,7 @@
       {
         "id": "site_tower",
         "kind": "site",
+        "facade": "facade_tiles",
         "pos": [62, 0, -16.0],
         "size": [16, 40, 14],
         "color": "#adb5bd",
@@ -85,6 +92,7 @@
       {
         "id": "decor_hlm",
         "kind": "decor",
+        "facade": "concrete",
         "pos": [-78, 0, -15.0],
         "size": [12, 16, 12],
         "color": "#c9ada7",
@@ -94,6 +102,7 @@
       {
         "id": "decor_mairie",
         "kind": "decor",
+        "facade": "plaster",
         "pos": [82, 0, -15.0],
         "size": [12, 12, 12],
         "color": "#f2e9e4",
@@ -103,6 +112,7 @@
       {
         "id": "site_laundromat",
         "kind": "site",
+        "facade": "white_brick",
         "pos": [-72, 0, 14.0],
         "size": [10, 4.5, 10],
         "color": "#caf0f8",
@@ -114,6 +124,7 @@
       {
         "id": "shop_alibubba_relay",
         "kind": "shop",
+        "facade": "painted_plaster",
         "pos": [-57, 0, 14.0],
         "size": [10, 6, 10],
         "color": "#fefae0",
@@ -125,6 +136,7 @@
       {
         "id": "site_houseboat",
         "kind": "site",
+        "facade": "corrugated",
         "pos": [-42, 0, 13.0],
         "size": [10, 3.2, 8],
         "color": "#219ebc",
@@ -136,6 +148,7 @@
       {
         "id": "shop_pressing",
         "kind": "shop",
+        "facade": "plaster",
         "pos": [-28, 0, 14.0],
         "size": [8, 6, 10],
         "color": "#ffddd2",
@@ -147,6 +160,7 @@
       {
         "id": "shop_buzz_agency",
         "kind": "shop",
+        "facade": "dark_brick",
         "pos": [-16, 0, 14.0],
         "size": [9, 6, 10],
         "color": "#ffe5ec",
@@ -158,6 +172,7 @@
       {
         "id": "site_warehouse",
         "kind": "site",
+        "facade": "corrugated",
         "pos": [2, 0, 16.0],
         "size": [18, 9, 14],
         "color": "#8d99ae",
@@ -169,6 +184,7 @@
       {
         "id": "site_bunker",
         "kind": "site",
+        "facade": "concrete",
         "pos": [22, 0, 13.0],
         "size": [8, 3.5, 8],
         "color": "#6c757d",
@@ -180,6 +196,7 @@
       {
         "id": "site_lake_datacenter",
         "kind": "site",
+        "facade": "facade_tiles",
         "pos": [42, 0, 16.0],
         "size": [18, 10, 14],
         "color": "#f8f9fa",
@@ -191,6 +208,7 @@
       {
         "id": "decor_gare",
         "kind": "decor",
+        "facade": "red_brick",
         "pos": [70, 0, 16.0],
         "size": [16, 14, 14],
         "color": "#ddb892",

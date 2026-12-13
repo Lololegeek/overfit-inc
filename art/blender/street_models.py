@@ -476,6 +476,77 @@ def make_kebab_spit() -> list:
             box("KsGlow", (0.32, 0.01, 0.62), (0, 0.265, 0.55), heater, coll)]
 
 
+# --- Façades -----------------------------------------------------------------------------
+# Éléments posés dans les ouvertures des murs par BuildingBuilder. Origine : bas
+# de l'ouverture, au centre, sur la face extérieure du mur ; l'extérieur est vers -Y.
+
+FRAME = mat("FacadeFrame", hexc("e8e6e1"), 0.35, 0.1)
+ALU = mat("FacadeAlu", hexc("3b3e44"), 0.3, 0.8)
+WINDOW_GLASS = mat("FacadeWindowGlass", hexc("1c2833"), 0.04, 0.6)
+SHOP_GLASS = mat("FacadeShopGlass", hexc("b9d4e0"), 0.03, 0.0, alpha=0.18)
+SILL = mat("FacadeSill", hexc("b8b2a7"), 0.8)
+CURTAIN = mat("FacadeCurtain", hexc("d9cbb3"), 0.9)
+
+
+def make_window() -> list:
+    """Fenêtre d'étage 1,2 x 1,5 m : dormant, deux battants, vitrage sombre qui
+    reflète le ciel, appui en pierre, rideau entrouvert derrière."""
+    coll = _coll("window")
+    w, h, t = 1.2, 1.5, 0.07
+    objs = [box("WinFrameL", (t, 0.12, h), (-w / 2 + t / 2, 0.1, h / 2), FRAME, coll, 0.008),
+            box("WinFrameR", (t, 0.12, h), (w / 2 - t / 2, 0.1, h / 2), FRAME, coll, 0.008),
+            box("WinFrameT", (w, 0.12, t), (0, 0.1, h - t / 2), FRAME, coll, 0.008),
+            box("WinFrameB", (w, 0.12, t), (0, 0.1, t / 2), FRAME, coll, 0.008),
+            box("WinMullion", (0.06, 0.1, h - 2 * t), (0, 0.09, h / 2), FRAME, coll, 0.006),
+            box("WinGlass", (w - 2 * t, 0.012, h - 2 * t), (0, 0.12, h / 2), WINDOW_GLASS, coll),
+            box("WinSill", (w + 0.16, 0.26, 0.06), (0, -0.02, -0.03), SILL, coll, 0.01),
+            box("WinCurtain", (0.42, 0.03, h - 0.2), (-0.32, 0.22, h / 2), CURTAIN, coll),
+            box("WinLintel", (w + 0.1, 0.04, 0.16), (0, -0.01, h + 0.08), SILL, coll, 0.005)]
+    return objs
+
+
+def make_storefront() -> list:
+    """Travée de vitrine 1,5 x 2,6 m : profilés alu et grande vitre claire."""
+    coll = _coll("storefront")
+    w, h, t = 1.5, 2.6, 0.06
+    objs = [box("SfPostL", (t, 0.14, h), (-w / 2 + t / 2, 0.08, h / 2), ALU, coll, 0.005),
+            box("SfPostR", (t, 0.14, h), (w / 2 - t / 2, 0.08, h / 2), ALU, coll, 0.005),
+            box("SfTop", (w, 0.14, t), (0, 0.08, h - t / 2), ALU, coll, 0.005),
+            box("SfTransom", (w, 0.12, 0.05), (0, 0.08, 2.05), ALU, coll, 0.005),
+            box("SfBase", (w, 0.16, 0.35), (0, 0.08, 0.175), ALU, coll, 0.01),
+            box("SfGlass", (w - 2 * t, 0.012, h - 0.4), (0, 0.1, 0.35 + (h - 0.4) / 2), SHOP_GLASS, coll)]
+    return objs
+
+
+def make_door_frame() -> list:
+    """Encadrement de porte d'entrée 1,6 x 2,5 m avec seuil et petite marquise.
+    La baie reste ouverte (portes automatiques) ou le jeu y pose un vantail fermé."""
+    coll = _coll("door_frame")
+    w, h, t = 1.6, 2.5, 0.09
+    return [box("DfJambL", (t, 0.2, h), (-w / 2 + t / 2, 0.05, h / 2), ALU, coll, 0.008),
+            box("DfJambR", (t, 0.2, h), (w / 2 - t / 2, 0.05, h / 2), ALU, coll, 0.008),
+            box("DfHead", (w, 0.2, 0.12), (0, 0.05, h - 0.06), ALU, coll, 0.008),
+            box("DfSill", (w + 0.2, 0.5, 0.03), (0, 0.0, 0.015), SILL, coll, 0.005),
+            box("DfCanopy", (w + 0.8, 0.9, 0.06), (0, -0.42, h + 0.25), ALU, coll, 0.01)]
+
+
+def make_awning() -> list:
+    """Module de store banne d'un mètre (toile teintée par le jeu)."""
+    coll = _coll("awning")
+    cloth = _profile_solid("AwCloth", [(0.0, 0.0), (0.0, 0.05), (-1.3, -0.42), (-1.3, -0.47)], 1.0, PAINT, coll, 0.0)
+    valance = box("AwValance", (1.0, 0.02, 0.22), (0, -1.3, -0.56), PAINT, coll)
+    arm = box("AwArm", (0.03, 1.32, 0.03), (0.47, -0.66, -0.25), ALU, coll, rot=(-19, 0, 0))
+    return [cloth, valance, arm]
+
+
+def make_cornice() -> list:
+    """Module de corniche d'un mètre posé en haut des façades."""
+    coll = _coll("cornice")
+    stone = mat("FacadeCornice", hexc("cfc8bb"), 0.8)
+    return [_profile_solid("CoProfile", [(0.0, 0.0), (-0.12, 0.0), (-0.12, 0.08), (-0.22, 0.14), (-0.22, 0.24),
+                                         (0.0, 0.24)], 1.0, stone, coll, 0.0)]
+
+
 # --- Export ----------------------------------------------------------------------------
 
 MAKERS = {
@@ -486,6 +557,8 @@ MAKERS = {
     "car_body": make_car_body, "wheel": make_wheel, "parked_car": make_parked_car, "scooter": make_scooter,
     "shopping_cart": make_shopping_cart, "food_truck": make_food_truck, "crosswalk": make_crosswalk,
     "counter": make_counter, "shelf_goods": make_shelf_goods, "kebab_spit": make_kebab_spit,
+    "window": make_window, "storefront": make_storefront, "door_frame": make_door_frame,
+    "awning": make_awning, "cornice": make_cornice,
 }
 
 # Pièces à fusionner par matériau : moins de nœuds et d'appels de dessin dans le jeu.

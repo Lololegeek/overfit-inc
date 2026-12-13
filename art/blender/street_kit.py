@@ -330,3 +330,147 @@ def shrink_images(objects: list[bpy.types.Object], max_side: int = 512) -> None:
                 if max(width, height) > max_side:
                     factor = max_side / max(width, height)
                     image.scale(max(1, int(width * factor)), max(1, int(height * factor)))
+
+
+# --- Arbres Poly Haven allégés -----------------------------------------------------------
+
+def leaves_to_cards(obj: bpy.types.Object, leaf_material: str, keep_every: int = 3, grow: float = 1.45,
+                    seed: int = 7) -> bpy.types.Object:
+    """Remplace chaque feuille (un îlot de faces) par un seul quad qui porte la même
+    portion de texture : la feuille garde sa forme grâce à l'alpha. Une feuille sur
+    `keep_every` est gardée, agrandie de `grow` pour garder le même feuillage."""
+    import numpy as np
+    import random as _random
+    mesh = obj.data
+    leaf_index = next(i for i, m in enumerate(mesh.materials) if m.name.startswith(leaf_material))
+    bm = bmesh.new()
+    bm.from_mesh(mesh)
+    uv_layer = bm.loops.layers.uv.active
+    bm.faces.ensure_lookup_table()
+    seen: set[int] = set()
+    islands: list[list] = []
+    for face in bm.faces:
+        if face.material_index != leaf_index or face.index in seen:
+            continue
+        stack = [face]
+        seen.add(face.index)
+        island = []
+        while stack:
+            current = stack.pop()
+            island.append(current)
+            for edge in current.edges:
+                for other in edge.link_faces:
+                    if other.index not in seen and other.material_index == leaf_index:
+                        seen.add(other.index)
+                        stack.append(other)
+        islands.append(island)
+    rng = _random.Random(seed)
+    cards: list[tuple] = []
+    for island in islands:
+        if rng.randrange(keep_every) != 0:
+            continue
+        points = []
+        uvs = []
+        for face in island:
+            for loop in face.loops:
+                points.append(tuple(loop.vert.co))
+                uvs.append(tuple(loop[uv_layer].uv))
+        p = np.array(points)
+        t = np.array(uvs)
+        design = np.c_[t, np.ones(len(t))]
+        affine, *_ = np.linalg.lstsq(design, p, rcond=None)
+        u0, v0 = t.min(axis=0)
+        u1, v1 = t.max(axis=0)
+        corners_uv = [(u0, v0), (u1, v0), (u1, v1), (u0, v1)]
+        corners = [np.array([u, v, 1.0]) @ affine for u, v in corners_uv]
+        center = sum(corners) / 4.0
+        corners = [center + (c - center) * grow for c in corners]
+        cards.append((corners, corners_uv))
+    # Retire l'ancien feuillage puis ajoute les cartes.
+    bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.material_index == leaf_index], context="FACES")
+    for corners, corners_uv in cards:
+        verts = [bm.verts.new(tuple(c)) for c in corners]
+        face = bm.faces.new(verts)
+        face.material_index = leaf_index
+        face.smooth = True
+        for loop, uv in zip(face.loops, corners_uv):
+            loop[uv_layer].uv = uv
+    bm.to_mesh(mesh)
+    bm.free()
+    mesh.update()
+    return obj
+
+
+def decimate_material(obj: bpy.types.Object, material_names: list[str], ratio: float) -> None:
+    """Réduit seulement les faces des matériaux donnés (tronc, branches)."""
+    mesh = obj.data
+    indices = {i for i, m in enumerate(mesh.materials) if m.name in material_names}
+    group = obj.vertex_groups.new(name="DecimateZone")
+    verts = {v for p in mesh.polygons if p.material_index in indices for v in p.vertices}
+    group.add(list(verts), 1.0, "REPLACE")
+    mod = obj.modifiers.new("Decimate", "DECIMATE")
+    mod.ratio = ratio
+    mod.vertex_group = group.name
+    bpy.context.view_layer.objects.active = obj
+    bpy.ops.object.modifier_apply(modifier=mod.name)
+    leftover = obj.vertex_groups.get("DecimateZone")
+    if leftover is not None:
+        obj.vertex_groups.remove(leftover)
+
+
+def simplify_pbr(material: bpy.types.Material, roughness: float = 0.6) -> None:
+    """Refait un matériau Poly Haven (groupes de nœuds que glTF ne sait pas lire) en
+    Principled simple : diffuse, normale, rugosité. Une carte alpha séparée est
+    fusionnée dans la diffuse (glTF lit l'alpha dans la couleur de base) et le
+    matériau passe en découpe alpha, double face."""
+    import numpy as np
+    nodes = material.node_tree.nodes
+    images = {n.image.name: n.image for n in nodes if n.type == "TEX_IMAGE" and n.image is not None}
+
+    def pick(key: str):
+        return next((img for name, img in images.items() if key in name), None)
+
+    diffuse = pick("diff")
+    alpha = pick("alpha")
+    normal = pick("nor_gl")
+    rough = pick("rough")
+    if diffuse is not None and alpha is not None:
+        width, height = diffuse.size
+        if tuple(alpha.size) != (width, height):
+            alpha.scale(width, height)
+        rgba = np.array(diffuse.pixels[:]).reshape(-1, 4)
+        rgba[:, 3] = np.array(alpha.pixels[:]).reshape(-1, 4)[:, 0]
+        merged = bpy.data.images.new(diffuse.name.split(".")[0] + "_rgba", width, height, alpha=True)
+        merged.pixels = rgba.ravel()
+        merged.file_format = "PNG"
+        merged.pack()
+        diffuse = merged
+    for node in list(nodes):
+        if node.type != "OUTPUT_MATERIAL":
+            nodes.remove(node)
+    links = material.node_tree.links
+    output = next(n for n in nodes if n.type == "OUTPUT_MATERIAL")
+    bsdf = nodes.new("ShaderNodeBsdfPrincipled")
+    bsdf.inputs["Roughness"].default_value = roughness
+    links.new(bsdf.outputs["BSDF"], output.inputs["Surface"])
+    if diffuse is not None:
+        tex = nodes.new("ShaderNodeTexImage")
+        tex.image = diffuse
+        links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
+        if alpha is not None:
+            links.new(tex.outputs["Alpha"], bsdf.inputs["Alpha"])
+    if normal is not None:
+        tex = nodes.new("ShaderNodeTexImage")
+        tex.image = normal
+        normal.colorspace_settings.name = "Non-Color"
+        mapper = nodes.new("ShaderNodeNormalMap")
+        links.new(tex.outputs["Color"], mapper.inputs["Color"])
+        links.new(mapper.outputs["Normal"], bsdf.inputs["Normal"])
+    if rough is not None:
+        tex = nodes.new("ShaderNodeTexImage")
+        tex.image = rough
+        rough.colorspace_settings.name = "Non-Color"
+        links.new(tex.outputs["Color"], bsdf.inputs["Roughness"])
+    if alpha is not None:
+        material.surface_render_method = "DITHERED"
+        material.use_backface_culling = False

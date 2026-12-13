@@ -32,16 +32,31 @@ Chaque asset tiers utilisé dans le jeu est listé ici avec sa source et sa lice
 | Mounted Fluorescent Lights | `assets/models/lighting/mounted_fluorescent_lights.glb` | [Poly Haven](https://polyhaven.com/a/mounted_fluorescent_lights) | Ulan Cabanilla | CC0 |
 | Potted Plant 04 | `assets/models/decor/potted_plant_04.glb` | [Poly Haven](https://polyhaven.com/a/potted_plant_04) | James Ray Cock | CC0 |
 | Power Box 01 | `assets/models/decor/power_box_01.glb` | [Poly Haven](https://polyhaven.com/a/power_box_01) | Rico Cilliers, Yann Kervran | CC0 |
+| Tree Small 02 | `assets/models/street/tree.glb` | [Poly Haven](https://polyhaven.com/a/tree_small_02) | Rico Cilliers | CC0 |
 | Wall Clock | `assets/models/decor/wall_clock.glb` | [Poly Haven](https://polyhaven.com/a/wall_clock) | PierreB3D | CC0 |
 
 ## Textures
 
 | Asset | Utilisé dans | Source | Auteur | Licence |
 |---|---|---|---|---|
-| Concrete Floor Worn 001 | Sol du garage | [Poly Haven](https://polyhaven.com/a/concrete_floor_worn_001) | Dimitrios Savva, Rico Cilliers | CC0 |
+| Concrete Floor Worn 001 | Sols du garage et de la rue | [Poly Haven](https://polyhaven.com/a/concrete_floor_worn_001) | Dimitrios Savva, Rico Cilliers | CC0 |
 | Brick Wall 001 | Mur de briques du garage | [Poly Haven](https://polyhaven.com/a/brick_wall_001) | Rob Tuytel, Dimitrios Savva | CC0 |
-| Painted Plaster Wall | Murs et plafond du garage | [Poly Haven](https://polyhaven.com/a/painted_plaster_wall) | Amal Kumar | CC0 |
-| Painted Metal Shutter | Porte de garage roulante | [Poly Haven](https://polyhaven.com/a/painted_metal_shutter) | Dario Barresi, Rico Cilliers, Charlotte Baglioni | CC0 |
+| Painted Plaster Wall | Murs et plafonds du garage et des boutiques | [Poly Haven](https://polyhaven.com/a/painted_plaster_wall) | Amal Kumar | CC0 |
+| Asphalt 02 | Chaussée de la rue | [Poly Haven](https://polyhaven.com/a/asphalt_02) | Rob Tuytel | CC0 |
+| Concrete Pavement | Trottoirs | [Poly Haven](https://polyhaven.com/a/concrete_pavement) | Charlotte Baglioni | CC0 |
+| Leafy Grass | Pelouses et parc | [Poly Haven](https://polyhaven.com/a/leafy_grass) | Charlotte Baglioni | CC0 |
+| Red Brick 03 | Façades en brique rouge | [Poly Haven](https://polyhaven.com/a/red_brick_03) | Rob Tuytel | CC0 |
+| White Plaster 02 | Façades enduites | [Poly Haven](https://polyhaven.com/a/white_plaster_02) | Rob Tuytel | CC0 |
+| Painted Brick | Façades en brique peinte | [Poly Haven](https://polyhaven.com/a/painted_brick) | Amal Kumar | CC0 |
+| Concrete Wall 008 | Façades et toits en béton | [Poly Haven](https://polyhaven.com/a/concrete_wall_008) | Dario Barresi, Charlotte Baglioni | CC0 |
+| Rectangular Facade Tiles | Façades carrelées (tour, data center) | [Poly Haven](https://polyhaven.com/a/rectangular_facade_tiles) | Charlotte Baglioni | CC0 |
+| Corrugated Iron 02 | Entrepôt et péniche | [Poly Haven](https://polyhaven.com/a/corrugated_iron_02) | Jenelle van Heerden, Sergej Majboroda | CC0 |
+| Yellow Plaster | Façade du kebab | [Poly Haven](https://polyhaven.com/a/yellow_plaster) | Rob Tuytel | CC0 |
+| Dark Brick Wall | Façades en brique sombre | [Poly Haven](https://polyhaven.com/a/dark_brick_wall) | Dario Barresi, Dimitrios Savva | CC0 |
+| White Bricks | Façades en brique blanche | [Poly Haven](https://polyhaven.com/a/white_bricks) | Rob Tuytel | CC0 |
+| Large Floor Tiles 02 | Carrelage des boutiques | [Poly Haven](https://polyhaven.com/a/large_floor_tiles_02) | Rob Tuytel | CC0 |
+| Laminate Floor 02 | Sols stratifiés | [Poly Haven](https://polyhaven.com/a/laminate_floor_02) | Dario Barresi, Charlotte Baglioni | CC0 |
+| Painted Metal Shutter | Portes de garage roulantes (garage, rue) | [Poly Haven](https://polyhaven.com/a/painted_metal_shutter) | Dario Barresi, Rico Cilliers, Charlotte Baglioni | CC0 |
 
 ## Modèles du projet
 
@@ -58,3 +73,5 @@ Décors de rue faits main (arbre, voitures, feux, abribus, panneau, food truck, 
 ## Logo et icônes
 
 Logo, emblème et icônes Android (`assets/branding/`) dessinés pour Overfit Inc. par script : une courbe d'entraînement qui descend sagement et une courbe de validation qui remonte, l'overfitting en personne. Le mot-symbole utilise Inter Display Black.
+
+Les textures de surface de la rue sont copiées en 1K dans `assets/textures/surfaces/` par `tools/surface_textures.py`. Fenêtres, vitrines, portes, stores et corniches de la rue sont modélisés dans `art/blender/street_models.py`.

@@ -44,6 +44,7 @@ static func pieces(path: String) -> Array:
 			piece.transform = _relative_transform(instance, root)
 			for surface: int in instance.mesh.get_surface_count():
 				var material: Material = instance.mesh.surface_get_material(surface)
+				_prepare_cutout(material)
 				if material != null and material.resource_name.begins_with(PAINT_PREFIX):
 					piece.paint_surfaces.append(surface)
 			result.append(piece)
@@ -83,3 +84,18 @@ static func _relative_transform(node: Node3D, root: Node) -> Transform3D:
 			result = (parent as Node3D).transform * result
 		parent = parent.get_parent()
 	return result
+
+
+## Feuillage et grillages : une texture à trous en transparence mélangée trie
+## mal et coûte cher. Ils passent en découpe alpha, visibles des deux côtés.
+## Les vitres (transparentes sans texture) restent en transparence.
+static func _prepare_cutout(material: Material) -> void:
+	var standard: BaseMaterial3D = material as BaseMaterial3D
+	if standard == null or standard.albedo_texture == null:
+		return
+	if standard.transparency != BaseMaterial3D.TRANSPARENCY_ALPHA:
+		return
+	standard.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+	standard.alpha_scissor_threshold = 0.5
+	standard.alpha_antialiasing_mode = BaseMaterial3D.ALPHA_ANTIALIASING_ALPHA_TO_COVERAGE
+	standard.cull_mode = BaseMaterial3D.CULL_DISABLED

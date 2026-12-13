@@ -2537,6 +2537,55 @@
         "solid": true,
         "model": "res://assets/models/street/shelf.glb",
         "cull": 35
+      },
+      {
+        "id": "window",
+        "solid": false,
+        "model": "res://assets/models/street/window.glb",
+        "cull": 110
+      },
+      {
+        "id": "storefront",
+        "solid": false,
+        "model": "res://assets/models/street/storefront.glb",
+        "cull": 80
+      },
+      {
+        "id": "door_frame",
+        "solid": false,
+        "model": "res://assets/models/street/door_frame.glb",
+        "cull": 80
+      },
+      {
+        "id": "awning",
+        "solid": false,
+        "model": "res://assets/models/street/awning.glb",
+        "cull": 70
+      },
+      {
+        "id": "cornice",
+        "solid": false,
+        "model": "res://assets/models/street/cornice.glb",
+        "cull": 120
+      },
+      {
+        "id": "window_far",
+        "solid": false,
+        "parts": [
+          {
+            "shape": "box",
+            "size": [1.2, 1.5, 0.04],
+            "pos": [0, 0.75, 0.02],
+            "color": "#1c2530"
+          },
+          {
+            "shape": "box",
+            "size": [1.36, 0.07, 0.16],
+            "pos": [0, -0.03, 0.06],
+            "color": "#b8b2a7"
+          }
+        ],
+        "cull": 260
       }
     ]
   }

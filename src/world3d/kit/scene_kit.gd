@@ -85,3 +85,12 @@ static func block(parent: Node3D, size: Vector3, position: Vector3, color: Color
 		var body: StaticBody3D = PropBuilder.collision_for(AABB(-size * 0.5, size))
 		mesh_instance.add_child(body)
 	return mesh_instance
+
+
+## Bloc revêtu d'une surface texturée (SurfaceLibrary) : mur de briques,
+## trottoir, route...
+static func surface_block(parent: Node3D, size: Vector3, position: Vector3, kind: StringName,
+		tint: Color = Color.WHITE, solid: bool = true) -> MeshInstance3D:
+	var mesh_instance: MeshInstance3D = block(parent, size, position, tint, solid)
+	mesh_instance.material_override = SurfaceLibrary.material(kind, tint)
+	return mesh_instance
