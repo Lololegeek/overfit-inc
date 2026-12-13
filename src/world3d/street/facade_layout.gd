@@ -92,7 +92,12 @@ func ground_ceiling() -> float:
 
 ## La porte est une vraie baie ouverte (on entre à pied).
 func has_open_door() -> bool:
-	return kind == &"shop"
+	return kind == &"shop" or kind == &"squat"
+
+
+## Fenêtres vitrées, ou condamnées par des planches dans un squat.
+func window_prop() -> StringName:
+	return &"boarded_window" if kind == &"squat" else &"window"
 
 
 ## Les boutiques ont une enseigne au-dessus de la vitrine ; les autres
@@ -151,7 +156,7 @@ func _plan_ground_floor() -> void:
 			_add(&"door_frame", front(), 0.0, 0.0, 0.0)
 			for x: float in _columns(size.x):
 				if absf(x) > DOOR_SIZE.x * 0.5 + WINDOW_SIZE.x * 0.5 + 0.4:
-					_add(&"window", front(), x, WINDOW_SILL, WINDOW_OUTSET)
+					_add(window_prop(), front(), x, WINDOW_SILL, WINDOW_OUTSET)
 
 
 func _plan_upper_windows() -> void:
@@ -165,13 +170,13 @@ func _plan_upper_windows() -> void:
 			if side == 2:
 				continue
 			for x: float in _columns(wall.width):
-				_add(&"window", wall, x, sill, WINDOW_OUTSET)
+				_add(window_prop(), wall, x, sill, WINDOW_OUTSET)
 	# Rez-de-chaussée des côtés pour les lieux et les immeubles (pas les
 	# boutiques collées les unes aux autres).
-	if kind == &"site" or kind == &"decor":
+	if kind == &"site" or kind == &"decor" or kind == &"squat":
 		for side: int in [1, 3]:
 			for x: float in _columns(walls[side].width):
-				_add(&"window", walls[side], x, WINDOW_SILL, WINDOW_OUTSET)
+				_add(window_prop(), walls[side], x, WINDOW_SILL, WINDOW_OUTSET)
 
 
 func _plan_cornice() -> void:

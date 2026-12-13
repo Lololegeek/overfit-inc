@@ -3,7 +3,8 @@ extends RefCounted
 ## Construit un bâtiment de la rue d'après son plan (FacadeLayout) : quatre murs
 ## texturés percés de la porte et des vitrines, dalles, toit, fenêtres et
 ## vitrines en modèles 3D, store, corniche, enseigne et porte. Les boutiques
-## sont ouvertes : on y entre à pied jusqu'au comptoir (ShopInterior).
+## sont ouvertes : on y entre à pied jusqu'au comptoir (ShopInterior) ; le
+## squat aussi, porte arrachée (SquatInterior).
 
 const REF_META: StringName = &"ref"
 const DOOR_ACTIONS: Dictionary[StringName, StringName] = {
@@ -28,8 +29,11 @@ static func build(building: BuildingDef, props: PropCatalog, people: PeopleCatal
 	_elements(root, building, layout, props)
 	_doors(root, building, layout)
 	_signs(root, building, layout)
-	if building.kind == &"shop":
-		ShopInterior.build(root, building, layout, props, people)
+	match building.kind:
+		&"shop":
+			ShopInterior.build(root, building, layout, props, people)
+		&"squat":
+			SquatInterior.build(root, building, layout, props, people)
 	return root
 
 
@@ -42,7 +46,7 @@ static func _shell(root: Node3D, building: BuildingDef, layout: FacadeLayout) ->
 		# En kit, les modules habillent le mur : il ne reste que sa collision.
 		WallBuilder.build(shell, wall.width, wall.height, FacadeLayout.WALL, wall.openings, wall.placement,
 				building.facade, tint, not layout.kit)
-	var skin: float = ShopInterior.KIT_SKIN if layout.kit else FacadeLayout.WALL
+	var skin: float = InteriorShell.KIT_SKIN if layout.kit else FacadeLayout.WALL
 	var inner: Vector3 = Vector3(building.size.x - skin * 2.0, 0.3, building.size.z - skin * 2.0)
 	# Toit derrière un petit acrotère, et plafond du rez-de-chaussée.
 	SceneKit.surface_block(shell, inner, Vector3(0, layout.top() - 0.45, 0), SLAB_SURFACE)
@@ -136,6 +140,12 @@ static func _signs(root: Node3D, building: BuildingDef, layout: FacadeLayout) ->
 		label.width = (board_width - 0.3) / SceneKit.SIGN_PIXEL_SIZE
 		label.outline_size = 0
 		root.add_child(label, true)
+	for tag: SignDef in building.tags:
+		var graffiti: Label3D = SceneKit.sign_label(tag)
+		graffiti.name = "Tag"
+		graffiti.outline_size = 0
+		graffiti.shaded = true
+		root.add_child(graffiti, true)
 	if building.kind == &"site":
 		var status: SignDef = SignDef.new()
 		status.text = ""

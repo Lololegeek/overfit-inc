@@ -169,6 +169,37 @@
         "shirt": "#f7b801",
         "pants": "#111111",
         "shoes": "#9b5de5"
+      },
+      {
+        "id": "squat_founder",
+        "body": "male",
+        "hair": "Hair_Long",
+        "beard": true,
+        "skin": "#c68642",
+        "hair_color": "#2b1d14",
+        "shirt": "#5c5f66",
+        "pants": "#3d3b37",
+        "shoes": "#2a2a2a"
+      },
+      {
+        "id": "squat_hacker",
+        "body": "female",
+        "hair": "Hair_Buns",
+        "skin": "#8d5524",
+        "hair_color": "#e63946",
+        "shirt": "#264653",
+        "pants": "#1d1d1d",
+        "shoes": "#f1faee"
+      },
+      {
+        "id": "squat_dj",
+        "body": "male",
+        "hair": "Hair_Buzzed",
+        "skin": "#f1d2bf",
+        "hair_color": "#ffbe0b",
+        "shirt": "#ff006e",
+        "pants": "#3a86ff",
+        "shoes": "#111111"
       }
     ],
     "roof_falls": {
@@ -184,7 +215,8 @@
         "client_founder",
         "client_crypto",
         "review_son",
-        "buzz_intern"
+        "buzz_intern",
+        "squat_dj"
       ],
       "shouts": [
         "JE PIVOTE !",

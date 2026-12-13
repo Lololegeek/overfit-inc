@@ -2844,6 +2844,158 @@
           }
         ],
         "cull": 35
+      },
+      {
+        "id": "boarded_window",
+        "solid": false,
+        "parts": [
+          {
+            "shape": "box",
+            "size": [1.2, 1.5, 0.02],
+            "pos": [0, 0.75, 0.0],
+            "color": "#14120f"
+          },
+          {
+            "shape": "box",
+            "size": [1.42, 0.2, 0.035],
+            "pos": [0, 0.28, 0.03],
+            "color": "#7a6248",
+            "rot": [0, 0, -3]
+          },
+          {
+            "shape": "box",
+            "size": [1.38, 0.18, 0.035],
+            "pos": [0.03, 0.74, 0.03],
+            "color": "#6b5640",
+            "rot": [0, 0, 2]
+          },
+          {
+            "shape": "box",
+            "size": [1.44, 0.21, 0.035],
+            "pos": [-0.02, 1.2, 0.03],
+            "color": "#8a7055",
+            "rot": [0, 0, -1.5]
+          },
+          {
+            "shape": "box",
+            "size": [1.78, 0.17, 0.03],
+            "pos": [0, 0.75, 0.06],
+            "color": "#5f4b37",
+            "rot": [0, 0, 38]
+          }
+        ],
+        "cull": 110
+      },
+      {
+        "id": "mattress",
+        "solid": false,
+        "parts": [
+          {
+            "shape": "box",
+            "size": [1.9, 0.16, 0.88],
+            "pos": [0, 0.08, 0],
+            "color": "#b9ad8d"
+          },
+          {
+            "shape": "box",
+            "size": [0.55, 0.12, 0.35],
+            "pos": [-0.62, 0.21, 0.05],
+            "color": "#d8d2c0",
+            "rot": [0, 8, 0]
+          },
+          {
+            "shape": "box",
+            "size": [0.7, 0.012, 0.5],
+            "pos": [0.25, 0.165, 0.1],
+            "color": "#8a6f52",
+            "rot": [0, -12, 0]
+          }
+        ],
+        "cull": 35
+      },
+      {
+        "id": "squat_sofa",
+        "solid": true,
+        "model": "res://assets/models/street/squat/squat_sofa.glb",
+        "cull": 35
+      },
+      {
+        "id": "squat_bed",
+        "solid": true,
+        "model": "res://assets/models/street/squat/squat_bed.glb",
+        "cull": 35
+      },
+      {
+        "id": "trash_bag",
+        "solid": false,
+        "model": "res://assets/models/street/squat/trash_bag.glb",
+        "cull": 35
+      },
+      {
+        "id": "old_tyre",
+        "solid": false,
+        "model": "res://assets/models/street/squat/old_tyre.glb",
+        "cull": 35
+      },
+      {
+        "id": "barrel_stove",
+        "solid": true,
+        "model": "res://assets/models/street/squat/barrel_stove.glb",
+        "cull": 35
+      },
+      {
+        "id": "monobloc_chair",
+        "solid": false,
+        "model": "res://assets/models/street/squat/monobloc_chair.glb",
+        "cull": 35
+      },
+      {
+        "id": "spray_cans",
+        "solid": false,
+        "model": "res://assets/models/street/squat/spray_cans.glb",
+        "cull": 35
+      },
+      {
+        "id": "cement_bag",
+        "solid": false,
+        "model": "res://assets/models/street/squat/cement_bag.glb",
+        "cull": 35
+      },
+      {
+        "id": "generator",
+        "solid": true,
+        "model": "res://assets/models/street/squat/generator.glb",
+        "cull": 35
+      },
+      {
+        "id": "bare_bulb",
+        "solid": false,
+        "model": "res://assets/models/street/squat/bare_bulb.glb",
+        "cull": 25
+      },
+      {
+        "id": "rubble_bag",
+        "solid": false,
+        "model": "res://assets/models/street/squat/rubble_bag.glb",
+        "cull": 35
+      },
+      {
+        "id": "wooden_crate",
+        "solid": true,
+        "model": "res://assets/models/street/squat/wooden_crate.glb",
+        "cull": 35
+      },
+      {
+        "id": "water_jug",
+        "solid": false,
+        "model": "res://assets/models/street/squat/water_jug.glb",
+        "cull": 35
+      },
+      {
+        "id": "rusty_can",
+        "solid": false,
+        "model": "res://assets/models/street/squat/rusty_can.glb",
+        "cull": 35
       }
     ]
   }

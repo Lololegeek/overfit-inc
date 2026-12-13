@@ -3,9 +3,10 @@ extends RefCounted
 ## Bâtiment de la rue (data/street.json). Sa façade (et sa porte) regarde vers
 ## +z de son repère ; `rot` le tourne vers la route.
 ## Sortes : garage (chez soi), site (un lieu achetable), shop (une boutique
-## bancale), decor (un immeuble pour faire joli).
+## bancale), decor (un immeuble pour faire joli), squat (un immeuble abandonné,
+## fenêtres condamnées, où l'on entre à pied).
 
-const KINDS: Array[StringName] = [&"garage", &"site", &"shop", &"decor"]
+const KINDS: Array[StringName] = [&"garage", &"site", &"shop", &"decor", &"squat"]
 
 var id: StringName
 var kind: StringName
@@ -27,6 +28,8 @@ var kit: bool = false
 var interior: Array[Placement] = []
 ## Revêtements de l'intérieur d'une boutique (sol, murs, soubassement).
 var inside: InteriorStyle = InteriorStyle.new()
+## Inscriptions peintes sur les murs (graffitis), dans le repère du bâtiment.
+var tags: Array[SignDef] = []
 ## Personnages à l'intérieur (vendeur, clients), dans le même repère que `interior`.
 var people: Array[PersonDef] = []
 
@@ -55,6 +58,9 @@ static func from_dict(data: Dictionary, context: String, reader: DataReader) -> 
 		for record: Dictionary in reader.read_records(data, "interior", own):
 			building.interior.append(Placement.from_dict(record, "%s.interior" % own, reader, null))
 	building.inside = InteriorStyle.from_dict(data, own, reader)
+	if data.has("tags"):
+		for record: Dictionary in reader.read_records(data, "tags", own):
+			building.tags.append(SignDef.from_dict(record, "%s.tags" % own, reader))
 	building.people = PersonDef.read_list(data, own, reader)
 	if building.kit and building.kind == &"garage":
 		reader.add_error(own, "le garage garde son rideau métallique, pas de façade en kit")
