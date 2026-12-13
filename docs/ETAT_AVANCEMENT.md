@@ -270,21 +270,30 @@ Piège : un script lancé avec `-s` n'a pas les autoloads (`EventBus`). Pour tes
 - Boutiques : comptoir en bois et vieille caisse (`ShopInterior.COUNTER_AT`, `COUNTER_TOP`), rayons garnis exportés par `art/blender/shop_dressing.py` (les produits sont posés automatiquement sur chaque étagère), revêtements propres à chaque boutique via la clé `inside` (`floor`, `wall`, `wainscot`, lue par `InteriorStyle`). `InteriorShell` partage murs, mobilier, personnages et lumières.
 - Squat « Stealth Labs » (sorte `squat`, côté sud près de la gare) : porte arrachée, fenêtres condamnées (`boarded_window`), graffitis (clé `tags` d'un bâtiment, textes dans son repère), intérieur décrépi meublé par `art/blender/squat_props.py`, ampoule nue et lueur du poêle (`SquatInterior`), trois squatteurs qui parlent.
 
+### Ambiance et chaos de rue (fait)
+
+- Passants : `StreetWalkers` (nœud `Walkers`) fait marcher les passants de `people.json` (`walkers` : nombre, allure, répliques, place des décors du trottoir) sur deux couloirs par trottoir (`SidewalkLanes`, calcul pur). Ils contournent les décors, font demi-tour au bout de la rue, s'arrêtent parfois, et parlent quand on leur barre la route. Deux livreurs (`walkers.courier`, `CourierDef`) sprintent sans s'arrêter et crient en doublant le joueur.
+- Sons : tous synthétisés par `tools/make_sounds.py` dans `assets/audio/` (aucune licence). `SoundLibrary` les charge (les `*_loop` bouclent, réglé dans leur `.import`), `LoopingSound` ne joue que lorsque sa zone est affichée. Rumeur de la ville dans la rue, son des décors (`props.json` clé `sound` : feux, poêle, radio du DJ), cri et choc des chutes, moteur qui monte avec la vitesse, klaxon (touche H), alarme de voiture, envol de pigeons.
+- Squat utile : le laptop du fondateur ouvre les « deals » de Stealth Labs (`street_shops.json`, boutique `stealth_squat`, `ref` du bâtiment squat). Un échec peut frapper ailleurs que le gain (`fail_effect` d'un article : la descente de police coûte de la réputation).
+- Locaux où l'on entre à pied : porte ouverte et hall d'accueil (`SiteLobby`) avec une cloison au fond ; franchir la porte « BUREAUX » (`WalkThrough`, déclenché par le seul joueur) ou E sur elle fait entrer dans les bureaux (`offices.json`, zone à part). Réceptionnistes via `people` des bâtiments `site`.
+- Chaos : une chute sur trois environ vise la voiture garée (`roof_falls.car_chance`) : bosse, carrosserie tassée, alarme et réplique (`OverfitCar.take_hit`). Les pigeons (`PigeonFlock`, pris parmi les décors `pigeon`) s'envolent quand on approche et reviennent ; juste après un achat au kebab, l'un d'eux emporte l'en-cas.
+- Performance : `tools/street_fps.tscn` mesure la rue depuis six vues (`-- low|medium|high|ultra`, et `--rendering-method gl_compatibility` pour le cas téléphone). Les intérieurs ne sont pas dessinés au-delà de 32 m (`InteriorShell.limit_draw_distance`) ; un décor peut avoir une version de loin (`props.json` `far`, `far_at`), utilisée par les fenêtres. Mesures RX 6600 en 1080p : 150 à 210 images/s en Élevé (Forward+), 250 à 560 en Moyen rendu compatible ; la rue vue en enfilade reste la vue la plus lourde (environ 1 300 à 1 800 appels de dessin, 1,2 à 1,3 million de primitives).
+
 ## 5. Tâche en cours
 
 Rien en cours. Points à vérifier en jouant :
 
 - le nouveau HUD, l'écran titre, le bureau du PC, les paramètres graphiques, les commandes tactiles et les applications (Labo compris) n'ont été vérifiés que par les tests, jamais à l'écran ;
 - l'APK n'a jamais été installé sur un vrai téléphone (performances, taille des boutons, lisibilité du bureau sur petit écran) ;
-- la rue, les bureaux 3D et la conduite n'ont été vérifiés que par les tests et des captures ; les boutiques et le squat l'ont été par captures, pas manette en main : à régler à l'œil (hauteur des textes, couleurs du ciel la nuit, sensation de conduite, sortie de voiture contre un mur), et à mesurer en FPS sur téléphone, surtout dans le datacenter du lac (60 baies).
+- la rue, les bureaux 3D et la conduite n'ont été vérifiés que par les tests et des captures ; les boutiques, le squat, les halls des locaux, les passants et les pigeons l'ont été par captures, pas manette en main ; les sons n'ont jamais été écoutés en jeu (volumes à régler à l'oreille) : à régler à l'œil (hauteur des textes, couleurs du ciel la nuit, sensation de conduite, sortie de voiture contre un mur), et à mesurer en FPS sur téléphone, surtout dans le datacenter du lac (60 baies).
 
 ## 6. Prochaines étapes (ordre conseillé)
 
 1. Essayer le jeu pour de vrai (section 5) et corriger ce qui gêne, surtout sur téléphone.
 2. Économie : avec les levées, le bot d'équilibrage dépasse 5 M€ dès le jour 60 puis stagne jusqu'à l'IPO (victoire vers les jours 170 à 200). Ajouter des grosses dépenses de fin de partie ou réduire les levées.
-3. Monde : lieux (sites) où l'on entre à pied comme les boutiques (aujourd'hui la porte téléporte vers `offices.json`), façades en kit pour l'entrepôt et le data center (kit Poly Haven « modular_factory_facade » déjà téléchargé), des PNJ qui marchent dans la rue (les corps et l'animation Walk existent déjà), des klaxons et sons de moteur, sauvegarder la position du joueur et de la voiture.
+3. Monde : façades en kit pour l'entrepôt et le data center (kit Poly Haven « modular_factory_facade » déjà téléchargé), sauvegarder la position du joueur, de la voiture et ses bosses, réglage du volume des sons dans les paramètres, réduire encore les appels de dessin de la rue en enfilade (regrouper en rangées les décors identiques).
 4. Suite de la saga Jean-Michel (nouvelle saison de mails), événements liés à l'équipe.
-5. Mesurer les FPS sur RX 6600.
+5. Mesurer les FPS sur un vrai téléphone (l'outil `tools/street_fps.tscn` existe, les chiffres RX 6600 sont en section 4).
 6. Dette connue :
    - le zip Windows pèse environ 90 Mo et l'APK environ 80 Mo (textures Poly Haven en 1k) ;
    - l'export web n'a jamais été testé dans un navigateur ;
