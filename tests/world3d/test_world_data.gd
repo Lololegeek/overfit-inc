@@ -27,9 +27,13 @@ func test_every_site_has_an_interior_and_a_facade() -> void:
 
 func test_every_shop_has_a_storefront() -> void:
 	for shop: StreetShop in _game.street.shops:
-		assert_not_null(_world.street.find_ref(&"shop", shop.id), "Pas de devanture pour %s" % shop.id)
-	for building: BuildingDef in _world.street.find_kind(&"shop"):
-		assert_not_null(_game.street.find_shop(building.ref), "Boutique inconnue %s" % building.ref)
+		var storefront: BuildingDef = _world.street.find_ref(&"shop", shop.id)
+		if storefront == null:
+			storefront = _world.street.find_ref(&"squat", shop.id)
+		assert_not_null(storefront, "Pas de devanture pour %s" % shop.id)
+	for kind: StringName in [&"shop", &"squat"]:
+		for building: BuildingDef in _world.street.find_kind(kind):
+			assert_not_null(_game.street.find_shop(building.ref), "Boutique inconnue %s" % building.ref)
 
 
 func test_buildings_stay_inside_the_street() -> void:

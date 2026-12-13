@@ -908,6 +908,7 @@
       {
         "id": "squat_stealth",
         "kind": "squat",
+        "ref": "stealth_squat",
         "facade": "dirty_concrete",
         "pos": [56.5, 0, 14.0],
         "size": [9, 9, 10],

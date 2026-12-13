@@ -84,3 +84,19 @@ func test_save_and_load_keep_purchases() -> void:
 	assert_false(copy.can_buy(&"kebab_prompt", &"gpu_kebab", 2))
 	assert_true(copy.can_buy(&"kebab_prompt", &"gpu_kebab", 3))
 	assert_eq(copy.purchases, 1)
+
+
+func test_squat_raid_costs_reputation_instead_of_cash() -> void:
+	var market: StreetMarket = _company.street
+	var item: StreetItem = _data.street.find_shop(&"stealth_squat").find_item(&"stolen_gpu_mining")
+	assert_eq(item.fail_effect, &"reputation")
+	for day: int in 40:
+		market.end_day(day)
+		_company.ledger.credit(item.price_cents, &"test", "renfort", 0)
+		var cash: int = _company.ledger.balance_cents()
+		var reputation: float = _company.reputation.value()
+		if not _company.buy_street_item(&"stealth_squat", &"stolen_gpu_mining", day, 0).success:
+			assert_eq(_company.ledger.balance_cents(), cash - item.price_cents, "La descente ne rembourse rien")
+			assert_lt(_company.reputation.value(), reputation, "La presse adore les descentes de police")
+			return
+	fail_test("La police finit toujours par passer.")

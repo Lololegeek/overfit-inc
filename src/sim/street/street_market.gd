@@ -53,11 +53,11 @@ func buy(company: Company, shop_id: StringName, item_id: StringName, day: int, t
 	var outcome: StreetOutcome = StreetOutcome.new()
 	outcome.success = not rng.chance(item.fail_chance)
 	if outcome.success:
-		_apply(company, item, item.value, day, tick, shop)
+		_apply(company, item, item.effect, item.value, day, tick, shop)
 		outcome.text = Provider.pick_line(item.success_lines, rng)
 	else:
 		if item.fail_value != 0.0:
-			_apply(company, item, item.fail_value, day, tick, shop)
+			_apply(company, item, item.fail_effect, item.fail_value, day, tick, shop)
 		outcome.text = Provider.pick_line(item.fail_lines, rng)
 	return outcome
 
@@ -66,8 +66,9 @@ func end_day(next_day: int) -> void:
 	today = next_day
 
 
-func _apply(company: Company, item: StreetItem, amount: float, day: int, tick: int, shop: StreetShop) -> void:
-	match item.effect:
+func _apply(company: Company, item: StreetItem, effect: StringName, amount: float, day: int, tick: int,
+		shop: StreetShop) -> void:
+	match effect:
 		&"cash":
 			var gain: int = roundi(amount * Provider.CENTS_PER_EURO)
 			if gain > 0:

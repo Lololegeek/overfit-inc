@@ -257,6 +257,67 @@
             "fail_value": -1.5
           }
         ]
+      },
+      {
+        "id": "stealth_squat",
+        "name": "Stealth Labs (squat)",
+        "sign": "STEALTH LABS · SÉRIE A = 0 €",
+        "color": "#ff006e",
+        "greetings": ["Bienvenue chez Stealth Labs. On est en mode furtif, donc tu ne nous as pas vus.", "Notre runway est infini : on ne paie ni loyer, ni électricité, ni personne.", "Assieds-toi sur le canapé. Enfin, sur la partie qui n'a pas de ressort."],
+        "items": [
+          {
+            "id": "squat_interns",
+            "name": "Trois stagiaires du squat",
+            "description": "Labo 25 % plus rapide pendant 7 jours. Payés en pizza froide.",
+            "price_eur": 40,
+            "effect": "lab_speed",
+            "value": 0.25,
+            "days": 7,
+            "fail_chance": 0.35,
+            "success_lines": ["Ils codent 20 heures par jour. Ils dorment sous le bureau, de toute façon ils dormaient déjà par terre.", "Le plus jeune a réécrit ton pipeline en Rust pendant la nuit. Personne n'a demandé."],
+            "fail_lines": ["Ils ont pivoté vers les NFT au bout d'une heure et ont posté ton code sur Twitter.", "Ils sont partis avec ton chargeur de laptop. Et le laptop."],
+            "fail_effect": "reputation",
+            "fail_value": -2
+          },
+          {
+            "id": "stolen_gpu_mining",
+            "name": "Minage sur GPU « empruntés »",
+            "description": "Gros gain d'argent... si la police ne passe pas.",
+            "price_eur": 250,
+            "effect": "cash",
+            "value": 1200,
+            "fail_chance": 0.45,
+            "success_lines": ["Le groupe électrogène a tenu toute la nuit : 1 200 € de crypto, convertis avant le krach.", "Les GPU venaient d'un data center qui ne s'en est pas encore rendu compte. 1 200 € !"],
+            "fail_lines": ["Descente de police à 6 h du matin. Ton logo était sur le tableau blanc. La presse adore.", "Le bidon-poêle a mis le feu aux GPU. Les pompiers ont pris des photos. Beaucoup de photos."],
+            "fail_effect": "reputation",
+            "fail_value": -8
+          },
+          {
+            "id": "squat_merger",
+            "name": "Fusion-acquisition de Stealth Labs",
+            "description": "Tu rachètes le squat pour 1 €. Énorme pour la hype.",
+            "price_eur": 1,
+            "effect": "hype",
+            "value": 12,
+            "fail_chance": 0.4,
+            "success_lines": ["« Overfit Inc. rachète la licorne furtive Stealth Labs » : les médias tech s'emballent.", "Communiqué : « une acquisition stratégique de talents et de canapés ». La hype explose."],
+            "fail_lines": ["Le journaliste est venu visiter tes « nouveaux locaux ». L'article s'appelle « La bulle de l'IA, vue de l'intérieur ».", "Le fondateur a revendu la boîte une deuxième fois, à un concurrent, le même jour."],
+            "fail_effect": "reputation",
+            "fail_value": -5
+          },
+          {
+            "id": "fire_brainstorm",
+            "name": "Brainstorming autour du bidon",
+            "description": "Un peu de hype gratuite. Ou un pivot de trop.",
+            "price_eur": 5,
+            "effect": "hype",
+            "value": 3,
+            "fail_chance": 0.3,
+            "success_lines": ["Idée géniale à 3 h du matin : « ChatGPT, mais pour les pigeons ». Les investisseurs adorent.", "Tout le monde a pivoté deux fois. Le pitch deck est enfin cohérent."],
+            "fail_lines": ["L'idée du soir : « la blockchain, mais en papier ». Même le DJ a arrêté la musique."],
+            "fail_value": -1
+          }
+        ]
       }
     ]
   }
