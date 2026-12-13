@@ -2,7 +2,7 @@
 
 Document de passation : il permet à un agent (ou un humain) qui reprend le projet sur une autre machine de continuer sans rien re-découvrir. À mettre à jour à chaque fin de session de travail.
 
-Dernière mise à jour : 13/12/2026, après le commit `4e911b7` (levées de fonds, Bourse, applis refaites ; 331 tests verts). Les releases sont sur la page Releases du dépôt, avec un APK Android à chaque version.
+Dernière mise à jour : 13/12/2026, après le commit `c2c34cc` (rue en open world, bureaux 3D, voiture, boutiques bancales ; 354 tests verts). Les releases sont sur la page Releases du dépôt, avec un APK Android à chaque version.
 
 ## 1. Le jeu en bref
 
@@ -44,7 +44,7 @@ Décisions de design complètes, jalons et arborescence : `docs/PLAN_MVP.md`. Fo
    godot --headless --path . -s addons/gut/gut_cmdln.gd
    ```
 
-   Résultat attendu : **288 tests, tous verts**, et aucune ligne `SCRIPT ERROR`. GUT 9.7.1 est inclus dans `addons/gut`. Pendant `--import`, une erreur « No loader found for resource Inter-Medium.otf » peut apparaître : elle est sans gravité (la police n'est pas encore importée à ce moment-là).
+   Résultat attendu : **354 tests, tous verts**, et aucune ligne `SCRIPT ERROR`. GUT 9.7.1 est inclus dans `addons/gut`. Pendant `--import`, une erreur « No loader found for resource Inter-Medium.otf » peut apparaître : elle est sans gravité (la police n'est pas encore importée à ce moment-là).
 4. Lancer le jeu : `godot --path .`. La scène principale est `src/game/main.tscn`.
 5. Équilibrage des contrats en console :
 
@@ -231,20 +231,46 @@ Piège : un script lancé avec `-s` n'a pas les autoloads (`EventBus`). Pour tes
 - Chaque appli s'ouvre sur une bannière avec ses chiffres clés (`OsStyle.app_hero`, tuiles qui passent à la ligne sur petit écran).
 - Téléphone : fenêtres en plein écran (`WindowManager.always_maximize`), aussi sur ordinateur quand une fenêtre ne rentre pas ; icônes du bureau sur plusieurs colonnes ; réglage « Taille de l'interface » (×1 à ×1,75, ×1,5 par défaut sur téléphone).
 
+### Boutiques bancales de la rue (fait)
+
+- Sept boutiques (`data/street_shops.json`) : GPU d'occasion chez Kévin, point relais Alibubba, kebab du Prompt, Faux Avis & Fils, tabac-presse-crypto, pressing, agence Buzz & Buzzwords. 16 articles moins chers que les applis du PC, avec une chance de rater (`fail_chance`, `fail_value`).
+- Effets : `cash`, `reputation`, `hype`, `lab_speed` (bonus du labo pendant `days` jours), `outage` (facteur de pannes pendant `days` jours). Un achat par article et par jour.
+- Code : `src/sim/street/` (`StreetMarket` dans `Company.street`, sauvegardé), `GameSession.buy_street_item`, comptoir `src/ui/street/street_shop_panel.gd`.
+- Trois lieux en plus dans `data/infrastructure.json` : coworking, péniche, tour Overfit (8 lieux au total).
+
+### Monde 3D : la rue, les bureaux et la voiture (fait)
+
+- La porte d'entrée du garage (`enter_street`) mène à la rue. Le garage reste la scène de `garage.tscn` ; la rue et les intérieurs sont construits en code à partir des données :
+  - `data/props.json` : 89 modèles en formes simples (boîte, cylindre, cône, sphère), avec couleur, pièce « peinte » (teinte par pose), lumière, solide ou non, distance d'affichage ;
+  - `data/offices.json` : l'intérieur de chaque lieu (taille, couleurs, coin PC, porte, décors avec `repeat`, textes, objets à viser) ;
+  - `data/street.json` : la route, les 18 bâtiments (`garage`, `site`, `shop`, `decor`), la voiture, les décors, les textes et les objets à viser.
+- Code : `src/world3d/kit/` (lecture et construction des décors), `offices/`, `street/`, `vehicle/` (voiture arcade, `CarPhysics` pur), `world/` (`WorldData`, `OutdoorLook` : ciel, soleil, brouillard), et `src/game/world/` (`WorldZones` : zones et visibilité ; `WorldController` : portes, boutiques, objets qui parlent, voiture, refus du PC d'un lieu non acheté).
+- `main.gd` passe chaque interaction au `WorldController` d'abord. Le joueur a un état `DRIVING` (corps caché, sans collision, caméra de la voiture).
+- Ajouter un décor : une entrée dans `props.json` puis une pose dans `offices.json` ou `street.json`. Ajouter un objet drôle : une entrée `talks` (zone à viser et répliques). Les générateurs Python utilisés pour écrire ces JSON ne sont pas dans le dépôt : éditer les JSON directement.
+- Perfs téléphone :
+  - une seule zone visible à la fois, posées loin les unes des autres (rue en z = 600, bureaux en z = -600) ;
+  - rue et bureaux construits à la première visite seulement ;
+  - les poses répétées 3 fois ou plus passent en `MultiMeshInstance3D` (`PropBuilder.build_row`), comme les lampes des plafonds ;
+  - `visibility_range_end` par décor (`cull`), pas d'ombre pour les petites pièces et les lumières ;
+  - lampes de bureau sans ombre ; seul le soleil de la rue en projette (45 m), et le réglage Ombres s'applique aussi aux zones construites plus tard ;
+  - ciel recalculé au plus une fois par quart d'heure de jeu (`Sky.RADIANCE_SIZE_32`).
+
 ## 5. Tâche en cours
 
 Rien en cours. Points à vérifier en jouant :
 
 - le nouveau HUD, l'écran titre, le bureau du PC, les paramètres graphiques, les commandes tactiles et les applications (Labo compris) n'ont été vérifiés que par les tests, jamais à l'écran ;
-- l'APK n'a jamais été installé sur un vrai téléphone (performances, taille des boutons, lisibilité du bureau sur petit écran).
+- l'APK n'a jamais été installé sur un vrai téléphone (performances, taille des boutons, lisibilité du bureau sur petit écran) ;
+- la rue, les bureaux 3D, la conduite et le comptoir des boutiques n'ont été vérifiés que par les tests : à régler à l'œil (hauteur des textes, couleurs du ciel la nuit, sensation de conduite, sortie de voiture contre un mur), et à mesurer en FPS sur téléphone, surtout dans le datacenter du lac (60 baies).
 
 ## 6. Prochaines étapes (ordre conseillé)
 
 1. Essayer le jeu pour de vrai (section 5) et corriger ce qui gêne, surtout sur téléphone.
 2. Économie : avec les levées, le bot d'équilibrage dépasse 5 M€ dès le jour 60 puis stagne jusqu'à l'IPO (victoire vers les jours 170 à 200). Ajouter des grosses dépenses de fin de partie ou réduire les levées.
-3. Suite de la saga Jean-Michel (nouvelle saison de mails), événements liés à l'équipe.
-4. Mesurer les FPS sur RX 6600.
-5. Dette connue :
+3. Monde : des PNJ qui marchent dans la rue, des intérieurs pour les boutiques, des klaxons et sons de moteur, sauvegarder la position du joueur et de la voiture.
+4. Suite de la saga Jean-Michel (nouvelle saison de mails), événements liés à l'équipe.
+5. Mesurer les FPS sur RX 6600.
+6. Dette connue :
    - le zip Windows pèse environ 90 Mo et l'APK environ 80 Mo (textures Poly Haven en 1k) ;
    - l'export web n'a jamais été testé dans un navigateur ;
    - les `flavor_text` des GPU et des modèles ne s'affichent que dans l'onglet Machine.
@@ -260,7 +286,9 @@ Rien en cours. Points à vérifier en jouant :
 | `src/ui/computer/` | Bureau du PC : `desktop/` (fenêtres, barre des tâches) et `apps/` (12 applis, dont Matos, LinkedOut et Pitchr) |
 | `src/ui/touch/` | Commandes tactiles du téléphone |
 | `src/game/settings/` | Paramètres graphiques |
-| `src/world3d/` | Garage, joueur, rack, éclairage, interactions |
+| `src/world3d/` | Garage, joueur, rack, éclairage, interactions ; kit de décors, bureaux, rue, voiture (`kit/`, `offices/`, `street/`, `vehicle/`, `world/`) |
+| `src/game/world/` | Zones du monde et passage des portes (`WorldZones`, `WorldController`) |
+| `src/ui/street/` | Comptoir des boutiques de la rue |
 | `data/` | Catalogues et équilibrage JSON |
 | `assets/` | glb, textures, écrans, logo (`branding/`), polices (`fonts/`) |
 | `art/` | Sources Blender, ignorées par Godot (`.gdignore`) |
