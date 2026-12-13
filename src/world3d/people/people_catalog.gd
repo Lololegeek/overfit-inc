@@ -6,6 +6,8 @@ const DEFAULT_PATH: String = "res://data/people.json"
 const ROOT_KEY: String = "people"
 
 var _looks: Dictionary[StringName, PersonLook] = {}
+## Le gag des gens qui tombent des toits.
+var falls: RoofFallDef
 
 
 static func load_file(reader: DataReader, path: String = DEFAULT_PATH) -> PeopleCatalog:
@@ -19,6 +21,14 @@ static func from_dict(data: Dictionary, context: String, reader: DataReader) -> 
 		if catalog._looks.has(look.id):
 			reader.add_error(context, "allure en double « %s »" % look.id)
 		catalog._looks[look.id] = look
+	var raw: Variant = data.get("roof_falls")
+	if raw is Dictionary:
+		catalog.falls = RoofFallDef.from_dict(raw as Dictionary, "%s.roof_falls" % context, reader)
+		for id: StringName in catalog.falls.looks:
+			if catalog.find(id) == null:
+				reader.add_error("%s.roof_falls" % context, "allure inconnue « %s »" % id)
+	else:
+		reader.add_error(context, "« roof_falls » manquant")
 	return catalog
 
 

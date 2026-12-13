@@ -170,6 +170,46 @@
         "pants": "#111111",
         "shoes": "#9b5de5"
       }
-    ]
+    ],
+    "roof_falls": {
+      "min_delay": 35,
+      "max_delay": 90,
+      "min_distance": 9,
+      "max_distance": 38,
+      "looks": [
+        "client_hoodie",
+        "client_dev",
+        "client_suit",
+        "client_runner",
+        "client_founder",
+        "client_crypto",
+        "review_son",
+        "buzz_intern"
+      ],
+      "shouts": [
+        "JE PIVOTE !",
+        "ON A RATÉ LA SÉRIE A !",
+        "MON MODÈLE A DIT QUE ÇA PASSAIT !",
+        "YOLO, C'EST DU DEEP LEARNING !",
+        "JE VAIS CHERCHER DU FEEDBACK !",
+        "LE BOARD M'A DIT DE SAUTER LE PAS !",
+        "C'EST UN SAUT QUANTIQUE !",
+        "FAIL FAST !",
+        "JE DESCENDS EN PROD !",
+        "LA GRAVITÉ, C'EST UN BIAIS !"
+      ],
+      "lines": [
+        "Ça va, ça va ! C'était un test A/B.",
+        "Gradient descent. Littéralement.",
+        "J'ai trouvé le minimum local.",
+        "Prochaine fois je mets un parachute dans la roadmap.",
+        "Je me relève, comme les levées de fonds.",
+        "Personne n'a filmé ? Dommage, ça faisait un super post LinkedOut.",
+        "Atterrissage en douceur. Comme la croissance.",
+        "C'est le retour d'expérience le plus rapide de ma vie.",
+        "Bon. Rollback.",
+        "Overfit sur la chute. Généralisation : nulle."
+      ]
+    }
   }
 }
