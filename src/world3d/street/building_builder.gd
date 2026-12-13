@@ -49,7 +49,7 @@ static func _shell(root: Node3D, building: BuildingDef, layout: FacadeLayout) ->
 	if layout.floors() > 1:
 		SceneKit.surface_block(shell, inner, Vector3(0, layout.ground_ceiling() + 0.15, 0), &"painted_plaster")
 	if layout.has_open_door():
-		SceneKit.surface_block(shell, Vector3(inner.x, 0.06, inner.z), Vector3(0, 0.03, 0), &"floor_tiles",
+		SceneKit.surface_block(shell, Vector3(inner.x, 0.06, inner.z), Vector3(0, 0.03, 0), building.inside.ground,
 				Color.WHITE, false)
 
 

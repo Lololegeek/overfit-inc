@@ -2468,8 +2468,7 @@
       {
         "id": "counter",
         "solid": true,
-        "model": "res://assets/models/street/counter.glb",
-        "paint": "#495057",
+        "model": "res://assets/models/street/shop/shop_counter.glb",
         "cull": 40
       },
       {
@@ -2481,7 +2480,7 @@
       {
         "id": "cash_register",
         "solid": false,
-        "model": "res://assets/models/street/cash_register.glb",
+        "model": "res://assets/models/street/shop/cash_register_old.glb",
         "cull": 20
       },
       {
@@ -2736,6 +2735,78 @@
         "solid": true,
         "model": "res://assets/models/street/shop/tool_cart.glb",
         "cull": 35
+      },
+      {
+        "id": "shelf_tabac",
+        "solid": true,
+        "model": "res://assets/models/street/shop/shelf_tabac.glb",
+        "cull": 35
+      },
+      {
+        "id": "shelf_grocery",
+        "solid": true,
+        "model": "res://assets/models/street/shop/shelf_grocery.glb",
+        "cull": 35
+      },
+      {
+        "id": "shelf_cleaning",
+        "solid": true,
+        "model": "res://assets/models/street/shop/shelf_cleaning.glb",
+        "cull": 35
+      },
+      {
+        "id": "shelf_tech",
+        "solid": true,
+        "model": "res://assets/models/street/shop/shelf_tech.glb",
+        "cull": 35
+      },
+      {
+        "id": "shelf_parcels",
+        "solid": true,
+        "model": "res://assets/models/street/shop/shelf_parcels.glb",
+        "cull": 35
+      },
+      {
+        "id": "shop_bookshelf",
+        "solid": true,
+        "model": "res://assets/models/street/shop/bookshelf.glb",
+        "cull": 35
+      },
+      {
+        "id": "kitchen_stove",
+        "solid": true,
+        "model": "res://assets/models/street/shop/kitchen_stove.glb",
+        "cull": 35
+      },
+      {
+        "id": "kitchen_oven",
+        "solid": false,
+        "model": "res://assets/models/street/shop/kitchen_oven.glb",
+        "cull": 25
+      },
+      {
+        "id": "frame_small",
+        "solid": false,
+        "model": "res://assets/models/street/shop/frame_small.glb",
+        "cull": 25
+      },
+      {
+        "id": "dartboard",
+        "solid": false,
+        "model": "res://assets/models/street/shop/dartboard.glb",
+        "cull": 25
+      },
+      {
+        "id": "security_camera",
+        "solid": false,
+        "model": "res://assets/models/street/shop/security_camera.glb",
+        "cull": 25
+      },
+      {
+        "id": "boombox",
+        "solid": false,
+        "model": "res://assets/models/street/shop/boombox.glb",
+        "cull": 25
       },
       {
         "id": "potted_plant",

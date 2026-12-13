@@ -1,0 +1,51 @@
+class_name InteriorStyle
+extends RefCounted
+## Revêtements de l'intérieur d'une boutique (street.json, clé « inside ») :
+## sol, murs et soubassement facultatif (lambris, carrelage jusqu'à mi-hauteur).
+## Toutes les sortes viennent de SurfaceLibrary.
+
+const DEFAULT_FLOOR: StringName = &"floor_tiles"
+const DEFAULT_WALL: StringName = &"painted_plaster"
+## Hauteur du soubassement (m).
+const WAINSCOT_HEIGHT: float = 1.15
+
+var ground: StringName = DEFAULT_FLOOR
+var wall: StringName = DEFAULT_WALL
+## Vide : pas de soubassement.
+var wainscot: StringName = &""
+
+
+static func from_dict(data: Dictionary, context: String, reader: DataReader) -> InteriorStyle:
+	var style: InteriorStyle = InteriorStyle.new()
+	if not data.has("inside"):
+		return style
+	var own: String = "%s.inside" % context
+	if not data["inside"] is Dictionary:
+		reader.add_error(own, "« inside » doit être un objet")
+		return style
+	var inside: Dictionary = data["inside"]
+	style.ground = _surface(inside, "floor", own, reader, DEFAULT_FLOOR)
+	style.wall = _surface(inside, "wall", own, reader, DEFAULT_WALL)
+	style.wainscot = _surface(inside, "wainscot", own, reader, &"")
+	return style
+
+
+## Les murs enduits prennent une pointe de la couleur de la boutique ; les
+## carrelages, lambris et papiers peints gardent leurs couleurs.
+func wall_tint(accent: Color) -> Color:
+	return Color.WHITE.lerp(accent, 0.12) if wall == DEFAULT_WALL else Color.WHITE
+
+
+func has_wainscot() -> bool:
+	return not wainscot.is_empty()
+
+
+static func _surface(data: Dictionary, key: String, context: String, reader: DataReader,
+		fallback: StringName) -> StringName:
+	var value: String = reader.read_optional_string(data, key, context)
+	if value.is_empty():
+		return fallback
+	if not SurfaceLibrary.has(StringName(value)):
+		reader.add_error(context, "revêtement inconnu « %s »" % value)
+		return fallback
+	return StringName(value)

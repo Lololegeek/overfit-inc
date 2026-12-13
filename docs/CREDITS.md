@@ -18,7 +18,31 @@ Chaque asset tiers utilisé dans le jeu est listé ici avec sa source et sa lice
 | Exterior Aircon Unit | `assets/models/street/ac_unit.glb` | [Poly Haven](https://polyhaven.com/a/exterior_aircon_unit) | Monsta3D | CC0 |
 | Modular Street Seating | `assets/models/street/bench.glb` | [Poly Haven](https://polyhaven.com/a/modular_street_seating) | Stuart Attenborrow | CC0 |
 | Shrub 03 | `assets/models/street/bush.glb` | [Poly Haven](https://polyhaven.com/a/shrub_03) | Rico Cilliers | CC0 |
-| Cash Register 01 | `assets/models/street/cash_register.glb` | [Poly Haven](https://polyhaven.com/a/CashRegister_01) | Joe Seabuhr | CC0 |
+| Vintage Wooden Drawer 01 | `assets/models/street/shop/` (Comptoir des boutiques) | [Poly Haven](https://polyhaven.com/a/vintage_wooden_drawer_01) | James Ray Cock | CC0 |
+| Cash Register 01 | `assets/models/street/shop/` (Caisse des comptoirs) | [Poly Haven](https://polyhaven.com/a/CashRegister_01) | Joe Seabuhr | CC0 |
+| Wooden Display Shelves 01 | `assets/models/street/shop/` (Présentoirs du tabac) | [Poly Haven](https://polyhaven.com/a/wooden_display_shelves_01) | James Ray Cock | CC0 |
+| Cigarette Pack | `assets/models/street/shop/` (Paquets du tabac) | [Poly Haven](https://polyhaven.com/a/cigarette_pack) | Ulrich Büch | CC0 |
+| Wine Bottles 01 | `assets/models/street/shop/` (Bouteilles des rayons) | [Poly Haven](https://polyhaven.com/a/wine_bottles_01) | Rico Cilliers, Jurita Burger | CC0 |
+| Steel Frame Shelves 01, 02 | `assets/models/street/shop/` (Rayons d'épicerie et de matériel) | [Poly Haven](https://polyhaven.com/a/steel_frame_shelves_02) | James Ray Cock | CC0 |
+| Steel Frame Shelves 03 | `assets/models/street/shop/` (Rayonnages du relais colis) | [Poly Haven](https://polyhaven.com/a/steel_frame_shelves_03) | Ulan Cabanilla | CC0 |
+| Long Life Food | `assets/models/street/shop/` (Conserves et briques) | [Poly Haven](https://polyhaven.com/a/long_life_food) | Mia Pecina Zorko | CC0 |
+| Russian Food Cans 01 | `assets/models/street/shop/` (Conserves) | [Poly Haven](https://polyhaven.com/a/russian_food_cans_01) | Kosan Aziz | CC0 |
+| Worn Metal Rack | `assets/models/street/shop/` (Rayons du pressing) | [Poly Haven](https://polyhaven.com/a/worn_metal_rack) | Luca B | CC0 |
+| Multi Cleaner Bottle, Bleach Bottle, Multi Cleaner 5 Litre | `assets/models/street/shop/` (Produits ménagers) | [Poly Haven](https://polyhaven.com/a/multi_cleaner_bottle) | James Ray Cock | CC0 |
+| All Purpose Cleaner | `assets/models/street/shop/` (Produits ménagers) | [Poly Haven](https://polyhaven.com/a/all_purpose_cleaner) | Kuutti Siitonen | CC0 |
+| Gaming Console | `assets/models/street/shop/` (Consoles du revendeur de GPU) | [Poly Haven](https://polyhaven.com/a/gaming_console) | Sean Buckley | CC0 |
+| Circuit Board | `assets/models/street/shop/` (Cartes électroniques) | [Poly Haven](https://polyhaven.com/a/circuit_board) | Benny Weimer | CC0 |
+| Television 02 | `assets/models/street/shop/` (Écrans en rayon) | [Poly Haven](https://polyhaven.com/a/television_02) | Benny Weimer | CC0 |
+| Wooden Bookshelf Worn | `assets/models/street/shop/` (Bibliothèques) | [Poly Haven](https://polyhaven.com/a/wooden_bookshelf_worn) | Ulan Cabanilla | CC0 |
+| Book Encyclopedia Set 01 | `assets/models/street/shop/` (Livres) | [Poly Haven](https://polyhaven.com/a/book_encyclopedia_set_01) | John Malcolm | CC0 |
+| Binder Notebook | `assets/models/street/shop/` (Classeurs) | [Poly Haven](https://polyhaven.com/a/binder_notebook) | DaDrood | CC0 |
+| Cardboard Box 01 | `assets/models/street/shop/` (Colis en rayon) | [Poly Haven](https://polyhaven.com/a/cardboard_box_01) | Rahul Chaudhary | CC0 |
+| Electric Stove | `assets/models/street/shop/` (Cuisinières du kebab) | [Poly Haven](https://polyhaven.com/a/electric_stove) | Kuutti Siitonen | CC0 |
+| Vintage Microwave | `assets/models/street/shop/` (Micro-ondes du kebab) | [Poly Haven](https://polyhaven.com/a/vintage_microwave) | Adam Nekola | CC0 |
+| Hanging Picture Frame 03 | `assets/models/street/shop/` (Cadres aux murs) | [Poly Haven](https://polyhaven.com/a/hanging_picture_frame_03) | James Ray Cock | CC0 |
+| Dartboard | `assets/models/street/shop/` (Cibles de fléchettes) | [Poly Haven](https://polyhaven.com/a/dartboard) | Satyaki Mandal | CC0 |
+| Security Camera 01 | `assets/models/street/shop/` (Caméras de surveillance) | [Poly Haven](https://polyhaven.com/a/security_camera_01) | Alexander Otterbeck, Yann Kervran | CC0 |
+| Boombox | `assets/models/street/shop/` (Radio-cassette) | [Poly Haven](https://polyhaven.com/a/boombox) | Thomas Paul Mouilleron | CC0 |
 | Shelf 01 | `assets/models/street/shelf.glb` | [Poly Haven](https://polyhaven.com/a/Shelf_01) | Gabriel Radić | CC0 |
 | Cardboard Box 01 | `assets/models/street/cardboard_box.glb` | [Poly Haven](https://polyhaven.com/a/cardboard_box_01) | Rahul Chaudhary | CC0 |
 | Rubber Duck Toy | `assets/models/street/duck.glb` | [Poly Haven](https://polyhaven.com/a/rubber_duck_toy) | Plat251 | CC0 |
@@ -74,6 +98,12 @@ Chaque asset tiers utilisé dans le jeu est listé ici avec sa source et sa lice
 | Large Floor Tiles 02 | Carrelage des boutiques | [Poly Haven](https://polyhaven.com/a/large_floor_tiles_02) | Rob Tuytel | CC0 |
 | Laminate Floor 02 | Sols stratifiés | [Poly Haven](https://polyhaven.com/a/laminate_floor_02) | Dario Barresi, Charlotte Baglioni | CC0 |
 | Painted Metal Shutter | Portes de garage roulantes (garage, rue) | [Poly Haven](https://polyhaven.com/a/painted_metal_shutter) | Dario Barresi, Rico Cilliers, Charlotte Baglioni | CC0 |
+| Long White Tiles | Faïence du kebab et du pressing | [Poly Haven](https://polyhaven.com/a/long_white_tiles) | Jenelle van Heerden, Sergej Majboroda | CC0 |
+| Dark Paneled Wood | Lambris du tabac | [Poly Haven](https://polyhaven.com/a/dark_paneled_wood) | Dimitrios Savva | CC0 |
+| Herringbone Parquet | Parquets du tabac et de l'agence | [Poly Haven](https://polyhaven.com/a/herringbone_parquet) | Jenelle van Heerden, Sergej Majboroda | CC0 |
+| Interior Tiles | Carrelage du kebab et du pressing | [Poly Haven](https://polyhaven.com/a/interior_tiles) | Charlotte Baglioni | CC0 |
+| Decrepit Wallpaper | Papier peint des faux avis | [Poly Haven](https://polyhaven.com/a/decrepit_wallpaper) | Rob Tuytel | CC0 |
+| Dirty Concrete | Sols du revendeur de GPU et du relais colis | [Poly Haven](https://polyhaven.com/a/dirty_concrete) | Rob Tuytel | CC0 |
 
 ## Modèles du projet
 
@@ -91,4 +121,4 @@ Décors de rue faits main (arbre, voitures, feux, abribus, panneau, food truck, 
 
 Logo, emblème et icônes Android (`assets/branding/`) dessinés pour Overfit Inc. par script : une courbe d'entraînement qui descend sagement et une courbe de validation qui remonte, l'overfitting en personne. Le mot-symbole utilise Inter Display Black.
 
-Les textures de surface de la rue sont copiées en 1K dans `assets/textures/surfaces/` par `tools/surface_textures.py`. Fenêtres, vitrines, portes, stores et corniches de la rue sont modélisés dans `art/blender/street_models.py`. Les modules de façade d'immeuble (kit Poly Haven recentré, crépi remplacé en jeu par la matière du bâtiment) et les devantures en bois peint des boutiques sont produits par `art/blender/facade_kit.py`. Le mobilier des boutiques est allégé et exporté par `art/blender/shop_furniture.py`. Les personnages (corps Quaternius habillés d'un t-shirt, d'un pantalon et de chaussures, coiffures et animations) sont produits par `art/blender/people_kit.py`.
+Les textures de surface de la rue sont copiées en 1K dans `assets/textures/surfaces/` par `tools/surface_textures.py`. Fenêtres, vitrines, portes, stores et corniches de la rue sont modélisés dans `art/blender/street_models.py`. Les modules de façade d'immeuble (kit Poly Haven recentré, crépi remplacé en jeu par la matière du bâtiment) et les devantures en bois peint des boutiques sont produits par `art/blender/facade_kit.py`. Le mobilier des boutiques est allégé et exporté par `art/blender/shop_furniture.py` ; les rayons garnis (produits posés automatiquement sur chaque étagère), le comptoir, la cuisine du kebab et le décor mural par `art/blender/shop_dressing.py`. Les personnages (corps Quaternius habillés d'un t-shirt, d'un pantalon et de chaussures, coiffures et animations) sont produits par `art/blender/people_kit.py`.

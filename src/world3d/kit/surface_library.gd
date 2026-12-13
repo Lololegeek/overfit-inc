@@ -28,6 +28,12 @@ const SURFACES: Dictionary[StringName, Dictionary] = {
 	&"laminate": {"texture": "laminate_floor_02", "tile": 2.0},
 	&"worn_concrete": {"texture": "concrete_floor_worn_001", "tile": 3.0},
 	&"painted_plaster": {"texture": "painted_plaster_wall", "tile": 3.0},
+	&"subway_tiles": {"texture": "long_white_tiles", "tile": 1.27},
+	&"wood_panels": {"texture": "dark_paneled_wood", "tile": 1.4},
+	&"parquet": {"texture": "herringbone_parquet", "tile": 3.4},
+	&"checker_tiles": {"texture": "interior_tiles", "tile": 1.9},
+	&"old_wallpaper": {"texture": "decrepit_wallpaper", "tile": 2.5},
+	&"dirty_concrete": {"texture": "dirty_concrete", "tile": 3.0},
 }
 
 static var _materials: Dictionary[String, StandardMaterial3D] = {}
