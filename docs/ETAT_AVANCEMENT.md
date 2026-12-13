@@ -2,7 +2,7 @@
 
 Document de passation : il permet à un agent (ou un humain) qui reprend le projet sur une autre machine de continuer sans rien re-découvrir. À mettre à jour à chaque fin de session de travail.
 
-Dernière mise à jour : 12/12/2026, commit `5ea598a` (nouveau HUD et logo). Les releases sont sur la page Releases du dépôt, avec un APK Android à chaque version.
+Dernière mise à jour : 13/12/2026, après le commit `4e911b7` (levées de fonds, Bourse, applis refaites ; 331 tests verts). Les releases sont sur la page Releases du dépôt, avec un APK Android à chaque version.
 
 ## 1. Le jeu en bref
 
@@ -206,6 +206,31 @@ Piège : un script lancé avec `-s` n'a pas les autoloads (`EventBus`). Pour tes
 - HUD en cartes (`src/ui/hud/`) : carte entreprise (palier, réputation, mails, objectif), carte état (heure, avancée du jour, vitesse, trésorerie animée), pile de messages, aide des touches.
 - Écran titre au fond animé, menus pause, victoire et faillite restylés, Overfit OS aux couleurs du logo.
 
+### Matériel et datacenter : appli Matos (fait)
+
+- Acheter ses propres GPU, puis déménager : garage, local, entrepôt, datacenter maison. Données dans `data/infrastructure.json`, code dans `src/sim/infra/`, page `infra_page.gd`.
+
+### Équipe : appli LinkedOut (fait)
+
+- Candidats renouvelés chaque semaine, 6 métiers (stagiaire, community manager, MLOps, chercheur, commercial, juriste) et des manies absurdes qui changent leur efficacité. Effets : plus d'offres, meilleure paie, moins de pannes, labo plus rapide, hype, réputation. Salaires payés chaque soir, indemnités au licenciement.
+- Données `data/staff.json`, code `src/sim/staff/`, page `staff_page.gd`.
+
+### Saga Alibubba : Jean-Michel (fait)
+
+- 11 mails à choix de « Jean-Michel, Responsable Bonheur Client » (mug, offre Ultra+, bateau, procès des pigeons, IPO d'Alibubba, pressing…). Les réponses coûtent ou rapportent de l'argent, changent les pannes d'Alibubba, et Jean-Michel finit par démissionner pour rejoindre l'équipe.
+- Données `data/saga.json`, code `src/sim/saga/`, réponses dans l'appli Mail (`MailMessage.choices`).
+
+### Levées de fonds et Bourse : appli Pitchr (fait)
+
+- Hype (contrats, modèles publiés, podiums), 5 tours : love money, seed, série A, série B, IPO sur le « NASDOQ des Placards ». 7 investisseurs parodiques et 3 styles de pitch (sérieux, buzzwords, démo live). Après l'IPO, l'action OVFT bouge chaque jour.
+- L'argent levé ne compte pas pour les paliers (`CompanyTier.check` reçoit la trésorerie moins le total levé). Valorisation plafonnée par `max_premium`.
+- Données `data/funding.json`, code `src/sim/funding/`, page `funding_page.gd`. 19 objectifs de campagne, dont « Entrer en Bourse ».
+
+### Applis du PC refaites et téléphone (fait)
+
+- Chaque appli s'ouvre sur une bannière avec ses chiffres clés (`OsStyle.app_hero`, tuiles qui passent à la ligne sur petit écran).
+- Téléphone : fenêtres en plein écran (`WindowManager.always_maximize`), aussi sur ordinateur quand une fenêtre ne rentre pas ; icônes du bureau sur plusieurs colonnes ; réglage « Taille de l'interface » (×1 à ×1,75, ×1,5 par défaut sur téléphone).
+
 ## 5. Tâche en cours
 
 Rien en cours. Points à vérifier en jouant :
@@ -215,13 +240,12 @@ Rien en cours. Points à vérifier en jouant :
 
 ## 6. Prochaines étapes (ordre conseillé)
 
-1. Essayer le jeu pour de vrai (section 5) et corriger ce qui gêne.
-2. Économie encore généreuse (2 à 3 M€ après un an) : ajouter des dépenses de fin de partie (achat de matériel, datacenter), et mesurer les FPS sur RX 6600.
-3. Plus de mails et de lignes absurdes d'Alibubba au fil des paliers.
-4. Passer les applications du bureau sur `UiKit` pour un style homogène.
+1. Essayer le jeu pour de vrai (section 5) et corriger ce qui gêne, surtout sur téléphone.
+2. Économie : avec les levées, le bot d'équilibrage dépasse 5 M€ dès le jour 60 puis stagne jusqu'à l'IPO (victoire vers les jours 170 à 200). Ajouter des grosses dépenses de fin de partie ou réduire les levées.
+3. Suite de la saga Jean-Michel (nouvelle saison de mails), événements liés à l'équipe.
+4. Mesurer les FPS sur RX 6600.
 5. Dette connue :
    - le zip Windows pèse environ 90 Mo et l'APK environ 80 Mo (textures Poly Haven en 1k) ;
-   - sur téléphone, le bureau du PC est pensé pour un grand écran : les fenêtres risquent d'être petites ;
    - l'export web n'a jamais été testé dans un navigateur ;
    - les `flavor_text` des GPU et des modèles ne s'affichent que dans l'onglet Machine.
 
@@ -233,7 +257,7 @@ Rien en cours. Points à vérifier en jouant :
 | `src/game/` | Orchestration : `main.gd`, `GameTime`, `GameSession`, `EventBus` (autoload), `InputActions` |
 | `src/ui/ui_kit.gd` | Palette et composants communs de l'interface |
 | `src/ui/hud/`, `src/ui/menus/` | HUD en cartes, écran titre, menus pause, victoire, faillite, panneau Graphismes |
-| `src/ui/computer/` | Bureau du PC : `desktop/` (fenêtres, barre des tâches) et `apps/` (Mail, ClientHub, GPU Manager, CloudShop, Classements, Banque, Sauvegardes) |
+| `src/ui/computer/` | Bureau du PC : `desktop/` (fenêtres, barre des tâches) et `apps/` (12 applis, dont Matos, LinkedOut et Pitchr) |
 | `src/ui/touch/` | Commandes tactiles du téléphone |
 | `src/game/settings/` | Paramètres graphiques |
 | `src/world3d/` | Garage, joueur, rack, éclairage, interactions |
