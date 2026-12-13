@@ -16,6 +16,10 @@ var model_id: StringName = &""
 var quant_id: StringName = &""
 ## Location chez un hébergeur, ou null pour le matériel du joueur.
 var rental: Rental = null
+## Lieu du matériel possédé (garage, entrepôt…), vide pour une location.
+var site_id: StringName = &""
+## Prix payé pour un serveur acheté (0 pour le PC du garage et les locations).
+var purchase_cents: int = 0
 ## Raison de la panne du jour (vide si la machine tourne). Posée pendant la
 ## clôture de la journée, avant le règlement des contrats.
 var down_reason: String = ""
@@ -35,6 +39,11 @@ func is_serving() -> bool:
 
 func is_rented() -> bool:
 	return rental != null
+
+
+## Serveur acheté et monté par le joueur (pas le PC de départ ni une location).
+func is_bought() -> bool:
+	return purchase_cents > 0 and not is_rented()
 
 
 func is_down() -> bool:

@@ -134,3 +134,28 @@ func read_string_list(data: Dictionary, key: String, context: String) -> PackedS
 		else:
 			add_error(context, "« %s » ne doit contenir que des textes non vides" % key)
 	return result
+
+
+## Liste obligatoire d'objets (elle peut être vide).
+func read_records(data: Dictionary, key: String, context: String) -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	var raw: Variant = data.get(key)
+	if not raw is Array:
+		add_error(context, "liste « %s » manquante" % key)
+		return result
+	for value: Variant in raw as Array:
+		if value is Dictionary:
+			result.append(value as Dictionary)
+		else:
+			add_error(context, "« %s » doit contenir des objets" % key)
+	return result
+
+
+## Objet racine `root_key` d'un fichier de réglages, ou {} (erreur notée).
+static func settings_root(path: String, root_key: String, reader: DataReader) -> Dictionary:
+	var root: Dictionary = JsonLoader.load_object(path, reader)
+	var raw: Variant = root.get(root_key, {})
+	if not raw is Dictionary:
+		reader.add_error(path, "« %s » doit être un objet" % root_key)
+		return {}
+	return raw as Dictionary

@@ -19,6 +19,7 @@ var tiers: TierCatalog
 var mail: MailTemplateCatalog
 var goals: GoalCatalog
 var training: TrainingSettings
+var infra: InfraSettings
 var _errors: Array[String] = []
 
 
@@ -41,6 +42,7 @@ static func load_all() -> GameData:
 	data.mail = MailTemplateCatalog.load_file(reader, data.clients)
 	data.goals = GoalCatalog.load_file(reader)
 	data.training = TrainingSettings.load_file(reader)
+	data.infra = InfraSettings.load_file(reader)
 	data._errors = reader.errors()
 	return data
 

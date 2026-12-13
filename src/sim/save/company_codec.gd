@@ -1,7 +1,8 @@
 class_name CompanyCodec
 extends RefCounted
 ## Entreprise complète ⇄ dictionnaire de sauvegarde : trésorerie, réputation,
-## machines, contrats, prêts, faillite, palier, marché, événements, mails et labo.
+## machines, contrats, prêts, faillite, palier, marché, événements, mails, labo
+## et matériel possédé.
 
 
 static func encode(company: Company) -> Dictionary:
@@ -33,6 +34,7 @@ static func encode(company: Company) -> Dictionary:
 		"goals": company.goals.to_dict(),
 		"lab": LabCodec.encode(company.lab),
 		"sandbox": company.sandbox,
+		"infra": company.infra.to_dict(),
 	}
 
 
@@ -52,6 +54,8 @@ static func decode(data: Dictionary, game_data: GameData) -> Company:
 	for raw: Dictionary in SaveRead.dicts(data, "deployments"):
 		var deployment: Deployment = DeploymentCodec.decode(raw, game_data.gpus)
 		if deployment != null:
+			if deployment.id == Company.HOME_DEPLOYMENT and deployment.site_id.is_empty():
+				deployment.site_id = game_data.infra.home_site().id
 			deployments.append(deployment)
 	if not deployments.is_empty():
 		company._deployments = deployments
@@ -72,4 +76,5 @@ static func decode(data: Dictionary, game_data: GameData) -> Company:
 	company.stats = CompanyStats.from_dict(SaveRead.dict(data, "stats"))
 	company.goals = GoalTracker.from_dict(SaveRead.dict(data, "goals"))
 	LabCodec.decode_into(company.lab, SaveRead.dict(data, "lab"))
+	company.infra.load_dict(SaveRead.dict(data, "infra"))
 	return company

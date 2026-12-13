@@ -33,6 +33,7 @@ var mail_rng: RngService
 var stats: CompanyStats = CompanyStats.new()
 var goals: GoalTracker = GoalTracker.new()
 var lab: Lab
+var infra: Infrastructure
 ## Mode Sandbox : argent illimité, ni faillite ni campagne.
 var sandbox: bool = false
 var _contracts: Array[Contract] = []
@@ -56,9 +57,12 @@ static func create(game_data: GameData, seed_value: int) -> Company:
 	company.events = EventDirector.create(seed_value)
 	company.mail_rng = RngService.new(seed_value ^ MAIL_SEED_SALT)
 	company.lab = Lab.create(seed_value)
+	company.infra = Infrastructure.create(game_data.infra, seed_value)
 	company.mailbox.add(MailWriter.welcome_mail())
 	var gpu: GpuSpec = game_data.gpus.find(company.settings.starting_gpu)
-	company._deployments.append(Deployment.new(HOME_DEPLOYMENT, HOME_DEPLOYMENT_NAME, gpu, company.settings.starting_gpu_count))
+	var home: Deployment = Deployment.new(HOME_DEPLOYMENT, HOME_DEPLOYMENT_NAME, gpu, company.settings.starting_gpu_count)
+	home.site_id = game_data.infra.home_site().id
+	company._deployments.append(home)
 	return company
 
 
@@ -159,15 +163,115 @@ func daily_revenue_cents() -> int:
 	return total
 
 
-## Charges prévues d'une journée : loyer du garage, électricité, serveurs loués
-## et remboursements de prêts (hors pannes et frais surprise).
+## Charges prévues d'une journée : loyer du garage, électricité, serveurs loués,
+## entretien des lieux achetés et remboursements de prêts (hors pannes et frais surprise).
 func daily_costs_cents() -> int:
 	var total: int = settings.rent_per_day_cents + loans.daily_payments_cents()
 	for deployment: Deployment in _deployments:
-		total += deployment.electricity_cents_per_day(settings.electricity_eur_per_kwh)
+		total += roundi(deployment.electricity_cents_per_day(settings.electricity_eur_per_kwh) * site_pue(deployment))
 		if deployment.is_rented():
 			total += deployment.rental.price_per_day_cents
+	for site_id: StringName in infra.sites:
+		total += data.infra.find_site(site_id).upkeep_cents_per_day
 	return total
+
+
+# --- Matériel possédé ---------------------------------------------------------
+
+## Machines du joueur (PC du garage et serveurs achetés), sans les locations.
+func owned_servers() -> Array[Deployment]:
+	var result: Array[Deployment] = []
+	for deployment: Deployment in _deployments:
+		if not deployment.is_rented():
+			result.append(deployment)
+	return result
+
+
+## Serveurs achetés (hors PC de départ).
+func bought_servers() -> Array[Deployment]:
+	var result: Array[Deployment] = []
+	for deployment: Deployment in _deployments:
+		if deployment.is_bought():
+			result.append(deployment)
+	return result
+
+
+func site_used(site_id: StringName) -> int:
+	var count: int = 0
+	for deployment: Deployment in _deployments:
+		if deployment.site_id == site_id and not deployment.is_rented():
+			count += 1
+	return count
+
+
+## PUE du lieu d'une machine (1 pour une location : l'électricité est dans le loyer).
+func site_pue(deployment: Deployment) -> float:
+	var site: SiteDef = data.infra.find_site(deployment.site_id)
+	return site.pue if site != null else 1.0
+
+
+## Prix d'un serveur neuf ce jour-là (une pénurie de GPU fait aussi monter le matériel).
+func server_price_cents(gpu: GpuSpec, count: int, day: int) -> int:
+	return ServerShop.build_price_cents(data.infra, gpu, count, events.multiplier(&"rent_multiplier", day))
+
+
+func buy_site(site_id: StringName, tick: int) -> String:
+	var site: SiteDef = data.infra.find_site(site_id)
+	if site == null:
+		return "Ce lieu n'existe pas."
+	if infra.owns(site_id):
+		return "Vous possédez déjà %s." % site.name
+	if is_bankrupt():
+		return "Une entreprise en faillite n'achète pas de bunker."
+	if site.min_tier > tier.index:
+		return "Lieu réservé au palier « %s »." % data.tiers.at(site.min_tier).name
+	if not ledger.can_afford(site.price_cents):
+		return "Pas assez d'argent : il faut %s." % Money.format(site.price_cents)
+	ledger.debit(site.price_cents, &"infra", "Achat : %s" % site.name, tick)
+	infra.sites.append(site_id)
+	return ""
+
+
+## Achète et monte un serveur de `count` GPU dans un lieu possédé.
+func build_server(site_id: StringName, gpu_id: StringName, count: int, day: int, tick: int) -> String:
+	var site: SiteDef = data.infra.find_site(site_id)
+	if site == null or not infra.owns(site_id):
+		return "Il faut d'abord posséder ce lieu."
+	var gpu: GpuSpec = data.gpus.find(gpu_id)
+	if gpu == null:
+		return "GPU inconnu."
+	if count < 1 or count > data.infra.max_gpus_per_server:
+		return "Un serveur accueille de 1 à %d GPU." % data.infra.max_gpus_per_server
+	if is_bankrupt():
+		return "Une entreprise en faillite ne monte plus de serveurs."
+	var needed_tier: int = data.infra.gpu_min_tier(gpu)
+	if needed_tier > tier.index:
+		return "%s est réservé au palier « %s »." % [gpu.name, data.tiers.at(needed_tier).name]
+	if site_used(site_id) >= site.slots:
+		return "%s est plein (%d serveur%s)." % [site.name, site.slots, "s" if site.slots > 1 else ""]
+	var price: int = server_price_cents(gpu, count, day)
+	if not ledger.can_afford(price):
+		return "Pas assez d'argent : il faut %s." % Money.format(price)
+	var deployment: Deployment = ServerShop.build(infra, site, gpu, count, price)
+	ledger.debit(price, &"infra", "Matériel : %s" % deployment.name, tick)
+	_deployments.append(deployment)
+	stats.servers_built += 1
+	return ""
+
+
+## Revend un serveur acheté (à moitié prix, le marché de l'occasion est cruel).
+func sell_server(deployment_id: StringName, tick: int) -> String:
+	var deployment: Deployment = find_deployment(deployment_id)
+	if deployment == null or not deployment.is_bought():
+		return "Ce serveur ne vous appartient pas (ou c'est le PC du garage, et on ne vend pas un ami)."
+	for contract: Contract in active_contracts():
+		if contract.deployment_id == deployment_id:
+			return "Un contrat tourne encore sur %s : déplacez-le ou résiliez-le d'abord." % deployment.name
+	var resale: int = ServerShop.resale_cents(data.infra, deployment)
+	if resale > 0:
+		ledger.credit(resale, &"infra", "Revente : %s" % deployment.name, tick)
+	_deployments.erase(deployment)
+	return ""
 
 
 ## SLA prévu pour un contrat s'il était (ou est) servi par ce déploiement.
@@ -333,6 +437,11 @@ func end_day(day: int, tick: int) -> DayReport:
 	RentalDesk.roll_outages(_deployments, data.providers, rng, day, report)
 	events.roll(self, day, tick, report)
 	events.apply_outages(_deployments, day)
+	for failed: Deployment in ServerShop.roll_failures(_deployments, data.infra, infra, outage_multiplier(), report):
+		var repair: int = ServerShop.repair_cents(data.infra, failed)
+		if repair > 0:
+			ledger.debit(repair, &"repair", "Réparation : %s" % failed.name, tick)
+			report.add_expense(repair, "Réparation %s : %s" % [failed.name, Money.format_signed(-repair)])
 	for deployment: Deployment in rentals():
 		if deployment.is_down():
 			var provider: Provider = data.providers.find(deployment.rental.provider_id)
@@ -379,6 +488,11 @@ func end_day(day: int, tick: int) -> DayReport:
 	return report
 
 
+## Multiplie les chances de panne (serveurs loués et achetés).
+func outage_multiplier() -> float:
+	return 1.0
+
+
 func _settle(contract: Contract, day: int, tick: int, report: DayReport) -> void:
 	var result: SlaResult = predict(contract, contract.deployment_id)
 	contract.last_result = result
@@ -409,10 +523,15 @@ func _pay_fixed_costs(day: int, tick: int, report: DayReport) -> void:
 		report.add_expense(settings.rent_per_day_cents, "Loyer du garage : %s" % Money.format_signed(-settings.rent_per_day_cents))
 	for deployment: Deployment in _deployments:
 		var cost: int = roundi(deployment.electricity_cents_per_day(settings.electricity_eur_per_kwh)
-				* events.multiplier(&"electricity_multiplier", day))
+				* site_pue(deployment) * events.multiplier(&"electricity_multiplier", day))
 		if cost > 0:
 			ledger.debit(cost, &"power", "Électricité : %s" % deployment.name, tick)
 			report.add_expense(cost, "Électricité %s : %s" % [deployment.name, Money.format_signed(-cost)])
+	for site_id: StringName in infra.sites:
+		var site: SiteDef = data.infra.find_site(site_id)
+		if site != null and site.upkeep_cents_per_day > 0:
+			ledger.debit(site.upkeep_cents_per_day, &"infra", "Entretien : %s" % site.name, tick)
+			report.add_expense(site.upkeep_cents_per_day, "Entretien %s : %s" % [site.name, Money.format_signed(-site.upkeep_cents_per_day)])
 
 
 func _generate_offers(day: int) -> int:

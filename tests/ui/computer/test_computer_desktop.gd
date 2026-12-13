@@ -239,3 +239,14 @@ func test_lab_starts_then_cancels_a_training_run() -> void:
 	assert_not_null(cancel, "L'entraînement en cours s'affiche.")
 	cancel.pressed.emit()
 	assert_false(session.company.lab.is_busy())
+
+
+func test_matos_builds_a_server_in_the_garage() -> void:
+	var session: GameSession = _main.get_node("GameSession") as GameSession
+	var window: OsWindow = _overlay().open_app(OsApps.MATOS)
+	var build: Button = window.find_child("Build", true, false) as Button
+	assert_not_null(build, "L'atelier propose de monter un serveur.")
+	build.pressed.emit()
+	assert_eq(session.company.bought_servers().size(), 1)
+	await wait_process_frames(2)
+	assert_not_null(window.find_child("Site_garage", true, false))

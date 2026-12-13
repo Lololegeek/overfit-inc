@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "infrastructure": {
+    "chassis_eur": 450,
+    "resale_ratio": 0.5,
+    "max_gpus_per_server": 8,
+    "repair_ratio": 0.12,
+    "gpu_tier_prices_eur": [0, 3000, 10000, 25000],
+    "build_lines": [
+      "Le serveur est monté. Il reste trois vis, personne ne sait d'où elles viennent.",
+      "Câblage terminé. C'est moche, mais ça clignote, et ça clignote en RGB.",
+      "Le serveur a démarré du premier coup. Toute l'équipe est inquiète.",
+      "Montage terminé. Le tuto était en accéléré x2, mais les images aidaient.",
+      "Le serveur est en place. Il ronronne. Le chat du voisin est jaloux.",
+      "Montage réussi grâce à une clé Allen trouvée dans un meuble suédois.",
+      "Serveur installé. Le carton servira de lit au stagiaire."
+    ],
+    "failure_lines": [
+      "Un ventilateur a lâché. Le GPU s'est occupé du reste.",
+      "La pâte thermique était du Nutella. Le stagiaire avait faim pendant le montage.",
+      "Une barrette de RAM a été retrouvée dans le lave-vaisselle. Elle est propre, au moins.",
+      "Le bloc d'alimentation a fait « pouf ». Un « pouf » qui coûte cher.",
+      "Surtension : quelqu'un a branché l'appareil à raclette sur l'onduleur.",
+      "Le GPU a fondu à moitié. L'autre moitié a demandé une augmentation.",
+      "Un câble a été mordillé. Personne n'a de lapin. C'est encore plus inquiétant.",
+      "Le serveur a surchauffé pendant une canicule de 19 °C. Il est sensible.",
+      "Le disque système s'est rempli de captures d'écran de mèmes. Personne n'avoue.",
+      "Un GPU s'est fait la malle avec un câble PCIe. On a retrouvé un mot : « adieu »."
+    ],
+    "sites": [
+      {
+        "id": "garage",
+        "name": "Le garage",
+        "price_eur": 0,
+        "upkeep_eur_per_day": 0,
+        "slots": 2,
+        "pue": 1.0,
+        "min_tier": 0,
+        "flavor_text": "Deux prises, une rallonge, un rêve. Le loyer du garage est déjà payé chaque jour."
+      },
+      {
+        "id": "laundromat",
+        "name": "La laverie « Lave & Infère »",
+        "price_eur": 25000,
+        "upkeep_eur_per_day": 45,
+        "slots": 4,
+        "pue": 1.35,
+        "min_tier": 1,
+        "flavor_text": "Les serveurs sont posés sur les sèche-linge. Le programme « coton 90° » sert de test de charge."
+      },
+      {
+        "id": "warehouse",
+        "name": "L'entrepôt de la zone industrielle",
+        "price_eur": 150000,
+        "upkeep_eur_per_day": 220,
+        "slots": 10,
+        "pue": 1.25,
+        "min_tier": 2,
+        "flavor_text": "Ancien entrepôt de matelas. Ça amortit très bien les chutes de disques durs."
+      },
+      {
+        "id": "bunker",
+        "name": "Le bunker de la guerre froide",
+        "price_eur": 650000,
+        "upkeep_eur_per_day": 800,
+        "slots": 24,
+        "pue": 1.15,
+        "min_tier": 3,
+        "flavor_text": "Résiste à une bombe atomique. Ne résiste pas au stagiaire."
+      },
+      {
+        "id": "lake_datacenter",
+        "name": "Le datacenter Overfit, au bord d'un lac glacé",
+        "price_eur": 2500000,
+        "upkeep_eur_per_day": 2600,
+        "slots": 64,
+        "pue": 1.05,
+        "min_tier": 4,
+        "flavor_text": "Refroidi à l'eau du lac. Les truites ont désormais la fibre et un très bon débit."
+      }
+    ]
+  }
+}

@@ -17,9 +17,11 @@ const WINDOW_FILL: Color = Color(0.05, 0.045, 0.095, 0.97)
 const BAR_FILL: Color = Color(0.035, 0.03, 0.075, 0.94)
 const INK: Color = Color(0.05, 0.07, 0.1)
 
+const SIZE_HERO: int = 26
 const SIZE_TITLE: int = 20
 const SIZE_BODY: int = 15
 const SIZE_SMALL: int = 13
+const SIZE_TINY: int = 11
 
 
 static func panel(fill: Color = SURFACE, border: Color = BORDER, padding: int = 14) -> StyleBoxFlat:
@@ -127,3 +129,56 @@ static func clear(container: Node) -> void:
 	for child: Node in container.get_children():
 		container.remove_child(child)
 		child.queue_free()
+
+
+## Bandeau d'en-tête d'une application, aux couleurs de son icône : titre,
+## sous-titre et, à droite, des chiffres clés (`stat_tile`).
+static func hero(title: String, subtitle: String, color: Color, tiles: Array[Control] = []) -> PanelContainer:
+	var container: PanelContainer = PanelContainer.new()
+	container.name = "Hero"
+	var box: StyleBoxFlat = panel(Color(color, 0.12), Color(color, 0.4), 16)
+	box.set_corner_radius_all(14)
+	box.border_width_left = 4
+	container.add_theme_stylebox_override("panel", box)
+	var line: HBoxContainer = row(14)
+	container.add_child(line)
+	var texts: VBoxContainer = column(2)
+	texts.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var heading: Label = label(title, SIZE_HERO, TEXT)
+	heading.add_theme_font_override("font", UiKit.FONT_BLACK)
+	texts.add_child(heading)
+	texts.add_child(label(subtitle, SIZE_SMALL, Color(color, 1.0).lightened(0.35), true))
+	line.add_child(texts)
+	for tile: Control in tiles:
+		line.add_child(tile)
+	return container
+
+
+## Petite tuile « chiffre clé » : une valeur en gros, sa légende en petit.
+static func stat_tile(caption: String, value: String, color: Color = TEXT) -> PanelContainer:
+	var tile: PanelContainer = PanelContainer.new()
+	tile.add_theme_stylebox_override("panel", panel(Color(0, 0, 0, 0.25), Color(1, 1, 1, 0.08), 10))
+	var rows: VBoxContainer = column(0)
+	tile.add_child(rows)
+	var number: Label = label(value, SIZE_TITLE, color)
+	number.add_theme_font_override("font", UiKit.FONT_BOLD)
+	number.name = "Value"
+	rows.add_child(number)
+	rows.add_child(label(caption, SIZE_TINY, TEXT_MUTED))
+	return tile
+
+
+## Titre de section dans une page, en petites capitales espacées.
+static func section(text: String) -> Label:
+	var result: Label = label(text.to_upper(), SIZE_TINY, TEXT_FAINT)
+	result.add_theme_font_override("font", UiKit.FONT_BOLD)
+	return result
+
+
+## Carte teintée (accent à gauche) pour faire ressortir un élément.
+static func accent_card(color: Color) -> PanelContainer:
+	var container: PanelContainer = PanelContainer.new()
+	var box: StyleBoxFlat = panel(Color(color, 0.07), Color(color, 0.3), 14)
+	box.border_width_left = 3
+	container.add_theme_stylebox_override("panel", box)
+	return container

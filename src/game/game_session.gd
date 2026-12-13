@@ -71,6 +71,18 @@ func release_server(deployment_id: StringName) -> String:
 	return _notify(company.release_server(deployment_id))
 
 
+func buy_site(site_id: StringName) -> String:
+	return _notify(company.buy_site(site_id, time.clock.tick()))
+
+
+func build_server(site_id: StringName, gpu_id: StringName, count: int) -> String:
+	return _notify(company.build_server(site_id, gpu_id, count, time.clock.day(), time.clock.tick()))
+
+
+func sell_server(deployment_id: StringName) -> String:
+	return _notify(company.sell_server(deployment_id, time.clock.tick()))
+
+
 func move_contract(contract_id: int, deployment_id: StringName) -> String:
 	return _notify(company.move_contract(contract_id, deployment_id))
 
