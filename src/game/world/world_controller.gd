@@ -190,7 +190,7 @@ func _update_speed_prompt() -> void:
 	if speed == _shown_kmh:
 		return
 	_shown_kmh = speed
-	_hud.set_prompt("%d km/h · E (ou main) pour descendre" % speed)
+	_hud.set_prompt("%d km/h · E (ou main) pour descendre · H pour klaxonner" % speed)
 
 
 func _travel(target_zone: StringName, target: Vector3, yaw: float) -> void:

@@ -1,0 +1,210 @@
+"""Synthétise les sons du jeu (aucun enregistrement extérieur, donc aucune
+licence à suivre) dans assets/audio/ : ambiance de rue, feu qui crépite,
+boucle du DJ du squat, klaxon, moteur, cri de chute et choc au sol.
+
+    python tools/make_sounds.py
+
+Le résultat est déterministe (graine fixe) : relancer le script redonne les
+mêmes fichiers.
+"""
+
+from __future__ import annotations
+
+import wave
+from pathlib import Path
+
+import numpy as np
+from scipy import signal
+
+RATE = 22050
+OUT = Path(__file__).resolve().parent.parent / "assets" / "audio"
+rng = np.random.default_rng(42)
+
+
+def seconds(duration: float) -> np.ndarray:
+    return np.arange(int(duration * RATE)) / RATE
+
+
+def lowpass(data: np.ndarray, cutoff: float, order: int = 2) -> np.ndarray:
+    sos = signal.butter(order, cutoff, "low", fs=RATE, output="sos")
+    return signal.sosfilt(sos, data)
+
+
+def highpass(data: np.ndarray, cutoff: float, order: int = 2) -> np.ndarray:
+    sos = signal.butter(order, cutoff, "high", fs=RATE, output="sos")
+    return signal.sosfilt(sos, data)
+
+
+def bandpass(data: np.ndarray, low: float, high: float, order: int = 2) -> np.ndarray:
+    sos = signal.butter(order, [low, high], "band", fs=RATE, output="sos")
+    return signal.sosfilt(sos, data)
+
+
+def brown(count: int) -> np.ndarray:
+    data = np.cumsum(rng.standard_normal(count))
+    data = highpass(data, 15.0)
+    return data / (np.max(np.abs(data)) + 1e-9)
+
+
+def make_loop(data: np.ndarray, fade: float = 0.5) -> np.ndarray:
+    """Fond la fin dans le début : la boucle ne claque pas."""
+    count = int(fade * RATE)
+    head, body, tail = data[:count], data[count:-count], data[-count:]
+    ramp = np.linspace(0.0, 1.0, count)
+    return np.concatenate([body, tail * (1.0 - ramp) + head * ramp])
+
+
+def normalize(data: np.ndarray, peak: float = 0.85) -> np.ndarray:
+    return data * (peak / (np.max(np.abs(data)) + 1e-9))
+
+
+def envelope(count: int, attack: float, release: float) -> np.ndarray:
+    env = np.ones(count)
+    a, r = int(attack * RATE), int(release * RATE)
+    if a > 0:
+        env[:a] = np.linspace(0.0, 1.0, a)
+    if r > 0:
+        env[-r:] *= np.linspace(1.0, 0.0, r) ** 2
+    return env
+
+
+def write(name: str, data: np.ndarray) -> None:
+    OUT.mkdir(parents=True, exist_ok=True)
+    pcm = np.clip(data, -1.0, 1.0)
+    with wave.open(str(OUT / f"{name}.wav"), "wb") as file:
+        file.setnchannels(1)
+        file.setsampwidth(2)
+        file.setframerate(RATE)
+        file.writeframes((pcm * 32767).astype("<i2").tobytes())
+    print(f"{name}.wav {len(data) / RATE:.1f} s")
+
+
+def city() -> np.ndarray:
+    """Rumeur de ville : grondement lointain, voitures qui passent, oiseaux."""
+    duration = 24.0
+    t = seconds(duration)
+    rumble = lowpass(brown(len(t)), 220.0) * 0.55
+    hiss = bandpass(rng.standard_normal(len(t)), 300.0, 2500.0) * 0.025
+    out = rumble + hiss
+    for start in rng.uniform(0.5, duration - 4.0, 7):
+        length = rng.uniform(2.5, 4.0)
+        count = int(length * RATE)
+        idx = int(start * RATE)
+        car = bandpass(rng.standard_normal(count), 120.0, rng.uniform(900.0, 1600.0))
+        swell = np.hanning(count) ** 2 * rng.uniform(0.15, 0.32)
+        out[idx:idx + count] += car * swell
+    for start in rng.uniform(0.5, duration - 1.0, 9):
+        idx = int(start * RATE)
+        for chirp in range(rng.integers(2, 5)):
+            length = rng.uniform(0.06, 0.12)
+            tt = seconds(length)
+            base = rng.uniform(2800.0, 4200.0)
+            tone = np.sin(2 * np.pi * (base + 900.0 * np.sin(np.pi * tt / length)) * tt)
+            tone *= np.hanning(len(tt)) * 0.05
+            at = idx + int(chirp * 0.16 * RATE)
+            out[at:at + len(tt)] += tone[: len(out) - at]
+    return normalize(make_loop(out), 0.7)
+
+
+def fire() -> np.ndarray:
+    """Feu de bidon : souffle sourd et crépitements secs."""
+    duration = 8.0
+    t = seconds(duration)
+    roar = lowpass(brown(len(t)), 400.0) * 0.45
+    roar *= 0.8 + 0.2 * np.sin(2 * np.pi * 0.4 * t)
+    crackle = np.zeros(len(t))
+    for idx in rng.integers(0, len(t) - 400, 260):
+        size = rng.integers(40, 300)
+        pop = rng.standard_normal(size) * np.exp(-np.linspace(0.0, 7.0, size))
+        crackle[idx:idx + size] += pop * rng.uniform(0.1, 0.9)
+    crackle = highpass(crackle, 1200.0)
+    return normalize(make_loop(roar + crackle * 0.5, 0.3), 0.8)
+
+
+def dj() -> np.ndarray:
+    """Boucle électro bricolée du DJ : grosse caisse, charleston, basse, accords."""
+    bpm = 118.0
+    beat = 60.0 / bpm
+    bars = 4
+    t = seconds(beat * 4 * bars)
+    out = np.zeros(len(t))
+
+    def put(at: float, sound: np.ndarray) -> None:
+        idx = int(at * RATE)
+        end = min(len(out), idx + len(sound))
+        out[idx:end] += sound[: end - idx]
+
+    kick_t = seconds(0.35)
+    kick = np.sin(2 * np.pi * (45.0 + 110.0 * np.exp(-kick_t * 25.0)) * kick_t) * np.exp(-kick_t * 9.0)
+    hat = highpass(rng.standard_normal(int(0.05 * RATE)), 6000.0) * np.exp(-np.linspace(0, 8, int(0.05 * RATE)))
+    clap = bandpass(rng.standard_normal(int(0.18 * RATE)), 900.0, 3500.0) * np.exp(-np.linspace(0, 6, int(0.18 * RATE)))
+    bass_notes = [55.0, 55.0, 65.4, 49.0]
+    chords = [[220.0, 261.6, 329.6], [220.0, 261.6, 329.6], [261.6, 329.6, 392.0], [196.0, 246.9, 293.7]]
+    for bar in range(bars):
+        for step in range(16):
+            at = (bar * 16 + step) * beat / 4.0
+            if step % 4 == 0:
+                put(at, kick * 0.9)
+            if step % 4 == 2:
+                put(at, hat * 0.35)
+            if step in (4, 12):
+                put(at, clap * 0.45)
+            if step % 2 == 1:
+                nt = seconds(beat / 4.0)
+                freq = bass_notes[bar] * (2.0 if step in (7, 15) else 1.0)
+                saw = signal.sawtooth(2 * np.pi * freq * nt)
+                put(at, lowpass(saw, 500.0) * envelope(len(nt), 0.005, 0.05) * 0.35)
+        ct = seconds(beat * 0.5)
+        stab = sum(signal.square(2 * np.pi * f * ct, 0.3) for f in chords[bar])
+        stab = lowpass(stab, 1800.0) * envelope(len(ct), 0.01, 0.2) * 0.08
+        put(bar * 4 * beat + beat * 1.5, stab)
+        put(bar * 4 * beat + beat * 3.5, stab)
+    return normalize(out, 0.8)
+
+
+def horn() -> np.ndarray:
+    """Klaxon deux tons de petite voiture."""
+    t = seconds(0.55)
+    tone = signal.square(2 * np.pi * 400.0 * t, 0.5) + signal.square(2 * np.pi * 500.0 * t, 0.5)
+    tone = bandpass(tone, 300.0, 3000.0)
+    return normalize(tone * envelope(len(t), 0.01, 0.06), 0.8)
+
+
+def engine() -> np.ndarray:
+    """Ralenti de moteur en boucle ; le jeu monte la hauteur avec la vitesse."""
+    duration = 2.0
+    t = seconds(duration)
+    firing = 32.0
+    wobble = 1.0 + 0.02 * np.sin(2 * np.pi * 3.0 * t)
+    phase = 2 * np.pi * np.cumsum(firing * wobble) / RATE
+    body = signal.sawtooth(phase) * 0.6 + np.sin(phase * 2.0) * 0.3 + signal.square(phase * 0.5, 0.2) * 0.2
+    body = lowpass(body, 700.0)
+    rattle = lowpass(rng.standard_normal(len(t)), 1500.0) * 0.08 * (0.5 + 0.5 * np.sin(phase) ** 2)
+    return normalize(make_loop(body + rattle, 0.25), 0.75)
+
+
+def scream() -> np.ndarray:
+    """« Aaaah » de dessin animé : voix synthétique (formants du « a ») qui descend."""
+    duration = 1.4
+    t = seconds(duration)
+    pitch = 520.0 * np.exp(-t * 0.55) + 40.0 * np.sin(2 * np.pi * 6.0 * t)
+    phase = 2 * np.pi * np.cumsum(pitch) / RATE
+    glottal = signal.sawtooth(phase) + 0.15 * rng.standard_normal(len(t))
+    voice = (bandpass(glottal, 700.0, 1000.0) * 1.0 + bandpass(glottal, 1100.0, 1400.0) * 0.6
+             + bandpass(glottal, 2500.0, 3000.0) * 0.25)
+    return normalize(voice * envelope(len(t), 0.05, 0.45), 0.85)
+
+
+def thud() -> np.ndarray:
+    """Choc d'un corps sur le trottoir (avec un petit « crac »)."""
+    t = seconds(0.6)
+    body = np.sin(2 * np.pi * (60.0 + 80.0 * np.exp(-t * 30.0)) * t) * np.exp(-t * 10.0)
+    dust = lowpass(rng.standard_normal(len(t)), 1200.0) * np.exp(-t * 14.0) * 0.5
+    crack = highpass(rng.standard_normal(len(t)), 2500.0) * np.exp(-t * 60.0) * 0.4
+    return normalize(body + dust + crack, 0.9)
+
+
+if __name__ == "__main__":
+    for sound_name, maker in [("city_loop", city), ("fire_loop", fire), ("dj_loop", dj), ("horn", horn),
+                              ("engine_loop", engine), ("scream", scream), ("thud", thud)]:
+        write(sound_name, maker())

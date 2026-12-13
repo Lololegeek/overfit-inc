@@ -12,6 +12,8 @@ const DASH_GAP: float = 4.0
 const SKYLINE_COLOR: Color = Color(0.32, 0.34, 0.42)
 const SKYLINE_DEPTH: float = 14.0
 const SKYLINE_WINDOW: StringName = &"window_far"
+## Volume de la rumeur de la ville, partout dans la rue.
+const AMBIENCE_DB: float = -16.0
 const SKYLINE_SURFACES: Array[StringName] = [&"concrete", &"facade_tiles", &"red_brick", &"plaster"]
 
 
@@ -43,6 +45,7 @@ static func build(street: StreetDef, props: PropCatalog, people: PeopleCatalog =
 		var walkers: StreetWalkers = StreetWalkers.new()
 		walkers.setup(street, people)
 		root.add_child(walkers)
+	root.add_child(LoopingSound.create(&"city_loop", false, AMBIENCE_DB))
 	var talks: Node3D = Node3D.new()
 	talks.name = "Talks"
 	root.add_child(talks)

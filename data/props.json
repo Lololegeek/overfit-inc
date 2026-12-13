@@ -2370,6 +2370,11 @@
         "id": "bin_fire",
         "solid": true,
         "model": "res://assets/models/street/bin_fire.glb",
+        "sound": {
+          "name": "fire_loop",
+          "volume": -4.0,
+          "reach": 14.0
+        },
         "cull": 80
       },
       {
@@ -2806,6 +2811,11 @@
         "id": "boombox",
         "solid": false,
         "model": "res://assets/models/street/shop/boombox.glb",
+        "sound": {
+          "name": "dj_loop",
+          "volume": -8.0,
+          "reach": 12.0
+        },
         "cull": 25
       },
       {
@@ -2941,6 +2951,11 @@
         "id": "barrel_stove",
         "solid": true,
         "model": "res://assets/models/street/squat/barrel_stove.glb",
+        "sound": {
+          "name": "fire_loop",
+          "volume": -6.0,
+          "reach": 10.0
+        },
         "cull": 35
       },
       {

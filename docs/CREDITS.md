@@ -125,6 +125,10 @@ Modélisés pour Overfit Inc. dans `art/blender/garage.blend` : baie 42U et ses 
 
 Décors de rue faits main (arbre, voitures, feux, abribus, panneau, food truck, fontaine, statue...) : générés par `art/blender/street_models.py` avec `art/blender/street_kit.py`, exportés dans `assets/models/street/`.
 
+## Sons
+
+Tous les sons (`assets/audio/`) sont synthétisés pour Overfit Inc. par `tools/make_sounds.py` (numpy, scipy), sans enregistrement extérieur : rumeur de la ville, feu qui crépite, boucle du DJ du squat, klaxon, moteur, cri de chute et choc au sol.
+
 ## Polices
 
 | Asset | Fichiers | Source | Auteur | Licence |

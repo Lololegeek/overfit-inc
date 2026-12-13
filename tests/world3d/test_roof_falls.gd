@@ -44,7 +44,9 @@ func test_a_fall_lands_on_the_sidewalk_then_walks_away() -> void:
 	var spot: RoofFallPlan.Spot = RoofFallPlan.Spot.new(Vector3(0, 9, 0), Vector3(0, 0.05, 1.6))
 	var faller: RoofFaller = RoofFaller.new()
 	faller.setup(_world.people.find(&"client_dev"), spot, "JE PIVOTE !", "Ça va, ça va !")
-	add_child(faller)
+	var street: Node3D = Node3D.new()
+	add_child_autofree(street)
+	street.add_child(faller)
 	watch_signals(faller)
 	var landed: bool = false
 	for frame: int in 900:
@@ -56,3 +58,4 @@ func test_a_fall_lands_on_the_sidewalk_then_walks_away() -> void:
 			assert_almost_eq(faller.position.distance_to(spot.ground), 0.0, 0.001)
 	assert_true(landed, "Il doit atterrir sur le trottoir.")
 	assert_true(not is_instance_valid(faller) or faller.is_queued_for_deletion(), "Il doit repartir puis disparaître.")
+	assert_eq(street.find_children("*", "AudioStreamPlayer3D", false, false).size(), 1, "Le choc au sol s'entend.")

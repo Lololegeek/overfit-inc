@@ -57,12 +57,16 @@ func advance(delta: float) -> void:
 			if _timer >= LEAP_TIME:
 				_velocity = _launch_velocity()
 				_label.text = ""
+				SoundLibrary.play_at(self, &"scream", Vector3(0, 1.6, 0), -2.0, 60.0)
 				_enter(Stage.FALL, &"Jump")
 		Stage.FALL:
 			_velocity.y -= GRAVITY * delta
 			position += _velocity * delta
 			if position.y <= _spot.ground.y:
 				position = _spot.ground
+				var street: Node3D = get_parent_node_3d()
+				if street != null:
+					SoundLibrary.play_at(street, &"thud", position, 0.0, 40.0)
 				_enter(Stage.LIE, &"Death01")
 		Stage.LIE:
 			if _timer >= LIE_TIME:

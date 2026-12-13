@@ -14,6 +14,10 @@ static func build(prop: PropDef, tint: Color = Color(0, 0, 0, 0), with_collision
 		_add_parts(root, prop, paint)
 	if prop.solid and with_collision:
 		root.add_child(collision_for(prop.bounds()))
+	if not prop.sound.is_empty():
+		var loop: LoopingSound = LoopingSound.create(prop.sound, true, prop.sound_volume, prop.sound_reach)
+		loop.position = Vector3(0, 0.8, 0)
+		root.add_child(loop)
 	return root
 
 
