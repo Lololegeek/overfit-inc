@@ -26,6 +26,7 @@ Chaque asset importé est listé dans `docs/CREDITS.md` (source, auteur, licence
 - **Format** : `.glb` (glTF binaire), textures embarquées, un fichier par objet ou ensemble cohérent.
 - **Échelle** : 1 unité = 1 m, origine au sol et au centre de l'emprise, face avant vers -Y dans Blender (+Z dans Godot après conversion).
 - **Textures** : 1k par défaut, 2k seulement pour les objets vus de près (bureau, PC). Le build web doit rester léger.
+- **Import des textures** : les images extraites des `.glb` sont importées en « Lossy » (WebP, qualité 0.8) avec la détection 3D coupée. En « Lossless », elles pesaient 170 Mo dans le build web. Les textures de surface de `assets/textures/` restent en compression VRAM.
 - **Budget** : moins de 20 000 triangles par meuble, moins de 50 000 par objet « héros » (rack détaillé), pour tenir 60 FPS sur RX 6600 en rendu Compatibility.
 - **Arborescence** : `assets/models/<catégorie>/<nom>.glb`, par exemple `assets/models/hardware/server_rack_42u.glb`.
 - **Nommage** : `snake_case` anglais pour les fichiers, noms d'objets explicites dans Blender.
