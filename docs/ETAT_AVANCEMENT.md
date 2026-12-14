@@ -288,6 +288,13 @@ Piège : un script lancé avec `-s` n'a pas les autoloads (`EventBus`). Pour tes
 - Le revenu des produits compte dans `daily_revenue_cents`, donc dans la valorisation des levées. Coups du sort (`events` : startup qui revend votre API, influenceur, hallucination virale…).
 - Appli Overfit Cloud sur le bureau (`ProductsPage`, `ProductLauncher`, `StepPicker`) : machine, mise en ligne, prix et quotas en boutons − et +, bilan de la veille et courbes.
 
+### Version web sur Vercel (en place, accès à finir)
+
+- Chaque release pousse le build Web sur la branche orpheline `web`, que le projet Vercel `overfit-inc` (équipe « Loévan's projects ») déploie. Détails et raisons : `docs/DEPLOIEMENT_WEB.md`.
+- Les textures extraites des modèles sont passées de « Lossless » à « Lossy » (WebP 0.8) : build web 268 → 117 Mo (`.pck` 236 → 85 Mo), APK 263 → 112 Mo, zip Windows 257 → 108 Mo.
+- Les déploiements de `web` sont des « previews » : protégés par Vercel Authentication, donc ouverts seulement au compte Vercel de Loévan (adresse stable `overfit-inc-git-web-loevans-projects.vercel.app`). Pour une adresse publique : régler la branche de production du projet sur `web` dans le tableau de bord Vercel (Settings > Environments > Production), puis redéployer ; le jeu sera alors sur `overfit-inc.vercel.app`.
+- Le chargement de la page et des fichiers est vérifié ; le jeu lui-même n'a pas tourné dans un navigateur (le navigateur de test n'a pas WebGL2).
+
 ## 5. Tâche en cours
 
 Rien en cours. Points à vérifier en jouant :
@@ -304,8 +311,8 @@ Rien en cours. Points à vérifier en jouant :
 4. Suite de la saga Jean-Michel (nouvelle saison de mails), événements liés à l'équipe.
 5. Mesurer les FPS sur un vrai téléphone (l'outil `tools/street_fps.tscn` existe, les chiffres RX 6600 sont en section 4).
 6. Dette connue :
-   - le zip Windows pèse environ 90 Mo et l'APK environ 80 Mo (textures Poly Haven en 1k) ;
-   - l'export web n'a jamais été testé dans un navigateur ;
+   - le zip Windows pèse environ 108 Mo, l'APK 112 Mo et le build web 117 Mo ;
+   - l'export web n'a jamais tourné dans un vrai navigateur (WebGL2) ;
    - les `flavor_text` des GPU et des modèles ne s'affichent que dans l'onglet Machine.
 
 ## 7. Carte rapide du code
@@ -325,6 +332,7 @@ Rien en cours. Points à vérifier en jouant :
 | `data/` | Catalogues et équilibrage JSON |
 | `assets/` | glb, textures, écrans, logo (`branding/`), polices (`fonts/`) |
 | `art/` | Sources Blender, ignorées par Godot (`.gdignore`) |
-| `.github/scripts/` | Version, notes de release, exports Windows, Web et Android |
+| `.github/scripts/` | Version, notes de release, exports Windows, Web et Android, publication web |
+| `.github/web/` | Fichiers de la branche `web` déployée par Vercel |
 | `tests/` | Tests GUT, rangés comme `src/` |
 | `tools/` | Outils console : `contract_balance.gd`, `bench_table.gd`, `polyhaven_fetch.py` |
