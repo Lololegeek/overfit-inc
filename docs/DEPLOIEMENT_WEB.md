@@ -31,3 +31,16 @@ Le navigateur télécharge tout le `.pck` avant de lancer le jeu. Les textures
 extraites des modèles sont en « Lossy » (WebP) pour cette raison : en
 « Lossless », le build web dépassait 260 Mo. Garder un œil sur la taille du
 `.pck` à chaque nouvel asset (`docs/ART_DIRECTION.md`).
+
+## Piège connu : pas de `Array[PackedStringArray]` en constante
+
+Une constante `const X: Array[PackedStringArray] = [["a", "b"], …]` passe
+dans l'éditeur et sur PC, mais dans le build web elle corrompt la mémoire :
+textes illisibles (« Invalid unicode codepoint »), puis plantage au lancement
+(`RuntimeError: index out of bounds` dans `callMain`). L'aide des touches du
+HUD utilisait ce motif. Écrire `Array[Array]` à la place.
+
+Pour isoler ce genre de plantage sans relancer la CI : récupérer le build en
+ligne, réécrire `project.binary` dans le `.pck` pour lancer une seule scène,
+ou remplacer un `.gd.remap` pour charger un script en texte, puis tester dans
+Firefox et Chromium (Playwright).
