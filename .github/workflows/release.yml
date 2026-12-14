@@ -97,3 +97,9 @@ jobs:
             --title "Overfit Inc. v${VERSION}" \
             --notes-file release-notes.md \
             --latest="${latest}"
+
+      - name: Publier la version web (branche web, déployée par Vercel)
+        if: steps.presets.outputs.present == 'true'
+        env:
+          VERSION: ${{ steps.version.outputs.value }}
+        run: bash .github/scripts/publish_web.sh "$GITHUB_SHA" "$VERSION"
