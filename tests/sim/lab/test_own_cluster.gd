@@ -15,7 +15,7 @@ func before_each() -> void:
 	_company.goals.enabled = false
 	_company.events.enabled = false
 	_company.ledger.credit(50_000_000_00, &"test", "Héritage", 0)
-	_company.tier.index = 2
+	_company.tier.index = 3
 
 
 func _build_warehouse(servers: int, gpus: int) -> void:
