@@ -54,6 +54,12 @@ func _request_load() -> void:
 	if _requested:
 		return
 	_requested = true
+	if not OS.has_feature("threads"):
+		# Web sans threads : load_threaded_request n'aboutit jamais, on charge
+		# directement (bloquant quelques secondes, l'écran titre est déjà là).
+		_packed = load(MAIN_SCENE) as PackedScene
+		_enter_game_if_ready()
+		return
 	var error: Error = ResourceLoader.load_threaded_request(MAIN_SCENE)
 	if error != OK:
 		push_warning("load_threaded_request a échoué (%s), chargement direct." % error_string(error))

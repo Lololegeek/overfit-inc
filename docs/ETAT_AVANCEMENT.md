@@ -45,7 +45,7 @@ Décisions de design complètes, jalons et arborescence : `docs/PLAN_MVP.md`. Fo
    ```
 
    Résultat attendu : **354 tests, tous verts**, et aucune ligne `SCRIPT ERROR`. GUT 9.7.1 est inclus dans `addons/gut`. Pendant `--import`, une erreur « No loader found for resource Inter-Medium.otf » peut apparaître : elle est sans gravité (la police n'est pas encore importée à ce moment-là).
-4. Lancer le jeu : `godot --path .`. La scène principale est `src/game/main.tscn`.
+4. Lancer le jeu : `godot --path .`. La scène principale est `src/game/boot.tscn` (écran titre), qui charge ensuite `src/game/main.tscn`.
 5. Équilibrage des contrats en console :
 
    ```bash
@@ -209,6 +209,7 @@ Piège : un script lancé avec `-s` n'a pas les autoloads (`EventBus`). Pour tes
 ### Matériel et datacenter : appli Matos (fait)
 
 - Acheter ses propres GPU, puis déménager : garage, local, entrepôt, datacenter maison. Données dans `data/infrastructure.json`, code dans `src/sim/infra/`, page `infra_page.gd`.
+- Tous ses serveurs d'un coup (v0.92) : GPU Manager propose « Déployer sur les N serveurs de <lieu> » (`SiteDeploy`, `Company.deploy_site`) ; un serveur où le modèle ne tient pas garde le sien. Le labo propose la grappe « Vos serveurs » (`OwnCluster`, bloc `own_servers` de `data/training.json`) : chaque jour, tous les serveurs achetés sans contrat ni produit, 0,02 PF-jour par TFLOPS, sans loyer (l'électricité est déjà payée), en pause si aucun n'est libre.
 
 ### Équipe : appli LinkedOut (fait)
 
@@ -294,6 +295,7 @@ Piège : un script lancé avec `-s` n'a pas les autoloads (`EventBus`). Pour tes
 - Les textures extraites des modèles sont passées de « Lossless » à « Lossy » (WebP 0.8) : build web 268 → 117 Mo (`.pck` 236 → 85 Mo), APK 263 → 112 Mo, zip Windows 257 → 108 Mo.
 - La branche de production du projet Vercel est `web` : chaque release met le jeu à jour sur `https://overfit-inc.vercel.app`, public.
 - Plantage au lancement corrigé (v0.91.5) : la constante `Array[PackedStringArray]` de l'aide des touches du HUD corrompait la mémoire dans le build web (« index out of bounds »). Piège noté dans `docs/DEPLOIEMENT_WEB.md`.
+- Démarrage plus rapide (v0.92.3) : la scène principale est `src/game/boot.tscn` (`boot.gd`). Elle affiche l'écran titre tout de suite, puis charge `main.tscn` (en arrière-plan sur PC et Android, en `load()` direct sur le web sans threads, où le chargement en thread n'aboutit pas) ; le choix du titre et les données déjà lues passent par `BootHandoff`. Si l'on clique avant la fin, `LoadingCard` affiche la progression. Le téléchargement du `.pck` (environ 80 Mo la première fois) reste avant tout le reste.
 - Vérifié dans Firefox et Chromium (rendu logiciel) : le jeu démarre jusqu'à l'écran titre sans erreur. Pas encore joué en ligne au-delà de l'écran titre, ni mesuré les FPS sur une vraie carte graphique.
 
 ## 5. Tâche en cours
@@ -321,7 +323,7 @@ Rien en cours. Points à vérifier en jouant :
 | Où | Quoi |
 |----|------|
 | `src/sim/` | Simulation pure, testable sans scène |
-| `src/game/` | Orchestration : `main.gd`, `GameTime`, `GameSession`, `EventBus` (autoload), `InputActions` |
+| `src/game/` | Orchestration : `boot.gd` (démarrage, `BootHandoff`), `main.gd`, `GameTime`, `GameSession`, `EventBus` (autoload), `InputActions` |
 | `src/ui/ui_kit.gd` | Palette et composants communs de l'interface |
 | `src/ui/hud/`, `src/ui/menus/` | HUD en cartes, écran titre, menus pause, victoire, faillite, panneau Graphismes |
 | `src/ui/computer/` | Bureau du PC : `desktop/` (fenêtres, barre des tâches) et `apps/` (13 applis, dont Matos, LinkedOut, Pitchr et Overfit Cloud) |

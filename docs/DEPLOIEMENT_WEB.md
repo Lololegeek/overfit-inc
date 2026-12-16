@@ -32,6 +32,21 @@ extraites des modèles sont en « Lossy » (WebP) pour cette raison : en
 « Lossless », le build web dépassait 260 Mo. Garder un œil sur la taille du
 `.pck` à chaque nouvel asset (`docs/ART_DIRECTION.md`).
 
+Mesuré en v0.91.6 : environ 80 Mo transférés au premier lancement (Brotli),
+dont 47 Mo de textures de murs et sols (`assets/textures/surfaces`, 1024 px,
+compressées VRAM, que Brotli réduit peu). Aux visites suivantes, le
+navigateur revalide (304) sans retélécharger. Piste non retenue pour
+l'instant : `process/size_limit=512` sur ces textures (environ −35 Mo, murs
+un peu moins nets, sur PC aussi).
+
+Depuis v0.92.3, l'écran titre s'affiche avant le chargement de la scène de
+jeu (`src/game/boot.tscn`). Sans threads sur le web,
+`ResourceLoader.load_threaded_request` n'aboutit jamais (constaté en v0.92.3 :
+blocage après « Nouvelle partie »). `boot.gd` utilise donc un `load()` direct
+quand `OS.has_feature("threads")` est faux : il bloque l'affichage le temps
+qu'il dure, c'est pourquoi il attend 1,4 s que l'écran titre soit apparu
+avant de le lancer. Sur PC et Android, le chargement reste en arrière-plan.
+
 ## Piège connu : pas de `Array[PackedStringArray]` en constante
 
 Une constante `const X: Array[PackedStringArray] = [["a", "b"], …]` passe
