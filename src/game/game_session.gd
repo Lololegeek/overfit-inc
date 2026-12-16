@@ -28,7 +28,10 @@ var active_slot: int = 0
 
 func _ready() -> void:
 	assert(time != null, "GameSession a besoin de GameTime.")
-	data = GameData.load_all()
+	# Données déjà lues par l'écran de démarrage, sinon on les lit ici.
+	data = BootHandoff.take_data()
+	if data == null:
+		data = GameData.load_all()
 	if not data.is_valid():
 		push_error("Données invalides : la gestion est désactivée.")
 		return

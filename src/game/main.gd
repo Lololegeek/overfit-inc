@@ -71,7 +71,10 @@ func _ready() -> void:
 	_hud.set_speed(_time.speed())
 	_computer.set_speed(_time.speed())
 	_capture_mouse()
-	if show_title and not _skip_title_once and _session.is_ready():
+	var boot_choice: StringName = BootHandoff.take_choice()
+	if boot_choice != BootHandoff.NONE:
+		_start_from_boot.call_deferred(boot_choice, BootHandoff.slot())
+	elif show_title and not _skip_title_once and _session.is_ready():
 		_open_title()
 	_skip_title_once = false
 
@@ -211,6 +214,20 @@ func _resume_play() -> void:
 	_player.set_locked(false)
 	_hud.set_crosshair_visible(true)
 	_capture_mouse()
+
+
+## Applique le choix fait sur l'écran titre de la scène de démarrage.
+func _start_from_boot(choice: StringName, slot: int) -> void:
+	if not _session.is_ready():
+		_resume_play()
+		return
+	match choice:
+		BootHandoff.SANDBOX:
+			_start_sandbox()
+		BootHandoff.LOAD:
+			_load_from_title(slot)
+		_:
+			_resume_play()
 
 
 func _start_sandbox() -> void:
