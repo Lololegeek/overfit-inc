@@ -44,7 +44,11 @@ func compute_pf_days(base: ModelSpec) -> float:
 
 ## Jours de calcul sur la grappe choisie, sans incident.
 func days(settings: TrainingSettings, base: ModelSpec) -> int:
-	var cluster: TrainingCluster = settings.find_cluster(cluster_id)
+	return days_on(settings.find_cluster(cluster_id), base)
+
+
+## Jours de calcul sur `cluster` (une grappe louée ou vos serveurs), sans incident.
+func days_on(cluster: TrainingCluster, base: ModelSpec) -> int:
 	if cluster == null:
 		return 0
 	return maxi(1, ceili(compute_pf_days(base) / cluster.pf_days_per_day))
@@ -62,7 +66,12 @@ func daily_cost_cents(settings: TrainingSettings) -> int:
 
 ## Coût prévu sans incident : données + location de la grappe.
 func total_cost_cents(settings: TrainingSettings, base: ModelSpec) -> int:
-	return data_cost_cents(settings) + daily_cost_cents(settings) * days(settings, base)
+	return total_cost_on(settings, settings.find_cluster(cluster_id), base)
+
+
+func total_cost_on(settings: TrainingSettings, cluster: TrainingCluster, base: ModelSpec) -> int:
+	var daily: int = 0 if cluster == null else cluster.cents_per_day()
+	return data_cost_cents(settings) + daily * days_on(cluster, base)
 
 
 func to_dict() -> Dictionary:

@@ -340,6 +340,11 @@ func deploy(deployment_id: StringName, model_id: StringName, quant_id: StringNam
 	return ""
 
 
+## Charge un modèle sur tous les serveurs possédés d'un lieu d'un coup.
+func deploy_site(site_id: StringName, model_id: StringName, quant_id: StringName) -> SiteDeploy:
+	return SiteDeploy.run(self, site_id, model_id, quant_id)
+
+
 func accept(contract_id: int, deployment_id: StringName) -> String:
 	var contract: Contract = find_contract(contract_id)
 	if contract == null or not contract.is_offer():
@@ -503,6 +508,14 @@ func hire(candidate_id: int, day: int) -> String:
 
 func fire(employee_id: int, tick: int) -> String:
 	return staff.fire(employee_id, data.staff, ledger, tick)
+
+
+## Grappe d'entraînement par son identifiant : une grappe louée, ou vos
+## serveurs achetés libres ce jour-là (null s'il n'y en a aucun).
+func training_cluster(cluster_id: StringName) -> TrainingCluster:
+	if cluster_id == OwnCluster.ID:
+		return data.training.own_cluster.build(self)
+	return data.training.find_cluster(cluster_id)
 
 
 ## Multiplie la vitesse d'entraînement du labo (chercheurs et chercheuses).

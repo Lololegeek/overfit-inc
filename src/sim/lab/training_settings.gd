@@ -34,6 +34,8 @@ var clean_lines: PackedStringArray
 var recipes: Array[DataRecipe] = []
 var focuses: Array[TrainingFocus] = []
 var clusters: Array[TrainingCluster] = []
+## Grappe formée par les serveurs achetés du joueur.
+var own_cluster: OwnCluster = OwnCluster.new()
 
 
 static func load_file(reader: DataReader, path: String = DEFAULT_PATH) -> TrainingSettings:
@@ -73,6 +75,11 @@ static func from_dict(data: Dictionary, context: String, reader: DataReader) -> 
 		settings.focuses.append(TrainingFocus.from_dict(record, "%s.focuses" % context, reader))
 	for record: Dictionary in _records(data, "clusters", context, reader):
 		settings.clusters.append(TrainingCluster.from_dict(record, "%s.clusters" % context, reader))
+	var own: Variant = data.get("own_servers")
+	if own is Dictionary:
+		settings.own_cluster = OwnCluster.from_dict(own as Dictionary, "%s.own_servers" % context, reader)
+	elif own != null:
+		reader.add_error(context, "« own_servers » doit être un objet")
 	if settings.recipes.is_empty() or settings.focuses.is_empty() or settings.clusters.is_empty():
 		reader.add_error(context, "il faut au moins une recette, une spécialité et une grappe")
 	return settings

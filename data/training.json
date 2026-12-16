@@ -148,6 +148,12 @@
         "incident_chance_per_day": 0.06,
         "flavor_text": "Le PDG de Groquette Labs vous le loue entre deux tweets. Le câble d'alimentation est en photo sur son profil."
       }
-    ]
+    ],
+    "own_servers": {
+      "name": "Vos serveurs",
+      "pf_days_per_tflops": 0.02,
+      "incident_chance_per_day": 0.04,
+      "flavor_text": "Tous vos serveurs libres, câblés en grappe avec des rallonges du tabac-presse. Pas de loyer : l'électricité, vous la payez déjà. Un serveur qui prend un contrat quitte le labo le soir même."
+    }
   }
 }

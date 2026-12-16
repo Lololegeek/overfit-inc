@@ -36,8 +36,12 @@ func check(plan: TrainingPlan, company: Company) -> String:
 	var settings: TrainingSettings = company.data.training
 	if is_busy():
 		return "Le labo entraîne déjà %s." % run.model_name
-	var cluster: TrainingCluster = settings.find_cluster(plan.cluster_id)
-	if cluster == null or settings.find_recipe(plan.recipe_id) == null or settings.find_focus(plan.focus_id) == null:
+	if settings.find_recipe(plan.recipe_id) == null or settings.find_focus(plan.focus_id) == null:
+		return "Projet incomplet."
+	var cluster: TrainingCluster = company.training_cluster(plan.cluster_id)
+	if cluster == null:
+		if plan.cluster_id == OwnCluster.ID:
+			return "Aucun serveur acheté de libre : il en faut un sans contrat ni produit dessus (appli Matos)."
 		return "Projet incomplet."
 	if cluster.min_tier > company.tier.index:
 		return "%s est réservée au palier %s." % [cluster.name, company.data.tiers.at(cluster.min_tier).name]
@@ -56,10 +60,10 @@ func check(plan: TrainingPlan, company: Company) -> String:
 	if memory > cluster.memory_gb:
 		return "Trop gros pour %s : %s Go de mémoire nécessaires, %s disponibles." % [
 			cluster.name, LabModelFactory.params_text(memory), LabModelFactory.params_text(cluster.memory_gb)]
-	var days: int = plan.days(settings, base)
+	var days: int = plan.days_on(cluster, base)
 	if days > settings.max_days:
 		return "%d jours de calcul sur %s : le labo refuse les projets de plus de %d jours." % [days, cluster.name, settings.max_days]
-	var needed: int = plan.data_cost_cents(settings) + plan.daily_cost_cents(settings) * mini(days, settings.min_days_of_compute_in_bank)
+	var needed: int = plan.data_cost_cents(settings) + cluster.cents_per_day() * mini(days, settings.min_days_of_compute_in_bank)
 	if company.ledger.balance_cents() < needed:
 		return "Trésorerie insuffisante : il faut %s pour les données et les premiers jours de calcul." % Money.format(needed)
 	return ""
@@ -99,7 +103,10 @@ func advance(company: Company, day: int, tick: int, report: DayReport) -> ModelS
 	if not is_busy():
 		return null
 	var settings: TrainingSettings = company.data.training
-	var cluster: TrainingCluster = settings.find_cluster(run.plan.cluster_id)
+	var cluster: TrainingCluster = company.training_cluster(run.plan.cluster_id)
+	if cluster == null and run.plan.cluster_id == OwnCluster.ID:
+		report.lines.append("Labo · En pause : aucun de vos serveurs n'est libre aujourd'hui. Les contrats passent avant la science.")
+		return null
 	if cluster == null:
 		run = null
 		return null

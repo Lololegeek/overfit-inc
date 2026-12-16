@@ -63,6 +63,9 @@ func build(company: Company) -> void:
 			func(index: int) -> void: focus_id = focus_ids[index])
 	var cluster_names: Array[String] = []
 	var cluster_ids: Array[StringName] = []
+	if not company.bought_servers().is_empty():
+		cluster_ids.append(OwnCluster.ID)
+		cluster_names.append(_own_cluster_label(company))
 	for cluster: TrainingCluster in settings.clusters:
 		cluster_ids.append(cluster.id)
 		var lock: String = "" if cluster.min_tier <= company.tier.index else " · palier %s" % company.data.tiers.at(cluster.min_tier).name
@@ -95,6 +98,17 @@ func plan() -> TrainingPlan:
 	result.cluster_id = cluster_id
 	result.contaminate = contaminate
 	return result
+
+
+## Vos serveurs achetés : combien sont libres, leur mémoire, et pas de loyer.
+static func _own_cluster_label(company: Company) -> String:
+	var cluster: TrainingCluster = company.training_cluster(OwnCluster.ID)
+	var total: int = company.bought_servers().size()
+	if cluster == null:
+		return "%s · aucun libre sur %d" % [company.data.training.own_cluster.name, total]
+	return "%s · %d libre%s sur %d · %s Go · sans loyer" % [company.data.training.own_cluster.name,
+			OwnCluster.free_servers(company).size(), "s" if OwnCluster.free_servers(company).size() > 1 else "",
+			total, LabModelFactory.params_text(cluster.memory_gb)]
 
 
 ## Modèles dont on peut repartir : poids publics ou modèles maison.

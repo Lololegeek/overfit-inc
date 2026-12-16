@@ -63,6 +63,12 @@ func deploy(deployment_id: StringName, model_id: StringName, quant_id: StringNam
 	return _notify(company.deploy(deployment_id, model_id, quant_id))
 
 
+func deploy_site(site_id: StringName, model_id: StringName, quant_id: StringName) -> SiteDeploy:
+	var result: SiteDeploy = company.deploy_site(site_id, model_id, quant_id)
+	_notify(result.error)
+	return result
+
+
 func rent_server(offer_id: StringName) -> String:
 	return _notify(company.rent_server(offer_id, time.clock.day(), time.clock.tick()))
 

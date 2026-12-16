@@ -37,17 +37,19 @@ func _run_card(run: TrainingRun) -> PanelContainer:
 	card.name = "Run"
 	var rows: VBoxContainer = OsStyle.column(6)
 	card.add_child(rows)
-	var settings: TrainingSettings = _session.data.training
-	var cluster: TrainingCluster = settings.find_cluster(run.plan.cluster_id)
+	var cluster: TrainingCluster = _session.company.training_cluster(run.plan.cluster_id)
 	rows.add_child(OsStyle.label("En cours : %s" % run.model_name, OsStyle.SIZE_TITLE, OsStyle.ACCENT, true))
 	var bar: ProgressBar = ProgressBar.new()
 	bar.name = "Progress"
 	bar.max_value = 100.0
 	bar.value = run.fraction() * 100.0
 	rows.add_child(bar)
-	var cluster_name: String = cluster.name if cluster != null else "?"
-	rows.add_child(OsStyle.label("%s · encore ~%d jour(s) sans incident · %s par jour" % [cluster_name,
-			run.days_left(cluster), Money.format(run.plan.daily_cost_cents(settings))], OsStyle.SIZE_SMALL, OsStyle.TEXT, true))
+	if cluster == null:
+		rows.add_child(OsStyle.label("En pause : aucun de vos serveurs n'est libre (un contrat ou un produit tourne sur chacun).",
+				OsStyle.SIZE_SMALL, OsStyle.WARNING, true))
+	else:
+		rows.add_child(OsStyle.label("%s · encore ~%d jour(s) sans incident · %s par jour" % [cluster.name,
+				run.days_left(cluster), Money.format(cluster.cents_per_day())], OsStyle.SIZE_SMALL, OsStyle.TEXT, true))
 	var stop: Button = OsStyle.button("Arrêter l'entraînement")
 	stop.name = "CancelButton"
 	stop.pressed.connect(func() -> void:
@@ -88,13 +90,13 @@ func _update_preview() -> void:
 	var settings: TrainingSettings = _session.data.training
 	var plan: TrainingPlan = _form.plan()
 	var base: ModelSpec = company.find_model(plan.base_model_id) if plan.is_fine_tune() else null
-	var days: int = plan.days(settings, base)
-	var cluster: TrainingCluster = settings.find_cluster(plan.cluster_id)
+	var cluster: TrainingCluster = company.training_cluster(plan.cluster_id)
+	var days: int = plan.days_on(cluster, base)
 	_preview.add_child(OsStyle.label("Mémoire : %s Go sur %s Go de la grappe" % [_compact(plan.memory_gb(settings, base)),
 		_compact(cluster.memory_gb if cluster != null else 0.0)], OsStyle.SIZE_SMALL, OsStyle.TEXT, true))
 	_preview.add_child(OsStyle.label("Calcul : %s PF-jours · %d jour(s) · données %s · total prévu %s" % [
 		_compact(plan.compute_pf_days(base)), days, Money.format(plan.data_cost_cents(settings)),
-		Money.format(plan.total_cost_cents(settings, base))], OsStyle.SIZE_SMALL, OsStyle.TEXT, true))
+		Money.format(plan.total_cost_on(settings, cluster, base))], OsStyle.SIZE_SMALL, OsStyle.TEXT, true))
 	var model: ModelSpec = LabModelFactory.build(plan, base, &"preview", "Aperçu", _session.data, plan.contaminate)
 	_preview.add_child(OsStyle.label("Scores prévus : %s · moyenne %.1f%s" % [_scores_text(model),
 		Lab.average_score(model, _session.data), " (si personne ne remarque la triche)" if plan.contaminate else ""],

@@ -95,6 +95,13 @@ func _deploy_card() -> PanelContainer:
 	deploy.pressed.connect(_on_deploy_pressed)
 	pickers.add_child(deploy)
 	rows.add_child(pickers)
+	var site_servers: int = _site_server_count()
+	if site_servers > 1:
+		var site: SiteDef = _session.data.infra.find_site(_deployment.site_id)
+		var everywhere: Button = OsStyle.button("Déployer sur les %d serveurs de %s" % [site_servers, site.name])
+		everywhere.name = "DeploySiteButton"
+		everywhere.pressed.connect(_on_deploy_site_pressed)
+		rows.add_child(everywhere)
 	_preview = OsStyle.column(4)
 	rows.add_child(_preview)
 	return card
@@ -166,6 +173,20 @@ func _on_deploy_pressed() -> void:
 	var error: String = _session.deploy(_deployment.id, model.id, quant.id)
 	message.emit(error if not error.is_empty() else "%s en %s chargé sur %s." % [model.name, quant.label, _deployment.name],
 			not error.is_empty())
+
+
+## Serveurs possédés dans le même lieu que la machine affichée (0 pour une location).
+func _site_server_count() -> int:
+	if _deployment.is_rented() or _session.data.infra.find_site(_deployment.site_id) == null:
+		return 0
+	return SiteDeploy.servers_at(_session.company, _deployment.site_id).size()
+
+
+func _on_deploy_site_pressed() -> void:
+	var model: ModelSpec = _selected_model()
+	var quant: Quantization = _selected_quant()
+	var result: SiteDeploy = _session.deploy_site(_deployment.site_id, model.id, quant.id)
+	message.emit(result.summary(model.name, quant.label), not result.error.is_empty())
 
 
 static func _format_params(billions: float) -> String:
