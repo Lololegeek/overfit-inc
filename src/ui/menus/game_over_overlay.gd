@@ -5,6 +5,7 @@ extends CanvasLayer
 signal restart_requested
 
 var _summary: Label
+var _career: VBoxContainer
 
 
 func _init() -> void:
@@ -28,6 +29,8 @@ func _init() -> void:
 	_summary = OsStyle.label("", OsStyle.SIZE_BODY, OsStyle.TEXT, true)
 	_summary.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	rows.add_child(_summary)
+	_career = OsStyle.column(0)
+	rows.add_child(_career)
 	var restart: Button = UiKit.menu_button("Recommencer une partie", true)
 	restart.name = "RestartButton"
 	restart.pressed.connect(func() -> void: restart_requested.emit())
@@ -37,6 +40,9 @@ func _init() -> void:
 func show_report(report: DayReport, company: Company) -> void:
 	_summary.text = "Overfit Inc. ferme ses portes au jour %d, avec %s sur le compte et une réputation de %.0f.\nLe garage sera reloué à une startup de NFT. Le cycle continue." % [
 		report.day + 1, Money.format(company.ledger.balance_cents()), company.reputation.value()]
+	for child: Node in _career.get_children():
+		child.queue_free()
+	_career.add_child(CareerCard.build(CareerSummary.of(company), UiKit.PINK))
 	visible = true
 
 

@@ -28,6 +28,7 @@ var products: ProductSettings
 var megaprojects: MegaprojectSettings
 var achievements: AchievementCatalog
 var feed: FeedSettings
+var careers: CareerCatalog
 var _errors: Array[String] = []
 
 
@@ -59,6 +60,7 @@ static func load_all() -> GameData:
 	data.megaprojects = MegaprojectSettings.load_file(reader)
 	data.achievements = AchievementCatalog.load_file(reader)
 	data.feed = FeedSettings.load_file(reader)
+	data.careers = CareerCatalog.load_file(reader)
 	data._errors = reader.errors()
 	return data
 

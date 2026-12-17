@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "careers": {
+    "titles": [
+      {
+        "id": "ipo_party",
+        "title": "Licorne festive",
+        "text": "Une entrée en Bourse et cinq fêtes d'équipe : vous avez sonné la cloche de la Bourse avec un kazoo.",
+        "conditions": [{"type": "public", "value": 1}, {"type": "parties", "value": 5}]
+      },
+      {
+        "id": "lab_genius",
+        "title": "Génie du labo",
+        "text": "Plus de modèles maison que ClosedMind ne publie de billets de blog. Certains savent même compter jusqu'à trois.",
+        "conditions": [{"type": "trained_models", "value": 12}]
+      },
+      {
+        "id": "outage_master",
+        "title": "Maître des pannes",
+        "text": "Vos serveurs ont passé plus de temps éteints qu'allumés. Wei, du support d'Alibubba, vous a proposé un poste.",
+        "conditions": [{"type": "outages", "value": 50}]
+      },
+      {
+        "id": "silicon_legend",
+        "title": "Légende du silicium",
+        "text": "Quinze serveurs montés à la main. Les voisins entendent les ventilateurs depuis la rue et ont arrêté de se plaindre : ça couvre le périph.",
+        "conditions": [{"type": "servers_built", "value": 15}]
+      },
+      {
+        "id": "hr_storm",
+        "title": "Tornade RH",
+        "text": "Cinq licenciements. LinkedOut a créé un filtre spécial pour les CV qui citent votre entreprise.",
+        "conditions": [{"type": "staff_fired", "value": 5}]
+      },
+      {
+        "id": "party_forever",
+        "title": "Chief Happiness Officer à vie",
+        "text": "Plus de fêtes que de réunions. Le livreur de pizzas a son propre badge d'accès.",
+        "conditions": [{"type": "parties", "value": 8}]
+      },
+      {
+        "id": "pioupiou_star",
+        "title": "Star de Pioupiou",
+        "text": "Vous postez plus que vous ne déployez. Vos abonné·es vous adorent ; vos clients un peu moins.",
+        "conditions": [{"type": "feed_posts", "value": 25}]
+      },
+      {
+        "id": "big_spender",
+        "title": "Folie des grandeurs",
+        "text": "Trois mégaprojets. Votre comptable a démissionné par lettre recommandée, en alexandrins.",
+        "conditions": [{"type": "megaprojects", "value": 3}]
+      },
+      {
+        "id": "street_pillar",
+        "title": "Pilier de la rue",
+        "text": "Kebab Prompt a donné votre nom à un kebab. Il n'est pas meilleur, mais il est à votre nom.",
+        "conditions": [{"type": "street_purchases", "value": 15}]
+      },
+      {
+        "id": "listed_unicorn",
+        "title": "Licorne cotée",
+        "text": "Vous avez sonné la cloche de la Bourse. Le garage, lui, n'a toujours pas de sonnette.",
+        "conditions": [{"type": "public", "value": 1}]
+      }
+    ],
+    "fallback": {
+      "id": "garage_soul",
+      "title": "Âme du garage",
+      "text": "Une aventure honnête, sans excès. Le garage vous remercie. La RX 6600 aussi.",
+      "conditions": []
+    }
+  }
+}

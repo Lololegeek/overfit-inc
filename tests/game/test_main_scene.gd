@@ -119,6 +119,7 @@ func test_bankruptcy_shows_the_game_over_screen_and_pauses_time() -> void:
 	var overlay: GameOverOverlay = _main.get_node("GameOverOverlay") as GameOverOverlay
 	assert_true(overlay.visible)
 	assert_string_contains(overlay.summary_text(), "Overfit Inc.")
+	assert_not_null(overlay.find_child("CareerTitle", true, false), "Le bilan affiche un titre.")
 	assert_eq(_time().speed(), TimeScale.Speed.PAUSED)
 	assert_not_null(overlay.find_child("RestartButton", true, false))
 
@@ -150,6 +151,7 @@ func test_victory_screen_lets_the_player_continue() -> void:
 	var overlay: VictoryOverlay = _main.get_node("VictoryOverlay") as VictoryOverlay
 	assert_true(overlay.visible)
 	assert_string_contains(overlay.summary_text(), "Overfit Inc.")
+	assert_not_null(overlay.find_child("CareerTitle", true, false), "Le bilan affiche un titre.")
 	assert_eq(_time().speed(), TimeScale.Speed.PAUSED)
 	(overlay.find_child("ContinueButton", true, false) as Button).pressed.emit()
 	assert_false(overlay.visible)

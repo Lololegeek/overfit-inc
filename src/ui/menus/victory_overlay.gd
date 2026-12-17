@@ -7,6 +7,7 @@ signal continue_requested
 signal restart_requested
 
 var _summary: Label
+var _career: VBoxContainer
 
 
 func _init() -> void:
@@ -36,6 +37,8 @@ func _init() -> void:
 	_summary = OsStyle.label("", OsStyle.SIZE_BODY, OsStyle.TEXT, true)
 	_summary.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	rows.add_child(_summary)
+	_career = OsStyle.column(0)
+	rows.add_child(_career)
 	var keep_going: Button = UiKit.menu_button("Continuer en mode libre", true)
 	keep_going.name = "ContinueButton"
 	keep_going.pressed.connect(func() -> void:
@@ -49,9 +52,15 @@ func _init() -> void:
 
 
 func show_victory(company: Company, day: int) -> void:
-	_summary.text = "Jour %d : Overfit Inc. finit la saison en tête du classement général, devant ClosedMind et tous les grands labos.\n\nTrésorerie : %s · Réputation : %.0f · Contrats terminés : %d\n\nCommuniqué officiel : « Nous avons atteint l'AGI. » (Annonce Générée Incorrectement.) Le garage, lui, est toujours un garage." % [
-		day + 1, Money.format(company.ledger.balance_cents()), company.reputation.value(), company.stats.contracts_completed]
+	_summary.text = "Jour %d : Overfit Inc. finit la saison en tête du classement général, devant ClosedMind et tous les grands labos.\n\nCommuniqué officiel : « Nous avons atteint l'AGI. » (Annonce Générée Incorrectement.) Le garage, lui, est toujours un garage." % [day + 1]
+	_fill_career(company)
 	visible = true
+
+
+func _fill_career(company: Company) -> void:
+	for child: Node in _career.get_children():
+		child.queue_free()
+	_career.add_child(CareerCard.build(CareerSummary.of(company), UiKit.GOLD))
 
 
 func summary_text() -> String:
