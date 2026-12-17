@@ -215,3 +215,23 @@ func test_morale_events_skip_a_company_without_staff() -> void:
 	for def: EventDef in _data.events.all():
 		def.chance_per_day = saved[def.id]
 	assert_false(seen, "Sans équipe, pas d'histoire de moral.")
+
+
+func test_new_events_hit_the_right_targets() -> void:
+	var mega: NpcModel = _company.market.find_rival(&"mega").latest()
+	var mega_before: float = mega.score(&"mmlol")
+	_trigger(&"benchmark_leak")
+	assert_lt(mega.score(&"mmlol"), mega_before, "Le benchmark de Mega a fuité.")
+	var pomme: NpcModel = _company.market.find_rival(&"pomme").latest()
+	var pomme_before: float = pomme.score(&"mmlol")
+	_trigger(&"pomme_keynote")
+	assert_gt(pomme.score(&"mmlol"), pomme_before, "La keynote fait monter Pomme.")
+	_trigger(&"influencer_review", 20)
+	assert_almost_eq(_company.events.multiplier(&"offers_multiplier", 21), 1.3, 0.001)
+	var balance: int = _company.ledger.balance_cents()
+	_trigger(&"dataset_sale")
+	assert_gt(_company.ledger.balance_cents(), balance, "Les vieux logs se vendent.")
+	balance = _company.ledger.balance_cents()
+	_trigger(&"bug_bounty")
+	_trigger(&"llm_wrote_contract")
+	assert_lt(_company.ledger.balance_cents(), balance, "La prime et le contrat coûtent cher.")
