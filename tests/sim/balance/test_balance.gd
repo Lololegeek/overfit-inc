@@ -33,6 +33,8 @@ func _play(seed_value: int) -> Company:
 				company.tier.index, company.active_contracts().size(), company.rentals().size(),
 				company.lab.models.size(), company.goals.completed, str(_ranks(company)),
 				company.funding.rounds_done(), " (en Bourse)" if company.funding.is_public else ""])
+		if day % 90 == 89:
+			gut.p("  30 derniers jours : %s" % _breakdown(company, (day - 29) * 1440, (day + 2) * 1440))
 		if report.days_in_red > 0 and seed_value == SEEDS[0]:
 			gut.p("  jour %d : +%s -%s, %d SLA tenus, %d ratés, événements %s" % [day + 1, Money.format(report.income_cents),
 				Money.format(report.expenses_cents), report.contracts_met, report.contracts_failed, str(report.events)])
@@ -41,6 +43,18 @@ func _play(seed_value: int) -> Company:
 		if report.bankrupt or report.victory:
 			break
 	return company
+
+
+## Montants par catégorie sur une période, pour lire d'où vient et où part l'argent.
+func _breakdown(company: Company, from_tick: int, to_tick: int) -> String:
+	var totals: Dictionary[StringName, int] = {}
+	for entry: Transaction in company.ledger.transactions():
+		if entry.tick >= from_tick and entry.tick < to_tick:
+			totals[entry.category] = totals.get(entry.category, 0) + entry.amount_cents
+	var parts: PackedStringArray = []
+	for category: StringName in totals:
+		parts.append("%s %s" % [category, Money.format(totals[category])])
+	return ", ".join(parts)
 
 
 func test_a_careful_player_survives_grows_and_climbs() -> void:
