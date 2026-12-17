@@ -1,7 +1,8 @@
 class_name PioupiouPage
 extends OsAppPage
 ## Page Pioupiou : le réseau social où les labos, le support d'Alibubba et vos
-## clients commentent chaque soir votre journée. Lecture seule.
+## clients commentent chaque soir votre journée. Une fois par jour, vous
+## pouvez publier vous-même : de la hype, avec un risque de bad buzz.
 
 const COLOR: Color = Color(0.45, 0.8, 1.0)
 const SHOWN: int = 25
@@ -22,12 +23,52 @@ func refresh() -> void:
 	if company.megaprojects.owns(Feed.OWNER_PROJECT):
 		add_child(OsStyle.label("Vous possédez Pioupiou. Le bouton « modifier l'algorithme » ne fait rien, mais il fait du bien.",
 				OsStyle.SIZE_SMALL, COLOR, true))
+	add_child(_publish_card(company))
 	if company.feed.posts.is_empty():
 		add_child(OsStyle.label("Rien pour l'instant. Les premiers posts arrivent ce soir, comme les premières critiques.",
 				OsStyle.SIZE_SMALL, OsStyle.TEXT_MUTED, true))
 		return
 	for i: int in mini(SHOWN, company.feed.posts.size()):
 		add_child(_post_card(company.feed.posts[i], i))
+
+
+func _publish_card(company: Company) -> PanelContainer:
+	var card: PanelContainer = OsStyle.card()
+	card.name = "Publish"
+	var rows: VBoxContainer = OsStyle.column(6)
+	card.add_child(rows)
+	rows.add_child(OsStyle.label("Publier aujourd'hui", OsStyle.SIZE_BODY, COLOR))
+	var day: int = _session.time.clock.day()
+	var posted: bool = company.feed.last_player_day == day
+	rows.add_child(OsStyle.label("C'est fait pour aujourd'hui. Les commentaires arrivent, comme toujours." if posted
+			else "Un post par jour. Plus c'est gros, plus ça buzze, et plus ça peut mal tourner.",
+			OsStyle.SIZE_SMALL, OsStyle.TEXT_MUTED, true))
+	var buttons: HFlowContainer = HFlowContainer.new()
+	buttons.add_theme_constant_override("h_separation", 6)
+	buttons.add_theme_constant_override("v_separation", 6)
+	rows.add_child(buttons)
+	for post: FeedPlayerPost in _session.data.feed.player_posts:
+		var blocker: String = company.feed.post_blocker(post, day)
+		var button: Button = OsStyle.button(post.label, blocker.is_empty())
+		button.name = "Publish_%s" % post.id
+		button.disabled = not blocker.is_empty()
+		button.tooltip_text = blocker if not blocker.is_empty() else describe(post)
+		button.pressed.connect(func() -> void:
+			var error: String = _session.post_on_feed(post.id)
+			message.emit(error if not error.is_empty() else "Publié. Croisez les doigts.", not error.is_empty()))
+		buttons.add_child(button)
+	return card
+
+
+## Effet d'un post en clair, pour l'infobulle du bouton.
+static func describe(post: FeedPlayerPost) -> String:
+	var parts: PackedStringArray = []
+	if post.hype != 0.0:
+		parts.append("hype %+.0f" % post.hype)
+	if post.reputation != 0.0:
+		parts.append("réputation %+.1f" % post.reputation)
+	parts.append("risque de bad buzz %d %%" % roundi(post.backfire_chance * 100.0))
+	return ", ".join(parts)
 
 
 func _post_card(post: FeedPost, index: int) -> PanelContainer:

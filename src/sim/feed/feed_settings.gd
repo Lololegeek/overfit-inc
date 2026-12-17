@@ -5,6 +5,8 @@ extends RefCounted
 
 const DEFAULT_PATH: String = "res://data/pioupiou.json"
 const ROOT_KEY: String = "pioupiou"
+## Compte du joueur, pour ses propres posts.
+const PLAYER_ACCOUNT: StringName = &"you"
 const TRIGGERS: Array[StringName] = [&"outage", &"sla_fail", &"sla_good", &"tier", &"goal", &"megaproject", &"launch"]
 
 var posts_per_day_min: int = 2
@@ -13,6 +15,7 @@ var max_kept: int = 40
 var accounts: Array[FeedAccount] = []
 var filler: Array[FeedLine] = []
 var reactions: Dictionary[StringName, Array] = {}
+var player_posts: Array[FeedPlayerPost] = []
 
 
 static func load_file(reader: DataReader, path: String = DEFAULT_PATH) -> FeedSettings:
@@ -37,6 +40,12 @@ static func from_dict(data: Dictionary, context: String, reader: DataReader) -> 
 		for record: Dictionary in reader.read_records(raw, String(trigger), "%s.reactions" % context):
 			lines.append(settings._checked(FeedLine.from_dict(record, "%s.reactions.%s" % [context, trigger], reader), context, reader))
 		settings.reactions[trigger] = lines
+	for record: Dictionary in reader.read_records(data, "player_posts", context):
+		var post: FeedPlayerPost = FeedPlayerPost.from_dict(record, "%s.player_posts" % context, reader)
+		post.backfire = settings._checked(post.backfire, context, reader)
+		settings.player_posts.append(post)
+	if settings.find_account(PLAYER_ACCOUNT) == null:
+		reader.add_error(context, "compte du joueur « %s » manquant" % PLAYER_ACCOUNT)
 	return settings
 
 
@@ -44,6 +53,13 @@ func find_account(id: StringName) -> FeedAccount:
 	for account: FeedAccount in accounts:
 		if account.id == id:
 			return account
+	return null
+
+
+func find_player_post(id: StringName) -> FeedPlayerPost:
+	for post: FeedPlayerPost in player_posts:
+		if post.id == id:
+			return post
 	return null
 
 

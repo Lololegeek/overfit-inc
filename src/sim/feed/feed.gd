@@ -12,6 +12,9 @@ const OWNER_PROJECT: StringName = &"buy_pioupiou"
 var rng: RngService
 var posts: Array[FeedPost] = []
 var _megaprojects_seen: int = 0
+## Dernier jour où le joueur a publié, et dernier jour avec une panne.
+var last_player_day: int = -1
+var last_outage_day: int = -1
 
 
 static func create(seed_value: int) -> Feed:
@@ -33,6 +36,8 @@ func welcome(settings: FeedSettings, company: Company) -> void:
 
 ## Publie les posts du soir de la journée `day` d'après le rapport du jour.
 func end_day(settings: FeedSettings, company: Company, report: DayReport, day: int) -> void:
+	if report.outages > 0:
+		last_outage_day = day
 	var triggers: Array[StringName] = _triggers(company, report)
 	for trigger: StringName in triggers:
 		var lines: Array[FeedLine] = settings.reaction_lines(trigger)
@@ -45,6 +50,39 @@ func end_day(settings: FeedSettings, company: Company, report: DayReport, day: i
 		_publish(settings, company, settings.filler[rng.next_int_range(0, settings.filler.size() - 1)], day, false)
 	while posts.size() > settings.max_kept:
 		posts.pop_back()
+
+
+## Raison pour laquelle le joueur ne peut pas publier ce post le jour `day`,
+## ou "" s'il le peut.
+func post_blocker(post: FeedPlayerPost, day: int) -> String:
+	if last_player_day == day:
+		return "Un post par jour : vous avez déjà publié aujourd'hui."
+	if post.after_outage and last_outage_day < day - 1:
+		return "Il faut d'abord une panne pour s'excuser."
+	return ""
+
+
+## Publie un post du joueur ; peut déclencher un bad buzz. Renvoie une erreur
+## lisible, ou "" si c'est publié.
+func post_as_player(settings: FeedSettings, company: Company, id: StringName, day: int) -> String:
+	var post: FeedPlayerPost = settings.find_player_post(id)
+	if post == null:
+		return "Post inconnu."
+	var blocker: String = post_blocker(post, day)
+	if not blocker.is_empty():
+		return blocker
+	last_player_day = day
+	var line: FeedLine = FeedLine.new()
+	line.account_id = FeedSettings.PLAYER_ACCOUNT
+	line.text = post.text
+	_publish(settings, company, line, day, true)
+	company.funding.add_hype(post.hype)
+	company.reputation.change(post.reputation)
+	if rng.chance(post.backfire_chance):
+		_publish(settings, company, post.backfire, day, true)
+		company.funding.add_hype(post.backfire_hype)
+		company.reputation.change(post.backfire_reputation)
+	return ""
 
 
 func _triggers(company: Company, report: DayReport) -> Array[StringName]:
@@ -83,12 +121,15 @@ func to_dict() -> Dictionary:
 	var raw: Array[Dictionary] = []
 	for post: FeedPost in posts:
 		raw.append(post.to_dict())
-	return {"rng": rng.to_dict(), "posts": raw, "megaprojects_seen": _megaprojects_seen}
+	return {"rng": rng.to_dict(), "posts": raw, "megaprojects_seen": _megaprojects_seen,
+			"last_player_day": last_player_day, "last_outage_day": last_outage_day}
 
 
 func load_dict(data: Dictionary) -> void:
 	rng = RngService.from_dict(SaveRead.dict(data, "rng"))
 	_megaprojects_seen = SaveRead.int_of(data, "megaprojects_seen")
+	last_player_day = SaveRead.int_of(data, "last_player_day", -1)
+	last_outage_day = SaveRead.int_of(data, "last_outage_day", -1)
 	posts.clear()
 	for raw: Dictionary in SaveRead.dicts(data, "posts"):
 		posts.append(FeedPost.from_dict(raw))

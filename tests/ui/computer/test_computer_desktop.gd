@@ -337,3 +337,16 @@ func test_overfit_cloud_launches_the_api_and_sets_its_price() -> void:
 	var stop: Button = window.find_child("Api_Stop", true, false) as Button
 	assert_true(stop.visible, "Une fois en ligne, l'API peut être coupée.")
 	assert_not_null(window.find_child("Locked", true, false), "Le chatbot attend le palier Startup.")
+
+
+func test_pioupiou_publishes_a_post_of_the_player() -> void:
+	var session: GameSession = _main.get_node("GameSession") as GameSession
+	var window: OsWindow = _overlay().open_app(OsApps.PIOUPIOU)
+	assert_not_null(window.find_child("Post_0", true, false), "Le fil a déjà des posts au jour 1.")
+	var publish: Button = window.find_child("Publish_meme", true, false) as Button
+	assert_not_null(publish)
+	assert_true((window.find_child("Publish_apology", true, false) as Button).disabled, "Pas d'excuses sans panne.")
+	publish.pressed.emit()
+	assert_eq(session.company.feed.last_player_day, session.time.clock.day())
+	await wait_process_frames(2)
+	assert_true((window.find_child("Publish_big_claim", true, false) as Button).disabled, "Un seul post par jour.")

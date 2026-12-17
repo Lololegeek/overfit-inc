@@ -15,7 +15,45 @@
       {"id": "kevin", "name": "Kévin (GPU d'occasion)", "handle": "@kevin_gpu_occaz", "color": "#3ddc84"},
       {"id": "dev", "name": "Dev fatigué·e", "handle": "@dev_a_bout", "color": "#b0b7c3"},
       {"id": "client", "name": "Client mécontent", "handle": "@client_vener", "color": "#ff6b6b"},
-      {"id": "gazette", "name": "La Gazette de l'IA", "handle": "@gazette_ia", "color": "#f5d76e"}
+      {"id": "gazette", "name": "La Gazette de l'IA", "handle": "@gazette_ia", "color": "#f5d76e"},
+      {"id": "you", "name": "Overfit Inc. (vous)", "handle": "@overfit_inc", "color": "#7cf0b0"}
+    ],
+    "player_posts": [
+      {
+        "id": "meme", "label": "Mème du stagiaire",
+        "text": "POV : notre GPU à 3 h du matin quand un client lance 10 000 prompts « juste pour tester ».",
+        "hype": 3, "reputation": 0, "backfire_chance": 0.1,
+        "backfire": {"account": "client", "text": "Le mème de {company} est drôle. Mon batch de 10 000 prompts, lui, tourne toujours. Je ne ris plus."},
+        "backfire_hype": -1, "backfire_reputation": -1
+      },
+      {
+        "id": "big_claim", "label": "Annonce grandiose",
+        "text": "Notre prochain modèle sera une AGI. Sortie prévue mardi. Peut-être mercredi. Disons cette année.",
+        "hype": 8, "reputation": 0, "backfire_chance": 0.3,
+        "backfire": {"account": "gazette", "text": "Vérification faite : l'« AGI » de {company} est un tableur avec des emojis. Il fait quand même les additions."},
+        "backfire_hype": -6, "backfire_reputation": -3
+      },
+      {
+        "id": "jab", "label": "Clash avec ClosedMind",
+        "text": "ClosedMind a mis six mois à sortir son modèle. Nous, on a fait pareil ce week-end, dans un garage, avec une rallonge.",
+        "hype": 6, "reputation": 0, "backfire_chance": 0.4,
+        "backfire": {"account": "closedmind", "text": "Nous avons testé le modèle de {company}. Nous avons ri. Ensuite nous avons ri encore. Bonne continuation."},
+        "backfire_hype": -3, "backfire_reputation": -2
+      },
+      {
+        "id": "hiring", "label": "On recrute !",
+        "text": "On recrute ! Ambiance startup, salaire startup, chaise de bureau presque neuve. Envoyez vos CV (et vos GPU).",
+        "hype": 2, "reputation": 0.5, "backfire_chance": 0.25,
+        "backfire": {"account": "kevin", "text": "J'ai postulé chez {company}. On m'a demandé si je savais réparer une imprimante. Je suis chercheur·se en IA. J'ai dit oui."},
+        "backfire_hype": 0, "backfire_reputation": -1
+      },
+      {
+        "id": "apology", "label": "Excuses publiques", "after_outage": true,
+        "text": "Nous présentons nos excuses pour la panne d'hier. Le serveur responsable a été sermonné et privé de ventilateur.",
+        "hype": -1, "reputation": 1.5, "backfire_chance": 0.1,
+        "backfire": {"account": "wei", "text": "Pas besoin excuses {company} ! Chez Alibubba nous avons panne tous les jours et personne ne dit rien. Le secret : ne pas avoir de clients."},
+        "backfire_hype": 2, "backfire_reputation": -0.5
+      }
     ],
     "filler": [
       {"account": "wei", "text": "Maintenance prévue ce soir de 22 h à 22 h. Elle peut déborder un peu, jusqu'à mars."},

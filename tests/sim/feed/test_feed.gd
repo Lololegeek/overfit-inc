@@ -82,3 +82,46 @@ func test_feed_survives_a_save() -> void:
 	assert_eq(copy.feed.posts.size(), _company.feed.posts.size())
 	assert_eq(copy.feed.posts[0].text, _company.feed.posts[0].text)
 	assert_eq(copy.feed.posts[0].likes, _company.feed.posts[0].likes)
+
+
+func test_the_player_posts_once_a_day_and_gains_hype() -> void:
+	var post: FeedPlayerPost = _data.feed.find_player_post(&"meme")
+	var chance: float = post.backfire_chance
+	post.backfire_chance = 0.0
+	var hype: float = _company.funding.hype
+	assert_eq(_company.post_on_feed(&"meme", 4), "")
+	post.backfire_chance = chance
+	assert_almost_eq(_company.funding.hype, hype + post.hype, 0.01)
+	assert_eq(_company.feed.posts[0].account_id, FeedSettings.PLAYER_ACCOUNT)
+	assert_true(_company.feed.posts[0].about_you)
+	assert_ne(_company.post_on_feed(&"big_claim", 4), "", "Un seul post par jour.")
+	assert_eq(_company.post_on_feed(&"meme", 5), "", "Le lendemain, c'est reparti.")
+
+
+func test_a_backfire_answers_the_post_and_costs_reputation() -> void:
+	var post: FeedPlayerPost = _data.feed.find_player_post(&"jab")
+	var chance: float = post.backfire_chance
+	post.backfire_chance = 1.0
+	var reputation: float = _company.reputation.value()
+	assert_eq(_company.post_on_feed(&"jab", 2), "")
+	post.backfire_chance = chance
+	assert_eq(_company.feed.posts.size(), 2)
+	assert_eq(_company.feed.posts[0].account_id, &"closedmind", "La réponse arrive au-dessus du post.")
+	assert_true(_company.feed.posts[0].text.contains(Feed.COMPANY_NAME))
+	assert_almost_eq(_company.reputation.value(), reputation + post.reputation + post.backfire_reputation, 0.01)
+
+
+func test_apologies_need_an_outage_the_day_before() -> void:
+	assert_ne(_company.post_on_feed(&"apology", 3), "")
+	var report: DayReport = DayReport.new()
+	report.outages = 1
+	_company.feed.end_day(_data.feed, _company, report, 2)
+	assert_eq(_company.post_on_feed(&"apology", 3), "")
+
+
+func test_player_post_days_are_saved() -> void:
+	_company.post_on_feed(&"meme", 6)
+	var copy: Feed = Feed.create(1)
+	copy.load_dict(_company.feed.to_dict())
+	assert_eq(copy.last_player_day, 6)
+	assert_ne(copy.post_blocker(_data.feed.find_player_post(&"meme"), 6), "")

@@ -469,6 +469,13 @@ func open_first_day(day: int) -> int:
 	return _generate_offers(day)
 
 
+## Publie un post du joueur sur Pioupiou le jour `day` ("" si c'est fait).
+func post_on_feed(id: StringName, day: int) -> String:
+	if is_bankrupt():
+		return "L'entreprise est en faillite : plus personne ne lit vos posts."
+	return feed.post_as_player(data.feed, self, id, day)
+
+
 ## Multiplicateur permanent des mégaprojets achetés pour cet effet.
 func megaproject_factor(effect: StringName) -> float:
 	return megaprojects.factor(data.megaprojects, effect)
