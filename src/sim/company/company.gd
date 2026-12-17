@@ -44,6 +44,8 @@ var products: Products
 var megaprojects: Megaprojects = Megaprojects.new()
 ## Trophées débloqués (succès drôles, hors campagne).
 var achievements: AchievementTracker = AchievementTracker.new()
+## Fil du réseau social Pioupiou.
+var feed: Feed
 ## Mode Sandbox : argent illimité, ni faillite ni campagne.
 var sandbox: bool = false
 var _contracts: Array[Contract] = []
@@ -72,6 +74,7 @@ static func create(game_data: GameData, seed_value: int) -> Company:
 	company.funding = Funding.create(game_data.funding, seed_value)
 	company.street = StreetMarket.create(seed_value)
 	company.products = Products.create(game_data.products, seed_value)
+	company.feed = Feed.create(seed_value)
 	company.mailbox.add(MailWriter.welcome_mail())
 	var gpu: GpuSpec = game_data.gpus.find(company.settings.starting_gpu)
 	var home: Deployment = Deployment.new(HOME_DEPLOYMENT, HOME_DEPLOYMENT_NAME, gpu, company.settings.starting_gpu_count)
@@ -618,6 +621,7 @@ func end_day(day: int, tick: int) -> DayReport:
 	staff.refresh_candidates(data.staff, tier.index, day + 1)
 	report.new_offers = _generate_offers(day + 1)
 	report.reputation_delta = reputation.value() - reputation_before
+	feed.end_day(data.feed, self, report, day)
 	return report
 
 

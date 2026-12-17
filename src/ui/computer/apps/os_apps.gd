@@ -17,6 +17,7 @@ const LINKEDOUT: StringName = &"linkedout"
 const PITCHR: StringName = &"pitchr"
 const OVERFIT_CLOUD: StringName = &"overfit_cloud"
 const FOLIES: StringName = &"folies"
+const PIOUPIOU: StringName = &"pioupiou"
 
 
 static func all() -> Array[OsApp]:
@@ -43,6 +44,8 @@ static func all() -> Array[OsApp]:
 				Color(0.36, 0.62, 1.0), Vector2(900, 760), StaffPage),
 		OsApp.new(PITCHR, "Pitchr", "Lever des fonds et entrer en Bourse", "$",
 				Color(0.95, 0.4, 0.72), Vector2(920, 780), FundingPage),
+		OsApp.new(PIOUPIOU, "Pioupiou", "Le réseau social où tout le monde parle de vous", "pio",
+				Color(0.45, 0.8, 1.0), Vector2(820, 760), PioupiouPage),
 		OsApp.new(FOLIES, "Folies", "Mégaprojets de fin de partie, pour dépenser des millions", "!!",
 				Color(0.98, 0.42, 0.36), Vector2(920, 760), MegaprojectsPage),
 		OsApp.new(LEADERBOARD, "Classements", "Benchs, concurrents et palmarès de la saison", "#1",

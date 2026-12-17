@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "pioupiou": {
+    "posts_per_day_min": 2,
+    "posts_per_day_max": 4,
+    "max_kept": 40,
+    "accounts": [
+      {"id": "wei", "name": "Wei · Support Alibubba", "handle": "@wei_alibubba", "color": "#ff8a3d"},
+      {"id": "closedmind", "name": "ClosedMind", "handle": "@closedmind", "color": "#9aa3ff"},
+      {"id": "groquette", "name": "PDG de Groquette", "handle": "@groquette_boss", "color": "#ff5c8a"},
+      {"id": "pomme", "name": "Pomme", "handle": "@pomme", "color": "#d9d9d9"},
+      {"id": "mistrale", "name": "Mistrale IA", "handle": "@mistrale_ia", "color": "#ffb347"},
+      {"id": "deepsick", "name": "DeepSick Labs", "handle": "@deepsick", "color": "#5ec8ff"},
+      {"id": "perplexe", "name": "Perplexe", "handle": "@perplexe", "color": "#6fe3c1"},
+      {"id": "kevin", "name": "Kévin (GPU d'occasion)", "handle": "@kevin_gpu_occaz", "color": "#3ddc84"},
+      {"id": "dev", "name": "Dev fatigué·e", "handle": "@dev_a_bout", "color": "#b0b7c3"},
+      {"id": "client", "name": "Client mécontent", "handle": "@client_vener", "color": "#ff6b6b"},
+      {"id": "gazette", "name": "La Gazette de l'IA", "handle": "@gazette_ia", "color": "#f5d76e"}
+    ],
+    "filler": [
+      {"account": "wei", "text": "Maintenance prévue ce soir de 22 h à 22 h. Elle peut déborder un peu, jusqu'à mars."},
+      {"account": "wei", "text": "Nos serveurs ont 99,9 % de disponibilité. Le chiffre, lui, est disponible 12 % du temps."},
+      {"account": "wei", "text": "Rappel : débrancher le serveur pour le refroidir n'est PAS une panne, c'est une pause."},
+      {"account": "wei", "text": "Nouveau datacenter ouvert ! Adresse : quelque part. Climatisation : prochainement."},
+      {"account": "closedmind", "text": "Notre prochain modèle sera tellement puissant que nous avons peur de le sortir. Abonnement Pro : 200 € par mois."},
+      {"account": "closedmind", "text": "Annonce majeure demain. Annonce de l'annonce aujourd'hui. Teaser de l'annonce de l'annonce hier."},
+      {"account": "groquette", "text": "Notre IA est la plus drôle du monde. Je le sais, c'est moi qui ai écrit les blagues."},
+      {"account": "groquette", "text": "Sondage : faut-il racheter la Lune ? Oui / Oui mais en tweet."},
+      {"account": "pomme", "text": "Pomme Intelligence arrive bientôt. Plus précisément : plus tard. Encore plus précisément : on verra."},
+      {"account": "pomme", "text": "Nous avons réinventé le copier-coller. Disponible en 2029 sur les modèles Pro Max Ultra."},
+      {"account": "mistrale", "text": "Nouvelle levée de fonds record. On garde le même croissant au petit-déjeuner, par respect des valeurs."},
+      {"account": "mistrale", "text": "Notre modèle parle 40 langues et râle dans les 40."},
+      {"account": "deepsick", "text": "Modèle entraîné pour le prix d'une trottinette. La Bourse a perdu 600 milliards en dix minutes. Désolé."},
+      {"account": "deepsick", "text": "Nouveau papier : nous avons divisé le coût par dix. Le onzième, on le garde pour la prochaine fois."},
+      {"account": "perplexe", "text": "Le moteur de réponses qui cite ses sources. Source : nous."},
+      {"account": "kevin", "text": "Arrivage de H100 « reconditionnées ». Reconditionnées par qui ? Pas de questions."},
+      {"account": "kevin", "text": "Promo du jour : une RTX achetée, un ventilateur offert (il marche à moitié, comme la RTX)."},
+      {"account": "dev", "text": "J'ai demandé à l'IA de corriger mon bug. Elle a supprimé le fichier. Plus de bug. Elle a raison."},
+      {"account": "dev", "text": "Mon prompt fait maintenant 14 pages. Je crois que j'écris un roman pour un modèle qui ne le lira pas."},
+      {"account": "dev", "text": "Réunion de 2 h pour choisir entre deux modèles. On a pris le troisième, celui que personne n'avait testé."},
+      {"account": "client", "text": "Mon chatbot m'a dit que j'avais raison. Je ne lui avais encore rien demandé."},
+      {"account": "gazette", "text": "Étude : 87 % des startups d'IA sont deux personnes et une carte graphique dans un garage. Les 13 % restants mentent."},
+      {"account": "gazette", "text": "Tendance : les « agents IA » remplacent les stagiaires. Les stagiaires remplacent les agents IA quand ils plantent."}
+    ],
+    "reactions": {
+      "outage": [
+        {"account": "wei", "text": "Petit souci technique chez {company}. Pas de panique : le serveur a juste besoin d'un câlin et d'un redémarrage."},
+        {"account": "client", "text": "L'API de {company} est encore tombée. Je commence à connaître le message d'erreur par cœur. Il est presque beau."},
+        {"account": "dev", "text": "Status page de {company} : tout est vert. Mon terminal : tout est rouge. Qui croire ?"},
+        {"account": "wei", "text": "{company} a ouvert un ticket. Nous l'avons lu. Nous l'avons trouvé très bien écrit. Fin de l'intervention."}
+      ],
+      "sla_fail": [
+        {"account": "client", "text": "{company} m'avait promis une réponse en 2 secondes. J'ai eu le temps de faire un café. Et de le boire."},
+        {"account": "client", "text": "SLA de {company} : Service Largement Approximatif."},
+        {"account": "groquette", "text": "Chez nous au moins, quand on est lents, on le fait exprès. Coucou {company}."}
+      ],
+      "sla_good": [
+        {"account": "client", "text": "Je dois avouer que l'API de {company} est rapide. Je suis presque déçu, je n'ai plus d'excuse pour ne pas bosser."},
+        {"account": "dev", "text": "Migré chez {company} ce matin. Ça marche du premier coup. Je ne sais pas quoi faire de mon après-midi."},
+        {"account": "perplexe", "text": "Nous utilisons désormais {company} en coulisses. Merci de ne pas le dire à nos investisseurs."}
+      ],
+      "tier": [
+        {"account": "gazette", "text": "{company} change de catégorie. Le garage reste, mais il a maintenant un badge visiteur."},
+        {"account": "closedmind", "text": "Félicitations à {company} pour sa croissance. Nous serions ravis d'en discuter. Ou de vous racheter. Ou les deux."},
+        {"account": "mistrale", "text": "Bravo {company} ! Si vous cherchez un croissant souverain pour fêter ça, on a ce qu'il faut."}
+      ],
+      "goal": [
+        {"account": "gazette", "text": "{company} vient de franchir une nouvelle étape. Le fondateur ou la fondatrice a été vu·e souriant brièvement."},
+        {"account": "kevin", "text": "{company}, c'est un ancien client à moi. Je dis ça, je dis rien. Mais je le dis."}
+      ],
+      "megaproject": [
+        {"account": "groquette", "text": "{company} achète des trucs absurdes avec son argent ? Enfin quelqu'un qui me comprend."},
+        {"account": "gazette", "text": "Folie des grandeurs : {company} vient de s'offrir quelque chose que personne n'a demandé. Les actionnaires applaudissent nerveusement."}
+      ]
+    }
+  }
+}

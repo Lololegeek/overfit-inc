@@ -1,0 +1,83 @@
+class_name Feed
+extends RefCounted
+## Fil du réseau social Pioupiou : chaque soir, quelques posts des comptes
+## parodiques, et des réactions à la journée du joueur (pannes, SLA, palier,
+## objectif, mégaprojet). Le plus récent en premier.
+
+const RNG_SALT: int = 0xB1D5
+const COMPANY_NAME: String = "Overfit Inc."
+## Les posts sur vous font plus de likes si vous possédez Pioupiou.
+const OWNER_PROJECT: StringName = &"buy_pioupiou"
+
+var rng: RngService
+var posts: Array[FeedPost] = []
+var _megaprojects_seen: int = 0
+
+
+static func create(seed_value: int) -> Feed:
+	var feed: Feed = Feed.new()
+	feed.rng = RngService.new(seed_value ^ RNG_SALT)
+	return feed
+
+
+## Publie les posts du soir de la journée `day` d'après le rapport du jour.
+func end_day(settings: FeedSettings, company: Company, report: DayReport, day: int) -> void:
+	var triggers: Array[StringName] = _triggers(company, report)
+	for trigger: StringName in triggers:
+		var lines: Array[FeedLine] = settings.reaction_lines(trigger)
+		if not lines.is_empty():
+			_publish(settings, company, lines[rng.next_int_range(0, lines.size() - 1)], day, true)
+	var count: int = rng.next_int_range(settings.posts_per_day_min, settings.posts_per_day_max)
+	for i: int in count:
+		if settings.filler.is_empty():
+			break
+		_publish(settings, company, settings.filler[rng.next_int_range(0, settings.filler.size() - 1)], day, false)
+	while posts.size() > settings.max_kept:
+		posts.pop_back()
+
+
+func _triggers(company: Company, report: DayReport) -> Array[StringName]:
+	var result: Array[StringName] = []
+	if report.outages > 0:
+		result.append(&"outage")
+	if report.contracts_failed > 0:
+		result.append(&"sla_fail")
+	elif report.contracts_met >= 2 and rng.chance(0.35):
+		result.append(&"sla_good")
+	if report.tier_reached >= 0:
+		result.append(&"tier")
+	if not report.goals_completed.is_empty():
+		result.append(&"goal")
+	var owned: int = company.megaprojects.owned.size()
+	if owned > _megaprojects_seen:
+		result.append(&"megaproject")
+	_megaprojects_seen = owned
+	return result
+
+
+func _publish(settings: FeedSettings, company: Company, line: FeedLine, day: int, about_you: bool) -> void:
+	var post: FeedPost = FeedPost.new()
+	post.account_id = line.account_id
+	post.text = line.text.replace("{company}", COMPANY_NAME)
+	post.day = day
+	post.about_you = about_you
+	var reach: float = 1.0 + company.funding.hype / 25.0
+	if about_you and company.megaprojects.owns(OWNER_PROJECT):
+		reach *= 3.0
+	post.likes = roundi(rng.next_int_range(3, 400) * reach)
+	posts.push_front(post)
+
+
+func to_dict() -> Dictionary:
+	var raw: Array[Dictionary] = []
+	for post: FeedPost in posts:
+		raw.append(post.to_dict())
+	return {"rng": rng.to_dict(), "posts": raw, "megaprojects_seen": _megaprojects_seen}
+
+
+func load_dict(data: Dictionary) -> void:
+	rng = RngService.from_dict(SaveRead.dict(data, "rng"))
+	_megaprojects_seen = SaveRead.int_of(data, "megaprojects_seen")
+	posts.clear()
+	for raw: Dictionary in SaveRead.dicts(data, "posts"):
+		posts.append(FeedPost.from_dict(raw))
