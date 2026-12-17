@@ -1,7 +1,7 @@
 class_name HudCompanyCard
 extends PanelContainer
 ## Carte de l'entreprise en haut à gauche du HUD : logo, palier, réputation,
-## mails non lus et objectif en cours de la campagne.
+## mails non lus, objectif en cours de la campagne et défi de la semaine.
 
 var _tier_pill: PanelContainer
 var _mail_pill: PanelContainer
@@ -10,6 +10,7 @@ var _reputation_label: Label
 var _goal_box: VBoxContainer
 var _goal_title: Label
 var _goal_progress: Label
+var _challenge: Label
 
 
 func _init() -> void:
@@ -72,6 +73,12 @@ func _init() -> void:
 	_goal_progress.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_goal_progress.custom_minimum_size = Vector2(270, 0)
 	_goal_box.add_child(_goal_progress)
+	_challenge = UiKit.label("", 12, UiKit.GOLD, UiKit.FONT_BOLD)
+	_challenge.name = "ChallengeLine"
+	_challenge.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_challenge.custom_minimum_size = Vector2(270, 0)
+	_challenge.visible = false
+	rows.add_child(_challenge)
 
 
 func show_company(company: Company) -> void:
@@ -84,10 +91,25 @@ func show_company(company: Company) -> void:
 	_reputation_bar.value = clampf(reputation / 100.0, 0.0, 1.0)
 	_reputation_label.text = "%d" % roundi(reputation)
 	_show_goal(company)
+	_show_challenge(company)
 
 
 func goal_text() -> String:
 	return _goal_title.text
+
+
+func challenge_text() -> String:
+	return _challenge.text if _challenge.visible else ""
+
+
+func _show_challenge(company: Company) -> void:
+	var challenges: WeeklyChallenges = company.challenges
+	var def: ChallengeDef = company.data.challenges.find(challenges.current) if challenges != null else null
+	_challenge.visible = def != null and not company.sandbox
+	if not _challenge.visible:
+		return
+	var state: String = "réussi ✓" if challenges.done else challenges.progress_text(def, company)
+	_challenge.text = "DÉFI · %s · %s" % [def.title, state]
 
 
 func _show_goal(company: Company) -> void:
