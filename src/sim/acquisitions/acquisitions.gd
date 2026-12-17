@@ -21,6 +21,7 @@ var pending_day: int = NONE
 var pending_price_cents: int = 0
 var pending_share_cents: int = 0
 var refused: int = 0
+var last_refuse_day: int = NONE
 var sold: bool = false
 var sold_to: StringName = &""
 var sold_day: int = NONE
@@ -104,6 +105,7 @@ func answer(settings: AcquisitionSettings, company: Company, mail: MailMessage, 
 		mail.answer = "Votre réponse : %s\n\n%s" % [choice.label, buyer.accept_reply]
 	else:
 		refused += 1
+		last_refuse_day = day
 		company.funding.add_hype(settings.refuse_hype)
 		company.reputation.change(settings.refuse_reputation)
 		mail.answer = "Votre réponse : %s\n\n%s" % [choice.label, buyer.refuse_reply]
@@ -124,7 +126,7 @@ func to_dict() -> Dictionary:
 	return {"rng": rng.to_dict(), "last_offer_day": last_offer_day, "pending_mail_id": pending_mail_id,
 			"pending_buyer": String(pending_buyer), "pending_day": pending_day,
 			"pending_price_cents": pending_price_cents, "pending_share_cents": pending_share_cents,
-			"refused": refused, "sold": sold, "sold_to": String(sold_to), "sold_day": sold_day,
+			"refused": refused, "last_refuse_day": last_refuse_day, "sold": sold, "sold_to": String(sold_to), "sold_day": sold_day,
 			"sold_share_cents": sold_share_cents}
 
 
@@ -137,6 +139,7 @@ func load_dict(data: Dictionary) -> void:
 	pending_price_cents = SaveRead.int_of(data, "pending_price_cents")
 	pending_share_cents = SaveRead.int_of(data, "pending_share_cents")
 	refused = SaveRead.int_of(data, "refused")
+	last_refuse_day = SaveRead.int_of(data, "last_refuse_day", NONE)
 	sold = SaveRead.bool_of(data, "sold")
 	sold_to = SaveRead.id(data, "sold_to")
 	sold_day = SaveRead.int_of(data, "sold_day", NONE)

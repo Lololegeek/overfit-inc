@@ -218,6 +218,15 @@ func test_a_buyout_offer_starts_rumours_on_pioupiou() -> void:
 	assert_false(_has_reaction_from(_data.feed.reaction_lines(&"buyout")))
 
 
+func test_a_refused_buyout_is_celebrated_on_pioupiou() -> void:
+	_company.acquisitions.last_refuse_day = 14
+	_company.feed.end_day(_data.feed, _company, DayReport.new(), 14)
+	assert_true(_has_reaction_from(_data.feed.reaction_lines(&"buyout_refused")), "Dire non à un géant, ça se commente.")
+	_company.feed.posts.clear()
+	_company.feed.end_day(_data.feed, _company, DayReport.new(), 15)
+	assert_false(_has_reaction_from(_data.feed.reaction_lines(&"buyout_refused")))
+
+
 func test_a_won_challenge_gets_a_cheer_on_pioupiou() -> void:
 	_company.challenges.last_win_day = 12
 	_company.feed.end_day(_data.feed, _company, DayReport.new(), 12)

@@ -171,6 +171,14 @@
         {"account": "dev", "text": "Rumeur de rachat de {company}. J'ai déjà mis à jour mon CV, mon LinkedOut et mon fond d'écran de plage."},
         {"account": "jean_michel", "text": "On me dit que {company} reçoit des offres de rachat. Personne ne m'a proposé de racheter le pigeon. Il vaut pourtant très cher."}
       ],
+      "buyout_refused": [
+        {"account": "gazette", "text": "{company} refuse un rachat à plusieurs millions. Le fondateur aurait déclaré : « Je préfère perdre de l'argent moi-même, merci. »"},
+        {"account": "closedmind", "text": "Nous n'avons jamais voulu racheter {company}. Le mail est parti tout seul. Notre IA a des initiatives."},
+        {"account": "wei", "text": "{company} refuse aussi les tasses ? Très bien. Nous gardons les tasses. Les tasses se souviendront."},
+        {"account": "kevin", "text": "{company} a dit non au rachat. Respect. Moi je dis jamais non, la preuve j'ai acheté 40 câbles HDMI hier."},
+        {"account": "dev", "text": "Mon boss vient de refuser un rachat. J'ai remis le fond d'écran de bureau. Le fond d'écran de plage reste dans un dossier, au cas où."},
+        {"account": "jean_michel", "text": "{company} a refusé le rachat !! Je savais que j'étais irremplaçable. Le pigeon aussi est soulagé, il avait peur d'être revendu avec les meubles."}
+      ],
       "rival_release": [
         {"account": "closedmind", "text": "Notre nouveau modèle est disponible. Il est meilleur sur tous les benchmarks que nous avons choisis nous-mêmes."},
         {"account": "deepsick", "text": "Nouveau modèle, entraîné pour le prix d'un kebab. Sauce blanche incluse dans les poids."},

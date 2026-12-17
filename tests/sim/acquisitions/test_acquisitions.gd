@@ -91,6 +91,7 @@ func test_refusing_gives_hype_and_counts_for_the_trophy() -> void:
 	assert_eq(_company.answer_mail(mail.id, Acquisitions.REFUSE, 101, 0), "")
 	assert_false(_company.acquisitions.sold)
 	assert_eq(_company.acquisitions.refused, 1)
+	assert_eq(_company.acquisitions.last_refuse_day, 101, "Pioupiou commente le refus le soir même.")
 	assert_gt(_company.funding.hype, hype)
 	assert_ne(_company.answer_mail(mail.id, Acquisitions.ACCEPT, 102, 0), "", "On ne peut pas revenir sur un refus.")
 
