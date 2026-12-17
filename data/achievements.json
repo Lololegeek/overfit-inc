@@ -118,6 +118,30 @@
         "secret": true
       },
       {
+        "id": "season_champion",
+        "name": "Client n°1, pour de vrai",
+        "description": "Finir à la première place du classement de fin de saison. Jean-Michel encadre la capture d'écran et la poste chez Alibubba.",
+        "condition": {"type": "season_rank", "value": 1}
+      },
+      {
+        "id": "bench_top",
+        "name": "Benchmaxxing",
+        "description": "Avoir un modèle en tête d'un benchmark. Personne ne l'utilise, mais il est en tête, et c'est écrit en gros.",
+        "condition": {"type": "bench_rank", "value": 1}
+      },
+      {
+        "id": "weight_factory",
+        "name": "Usine à poids",
+        "description": "Entraîner 10 modèles. Le ventilateur de la RX 6600 a déposé un préavis de grève.",
+        "condition": {"type": "trained_models", "value": 10}
+      },
+      {
+        "id": "funding_addict",
+        "name": "Accro aux levées",
+        "description": "Boucler 4 levées de fonds. Votre deck fait maintenant 140 slides, dont 3 utiles.",
+        "condition": {"type": "funding_rounds", "value": 4}
+      },
+      {
         "id": "ipo",
         "name": "Ding ding ding",
         "description": "Entrer en Bourse. Vous avez sonné la cloche si fort qu'elle est fêlée.",

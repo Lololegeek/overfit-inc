@@ -46,6 +46,19 @@ func test_new_conditions_measure_the_company() -> void:
 		assert_has(ids, expected)
 
 
+func test_rank_trophies_need_the_first_place() -> void:
+	_company.stats.best_season_rank = 2
+	var ids: Array[StringName] = []
+	for def: AchievementDef in _company.check_achievements(0):
+		ids.append(def.id)
+	assert_does_not_have(ids, &"season_champion", "Deuxième ne suffit pas.")
+	_company.stats.best_season_rank = 1
+	ids.clear()
+	for def: AchievementDef in _company.check_achievements(1):
+		ids.append(def.id)
+	assert_has(ids, &"season_champion")
+
+
 func test_firing_counts_for_the_hr_trophy() -> void:
 	_company.tier.index = 4
 	_company.staff.refresh_candidates(_data.staff, 4, 0)
