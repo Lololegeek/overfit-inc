@@ -154,6 +154,18 @@
         "condition": {"type": "morale", "value": 90}
       },
       {
+        "id": "pen_pal",
+        "name": "Correspondant·e de Jean-Michel",
+        "description": "Recevoir 10 mails de la saga Alibubba. Jean-Michel a imprimé vos réponses et les a rangées dans un classeur « Client n°1 », avec des intercalaires.",
+        "condition": {"type": "saga_mails", "value": 10}
+      },
+      {
+        "id": "saga_veteran",
+        "name": "Quatre saisons de bonheur client",
+        "description": "Recevoir 25 mails de la saga Alibubba. Le pigeon vous reconnaît. Il ne vous fait plus peur. Enfin, moins.",
+        "condition": {"type": "saga_mails", "value": 25}
+      },
+      {
         "id": "ipo",
         "name": "Ding ding ding",
         "description": "Entrer en Bourse. Vous avez sonné la cloche si fort qu'elle est fêlée.",

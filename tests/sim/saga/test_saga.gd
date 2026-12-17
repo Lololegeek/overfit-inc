@@ -201,3 +201,13 @@ func test_season_four_branches_on_beta_shares_and_buyout() -> void:
 	assert_false(other.has(&"s4_shareholders"), "Sans actions, pas d'assemblée.")
 	assert_true(other.has(&"s4_pigeon_strike"))
 	assert_true(other.has(&"season_four_finale"))
+
+
+func test_received_mails_count_for_the_saga_trophies() -> void:
+	var seen: Array[StringName] = _play_all({})
+	assert_eq(_company.saga.received, seen.size(), "Les chapitres sautés ne comptent pas.")
+	assert_gte(_company.saga.received, 25, "Tous les chemins donnent le trophée des quatre saisons.")
+	_company.check_achievements(_company.saga.last_day)
+	assert_true(_company.achievements.is_unlocked(&"saga_veteran"))
+	var restored: Company = CompanyCodec.decode(CompanyCodec.encode(_company), _data)
+	assert_eq(restored.saga.received, _company.saga.received)

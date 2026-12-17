@@ -30,11 +30,13 @@ const FEED_BACKFIRES: StringName = &"feed_backfires"
 const PARTIES: StringName = &"parties"
 ## Moral de l'équipe (0 sans équipe).
 const MORALE: StringName = &"morale"
+## Mails de la saga Alibubba reçus.
+const SAGA_MAILS: StringName = &"saga_mails"
 const TYPES: Array[StringName] = [
 	CONTRACTS_SIGNED, CONTRACTS_COMPLETED, DAYS, RENTALS, TIER, REPUTATION, CASH_EUR, BENCH_RANK, SEASON_RANK,
 	TRAINED_MODELS, STAFF_HIRED, SERVERS_BUILT, FUNDING_ROUNDS, PUBLIC,
 	OUTAGES, STAFF_FIRED, STREET_PURCHASES, MEGAPROJECTS, SITES, HYPE, FEED_POSTS, FEED_BACKFIRES,
-	PARTIES, MORALE,
+	PARTIES, MORALE, SAGA_MAILS,
 ]
 
 var type: StringName
@@ -112,6 +114,8 @@ func measure(company: Company) -> float:
 			return company.stats.parties_thrown
 		MORALE:
 			return company.staff.morale.value if not company.staff.employees.is_empty() else 0.0
+		SAGA_MAILS:
+			return company.saga.received
 	return 0.0
 
 

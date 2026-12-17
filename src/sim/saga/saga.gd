@@ -12,6 +12,8 @@ var flags: Array[StringName] = []
 var boost_factor: float = 1.0
 ## Le bonus de fiabilité dure jusqu'à ce jour exclu.
 var boost_until_day: int = 0
+## Chapitres effectivement reçus (les chapitres sautés ne comptent pas).
+var received: int = 0
 
 
 func is_over(settings: SagaSettings) -> bool:
@@ -54,6 +56,7 @@ func tick(settings: SagaSettings, day: int) -> MailMessage:
 			return null
 		next_index += 1
 		last_day = day
+		received += 1
 		return _mail(settings, chapter, day)
 	return null
 
@@ -101,7 +104,7 @@ func to_dict() -> Dictionary:
 	for flag: StringName in flags:
 		names.append(String(flag))
 	return {"next_index": next_index, "last_day": last_day, "flags": names,
-			"boost_factor": boost_factor, "boost_until_day": boost_until_day}
+			"boost_factor": boost_factor, "boost_until_day": boost_until_day, "received": received}
 
 
 func load_dict(data: Dictionary) -> void:
@@ -112,3 +115,5 @@ func load_dict(data: Dictionary) -> void:
 		flags.append(StringName(flag))
 	boost_factor = SaveRead.float_of(data, "boost_factor", 1.0)
 	boost_until_day = SaveRead.int_of(data, "boost_until_day")
+	# Vieilles sauvegardes : on estime avec l'avancement (qui compte aussi les sautés).
+	received = SaveRead.int_of(data, "received", next_index)
