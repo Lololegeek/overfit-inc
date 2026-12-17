@@ -197,3 +197,13 @@ func test_parties_and_resignations_get_a_reaction() -> void:
 	_company.feed.end_day(_data.feed, _company, report, 4)
 	assert_true(_has_reaction_from(_data.feed.reaction_lines(&"team_quit")))
 	assert_false(_has_reaction_from(_data.feed.reaction_lines(&"party")), "La fête d'hier n'est plus une nouvelle.")
+
+
+func test_jean_michel_posts_when_a_saga_mail_arrives() -> void:
+	assert_not_null(_data.feed.find_account(&"jean_michel"))
+	_company.saga.last_day = 6
+	_company.feed.end_day(_data.feed, _company, DayReport.new(), 6)
+	assert_true(_has_reaction_from(_data.feed.reaction_lines(&"saga")), "Jean-Michel annonce son mail sur Pioupiou.")
+	_company.feed.posts.clear()
+	_company.feed.end_day(_data.feed, _company, DayReport.new(), 7)
+	assert_false(_has_reaction_from(_data.feed.reaction_lines(&"saga")))

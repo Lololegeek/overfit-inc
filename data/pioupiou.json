@@ -6,6 +6,7 @@
     "max_kept": 40,
     "accounts": [
       {"id": "wei", "name": "Wei · Support Alibubba", "handle": "@wei_alibubba", "color": "#ff8a3d"},
+      {"id": "jean_michel", "name": "Jean-Michel · Bonheur Client", "handle": "@jm_bonheur", "color": "#ffd166"},
       {"id": "closedmind", "name": "ClosedMind", "handle": "@closedmind", "color": "#9aa3ff"},
       {"id": "groquette", "name": "PDG de Groquette", "handle": "@groquette_boss", "color": "#ff5c8a"},
       {"id": "pomme", "name": "Pomme", "handle": "@pomme", "color": "#d9d9d9"},
@@ -147,6 +148,14 @@
         {"account": "gazette", "text": "Fin de saison : {company} termine loin du podium. Leur communiqué parle de « saison d'apprentissage »."},
         {"account": "dev", "text": "Classement de la saison : {company} est dans le tableau. Pas en haut, mais dans le tableau. On prend."},
         {"account": "deepsick", "text": "Nous avons battu {company} au classement avec un budget de 12 euros et un stagiaire. Le stagiaire est très fier."}
+      ],
+      "saga": [
+        {"account": "jean_michel", "text": "Je viens d'écrire à mon client n°1. Je ne dirai pas qui c'est. Indice : c'est {company}. ☁️💌"},
+        {"account": "jean_michel", "text": "Nouveau mail envoyé à {company} ! Trois émojis et une pièce jointe : un mug, en PDF."},
+        {"account": "jean_michel", "text": "Thread 🧵 1/27 : pourquoi le bonheur client est un sport de combat. 2/27 : parce que. 3/27 : le pigeon est d'accord."},
+        {"account": "jean_michel", "text": "Rappel : un client heureux, c'est un client qui répond à mes mails. Coucou {company} 👋"},
+        {"account": "jean_michel", "text": "Je viens de relire mon dernier mail à {company}. Je pleure. C'est beau. C'est moi qui l'ai écrit."},
+        {"account": "jean_michel", "text": "Le pigeon a relu mon mail avant l'envoi. Il n'a rien corrigé. Il a mangé le coin de la feuille."}
       ],
       "rival_release": [
         {"account": "closedmind", "text": "Notre nouveau modèle est disponible. Il est meilleur sur tous les benchmarks que nous avons choisis nous-mêmes."},
