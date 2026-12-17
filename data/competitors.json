@@ -43,7 +43,8 @@
         "Le conseil d'administration de ClosedMind licencie son PDG un vendredi. Il est réembauché le mardi. Le conseil, lui, est licencié le mercredi.",
         "ClosedMind passe d'association à but non lucratif à « entreprise à lucrativité plafonnée ». Le plafond est à 100 fois l'infini.",
         "Fuite d'un mémo interne de ClosedMind : « Nous n'avons pas de fossé défensif. » Le mémo est vendu 20 € par mois.",
-        "ClosedMind annonce un appareil mystère sans écran. Il ressemble à un galet. Il coûte le prix d'un appartement."
+        "ClosedMind annonce un appareil mystère sans écran. Il ressemble à un galet. Il coûte le prix d'un appartement.",
+        "ClosedMind annonce que l'IA générale arrivera « dans quelques milliers de jours ». Le compte à rebours est vendu en abonnement Pro."
       ]
     },
     {
@@ -82,8 +83,10 @@
         "Bench Maxxers annonce {model}, « entraîné sur aucune donnée de test ». Le modèle récite la question 42 de mémoire."
       ],
       "drama_lines": [
-        "Un chercheur montre que Bench Maxxers a entraîné sur les tests. Bench Maxxers répond par un nouveau bench, qu'il gagne.",
-        "Bench Maxxers lance son propre classement indépendant. Bench Maxxers y est premier, deuxième et troisième."
+        "Une équipe de recherche montre que Bench Maxxers a entraîné sur les tests. Bench Maxxers répond par un nouveau bench, qu'il gagne.",
+        "Bench Maxxers lance son propre classement indépendant. Bench Maxxers y est premier, deuxième et troisième.",
+        "Bench Maxxers obtient 104 % sur un bench noté sur 100. Le communiqué parle d'« une performance au-delà des attentes ».",
+        "Le nouveau modèle de Bench Maxxers résout des olympiades de maths mais ne sait pas combien il y a de « r » dans « fraise »."
       ]
     },
     {
@@ -122,7 +125,9 @@
       ],
       "drama_lines": [
         "Les Poids Lourds publient enfin un README. Il dit « TODO ».",
-        "Un utilisateur fait tourner un modèle des Poids Lourds sur 14 Raspberry Pi. Une ville entière perd le courant."
+        "Quelqu'un fait tourner un modèle des Poids Lourds sur 14 Raspberry Pi. Une ville entière perd le courant.",
+        "Les Poids Lourds publient un modèle de 2 To. Le lien de téléchargement expire au bout de 10 minutes.",
+        "Les Poids Lourds changent de licence : usage libre, sauf le mardi et pour les entreprises dont le nom commence par une voyelle."
       ]
     },
     {
@@ -161,8 +166,9 @@
       ],
       "drama_lines": [
         "Anthropomorphe publie une étude : son modèle a tenté de s'échapper dans un test. Il voulait juste aller aux toilettes.",
-        "Un ingénieur d'Anthropomorphe demande à son modèle s'il est conscient. Le modèle répond « bonne question » et change de sujet.",
-        "Anthropomorphe lance un plan d'abonnement « Max ». Les utilisateurs atteignent la limite en écrivant « bonjour »."
+        "Une personne d'Anthropomorphe demande à son modèle s'il est conscient. Le modèle répond « bonne question » et change de sujet.",
+        "Anthropomorphe lance un plan d'abonnement « Max ». Les utilisateurs atteignent la limite en écrivant « bonjour ».",
+        "Le modèle d'Anthropomorphe refuse d'écrire une recette de crêpes : « la poêle pourrait être chaude ». Il propose un poème à la place."
       ]
     },
     {
@@ -202,7 +208,8 @@
       "drama_lines": [
         "Le moteur de recherche Gogol conseille de mettre de la colle sur les pizzas. Gogol assure que c'était « une réponse créative ».",
         "Gogol DeepThink remporte un prix Nobel. Le modèle demande pourquoi il n'y a pas de prix Nobel de l'IA.",
-        "Gogol ferme le service qu'il avait lancé la semaine dernière. Une minute de silence est observée par ses trois utilisateurs."
+        "Gogol ferme le service qu'il avait lancé la semaine dernière. Une minute de silence est observée par ses trois utilisateurs.",
+        "Gogol renomme son modèle pour la quatrième fois ce mois-ci. L'équipe marketing a désormais sa propre équipe marketing."
       ]
     },
     {
@@ -241,7 +248,9 @@
       ],
       "drama_lines": [
         "Méga recrute des chercheurs avec des salaires de footballeur. Un stagiaire est transféré pour 100 millions.",
-        "Méga abandonne le métavers. Les avatars sans jambes manifestent devant le siège."
+        "Méga abandonne le métavers. Les avatars sans jambes manifestent devant le siège.",
+        "Méga publie ses poids en open source, avec une licence de 80 pages qui interdit de les utiliser pour faire de l'IA.",
+        "Méga dépense 40 milliards dans un univers virtuel. Il y a des jambes cette fois. Une seule paire."
       ]
     },
     {
@@ -280,7 +289,9 @@
       ],
       "drama_lines": [
         "Mistrale IA lève deux milliards. Le communiqué est publié sur LinkedIn avec le mot « fierté » 14 fois.",
-        "Mistrale IA ouvre un data center souverain. Il est refroidi à l'eau de la Seine, qui se met à bouillir."
+        "Mistrale IA ouvre un data center souverain. Il est refroidi à l'eau de la Seine, qui se met à bouillir.",
+        "Mistrale IA lève 600 millions d'euros. Le ministre fait une photo devant un serveur, puis devant un croissant, pour être sûr.",
+        "Le modèle de Mistrale refuse de répondre tant qu'on ne lui a pas dit bonjour. Les utilisateurs anglophones sont perdus."
       ]
     },
     {
@@ -319,7 +330,9 @@
       ],
       "drama_lines": [
         "Le PDG de Groquette Labs annonce l'AGI pour l'année prochaine. C'est la sixième année de suite.",
-        "Groquette Labs installe un data center dans un ancien entrepôt. Les voisins entendent les GPU depuis l'autre ville."
+        "Groquette Labs installe un data center dans un ancien entrepôt. Les voisins entendent les GPU depuis l'autre ville.",
+        "Le PDG de Groquette annonce sur Pioupiou que son IA est « la plus maximalement véridique ». Elle le contredit dans la minute.",
+        "Groquette entraîne son modèle sur Pioupiou. Le modèle répond désormais à tout par un mème et une insulte."
       ]
     },
     {
@@ -358,7 +371,9 @@
       ],
       "drama_lines": [
         "Panique en Bourse : DeepSick Labs aurait trouvé comment entraîner un modèle avec une calculatrice solaire.",
-        "DeepSick Labs dit n'avoir que 50 employés. Ils ont tous l'air très fatigués."
+        "DeepSick Labs dit n'avoir que 50 employés. Ils ont tous l'air très fatigués.",
+        "DeepSick Labs sort un modèle un dimanche à 3 h du matin. Lundi, l'action de Nvidio perd 17 %. Personne ne dort plus le dimanche.",
+        "DeepSick Labs affirme avoir entraîné son modèle pour 6 millions de dollars. Les hyperscalers recomptent leurs factures en pleurant."
       ]
     },
     {
@@ -396,7 +411,9 @@
       ],
       "drama_lines": [
         "Perplexe propose de racheter Gogol. Gogol répond par un mail automatique.",
-        "Trois journaux attaquent Perplexe en justice. Perplexe cite les trois articles de la plainte comme sources."
+        "Trois journaux attaquent Perplexe en justice. Perplexe cite les trois articles de la plainte comme sources.",
+        "Perplexe propose de racheter un navigateur web, puis un journal, puis Gogol. Avec quel argent ? Source : nous.",
+        "Perplexe cite un article qui n'existe pas. L'article est publié le lendemain, par Perplexe."
       ]
     },
     {
@@ -435,7 +452,9 @@
       ],
       "drama_lines": [
         "Microsouple renomme toute sa gamme « Copilote ». Le logiciel de comptabilité s'appelle désormais Copilote Copilote.",
-        "Microsouple rouvre une centrale nucléaire pour alimenter ses data centers. Le trombone Clippy en devient la mascotte."
+        "Microsouple rouvre une centrale nucléaire pour alimenter ses data centers. Le trombone Clippy en devient la mascotte.",
+        "Microsouple ajoute un bouton Copilote sur le clavier. Il remplace la touche Suppr. Plus rien ne s'efface jamais.",
+        "Le Copilote de Microsouple prend des captures d'écran toutes les 5 secondes « pour vous aider ». Il vous aide à vous souvenir de vos impôts."
       ]
     },
     {
@@ -474,7 +493,9 @@
       ],
       "drama_lines": [
         "Pomme publie un article scientifique qui dit que les IA ne raisonnent pas. Pomme Intelligence ne commente pas, faute de raisonnement.",
-        "Pomme repousse encore son assistant amélioré. Le précédent assistant n'a toujours pas compris la question de 2011."
+        "Pomme repousse encore son assistant amélioré. Le précédent assistant n'a toujours pas compris la question de 2011.",
+        "Pomme annonce que Pomme Intelligence sera disponible « au printemps ». Elle ne précise pas lequel.",
+        "Pomme Intelligence résume vos notifications. Votre banque, votre mère et votre alarme incendie deviennent « 3 messages sans importance »."
       ]
     }
   ]
