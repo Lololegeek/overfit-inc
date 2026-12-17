@@ -124,4 +124,4 @@ func _show_goal(company: Company) -> void:
 		_goal_progress.text = "Campagne terminée : %d / %d" % [catalog.size(), catalog.size()]
 		return
 	_goal_title.text = goal.title
-	_goal_progress.text = "%d / %d · %s" % [company.goals.completed + 1, catalog.size(), goal.condition.progress_text(company)]
+	_goal_progress.text = "Étape %d sur %d · %s" % [company.goals.completed + 1, catalog.size(), goal.condition.progress_text(company)]
