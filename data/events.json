@@ -286,7 +286,7 @@
       "chance_per_day": 0.006,
       "min_day": 20,
       "effect": "rival_boost",
-      "value": 4,
+      "value": 3,
       "days": 1,
       "lines": [
         "Groquette Labs branche 200 000 GPU de plus. Le PDG tweete une photo du câble d'alimentation. Leurs scores bondissent.",
