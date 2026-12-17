@@ -62,3 +62,21 @@ func test_desktop_starts_in_fullscreen_and_window_mode_round_trips() -> void:
 
 func test_old_custom_preset_value_stays_custom() -> void:
 	assert_eq(GraphicsSettings.from_dict({"preset": 3}).preset, GraphicsSettings.Preset.CUSTOM)
+
+
+func test_volume_is_kept_by_presets_and_snapped() -> void:
+	var settings: GraphicsSettings = GraphicsSettings.from_dict({"volume": 0.3})
+	assert_eq(settings.volume, 0.25)
+	settings.apply_preset(GraphicsSettings.Preset.LOW)
+	assert_eq(settings.volume, 0.25, "Un préréglage graphique ne touche pas au son.")
+	assert_eq(GraphicsSettings.from_dict({}).volume, 1.0)
+	assert_eq(GraphicsSettings.from_dict(settings.to_dict()).volume, 0.25)
+
+
+func test_audio_volume_mutes_at_zero() -> void:
+	AudioVolume.apply(0.0)
+	assert_true(AudioServer.is_bus_mute(AudioVolume.MASTER_BUS))
+	AudioVolume.apply(0.5)
+	assert_false(AudioServer.is_bus_mute(AudioVolume.MASTER_BUS))
+	assert_almost_eq(AudioServer.get_bus_volume_db(AudioVolume.MASTER_BUS), linear_to_db(0.5), 0.01)
+	AudioVolume.apply(1.0)

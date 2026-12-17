@@ -62,6 +62,7 @@ static func apply(settings: GraphicsSettings, viewport: Viewport, scene_root: No
 	if environment != null:
 		apply_environment(settings, environment, advanced)
 	Engine.max_fps = settings.max_fps
+	AudioVolume.apply(settings.volume)
 	var window: Window = viewport as Window
 	if window != null:
 		window.content_scale_factor = settings.ui_scale

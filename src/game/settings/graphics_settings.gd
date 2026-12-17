@@ -17,6 +17,8 @@ const MSAA_LEVELS: Array[int] = [0, 2, 4]
 const FPS_LIMITS: Array[int] = [30, 60, 0]
 ## Taille de l'interface (plus grande sur téléphone, pour lire et toucher).
 const UI_SCALES: Array[float] = [1.0, 1.25, 1.5, 1.75]
+## Volume général des sons (0 : muet). Les préréglages n'y touchent pas.
+const VOLUMES: Array[float] = [0.0, 0.25, 0.5, 0.75, 1.0]
 
 var preset: Preset = Preset.HIGH
 ## Part de la définition de l'écran utilisée pour la 3D (l'interface reste nette).
@@ -35,6 +37,7 @@ var screen_aa: ScreenAA = ScreenAA.OFF
 var ambient_occlusion: bool = true
 var indirect_light: bool = false
 var volumetric_fog: bool = false
+var volume: float = 1.0
 
 
 static func from_preset(value: Preset) -> GraphicsSettings:
@@ -71,6 +74,7 @@ static func from_dict(values: Dictionary) -> GraphicsSettings:
 	settings.ambient_occlusion = bool(values.get("ambient_occlusion", true))
 	settings.indirect_light = bool(values.get("indirect_light", false))
 	settings.volumetric_fog = bool(values.get("volumetric_fog", false))
+	settings.volume = _nearest_float(VOLUMES, float(values.get("volume", 1.0)))
 	return settings
 
 
@@ -89,6 +93,7 @@ func to_dict() -> Dictionary:
 		"ambient_occlusion": ambient_occlusion,
 		"indirect_light": indirect_light,
 		"volumetric_fog": volumetric_fog,
+		"volume": volume,
 	}
 
 

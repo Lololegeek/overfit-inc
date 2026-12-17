@@ -20,6 +20,7 @@ const SCREEN_AA: StringName = &"screen_aa"
 const AMBIENT_OCCLUSION: StringName = &"ambient_occlusion"
 const INDIRECT_LIGHT: StringName = &"indirect_light"
 const VOLUMETRIC_FOG: StringName = &"volumetric_fog"
+const VOLUME: StringName = &"volume"
 ## Réglages qui n'existent qu'en rendu Forward+ (ordinateur).
 const ADVANCED_KEYS: Array[StringName] = [AMBIENT_OCCLUSION, INDIRECT_LIGHT, VOLUMETRIC_FOG]
 
@@ -45,7 +46,7 @@ func _init() -> void:
 	add_theme_stylebox_override("panel", UiKit.glass(20, 26))
 	var rows: VBoxContainer = OsStyle.column(12)
 	add_child(rows)
-	rows.add_child(UiKit.label("Graphismes", 30, UiKit.TEXT, UiKit.FONT_BLACK))
+	rows.add_child(UiKit.label("Graphismes et son", 30, UiKit.TEXT, UiKit.FONT_BLACK))
 	rows.add_child(OsStyle.label("Moins de détails, plus d'images par seconde. Et un téléphone moins chaud.",
 			OsStyle.SIZE_SMALL, OsStyle.TEXT_MUTED, true))
 	var grid: GridContainer = GridContainer.new()
@@ -66,6 +67,7 @@ func _init() -> void:
 	_add_row(grid, MAX_FPS, "Images par seconde", FPS_LABELS)
 	_add_row(grid, VSYNC, "Synchro verticale", TOGGLE_LABELS)
 	_add_row(grid, UI_SCALE, "Taille de l'interface", _ui_scale_labels())
+	_add_row(grid, VOLUME, "Volume des sons", _volume_labels())
 	_hide_unsupported()
 	var back: Button = OsStyle.button("Retour")
 	back.name = "Back"
@@ -144,6 +146,8 @@ func _on_selected(key: StringName, index: int) -> void:
 		VOLUMETRIC_FOG:
 			_settings.volumetric_fog = index == 1
 			_settings.preset = GraphicsSettings.Preset.CUSTOM
+		VOLUME:
+			_settings.volume = GraphicsSettings.VOLUMES[index]
 	_sync_pickers()
 	settings_changed.emit(_settings.duplicate_settings())
 
@@ -163,6 +167,7 @@ func _sync_pickers() -> void:
 	_pickers[AMBIENT_OCCLUSION].select(1 if _settings.ambient_occlusion else 0)
 	_pickers[INDIRECT_LIGHT].select(1 if _settings.indirect_light else 0)
 	_pickers[VOLUMETRIC_FOG].select(1 if _settings.volumetric_fog else 0)
+	_pickers[VOLUME].select(GraphicsSettings.VOLUMES.find(_settings.volume))
 	_syncing = false
 
 
@@ -191,4 +196,11 @@ static func _ui_scale_labels() -> PackedStringArray:
 	var labels: PackedStringArray = []
 	for factor: float in GraphicsSettings.UI_SCALES:
 		labels.append("%d %%" % roundi(factor * 100.0))
+	return labels
+
+
+static func _volume_labels() -> PackedStringArray:
+	var labels: PackedStringArray = []
+	for level: float in GraphicsSettings.VOLUMES:
+		labels.append("Muet" if is_zero_approx(level) else "%d %%" % roundi(level * 100.0))
 	return labels

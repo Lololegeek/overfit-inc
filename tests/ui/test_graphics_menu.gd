@@ -50,6 +50,15 @@ func test_detail_change_switches_to_custom() -> void:
 	assert_eq(panel.current_settings().msaa, 4)
 
 
+func test_volume_change_keeps_the_preset() -> void:
+	var panel: GraphicsSettingsPanel = _menu().graphics_panel()
+	var before: GraphicsSettings.Preset = panel.current_settings().preset
+	panel.choose(GraphicsSettingsPanel.VOLUME, 0)
+	assert_eq(panel.current_settings().volume, 0.0)
+	assert_eq(panel.current_settings().preset, before)
+	panel.choose(GraphicsSettingsPanel.VOLUME, GraphicsSettings.VOLUMES.size() - 1)
+
+
 func test_back_returns_to_the_pause_card() -> void:
 	var menu: PauseMenu = _menu()
 	menu.show_graphics()

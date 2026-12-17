@@ -86,7 +86,7 @@ func _apply_style() -> void:
 func _add_graphics_entry() -> void:
 	_graphics_button = _quit_button.duplicate() as Button
 	_graphics_button.name = "GraphicsButton"
-	_graphics_button.text = "Graphismes"
+	_graphics_button.text = "Graphismes et son"
 	_graphics_button.unique_name_in_owner = false
 	_quit_button.add_sibling(_graphics_button)
 	_quit_button.get_parent().move_child(_graphics_button, _quit_button.get_index())
