@@ -403,7 +403,12 @@
           "{name} a dormi trois nuits dans le garage. On lui a acheté un vrai lit. Le lit a fini à côté des serveurs."
         ]
       },
-      {"id": "gpu_whisperer_fix", "weight": 0.8, "quirk": "gpu_whisperer", "effect": "cash", "value": 150, "lines": ["{name} a parlé doucement à un GPU qui surchauffait. Il a refroidi. On a économisé une réparation.", "{name} a réparé une carte graphique en lui fredonnant du Céline Dion. Ne posez pas de questions."]}
+      {"id": "gpu_whisperer_fix", "weight": 0.8, "quirk": "gpu_whisperer", "effect": "cash", "value": 150, "lines": ["{name} a parlé doucement à un GPU qui surchauffait. Il a refroidi. On a économisé une réparation.", "{name} a réparé une carte graphique en lui fredonnant du Céline Dion. Ne posez pas de questions."]},
+      {"id": "vibe_coder_rollback", "weight": 0.9, "quirk": "vibe_coder", "effect": "cash", "value": -200, "reputation": -0.3, "lines": ["{name} a déployé un correctif écrit en 40 secondes. Il a fallu 4 heures pour revenir en arrière, et une pizza pour s'excuser.", "{name} a demandé à une IA de « rendre le code plus propre ». L'IA a supprimé le code. Il est très propre."]},
+      {"id": "prompt_poet_viral", "weight": 0.8, "quirk": "prompt_poet", "effect": "reputation", "value": 0.5, "morale": 3, "lines": ["Un prompt en alexandrins de {name} a fait le tour de Pioupiou. Un éditeur veut en faire un recueil.", "{name} a fait réciter au modèle une ode à la latence. Les clients ont applaudi. La latence, non."]},
+      {"id": "bench_hunter_scandal", "weight": 0.7, "quirk": "bench_hunter", "effect": "reputation", "value": -0.6, "lines": ["{name} a « un peu » entraîné le modèle sur les questions du benchmark. Pioupiou a remarqué. Pioupiou remarque toujours.", "{name} a présenté un graphique où l'axe des ordonnées commence à 89,9. Les journalistes ont sorti une règle."]},
+      {"id": "pigeon_friend_courier", "weight": 0.8, "quirk": "pigeon_friend", "effect": "cash", "value": 120, "morale": 4, "lines": ["Le pigeon ami de {name} a livré un disque dur au client à temps. La poste demande comment.", "{name} a négocié avec les pigeons du toit : ils ne se posent plus sur la clim. En échange, ils ont un abonnement à Overfit Cloud."]},
+      {"id": "agent_standup", "weight": 0.6, "min_staff": 3, "effect": "reputation", "value": 0.2, "morale": -2, "lines": ["Un agent IA a animé la réunion du matin. Il a fini à l'heure, ce qui a beaucoup inquiété {name}.", "{name} a laissé son agent IA répondre à sa place en réunion. Personne ne l'a remarqué pendant trois jours."]}
     ]
   }
 }

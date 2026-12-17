@@ -92,3 +92,17 @@ func test_team_events_show_up_in_day_reports() -> void:
 				if line.begins_with(start):
 					found = true
 	assert_true(found, "En 150 jours, au moins un événement d'équipe arrive.")
+
+
+func test_new_quirks_have_their_own_team_events() -> void:
+	var poet: Employee = _company.staff.add_special("Lou Alexandrin", &"intern", &"prompt_poet", 3000, 0)
+	var ids: Array[StringName] = []
+	for event: TeamEvent in TeamEvents.candidates(_data.staff, _company.staff):
+		ids.append(event.id)
+	assert_true(ids.has(&"prompt_poet_viral"))
+	assert_false(ids.has(&"vibe_coder_rollback"), "Pas de code « aux vibes » dans l'équipe.")
+	var before: float = _company.reputation.value()
+	assert_string_contains(_apply(&"prompt_poet_viral", poet), "Lou Alexandrin")
+	assert_gt(_company.reputation.value(), before)
+	for id: StringName in [&"vibe_coder_rollback", &"bench_hunter_scandal", &"pigeon_friend_courier", &"agent_standup"]:
+		assert_not_null(_event(id), String(id))
