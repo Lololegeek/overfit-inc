@@ -451,8 +451,8 @@
         66
       ],
       "daily_pay_eur": [
-        250,
-        700
+        200,
+        520
       ],
       "penalty_ratio": 0.9,
       "duration_days": [
@@ -509,8 +509,8 @@
         35
       ],
       "daily_pay_eur": [
-        300,
-        600
+        80,
+        180
       ],
       "penalty_ratio": 0.6,
       "duration_days": [
