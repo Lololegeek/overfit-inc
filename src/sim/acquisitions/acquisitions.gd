@@ -9,6 +9,8 @@ const RNG_SALT: int = 0xAC0B
 const ACCEPT: StringName = &"accept"
 const REFUSE: StringName = &"refuse"
 const NONE: int = -1
+## Jours restants quand le bilan du jour rappelle une offre sans réponse.
+const REMINDER_DAYS_LEFT: int = 2
 
 var rng: RngService
 var last_offer_day: int = -100000
@@ -51,6 +53,10 @@ func end_day(settings: AcquisitionSettings, company: Company, day: int, report: 
 		if old != null and old.awaits_answer():
 			old.answer = settings.expired_text
 		_clear_pending()
+	elif has_pending() and day - pending_day == settings.expiry_days - REMINDER_DAYS_LEFT:
+		var buyer: AcquisitionBuyer = settings.find_buyer(pending_buyer)
+		report.lines.append("Rappel : l'offre de rachat de %s (votre part : %s) expire dans %d jours. Réponse dans Mail." % [
+				buyer.name if buyer != null else "l'acheteur", Money.format(pending_share_cents), REMINDER_DAYS_LEFT])
 	if has_pending() or company.sandbox or company.funding.is_public or company.goals.won:
 		return null
 	if company.tier.index < settings.min_tier or day - last_offer_day < settings.cooldown_days:

@@ -110,3 +110,12 @@ func test_a_pending_offer_survives_a_save() -> void:
 	assert_eq(restored.mailbox.find(mail.id).acquisition_buyer, mail.acquisition_buyer)
 	assert_eq(restored.answer_mail(mail.id, Acquisitions.ACCEPT, 101, 0), "")
 	assert_true(restored.acquisitions.sold)
+
+
+func test_the_day_report_reminds_an_offer_before_it_expires() -> void:
+	_offer(100)
+	var report: DayReport = DayReport.new()
+	_company.acquisitions.end_day(_settings(0.0), _company, 100 + _data.acquisitions.expiry_days - Acquisitions.REMINDER_DAYS_LEFT, report)
+	assert_eq(report.lines.size(), 1)
+	assert_true(report.lines[0].begins_with("Rappel"))
+	assert_true(_company.acquisitions.has_pending(), "Un rappel n'annule pas l'offre.")
