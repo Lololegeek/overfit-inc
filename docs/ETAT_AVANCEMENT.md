@@ -2,7 +2,7 @@
 
 Document de passation : il permet à un agent (ou un humain) qui reprend le projet sur une autre machine de continuer sans rien re-découvrir. À mettre à jour à chaque fin de session de travail.
 
-Dernière mise à jour : 13/12/2026, après le commit `c2c34cc` (rue en open world, bureaux 3D, voiture, boutiques bancales ; 354 tests verts). Les releases sont sur la page Releases du dépôt, avec un APK Android à chaque version.
+Dernière mise à jour : 17/12/2026, après le commit `3c0aec2` (journée de mises à jour v0.92.4 → v0.105.0 : volume, sauvegarde du monde, saga saisons 2 et 3, événements d'équipe, mégaprojets Folies, trophées, réseau Pioupiou avec posts du joueur, build web allégé). Les releases sont sur la page Releases du dépôt, avec un APK Android à chaque version.
 
 ## 1. Le jeu en bref
 
@@ -296,7 +296,26 @@ Piège : un script lancé avec `-s` n'a pas les autoloads (`EventBus`). Pour tes
 - La branche de production du projet Vercel est `web` : chaque release met le jeu à jour sur `https://overfit-inc.vercel.app`, public.
 - Plantage au lancement corrigé (v0.91.5) : la constante `Array[PackedStringArray]` de l'aide des touches du HUD corrompait la mémoire dans le build web (« index out of bounds »). Piège noté dans `docs/DEPLOIEMENT_WEB.md`.
 - Démarrage plus rapide (v0.92.3) : la scène principale est `src/game/boot.tscn` (`boot.gd`). Elle affiche l'écran titre tout de suite, puis charge `main.tscn` (en arrière-plan sur PC et Android, en `load()` direct sur le web sans threads, où le chargement en thread n'aboutit pas) ; le choix du titre et les données déjà lues passent par `BootHandoff`. Si l'on clique avant la fin, `LoadingCard` affiche la progression. Le téléchargement du `.pck` (environ 80 Mo la première fois) reste avant tout le reste.
-- Vérifié dans Firefox et Chromium (rendu logiciel) : le jeu démarre jusqu'à l'écran titre sans erreur. Pas encore joué en ligne au-delà de l'écran titre, ni mesuré les FPS sur une vraie carte graphique.
+- Textures 3D en 512 px pour le web et Android depuis la v0.97.1 : `.pck` de 44 Mo, 40 Mo transférés.
+- Vérifié dans Firefox (rendu logiciel) jusqu'au bureau du PC dans le garage. FPS pas encore mesurés sur une vraie carte graphique.
+
+### Journée du 17/12/2026 (v0.92.4 → v0.105.0)
+
+- v0.93.0 : volume des sons réglable (`AudioVolume`, panneau « Graphismes et son » du menu pause, sauvé avec les réglages).
+- v0.94.0 : la sauvegarde garde la zone et la position du joueur, la voiture et ses bosses (`WorldState`, clé optionnelle : les vieilles sauvegardes se chargent).
+- v0.95.0 : saison 2 de la saga Jean-Michel et Alibubba, dix chapitres de mails à choix (drapeau `hired_jm`).
+- v0.96.0 : événements d'équipe (`src/sim/staff/team_event*.gd`, 13 événements dans `data/staff.json`, 8 % de chance par jour) avec de vrais effets (argent, réputation, départs).
+- v0.97.0 : mégaprojets de fin de partie, appli Folies (`src/sim/megaprojects/`, `data/megaprojects.json`) : neuf achats de 150 k€ à 5 M€ (hotline WeChat, statue du fondateur, bunker, réacteur au jardin, data center sur la Lune, rachat de Pioupiou…) qui multiplient paie, offres, électricité, pannes ou vitesse du labo. Répond au point « grosses dépenses de fin de partie » de l'équilibrage.
+- v0.97.1 : textures 3D limitées à 512 px pour le web et Android (`.github/scripts/limit_textures.sh`, appelé par `export_builds.sh` après l'export Windows) : `index.pck` 85 → 44 Mo, 40 Mo transférés en brotli au lieu de 71.
+- v0.98.0 : dix-huit trophées drôles (`src/sim/achievements/`, `data/achievements.json`, deux secrets), affichés dans l'appli Objectifs, annoncés par un toast. `CompanyStats` compte les pannes et les licenciements ; `GoalCondition` gagne six types (pannes, licenciements, achats de rue, mégaprojets, sites, hype).
+- v0.99.0 : réseau social parodique Pioupiou (`src/sim/feed/`, `data/pioupiou.json`, appli Pioupiou) : chaque soir 2 à 4 posts de comptes parodiques, plus des réactions à vos pannes, SLA, paliers, objectifs et Folies ; j'aime selon la hype, triplés si vous avez racheté Pioupiou.
+- v0.99.1 : sur le bureau du PC, un clic sur une icône déjà sélectionnée l'ouvre (le double-clic échouait dans le navigateur à faible nombre d'images par seconde).
+- v0.100.0 : Pioupiou n'est plus vide au jour 1 : `Feed.welcome` publie deux posts d'ambiance et deux réactions « launch » à l'ouverture du garage.
+- v0.102.0 : le joueur publie lui-même un post par jour (carte « Publier aujourd'hui », `FeedPlayerPost`, compte `you` et liste `player_posts` dans `data/pioupiou.json`) : mème, annonce fracassante, pique à ClosedMind, recrutement, excuses (seulement le lendemain d'une panne). Chaque post donne de la hype ou de la réputation, avec une chance de bad buzz (réponse d'un compte qui en coûte). Deux trophées de plus (20 au total) : « Influenceur·se de garage » (10 posts) et « Bad buzz en série » (3 bad buzz), via les conditions `feed_posts` et `feed_backfires`.
+- v0.103.1 : saison 3 de la saga Jean-Michel, six chapitres (27 au total) qui bifurquent selon le rachat d'Alibubba : conseil d'administration du nouveau propriétaire, ou PigeonCloud sans rachat ; puis mème du mug, sommet du bonheur et finale. (La v0.103.0 n'existe pas : un vieux test de la saison 2 a échoué en CI et a été corrigé.)
+- v0.104.0 : après une publication, un message annonce le bad buzz et qui a répondu.
+- v0.105.0 : Pioupiou réagit au classement de fin de saison (déclencheurs `podium` pour les places 1 à 3, `season_flop` au-delà).
+- Joué en ligne dans Firefox (rendu logiciel) : écran titre, nouvelle partie, garage, marche jusqu'au PC et bureau Overfit OS avec toutes les icônes ; Pioupiou, Folies et Objectifs (trophées) ouverts et lisibles en v0.99.1 ; en v0.105.0, posts de bienvenue au jour 1, boutons « Publier aujourd'hui » (excuses grisées sans panne), publication d'un post et hype qui monte, vérifiés à l'écran.
 
 ## 5. Tâche en cours
 
@@ -309,24 +328,23 @@ Rien en cours. Points à vérifier en jouant :
 ## 6. Prochaines étapes (ordre conseillé)
 
 1. Essayer le jeu pour de vrai (section 5) et corriger ce qui gêne, surtout sur téléphone.
-2. Équilibrer l'API et les abonnements en jouant (aujourd'hui : quelques euros par jour au Garage, 30 à 80 € par jour au palier Startup sur la RX 6600, qui sature vite en VRAM). Économie : avec les levées, le bot d'équilibrage dépasse 5 M€ dès le jour 60 puis stagne jusqu'à l'IPO (victoire vers les jours 170 à 200). Ajouter des grosses dépenses de fin de partie ou réduire les levées.
-3. Monde : façades en kit pour l'entrepôt et le data center (kit Poly Haven « modular_factory_facade » déjà téléchargé), sauvegarder la position du joueur, de la voiture et ses bosses, réglage du volume des sons dans les paramètres, réduire encore les appels de dessin de la rue en enfilade (regrouper en rangées les décors identiques).
-4. Suite de la saga Jean-Michel (nouvelle saison de mails), événements liés à l'équipe.
+2. Équilibrer l'API et les abonnements en jouant (aujourd'hui : quelques euros par jour au Garage, 30 à 80 € par jour au palier Startup sur la RX 6600, qui sature vite en VRAM). Économie : avec les levées, le bot d'équilibrage dépasse 5 M€ dès le jour 60 puis stagne jusqu'à l'IPO. Les Folies (v0.97.0) donnent de quoi dépenser ; reste à vérifier en jouant si les levées sont trop généreuses.
+3. Monde : façades en kit pour l'entrepôt et le data center (kit Poly Haven « modular_factory_facade » déjà téléchargé), réduire encore les appels de dessin de la rue en enfilade (regrouper en rangées les décors identiques).
+4. Contenu : saison 4 de la saga, plus de posts Pioupiou (réactions aux sorties des concurrents ?) et de trophées.
 5. Mesurer les FPS sur un vrai téléphone (l'outil `tools/street_fps.tscn` existe, les chiffres RX 6600 sont en section 4).
 6. Dette connue :
-   - le zip Windows pèse environ 108 Mo, l'APK 112 Mo et le build web 117 Mo ;
-   - la version web n'a été vérifiée que jusqu'à l'écran titre (partie, FPS et son à tester dans un vrai navigateur) ;
-   - les `flavor_text` des GPU et des modèles ne s'affichent que dans l'onglet Machine.
+   - le zip Windows pèse environ 108 Mo (textures complètes) ; l'APK et le build web sont plus légers depuis la v0.97.1 ;
+   - la version web n'a été vérifiée qu'en rendu logiciel (FPS et son à tester dans un vrai navigateur).
 
 ## 7. Carte rapide du code
 
 | Où | Quoi |
 |----|------|
-| `src/sim/` | Simulation pure, testable sans scène |
+| `src/sim/` | Simulation pure, testable sans scène (dont `megaprojects/`, `achievements/`, `feed/` pour Folies, trophées et Pioupiou) |
 | `src/game/` | Orchestration : `boot.gd` (démarrage, `BootHandoff`), `main.gd`, `GameTime`, `GameSession`, `EventBus` (autoload), `InputActions` |
 | `src/ui/ui_kit.gd` | Palette et composants communs de l'interface |
 | `src/ui/hud/`, `src/ui/menus/` | HUD en cartes, écran titre, menus pause, victoire, faillite, panneau Graphismes |
-| `src/ui/computer/` | Bureau du PC : `desktop/` (fenêtres, barre des tâches) et `apps/` (13 applis, dont Matos, LinkedOut, Pitchr et Overfit Cloud) |
+| `src/ui/computer/` | Bureau du PC : `desktop/` (fenêtres, barre des tâches) et `apps/` (16 applis, dont Matos, LinkedOut, Pitchr, Overfit Cloud, Pioupiou et Folies) |
 | `src/ui/touch/` | Commandes tactiles du téléphone |
 | `src/game/settings/` | Paramètres graphiques |
 | `src/world3d/` | Garage, joueur, rack, éclairage, interactions ; kit de décors, bureaux, rue, voiture (`kit/`, `offices/`, `street/`, `vehicle/`, `world/`) |
