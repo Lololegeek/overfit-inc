@@ -19,7 +19,7 @@ func test_campaign_is_valid_and_ends_with_victory() -> void:
 	assert_gt(_data.goals.size(), 8)
 	var last: GoalDef = _data.goals.at(_data.goals.size() - 1)
 	assert_true(last.victory)
-	assert_eq(last.condition.type, GoalCondition.SEASON_RANK)
+	assert_eq(last.condition.type, GoalCondition.LISTED_SEASON_RANK)
 	assert_null(_data.goals.at(_data.goals.size()))
 
 
