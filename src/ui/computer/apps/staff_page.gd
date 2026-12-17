@@ -16,6 +16,9 @@ func refresh() -> void:
 		OsStyle.stat_tile("salaires / jour", Money.format(company.staff.payroll_cents()), OsStyle.WARNING),
 		OsStyle.stat_tile("pannes", "%+.0f %%" % ((effects.outage_factor() - 1.0) * 100.0), OsStyle.SUCCESS),
 	]
+	if settings.morale != null and not company.staff.employees.is_empty():
+		tiles.append(OsStyle.stat_tile("moral", "%d / 100" % roundi(company.staff.morale.value),
+				MoraleCard.mood_color(company.staff.morale, settings.morale)))
 	add_child(OsStyle.hero("LinkedOut", "Le réseau professionnel où tout le monde est « passionné par l'IA générative ».", COLOR, tiles))
 	add_child(OsStyle.section("Mon équipe"))
 	if company.staff.employees.is_empty():
@@ -23,6 +26,9 @@ func refresh() -> void:
 				OsStyle.SIZE_SMALL, OsStyle.TEXT_MUTED, true))
 	else:
 		add_child(OsStyle.label("Effet total : %s" % StaffEffects.describe(effects.totals), OsStyle.SIZE_SMALL, OsStyle.TEXT, true))
+	var morale_card: PanelContainer = MoraleCard.build(_session, func(text: String, is_error: bool) -> void: message.emit(text, is_error))
+	if morale_card != null:
+		add_child(morale_card)
 	for employee: Employee in company.staff.employees:
 		add_child(_employee_card(employee, true))
 	add_child(OsStyle.section("Candidats de la semaine"))

@@ -71,6 +71,8 @@ static func create(game_data: GameData, seed_value: int) -> Company:
 	company.lab = Lab.create(seed_value)
 	company.infra = Infrastructure.create(game_data.infra, seed_value)
 	company.staff = Staff.create(seed_value)
+	if game_data.staff.morale != null:
+		company.staff.morale = TeamMorale.create(game_data.staff.morale)
 	company.funding = Funding.create(game_data.funding, seed_value)
 	company.street = StreetMarket.create(seed_value)
 	company.products = Products.create(game_data.products, seed_value)
@@ -543,6 +545,15 @@ func fire(employee_id: int, tick: int) -> String:
 	if error.is_empty():
 		stats.staff_fired += 1
 	return error
+
+
+## Fête d'équipe : remonte le moral, coûte des pizzas (plus chères en grandissant).
+func throw_party(day: int, tick: int) -> String:
+	return staff.throw_party(data.staff, ledger, day, tick, data.events.cash_scale(tier.index), sandbox)
+
+
+func party_cost_cents() -> int:
+	return staff.party_cost_cents(data.staff, data.events.cash_scale(tier.index))
 
 
 ## Grappe d'entraînement par son identifiant : une grappe louée, ou vos

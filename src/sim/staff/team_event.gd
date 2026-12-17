@@ -18,6 +18,8 @@ var effect: StringName
 var value: float
 ## Effet secondaire facultatif sur la réputation.
 var reputation: float
+## Effet secondaire facultatif sur le moral de l'équipe.
+var morale: float
 var lines: PackedStringArray
 
 
@@ -34,6 +36,7 @@ static func from_dict(data: Dictionary, context: String, reader: DataReader) -> 
 		reader.add_error(where, "effet inconnu « %s »" % event.effect)
 	event.value = reader.read_optional_float(data, "value", where, 0.0, -100000.0, 100000.0)
 	event.reputation = reader.read_optional_float(data, "reputation", where, 0.0, -20.0, 20.0)
+	event.morale = reader.read_optional_float(data, "morale", where, 0.0, -100.0, 100.0)
 	event.lines = reader.read_string_list(data, "lines", where)
 	return event
 

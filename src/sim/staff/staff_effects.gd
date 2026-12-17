@@ -26,12 +26,13 @@ static func read(data: Dictionary, context: String, reader: DataReader) -> Dicti
 	return effects
 
 
-static func of(employees: Array[Employee], settings: StaffSettings) -> StaffEffects:
+## `team_productivity` vient du moral : il multiplie les effets des métiers.
+static func of(employees: Array[Employee], settings: StaffSettings, team_productivity: float = 1.0) -> StaffEffects:
 	var result: StaffEffects = StaffEffects.new()
 	for employee: Employee in employees:
 		var role: StaffRole = settings.find_role(employee.role_id)
 		var quirk: StaffQuirk = settings.find_quirk(employee.quirk_id)
-		var productivity: float = quirk.productivity if quirk != null else 1.0
+		var productivity: float = (quirk.productivity if quirk != null else 1.0) * team_productivity
 		if role != null:
 			for key: StringName in role.effects:
 				result.add(key, role.effects[key] * productivity)

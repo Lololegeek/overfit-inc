@@ -132,6 +132,10 @@ func fire(employee_id: int) -> String:
 	return _notify(company.fire(employee_id, time.clock.tick()))
 
 
+func throw_party() -> String:
+	return _notify(company.throw_party(time.clock.day(), time.clock.tick()))
+
+
 func move_contract(contract_id: int, deployment_id: StringName) -> String:
 	return _notify(company.move_contract(contract_id, deployment_id))
 

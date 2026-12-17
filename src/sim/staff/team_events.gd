@@ -55,6 +55,8 @@ static func apply(event: TeamEvent, employee: Employee, staff: Staff, ledger: Le
 			line += " (salaire : %s par jour)" % Money.format(employee.salary_cents)
 	if not is_zero_approx(event.reputation):
 		reputation.change(event.reputation)
+	if not is_zero_approx(event.morale):
+		staff.morale.change(event.morale)
 	return line
 
 

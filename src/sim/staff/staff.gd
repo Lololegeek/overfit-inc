@@ -11,6 +11,8 @@ var next_id: int = 1
 ## Jour où les candidats ont été renouvelés (-1 : jamais).
 var refreshed_day: int = -1
 var rng: RngService
+## Moral de l'équipe (de 0 à 100).
+var morale: TeamMorale = TeamMorale.new()
 
 
 static func create(seed_value: int) -> Staff:
@@ -31,7 +33,36 @@ func payroll_cents() -> int:
 
 
 func effects(settings: StaffSettings) -> StaffEffects:
-	return StaffEffects.of(employees, settings)
+	return StaffEffects.of(employees, settings, productivity(settings))
+
+
+## Multiplicateur de rendement dû au moral (1 sans réglages de moral).
+func productivity(settings: StaffSettings) -> float:
+	return morale.productivity(settings.morale) if settings.morale != null else 1.0
+
+
+## Coût d'une fête pour toute l'équipe, en centimes.
+func party_cost_cents(settings: StaffSettings, cash_scale: float = 1.0) -> int:
+	if settings.morale == null:
+		return 0
+	return morale.party_cost_cents(settings.morale, employees.size(), cash_scale)
+
+
+## Organise une fête d'équipe : coûte de l'argent, remonte le moral.
+func throw_party(settings: StaffSettings, ledger: Ledger, day: int, tick: int, cash_scale: float = 1.0,
+		free: bool = false) -> String:
+	if settings.morale == null:
+		return "Ici, on ne fait pas la fête. On fait des epochs."
+	var blocker: String = morale.party_blocker(settings.morale, employees.size(), day)
+	if not blocker.is_empty():
+		return blocker
+	var cost: int = party_cost_cents(settings, cash_scale)
+	if not free and not ledger.can_afford(cost):
+		return "Pas assez d'argent pour les pizzas (%s). L'équipe mangera des promesses." % Money.format(cost)
+	if cost > 0:
+		ledger.debit(cost, &"salaries", "Fête d'équipe (pizzas, karaoké, un GPU en piñata)", tick)
+	morale.throw_party(settings.morale, day)
+	return ""
 
 
 func find_employee(id: int) -> Employee:
@@ -103,6 +134,8 @@ func fire(employee_id: int, settings: StaffSettings, ledger: Ledger, tick: int) 
 	if severance > 0:
 		ledger.debit(severance, &"salaries", "Indemnité de départ : %s" % employee.name, tick)
 	employees.erase(employee)
+	if settings.morale != null and not employees.is_empty():
+		morale.change(-settings.morale.fire_penalty)
 	return ""
 
 
@@ -124,6 +157,19 @@ func end_day(settings: StaffSettings, ledger: Ledger, reputation: Reputation, ti
 	var happened: String = TeamEvents.roll(settings, self, ledger, reputation, rng, tick, cash_scale)
 	if not happened.is_empty():
 		report.lines.append("Équipe · %s" % happened)
+	_end_day_morale(settings, report)
+
+
+## Le moral bouge chaque soir ; trop bas, quelqu'un claque la porte.
+func _end_day_morale(settings: StaffSettings, report: DayReport) -> void:
+	if settings.morale == null:
+		return
+	morale.end_day(settings.morale, report.outages)
+	if employees.is_empty() or not morale.is_low(settings.morale) or not rng.chance(settings.morale.quit_chance_low):
+		return
+	var employee: Employee = employees[rng.next_int_range(0, employees.size() - 1)]
+	employees.erase(employee)
+	report.lines.append("Équipe · %s" % Provider.pick_line(settings.morale.quit_lines, rng).replace("{name}", employee.name))
 
 
 ## Une anecdote sur un employé au hasard (son métier ou son trait).
@@ -152,7 +198,8 @@ func to_dict() -> Dictionary:
 	var pool: Array[Dictionary] = []
 	for candidate: Employee in candidates:
 		pool.append(candidate.to_dict())
-	return {"employees": team, "candidates": pool, "next_id": next_id, "refreshed_day": refreshed_day, "rng": rng.to_dict()}
+	return {"employees": team, "candidates": pool, "next_id": next_id, "refreshed_day": refreshed_day, "rng": rng.to_dict(),
+			"morale": morale.to_dict()}
 
 
 func load_dict(data: Dictionary) -> void:
@@ -166,3 +213,5 @@ func load_dict(data: Dictionary) -> void:
 	refreshed_day = SaveRead.int_of(data, "refreshed_day", -1)
 	if data.has("rng"):
 		rng = RngService.from_dict(SaveRead.dict(data, "rng"))
+	if data.has("morale"):
+		morale.load_dict(SaveRead.dict(data, "morale"))

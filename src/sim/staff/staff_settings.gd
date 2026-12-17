@@ -19,6 +19,8 @@ var quirks: Array[StaffQuirk] = []
 ## Événements d'équipe à effets (départ, augmentation, frais, coup de pub).
 var team_event_chance_per_day: float = 0.0
 var team_events: Array[TeamEvent] = []
+## Moral de l'équipe (null : pas de moral, rendement neutre).
+var morale: MoraleSettings = null
 
 
 static func load_file(reader: DataReader, path: String = DEFAULT_PATH) -> StaffSettings:
@@ -42,6 +44,12 @@ static func from_dict(data: Dictionary, context: String, reader: DataReader) -> 
 		settings.team_event_chance_per_day = reader.read_float(data, "team_event_chance_per_day", context, 0.0, 1.0)
 		for record: Dictionary in reader.read_records(data, "team_events", context):
 			settings.team_events.append(TeamEvent.from_dict(record, "%s.team_events" % context, reader))
+	if data.has("morale"):
+		var raw: Variant = data["morale"]
+		if raw is Dictionary:
+			settings.morale = MoraleSettings.from_dict(raw, "%s.morale" % context, reader)
+		else:
+			reader.add_error(context, "« morale » doit être un objet")
 	if settings.roles.is_empty() or settings.quirks.is_empty():
 		reader.add_error(context, "il faut au moins un métier et un trait")
 	return settings
