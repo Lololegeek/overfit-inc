@@ -41,8 +41,9 @@ func test_data_loads_the_challenges() -> void:
 func test_a_challenge_starts_after_the_first_days() -> void:
 	_end(0)
 	assert_false(_company.challenges.active(), "Pas de défi le premier jour.")
-	_end(_data.challenges.first_day - 1)
+	var report: DayReport = _end(_data.challenges.first_day - 1)
 	assert_true(_company.challenges.active())
+	assert_true(report.lines[0].begins_with("Nouveau défi de la semaine"), "Le bilan du jour annonce le défi.")
 	assert_eq(_company.challenges.start_day, _data.challenges.first_day)
 	assert_lte(_data.challenges.find(_company.challenges.current).min_tier, _company.tier.index)
 
@@ -55,7 +56,7 @@ func test_a_gain_challenge_pays_once_when_reached() -> void:
 	assert_true(_company.challenges.done)
 	assert_eq(_company.challenges.completed, 1)
 	assert_eq(_company.ledger.balance_cents() - before, WeeklyChallenges.reward_cents(def, _company))
-	assert_eq(report.lines.size(), 1)
+	assert_eq(report.lines.size(), 1, "Une ligne pour la prime.")
 	_end(12)
 	assert_eq(_company.challenges.completed, 1, "Une seule prime par défi.")
 

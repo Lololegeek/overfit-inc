@@ -71,21 +71,24 @@ func end_day(catalog: ChallengeCatalog, company: Company, day: int, tick: int, r
 				report.lines.append("Défi de la semaine raté : %s. Un nouveau défi arrive demain." % def.title)
 			current = &""
 	if current.is_empty() and day + 1 >= catalog.first_day:
-		_start(catalog, company, day + 1, previous)
+		var started: ChallengeDef = _start(catalog, company, day + 1, previous)
+		if started != null:
+			report.lines.append("Nouveau défi de la semaine : %s (prime %s, à voir dans Objectifs)." % [started.title, Money.format(reward_cents(started, company))])
 
 
 ## Tire le défi qui commence le jour `day` (son compteur part de maintenant),
 ## différent de celui de la semaine passée.
-func _start(catalog: ChallengeCatalog, company: Company, day: int, previous: StringName) -> void:
+func _start(catalog: ChallengeCatalog, company: Company, day: int, previous: StringName) -> ChallengeDef:
 	var choices: Array[ChallengeDef] = catalog.available(company.tier.index, previous)
 	if choices.is_empty():
-		return
+		return null
 	var def: ChallengeDef = choices[rng.next_int_range(0, choices.size() - 1)]
 	current = def.id
 	start_day = day
 	start_value = def.condition.measure(company)
 	target = def.target(company.data.events.cash_scale(company.tier.index))
 	done = false
+	return def
 
 
 func _win(def: ChallengeDef, company: Company, tick: int, report: DayReport) -> void:
