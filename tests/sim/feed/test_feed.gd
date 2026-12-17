@@ -207,3 +207,12 @@ func test_jean_michel_posts_when_a_saga_mail_arrives() -> void:
 	_company.feed.posts.clear()
 	_company.feed.end_day(_data.feed, _company, DayReport.new(), 7)
 	assert_false(_has_reaction_from(_data.feed.reaction_lines(&"saga")))
+
+
+func test_a_buyout_offer_starts_rumours_on_pioupiou() -> void:
+	_company.acquisitions.last_offer_day = 9
+	_company.feed.end_day(_data.feed, _company, DayReport.new(), 9)
+	assert_true(_has_reaction_from(_data.feed.reaction_lines(&"buyout")), "Une offre de rachat, ça fuite toujours.")
+	_company.feed.posts.clear()
+	_company.feed.end_day(_data.feed, _company, DayReport.new(), 10)
+	assert_false(_has_reaction_from(_data.feed.reaction_lines(&"buyout")))

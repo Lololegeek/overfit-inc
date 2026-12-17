@@ -157,6 +157,14 @@
         {"account": "jean_michel", "text": "Je viens de relire mon dernier mail à {company}. Je pleure. C'est beau. C'est moi qui l'ai écrit."},
         {"account": "jean_michel", "text": "Le pigeon a relu mon mail avant l'envoi. Il n'a rien corrigé. Il a mangé le coin de la feuille."}
       ],
+      "buyout": [
+        {"account": "gazette", "text": "EXCLUSIF : un géant de l'IA voudrait racheter {company}. Nos sources : un post-it trouvé dans la poubelle du garage."},
+        {"account": "closedmind", "text": "Nous ne commentons pas les rumeurs de rachat de {company}. Nous commentons seulement nos propres rumeurs, que nous lançons nous-mêmes."},
+        {"account": "wei", "text": "Alibubba aussi peut racheter {company} ! Nous avons 3 conteneurs de tasses. Offre sérieuse. Les tasses sont sérieuses."},
+        {"account": "kevin", "text": "Si {company} se fait racheter, je récupère les GPU dans la benne ? Je demande pour un ami. L'ami c'est moi."},
+        {"account": "dev", "text": "Rumeur de rachat de {company}. J'ai déjà mis à jour mon CV, mon LinkedOut et mon fond d'écran de plage."},
+        {"account": "jean_michel", "text": "On me dit que {company} reçoit des offres de rachat. Personne ne m'a proposé de racheter le pigeon. Il vaut pourtant très cher."}
+      ],
       "rival_release": [
         {"account": "closedmind", "text": "Notre nouveau modèle est disponible. Il est meilleur sur tous les benchmarks que nous avons choisis nous-mêmes."},
         {"account": "deepsick", "text": "Nouveau modèle, entraîné pour le prix d'un kebab. Sauce blanche incluse dans les poids."},
