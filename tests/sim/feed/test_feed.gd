@@ -109,6 +109,10 @@ func test_a_backfire_answers_the_post_and_costs_reputation() -> void:
 	assert_eq(_company.feed.posts[0].account_id, &"closedmind", "La réponse arrive au-dessus du post.")
 	assert_true(_company.feed.posts[0].text.contains(Feed.COMPANY_NAME))
 	assert_almost_eq(_company.reputation.value(), reputation + post.reputation + post.backfire_reputation, 0.01)
+	var outcome: String = PioupiouPage.publish_outcome(_company.feed, _data.feed, 0)
+	assert_true(outcome.begins_with("Bad buzz"), "Le bad buzz est annoncé.")
+	assert_true(outcome.contains(_data.feed.find_account(&"closedmind").name))
+	assert_eq(PioupiouPage.publish_outcome(_company.feed, _data.feed, 1), "Publié. Croisez les doigts.")
 
 
 func test_apologies_need_an_outage_the_day_before() -> void:

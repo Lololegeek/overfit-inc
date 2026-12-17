@@ -54,10 +54,23 @@ func _publish_card(company: Company) -> PanelContainer:
 		button.disabled = not blocker.is_empty()
 		button.tooltip_text = blocker if not blocker.is_empty() else describe(post)
 		button.pressed.connect(func() -> void:
+			var backfires: int = _session.company.feed.backfires
 			var error: String = _session.post_on_feed(post.id)
-			message.emit(error if not error.is_empty() else "Publié. Croisez les doigts.", not error.is_empty()))
+			if not error.is_empty():
+				message.emit(error, true)
+			else:
+				message.emit(publish_outcome(_session.company.feed, _session.data.feed, backfires), false))
 		buttons.add_child(button)
 	return card
+
+
+## Phrase affichée après une publication : bad buzz si quelqu'un a répondu.
+static func publish_outcome(feed: Feed, settings: FeedSettings, backfires_before: int) -> String:
+	if feed.backfires <= backfires_before or feed.posts.is_empty():
+		return "Publié. Croisez les doigts."
+	var account: FeedAccount = settings.find_account(feed.posts[0].account_id)
+	var who: String = account.name if account != null else "Quelqu'un"
+	return "Bad buzz ! %s vous a répondu. Ça part en vrille." % who
 
 
 ## Effet d'un post en clair, pour l'infobulle du bouton.
