@@ -2,7 +2,7 @@
 
 Document de passation : il permet à un agent (ou un humain) qui reprend le projet sur une autre machine de continuer sans rien re-découvrir. À mettre à jour à chaque fin de session de travail.
 
-Dernière mise à jour : 17/12/2026, après le commit `3c0aec2` (journée de mises à jour v0.92.4 → v0.105.0 : volume, sauvegarde du monde, saga saisons 2 et 3, événements d'équipe, mégaprojets Folies, trophées, réseau Pioupiou avec posts du joueur, build web allégé). Les releases sont sur la page Releases du dépôt, avec un APK Android à chaque version.
+Dernière mise à jour : 17/12/2026, après le commit `5fc255d` (journée de mises à jour v0.92.4 → v0.115.0 : volume, sauvegarde du monde, saga saisons 2 et 3, événements d'équipe, mégaprojets Folies, 26 trophées, réseau Pioupiou avec posts du joueur, nouveaux clients, moral de l'équipe, build web allégé). Les releases sont sur la page Releases du dépôt, avec un APK Android à chaque version.
 
 ## 1. Le jeu en bref
 
@@ -299,7 +299,7 @@ Piège : un script lancé avec `-s` n'a pas les autoloads (`EventBus`). Pour tes
 - Textures 3D en 512 px pour le web et Android depuis la v0.97.1 : `.pck` de 44 Mo, 40 Mo transférés.
 - Vérifié dans Firefox (rendu logiciel) jusqu'au bureau du PC dans le garage. FPS pas encore mesurés sur une vraie carte graphique.
 
-### Journée du 17/12/2026 (v0.92.4 → v0.105.0)
+### Journée du 17/12/2026 (v0.92.4 → v0.115.0)
 
 - v0.93.0 : volume des sons réglable (`AudioVolume`, panneau « Graphismes et son » du menu pause, sauvé avec les réglages).
 - v0.94.0 : la sauvegarde garde la zone et la position du joueur, la voiture et ses bosses (`WorldState`, clé optionnelle : les vieilles sauvegardes se chargent).
@@ -315,7 +315,15 @@ Piège : un script lancé avec `-s` n'a pas les autoloads (`EventBus`). Pour tes
 - v0.103.1 : saison 3 de la saga Jean-Michel, six chapitres (27 au total) qui bifurquent selon le rachat d'Alibubba : conseil d'administration du nouveau propriétaire, ou PigeonCloud sans rachat ; puis mème du mug, sommet du bonheur et finale. (La v0.103.0 n'existe pas : un vieux test de la saison 2 a échoué en CI et a été corrigé.)
 - v0.104.0 : après une publication, un message annonce le bad buzz et qui a répondu.
 - v0.105.0 : Pioupiou réagit au classement de fin de saison (déclencheurs `podium` pour les places 1 à 3, `season_flop` au-delà).
-- Joué en ligne dans Firefox (rendu logiciel) : écran titre, nouvelle partie, garage, marche jusqu'au PC et bureau Overfit OS avec toutes les icônes ; Pioupiou, Folies et Objectifs (trophées) ouverts et lisibles en v0.99.1 ; en v0.105.0, posts de bienvenue au jour 1, boutons « Publier aujourd'hui » (excuses grisées sans panne), publication d'un post et hype qui monte, vérifiés à l'écran.
+- v0.106.0 : Pioupiou annonce les sorties de modèles des concurrents (réactions `rival_release`) ; v0.106.1 : compte « Client·e mécontent·e ».
+- v0.107.0 : quatre trophées de plus (24) : premier au classement de saison, premier sur un bench, 10 modèles entraînés, 4 levées.
+- v0.108.0 : les montants des événements d'argent grandissent avec le palier (`cash_scale_by_tier` dans `data/events.json`, balise `{amount}` dans les phrases) ; v0.109.0 : pareil pour les événements d'équipe. v0.108.1 : phrases d'équipe en écriture neutre.
+- v0.110.0 : 21 nouveaux drames de concurrents. v0.111.0 : trois clients de plus (12) : ferme connectée, DAO crypto, ministère de la Simplification, avec leurs mails.
+- v0.112.0 : moral de l'équipe (`src/sim/staff/team_morale.gd`, `morale_settings.gd`, bloc `morale` de `data/staff.json`) : de 0 à 100, il multiplie les effets des métiers (×0,8 à ×1,15, ×1 à la cible 60), revient doucement vers la cible, baisse avec les pannes du jour et les licenciements ; sous 25, une chance de démission chaque soir. Fête d'équipe payante (40 € par personne, × le palier) une fois par semaine. Carte et jauge dans LinkedOut (`morale_card.gd`). Les événements d'équipe gagnent un champ `morale`.
+- v0.113.0 : deux trophées (26) : « Chief Happiness Officer » (5 fêtes, condition `parties`) et « Ambiance de start-up » (moral à 90, condition `morale`).
+- v0.114.2 : cinq événements de moral (effet `morale`, seulement avec une équipe) : canicule au garage, chat de bureau, article sur les start-ups toxiques, pizzas livrées par erreur, team building offert par l'hébergeur. (v0.114.0 et v0.114.1 n'existent pas : identifiant en double, corrigé.)
+- v0.115.0 : Pioupiou réagit aux fêtes d'équipe et aux démissions (`party`, `team_quit`).
+- Joué en ligne dans Firefox (rendu logiciel) : écran titre, nouvelle partie, garage, marche jusqu'au PC et bureau Overfit OS avec toutes les icônes ; Pioupiou, Folies et Objectifs (trophées) ouverts et lisibles en v0.99.1 ; en v0.105.0, posts de bienvenue au jour 1, boutons « Publier aujourd'hui » (excuses grisées sans panne), publication d'un post et hype qui monte, vérifiés à l'écran ; en v0.113.0, embauche, carte de moral (70/100, +4 % de rendement) et fête d'équipe (85/100, bouton grisé ensuite) vérifiées à l'écran.
 
 ## 5. Tâche en cours
 
