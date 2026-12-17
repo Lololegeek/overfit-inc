@@ -14,7 +14,7 @@
       {"id": "perplexe", "name": "Perplexe", "handle": "@perplexe", "color": "#6fe3c1"},
       {"id": "kevin", "name": "Kévin (GPU d'occasion)", "handle": "@kevin_gpu_occaz", "color": "#3ddc84"},
       {"id": "dev", "name": "Dev fatigué·e", "handle": "@dev_a_bout", "color": "#b0b7c3"},
-      {"id": "client", "name": "Client mécontent", "handle": "@client_vener", "color": "#ff6b6b"},
+      {"id": "client", "name": "Client·e mécontent·e", "handle": "@client_vener", "color": "#ff6b6b"},
       {"id": "gazette", "name": "La Gazette de l'IA", "handle": "@gazette_ia", "color": "#f5d76e"},
       {"id": "you", "name": "Overfit Inc. (vous)", "handle": "@overfit_inc", "color": "#7cf0b0"}
     ],
