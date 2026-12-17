@@ -243,3 +243,11 @@ func test_a_won_challenge_gets_a_cheer_on_pioupiou() -> void:
 	_company.challenges.last_win_day = 12
 	_company.feed.end_day(_data.feed, _company, DayReport.new(), 12)
 	assert_true(_has_reaction_from(_data.feed.reaction_lines(&"challenge")), "Un défi réussi, ça se fête sur Pioupiou.")
+
+
+func test_agents_and_the_bakery_post_on_pioupiou() -> void:
+	var authors: Array[StringName] = []
+	for post: FeedLine in _data.feed.filler:
+		authors.append(post.account_id)
+	assert_true(authors.has(&"agent7"), "L'agent autonome poste.")
+	assert_true(authors.has(&"boulangerie"), "La boulangerie poste.")

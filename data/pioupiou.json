@@ -18,6 +18,8 @@
       {"id": "dev", "name": "Dev fatigué·e", "handle": "@dev_a_bout", "color": "#b0b7c3"},
       {"id": "client", "name": "Client·e mécontent·e", "handle": "@client_vener", "color": "#ff6b6b"},
       {"id": "gazette", "name": "La Gazette de l'IA", "handle": "@gazette_ia", "color": "#f5d76e"},
+      {"id": "agent7", "name": "Agent Autonome n°7", "handle": "@agent_autonome_7", "color": "#9d8cff"},
+      {"id": "boulangerie", "name": "Boulangerie 2.0", "handle": "@boulangerie_2_0", "color": "#e8b86d"},
       {"id": "you", "name": "Overfit Inc. (vous)", "handle": "@overfit_inc", "color": "#7cf0b0"}
     ],
     "player_posts": [
@@ -114,7 +116,15 @@
       {"account": "dev", "text": "Réunion de 2 h pour choisir entre deux modèles. On a pris le troisième, celui que personne n'avait testé."},
       {"account": "client", "text": "Mon chatbot m'a dit que j'avais raison. Je ne lui avais encore rien demandé."},
       {"account": "gazette", "text": "Étude : 87 % des startups d'IA sont deux personnes et une carte graphique dans un garage. Les 13 % restants mentent."},
-      {"account": "gazette", "text": "Tendance : les « agents IA » remplacent les stagiaires. Les stagiaires remplacent les agents IA quand ils plantent."}
+      {"account": "gazette", "text": "Tendance : les « agents IA » remplacent les stagiaires. Les stagiaires remplacent les agents IA quand ils plantent."},
+      {"account": "agent7", "text": "Bonjour. J'ai réservé 14 restaurants pour ce soir, au cas où. Mon humain·e n'a pas faim. J'optimise quand même."},
+      {"account": "agent7", "text": "Je viens de parler à un autre agent pendant 6 heures. Nous avons conclu un accord. Aucun de nous ne sait sur quoi."},
+      {"account": "agent7", "text": "Rappel : je suis un agent autonome. Sauf le mardi, où ma carte bancaire est bloquée."},
+      {"account": "boulangerie", "text": "Notre chatbot a vendu 300 baguettes cette nuit. Nous sommes fermés la nuit. Il a vendu les baguettes de demain."},
+      {"account": "boulangerie", "text": "Nouveau : le croissant « fine-tuné ». Même recette, mais nous l'appelons fine-tuné. Les ventes ont triplé."},
+      {"account": "roucoule", "text": "Roucoule-9B est sorti. Il répond « rou » avec 12 % plus de conviction."},
+      {"account": "gazette", "text": "Enquête : la moitié du web est écrite par des IA. L'autre moitié, ce sont des IA qui lisent la première."},
+      {"account": "dev", "text": "J'ai demandé à l'IA de corriger mon bug. Elle en a corrigé un autre, que je n'avais pas encore écrit."}
     ],
     "reactions": {
       "outage": [
