@@ -850,6 +850,218 @@
             "reputation": 0.2
           }
         ]
+      },
+      {
+        "id": "s5_closedbubba",
+        "min_gap_days": 14,
+        "subject": "Saison 5 : bienvenue chez ClosedBubba !",
+        "body": "Client n°1,\n\nNouvelle saison, nouvelle entreprise, même pigeon. ClosedBubba vous souhaite la bienvenue.\n\nPour continuer à utiliser nos services, merci d'accepter nos nouvelles conditions d'utilisation. Elles font 412 pages. La page 213 est en braille. La page 300 est une recette de soupe.\n\nJe vous conseille de les lire. Personne ne l'a jamais fait. Ce serait une première mondiale.\n\nJean-Michel\nResponsable Bonheur Client (ClosedBubba)",
+        "choices": [
+          {
+            "id": "accept_blind",
+            "label": "Tout accepter sans lire",
+            "reply": "Merci ! Vous venez d'accepter les 412 pages, y compris la soupe. ClosedBubba vous enverra bientôt un rappel concernant l'article 47. Ce n'est sûrement rien.",
+            "flag": "accepted_tos"
+          },
+          {
+            "id": "read_all",
+            "label": "Tout lire (ça prend 3 jours)",
+            "reply": "Vous avez tout lu. La soupe est bonne. Vous avez trouvé l'article 47, barré l'article 47 et renvoyé le document signé « lu et désapprouvé ». Le service juridique de ClosedBubba est en arrêt maladie.",
+            "reputation": 0.8
+          }
+        ]
+      },
+      {
+        "id": "s5_article_47",
+        "min_gap_days": 7,
+        "requires_flag": "accepted_tos",
+        "subject": "Rappel amical concernant l'article 47",
+        "body": "Client n°1,\n\nComme vous avez accepté nos conditions (merci !!), petit rappel de l'article 47 : « Tout mug reçu d'Alibubba, de ClosedMind ou de ClosedBubba reste la propriété de ClosedBubba. »\n\nVous avez actuellement 38 mugs à nous. Un coursier passera les récupérer. Il viendra à pied. Depuis Hangzhou.\n\nVous pouvez aussi racheter vos propres mugs : 12 € pièce, ou 400 € le lot, mug « Client n°1 » inclus.\n\nJean-Michel\nResponsable Bonheur Client (ClosedBubba)",
+        "choices": [
+          {
+            "id": "buy_back",
+            "label": "Racheter le lot de mugs (400 €)",
+            "reply": "Vous êtes propriétaire de vos mugs. Officiellement. Le certificat de propriété est imprimé sur un mug. Ce mug appartient à ClosedBubba (article 47).",
+            "cash_eur": -400,
+            "reputation": 0.3
+          },
+          {
+            "id": "hide_mugs",
+            "label": "Cacher les mugs dans le data center",
+            "reply": "Le coursier est arrivé 4 mois plus tard. Il a fouillé partout sauf la salle des serveurs, « par peur de la panne ». Il avait raison : un serveur a pris un mug en pleine ventilation.",
+            "outage_factor": 1.3,
+            "outage_days": 5
+          }
+        ]
+      },
+      {
+        "id": "s5_rebrand",
+        "min_gap_days": 9,
+        "subject": "Nos produits changent de nom (tous, en même temps)",
+        "body": "Client n°1,\n\nGrande annonce : pour plus de clarté, tous nos produits sont renommés.\n\n• ChatBubba devient ClosedChat Bubba Pro.\n• ClosedChat Bubba Pro devient ChatBubba.\n• Le support client devient « Expérience Assistance Augmentée ». C'est toujours moi.\n\nNous avons dépensé 40 millions pour le nouveau logo. C'est l'ancien logo, mais penché de 3 degrés.\n\nJean-Michel\nResponsable Bonheur Client (ClosedBubba)",
+        "choices": [
+          {
+            "id": "praise_logo",
+            "label": "Féliciter pour le logo penché",
+            "reply": "Le directeur artistique de ClosedBubba vous remercie. Il a pleuré. Il prépare déjà le logo de l'année prochaine : penché de 4 degrés. « Une révolution », dit-il.",
+            "reputation": 0.3
+          },
+          {
+            "id": "steal_logo",
+            "label": "Pencher votre logo de 4 degrés",
+            "reply": "Vous avez penché le logo d'Overfit de 4 degrés. Pioupiou adore. ClosedBubba vous accuse de plagiat, puis d'« innovation agressive ». Les deux vous font de la publicité.",
+            "reputation": 0.6,
+            "cash_eur": -150
+          }
+        ]
+      },
+      {
+        "id": "s5_moon",
+        "min_gap_days": 10,
+        "subject": "ClosedBubba ouvre un data center sur la Lune",
+        "body": "Client n°1,\n\nAprès le volcan, voici la Lune ! ClosedBubba ouvre le premier data center lunaire. Avantages : refroidissement gratuit, aucune panne de courant (il n'y a pas de courant), et une latence de seulement 2,6 secondes aller-retour.\n\nNous cherchons des partenaires fondateurs. Ticket d'entrée : 2 000 €. En échange, votre nom gravé sur une plaque, sur la Lune, face cachée.\n\nJean-Michel\nResponsable Bonheur Client (ClosedBubba)",
+        "choices": [
+          {
+            "id": "invest_moon",
+            "label": "Investir 2 000 € (face cachée)",
+            "reply": "Bienvenue parmi les partenaires fondateurs ! Votre plaque est commandée. Elle partira avec la prochaine fusée, dès que ClosedBubba aura une fusée.",
+            "cash_eur": -2000,
+            "flag": "moon_investor"
+          },
+          {
+            "id": "ask_latency",
+            "label": "Demander pourquoi 2,6 secondes",
+            "reply": "Réponse technique : « C'est la vitesse de la lumière. Nous avons ouvert un ticket auprès de la lumière. » Le ticket est en attente. Wei dit que c'est normal.",
+            "reputation": 0.2
+          }
+        ]
+      },
+      {
+        "id": "s5_moon_truth",
+        "min_gap_days": 8,
+        "requires_flag": "moon_investor",
+        "subject": "Point d'étape sur le data center lunaire",
+        "body": "Client n°1, partenaire fondateur,\n\nPetite précision sur le data center lunaire : il n'est pas exactement sur la Lune. Il est au centre commercial « La Lune », à Villeurbanne, niveau -2, à côté du pressing.\n\nBonne nouvelle : la latence est bien meilleure que prévu. Votre plaque est installée, face cachée (derrière un distributeur de boissons).\n\nPour vous remercier, ClosedBubba vous rembourse une partie de l'investissement en bons d'achat du pressing.\n\nJean-Michel\nResponsable Bonheur Client (ClosedBubba)",
+        "choices": [
+          {
+            "id": "visit_moon",
+            "label": "Aller voir la plaque",
+            "reply": "Vous avez vu la plaque. Elle dit « Overfeet Inc. ». Le pressing vous a offert un nettoyage de veste. Vous n'avez pas de veste. Vous en avez acheté une pour l'occasion.",
+            "cash_eur": 800,
+            "reputation": 0.4
+          },
+          {
+            "id": "refund_moon",
+            "label": "Exiger un vrai remboursement",
+            "reply": "ClosedBubba vous rembourse 1 200 € « à titre exceptionnel et lunaire ». Le virement s'intitule « RBT LUNE PAS LUNE ». Votre banquier a appelé pour comprendre.",
+            "cash_eur": 1200
+          }
+        ]
+      },
+      {
+        "id": "s5_pigeon_ceo",
+        "min_gap_days": 10,
+        "subject": "Changement de direction chez ClosedBubba",
+        "body": "Client n°1,\n\nLe conseil d'administration de ClosedBubba a voté. Après une nuit de débats, le pigeon a été nommé PDG par intérim.\n\nSes premières décisions :\n• Toutes les réunions ont lieu sur le toit.\n• Le budget « graines » passe de 0 à 4 millions.\n• Les serveurs qui tombent en panne sont « invités à réfléchir à leurs actes ».\n\nIl m'a demandé de vous écrire pour savoir si vous avez une position sur la question des graines.\n\nJean-Michel\nResponsable Bonheur Client (ClosedBubba)",
+        "choices": [
+          {
+            "id": "pro_seeds",
+            "label": "Soutenir le budget graines",
+            "reply": "Le pigeon vous a nommé « partenaire stratégique graines ». Votre nom apparaît dans le rapport annuel, page 1, en très gros, au-dessus du chiffre d'affaires.",
+            "reputation": 0.7
+          },
+          {
+            "id": "ask_strategy",
+            "label": "Demander sa stratégie IA",
+            "reply": "Le pigeon a répondu en roucoulant pendant 40 minutes. Les analystes de Wall Street ont salué une vision « claire et ambitieuse ». L'action ClosedBubba a pris 12 %.",
+            "reputation": 0.3
+          }
+        ]
+      },
+      {
+        "id": "s5_jm_podcast",
+        "min_gap_days": 9,
+        "requires_flag": "hired_jm",
+        "from_name": "Jean-Michel · Overfit Inc.",
+        "from_address": "jean-michel@overfit.inc",
+        "subject": "J'ai lancé un podcast depuis la salle de pause",
+        "body": "Coucou la direction (c'est vous),\n\nPetite info : je lance « Bonheur Brut », le podcast du bonheur client. Le studio est dans la salle de pause. Le micro est un mug retourné. Le premier invité est le pigeon (en duplex depuis ClosedBubba).\n\nJ'aurais besoin de 300 € pour un vrai micro. Ou de rien, et je garde le mug. Le son est « chaleureux », d'après ma tante.\n\nJean-Michel\nResponsable Bonheur Client (et podcasteur)",
+        "choices": [
+          {
+            "id": "buy_mic",
+            "label": "Acheter un vrai micro (300 €)",
+            "reply": "Épisode 1 en ligne : 4 000 écoutes. 3 998 viennent de ClosedBubba, qui écoute pour « veille concurrentielle ». Le pigeon a demandé un deuxième passage.",
+            "cash_eur": -300,
+            "reputation": 0.6
+          },
+          {
+            "id": "keep_mug_mic",
+            "label": "Garder le mug comme micro",
+            "reply": "Le son du mug est devenu culte. Pioupiou parle d'un « grain vintage ». Trois concurrents ont remplacé leurs micros par des mugs. Les mugs appartiennent à ClosedBubba (article 47).",
+            "reputation": 0.4
+          }
+        ]
+      },
+      {
+        "id": "s5_jm_closedbubba",
+        "min_gap_days": 9,
+        "forbids_flag": "hired_jm",
+        "subject": "Promotion !! (et petite question)",
+        "body": "Client n°1,\n\nGrande nouvelle : je suis promu Chief Happiness Officer de ClosedBubba. J'ai un bureau. Il a une fenêtre. La fenêtre donne sur le bureau du pigeon.\n\nMa première mission : mesurer le bonheur de nos clients. J'ai fait un sondage. Vous êtes notre seul client à avoir répondu. Vous êtes donc, statistiquement, 100 % de notre bonheur client.\n\nUne question : sur une échelle de 1 à 10, êtes-vous heureux·se ?\n\nJean-Michel\nResponsable Bonheur Client (ClosedBubba)",
+        "choices": [
+          {
+            "id": "answer_ten",
+            "label": "Répondre 10",
+            "reply": "ClosedBubba annonce un « bonheur client de 10/10, record historique ». Jean-Michel a encadré votre réponse. Elle est accrochée à côté de la fenêtre, face au pigeon.",
+            "reputation": 0.5
+          },
+          {
+            "id": "answer_twelve",
+            "label": "Répondre 12 %",
+            "reply": "Jean-Michel a compris la référence au SLA. Il a ri pendant six minutes, puis pleuré, puis il a ajouté votre réponse au rapport annuel : « Bonheur client : 12 % (comme le SLA) ».",
+            "reputation": 0.3
+          }
+        ]
+      },
+      {
+        "id": "s5_antitrust",
+        "min_gap_days": 10,
+        "subject": "La Commission européenne enquête (on ne sait pas sur quoi)",
+        "body": "Client n°1,\n\nLa Commission européenne a ouvert une enquête sur ClosedBubba pour position dominante dans les secteurs de l'IA, du cloud et du mug.\n\nOn nous demande des témoins. Vous êtes notre client le plus ancien. Vous pourriez dire du bien de nous. Ou dire la vérité. Le service juridique précise que ce n'est pas la même chose.\n\nLe pigeon sera présent à l'audience. Il a acheté une cravate.\n\nJean-Michel\nResponsable Bonheur Client (ClosedBubba)",
+        "choices": [
+          {
+            "id": "testify_truth",
+            "label": "Témoigner (la vérité, toute la vérité)",
+            "reply": "Vous avez parlé des pannes, des mugs, du volcan et de la Lune de Villeurbanne. La Commission a pris 600 pages de notes. ClosedBubba écope d'une amende de 3 mugs. Votre témoignage fait le tour de l'Europe.",
+            "reputation": 1.2
+          },
+          {
+            "id": "send_mug",
+            "label": "Envoyer un mug à la Commission",
+            "reply": "La Commission a reçu votre mug et l'a versé au dossier comme « pièce à conviction n°1 ». D'après l'article 47, il appartient à ClosedBubba. L'enquête se complique.",
+            "reputation": 0.3
+          }
+        ]
+      },
+      {
+        "id": "season_five_finale",
+        "min_gap_days": 12,
+        "subject": "Saison 5, épisode final : la grande défusion",
+        "body": "Client n°1,\n\nC'est fini : ClosedBubba se sépare. Alibubba redevient Alibubba, ClosedMind redevient ClosedMind. Personne n'a su expliquer pourquoi ils avaient fusionné. Personne n'a su expliquer pourquoi ils se séparent.\n\nLe partage des biens :\n• ClosedMind garde les modèles fermés.\n• Alibubba garde les serveurs en panne.\n• Le pigeon garde les deux. C'est lui qui a négocié.\n\nMerci pour cette cinquième saison. Je n'ai rien à ajouter. Si, une chose : vous êtes toujours mon client n°1.\n\nJean-Michel\nResponsable Bonheur Client (de nouveau chez Alibubba)",
+        "choices": [
+          {
+            "id": "two_mugs",
+            "label": "Envoyer deux mugs (un pour chacun)",
+            "reply": "Alibubba et ClosedMind se sont disputé les deux mugs. Le pigeon a tranché : il les garde. Fin de la saison 5. Jean-Michel dit qu'une saison 6 est « en discussion avec le pigeon ».",
+            "reputation": 0.6
+          },
+          {
+            "id": "custody",
+            "label": "Demander la garde du pigeon",
+            "reply": "Le pigeon a refusé, poliment, d'un battement d'aile. Il passera un week-end sur deux dans votre garage. Fin de la saison 5. Le canapé est ravi.",
+            "reputation": 0.4
+          }
+        ]
       }
     ]
   }

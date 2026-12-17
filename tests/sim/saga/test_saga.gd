@@ -211,3 +211,16 @@ func test_received_mails_count_for_the_saga_trophies() -> void:
 	assert_true(_company.achievements.is_unlocked(&"saga_veteran"))
 	var restored: Company = CompanyCodec.decode(CompanyCodec.encode(_company), _data)
 	assert_eq(restored.saga.received, _company.saga.received)
+
+
+func test_season_five_branches_on_the_terms_and_the_moon() -> void:
+	var blind: Array[StringName] = _play_all({})
+	for id: StringName in [&"s5_closedbubba", &"s5_article_47", &"s5_rebrand", &"s5_moon", &"s5_moon_truth", &"s5_pigeon_ceo", &"s5_antitrust", &"season_five_finale"]:
+		assert_true(blind.has(id), "Chapitre %s reçu." % id)
+	assert_true(blind.has(&"s5_jm_podcast") != blind.has(&"s5_jm_closedbubba"), "Jean-Michel a un seul chapitre, selon l'embauche.")
+	assert_true(blind.find(&"season_four_finale") < blind.find(&"s5_closedbubba"), "La saison 5 suit la saison 4.")
+	before_each()
+	var careful: Array[StringName] = _play_all({&"s5_closedbubba": &"read_all", &"s5_moon": &"ask_latency"})
+	assert_false(careful.has(&"s5_article_47"), "Qui lit les conditions échappe à l'article 47.")
+	assert_false(careful.has(&"s5_moon_truth"), "Sans investissement, pas de visite à Villeurbanne.")
+	assert_true(careful.has(&"season_five_finale"))
