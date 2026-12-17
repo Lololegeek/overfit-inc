@@ -184,6 +184,12 @@
         "condition": {"type": "saga_mails", "value": 48}
       },
       {
+        "id": "saga_eight_seasons",
+        "name": "Huit saisons, un pot de départ",
+        "description": "Recevoir 56 mails de la saga Alibubba. Le pigeon part à la retraite. Vous étiez au premier rang, avec un mouchoir.",
+        "condition": {"type": "saga_mails", "value": 56}
+      },
+      {
         "id": "weekly_regular",
         "name": "Hebdo-maniaque",
         "description": "Réussir 5 défis de la semaine. Votre agenda a maintenant un agenda.",

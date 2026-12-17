@@ -215,6 +215,8 @@ func test_received_mails_count_for_the_saga_trophies() -> void:
 	assert_true(_company.achievements.is_unlocked(&"saga_six_seasons"))
 	assert_gte(_company.saga.received, 48, "Les sept saisons donnent le trophée des sept saisons.")
 	assert_true(_company.achievements.is_unlocked(&"saga_seven_seasons"))
+	assert_gte(_company.saga.received, 56, "Les huit saisons donnent le trophée des huit saisons.")
+	assert_true(_company.achievements.is_unlocked(&"saga_eight_seasons"))
 	var restored: Company = CompanyCodec.decode(CompanyCodec.encode(_company), _data)
 	assert_eq(restored.saga.received, _company.saga.received)
 
@@ -279,3 +281,28 @@ func test_the_shortest_path_still_reaches_the_seven_seasons_trophy() -> void:
 	assert_gte(_company.saga.received, 48, "Même le chemin le plus court donne les sept saisons.")
 	_company.check_achievements(_company.saga.last_day)
 	assert_true(_company.achievements.is_unlocked(&"saga_seven_seasons"))
+
+
+func test_season_eight_branches_on_the_launch_and_the_union() -> void:
+	var rushed: Array[StringName] = _play_all({})
+	for id: StringName in [&"s8_convergence", &"s8_hotfix", &"s8_energy", &"s8_agents_union", &"s8_union_party", &"s8_ads", &"s8_glasses", &"season_eight_finale"]:
+		assert_true(rushed.has(id), "Chapitre %s reçu." % id)
+	assert_false(rushed.has(&"s8_crown"), "Un modèle lancé trop tôt ne gagne pas le benchmark.")
+	assert_true(rushed.has(&"s8_jm_memoir") != rushed.has(&"s8_jm_viral"), "Jean-Michel a un seul chapitre, selon l'embauche.")
+	assert_true(rushed.find(&"season_seven_finale") < rushed.find(&"s8_convergence"), "La saison 8 suit la saison 7.")
+	before_each()
+	var patient: Array[StringName] = _play_all({&"s8_convergence": &"wait_convergence", &"s8_agents_union": &"turn_it_off_and_on"})
+	assert_true(patient.has(&"s8_crown"), "Le modèle patient bat Roucou-8.")
+	assert_false(patient.has(&"s8_hotfix"))
+	assert_false(patient.has(&"s8_union_party"), "Sans accord, pas de fête du syndicat.")
+	assert_true(patient.has(&"season_eight_finale"))
+
+
+func test_the_shortest_path_still_reaches_the_eight_seasons_trophy() -> void:
+	_play_all({&"s5_closedbubba": &"read_all", &"s5_moon": &"ask_latency", &"buyout": &"pass_buyout", &"s4_reasoning": &"ask_hello", &"s4_ipo": &"pass",
+			&"s6_roucoule": &"harder_bench", &"s6_jm_agent": &"pay_mugs", &"s6_pigeon_ipo": &"write_analysis",
+			&"s7_regulation": &"skip_form", &"s7_distill": &"distill_back",
+			&"s8_convergence": &"wait_convergence", &"s8_agents_union": &"turn_it_off_and_on"})
+	assert_gte(_company.saga.received, 56, "Même le chemin le plus court donne les huit saisons.")
+	_company.check_achievements(_company.saga.last_day)
+	assert_true(_company.achievements.is_unlocked(&"saga_eight_seasons"))

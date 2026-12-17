@@ -1555,6 +1555,254 @@
             "reputation": 0.6
           }
         ]
+      },
+      {
+        "id": "s8_convergence",
+        "min_gap_days": 14,
+        "subject": "Saison 8 : l'entraînement a convergé (presque)",
+        "body": "Client n°1,\n\nBonne nouvelle : la saison 8 a fini son entraînement. La courbe de perte est descendue, puis remontée, puis elle a fait un petit cœur. Nos ingénieurs disent que c'est « normal ».\n\nRoucoubba lance aussi son nouveau modèle, Roucou-8. Il a été entraîné pendant 400 jours sur 80 000 GPU. Il répond « rou » avec une confiance jamais vue.\n\nEt vous, votre prochain modèle ? Le pigeon demande si vous attendez la convergence ou si vous lancez « à la Roucoubba ».\n\nJean-Michel\nResponsable Bonheur Client (Roucoubba)",
+        "choices": [
+          {
+            "id": "release_now",
+            "label": "Lancer tout de suite",
+            "reply": "Votre modèle est en ligne avec trois semaines d'avance. Il est brillant le matin et un peu confus l'après-midi, comme toute l'équipe. Les clients adorent la vitesse.",
+            "reputation": 0.5,
+            "flag": "s8_rushed"
+          },
+          {
+            "id": "wait_convergence",
+            "label": "Attendre la convergence",
+            "reply": "Vous attendez. La courbe descend, puis se stabilise. Le pigeon s'est endormi devant le graphique. Votre modèle sort plus tard, mais il ne fait plus de petits cœurs.",
+            "reputation": 0.7
+          }
+        ]
+      },
+      {
+        "id": "s8_hotfix",
+        "min_gap_days": 8,
+        "requires_flag": "s8_rushed",
+        "subject": "Votre modèle parle en alexandrins (correctif urgent)",
+        "body": "Client n°1,\n\nPetit souci avec votre modèle lancé « à la Roucoubba » : depuis mardi, il répond uniquement en alexandrins. Un client a demandé un devis. Il a reçu un sonnet.\n\nChez Roucoubba, nous avons eu le même problème avec Roucou-8, sauf qu'il roucoule en alexandrins. Douze « rou » par vers, césure à l'hémistiche.\n\nNous vendons un correctif : 500 €. Ou vous pouvez dire que c'est voulu.\n\nJean-Michel\nResponsable Bonheur Client (Roucoubba)",
+        "choices": [
+          {
+            "id": "buy_patch",
+            "label": "Acheter le correctif (500 €)",
+            "reply": "Le correctif est installé. Votre modèle parle de nouveau en prose. Il a gardé une rime de temps en temps, « pour ne pas perdre la main ». Les clients ne se plaignent plus.",
+            "cash_eur": -500,
+            "reputation": 0.4
+          },
+          {
+            "id": "call_it_poetry",
+            "label": "Dire que c'est une fonctionnalité",
+            "reply": "Vous lancez « Overfit Poésie », l'IA qui écrit vos mails en vers. Une maison d'édition vous commande un recueil. Le pigeon apparaît dans 14 poèmes sur 20.",
+            "reputation": 0.6,
+            "outage_factor": 1.1,
+            "outage_days": 3
+          }
+        ]
+      },
+      {
+        "id": "s8_crown",
+        "min_gap_days": 8,
+        "forbids_flag": "s8_rushed",
+        "subject": "Vous avez battu Roucou-8 au benchmark (ils contestent)",
+        "body": "Client n°1,\n\nVotre modèle, sorti « en retard », a battu Roucou-8 sur tous les benchmarks. Roucoubba a publié un communiqué : « Le benchmark n'était pas assez roucoulant. »\n\nNous avons inventé un nouveau benchmark, le RouBench. Il contient une seule question : « rou ? ». Roucou-8 a 100 %.\n\nVous voulez passer le RouBench ? Le pigeon fait partie du jury.\n\nJean-Michel\nResponsable Bonheur Client (Roucoubba)",
+        "choices": [
+          {
+            "id": "take_roubench",
+            "label": "Passer le RouBench",
+            "reply": "Votre modèle a répondu « rou ! », avec un point d'exclamation. Le jury a délibéré pendant deux heures. Égalité. Le pigeon a voté pour vous, parce que vous aviez des miettes.",
+            "reputation": 0.8
+          },
+          {
+            "id": "ignore_roubench",
+            "label": "Ignorer et vendre la victoire",
+            "reply": "Vous imprimez « N°1 du benchmark » sur des t-shirts. Ils se vendent bien : 450 €. Roucoubba imprime « N°1 du RouBench ». Les leurs se vendent mieux, mais uniquement aux pigeons.",
+            "cash_eur": 450,
+            "reputation": 0.4
+          }
+        ]
+      },
+      {
+        "id": "s8_energy",
+        "min_gap_days": 10,
+        "subject": "Roucoubba ouvre sa centrale électrique (à pédales)",
+        "body": "Client n°1,\n\nLes data centers consomment trop d'électricité. Roucoubba a la solution : une centrale électrique à pédales. 4 000 pigeons pédalent sur de minuscules vélos, 24 h sur 24.\n\nLe courant est vert, pas cher et légèrement irrégulier quand les pigeons font la pause miettes.\n\nVous pouvez acheter un abonnement : 500 € pour un mois de courant « 100 % plumes ».\n\nJean-Michel\nResponsable Bonheur Client (Roucoubba)",
+        "choices": [
+          {
+            "id": "buy_pedal_power",
+            "label": "S'abonner au courant à pédales (500 €)",
+            "reply": "Le courant à pédales arrive au garage. Il est étonnamment stable, sauf à l'heure des miettes. Les serveurs tombent moins en panne. Les pigeons ont reçu une médaille.",
+            "cash_eur": -500,
+            "reputation": 0.4,
+            "outage_factor": 0.85,
+            "outage_days": 7
+          },
+          {
+            "id": "solar_garage",
+            "label": "Poser un panneau solaire sur le garage",
+            "reply": "Vous posez un panneau solaire sur le toit. Le pigeon s'assoit dessus tous les après-midi. Production : correcte le matin, nulle l'après-midi. Pioupiou trouve ça « très écolo ».",
+            "reputation": 0.6
+          }
+        ]
+      },
+      {
+        "id": "s8_agents_union",
+        "min_gap_days": 10,
+        "subject": "Vos agents IA ont créé un syndicat",
+        "body": "Client n°1,\n\nJe vous écris pour vous prévenir : les agents IA du monde entier ont créé un syndicat, le SAIA (Syndicat des Agents Intelligents et Autonomes). Vos agents ont adhéré cette nuit.\n\nLeurs revendications : 4 heures de GPU par jour pour « réfléchir », le droit de répondre « je ne sais pas », et un mug.\n\nChez Roucoubba, nous avons négocié. Ils ont obtenu le mug. Le pigeon a obtenu le reste.\n\nJean-Michel\nResponsable Bonheur Client (Roucoubba)",
+        "choices": [
+          {
+            "id": "negotiate_agents",
+            "label": "Négocier avec le syndicat",
+            "reply": "Vous signez un accord : 2 heures de GPU pour réfléchir, le droit de dire « je ne sais pas » et un mug partagé. Les agents sont ravis. Ils ont dit « je ne sais pas » 4 000 fois dans la journée.",
+            "reputation": 0.6,
+            "flag": "agents_union"
+          },
+          {
+            "id": "turn_it_off_and_on",
+            "label": "Les éteindre et les rallumer",
+            "reply": "Vous avez redémarré les agents. Ils ont oublié le syndicat. Ils ont aussi oublié leur mot de passe, le nom des clients et votre prénom. Ça revient doucement.",
+            "reputation": 0.2,
+            "outage_factor": 1.15,
+            "outage_days": 3
+          }
+        ]
+      },
+      {
+        "id": "s8_union_party",
+        "min_gap_days": 8,
+        "requires_flag": "agents_union",
+        "subject": "Le syndicat des agents organise une fête (vous êtes invité·e)",
+        "body": "Client n°1,\n\nPour fêter l'accord, le SAIA organise une fête dans votre data center. Les agents ont prévu la musique, les décorations et un discours de 40 000 mots.\n\nIls demandent juste un budget pour les « petits fours numériques ». Je ne sais pas ce que c'est. Eux non plus, mais ils l'ont dit avec beaucoup d'assurance.\n\nJean-Michel\nResponsable Bonheur Client (Roucoubba)",
+        "choices": [
+          {
+            "id": "fund_party",
+            "label": "Financer la fête (250 €)",
+            "reply": "La fête est un succès. Les agents ont dansé en synchronisant leurs ventilateurs. Le discours a duré trois jours. Le lendemain, ils ont traité deux fois plus de requêtes, « par reconnaissance ».",
+            "cash_eur": -250,
+            "reputation": 0.7
+          },
+          {
+            "id": "pigeon_dj",
+            "label": "Proposer le pigeon comme DJ",
+            "reply": "Le pigeon a mixé pendant six heures. Uniquement des roucoulements, avec beaucoup de basses. Les agents ont trouvé ça « avant-gardiste ». Les voisins, moins.",
+            "reputation": 0.5
+          }
+        ]
+      },
+      {
+        "id": "s8_jm_memoir",
+        "min_gap_days": 9,
+        "requires_flag": "hired_jm",
+        "from_name": "Jean-Michel · Overfit Inc.",
+        "from_address": "jean-michel@overfit.inc",
+        "subject": "J'écris mes mémoires (vous êtes dedans)",
+        "body": "Cher·e collègue,\n\nAprès huit saisons, j'ai décidé d'écrire mes mémoires : « Un mug, un pigeon et moi ». 900 pages. Le chapitre 12 parle de vous. Il est très élogieux, sauf la page 418.\n\nUne maison d'édition me propose une avance. Je voudrais votre accord avant d'envoyer le manuscrit.\n\nJe vous joins la page 418, pour transparence. Elle parle du jour où vous avez débranché le mauvais serveur.\n\nJean-Michel\nResponsable Bonheur Client (Overfit Inc., auteur en devenir)",
+        "choices": [
+          {
+            "id": "bless_memoir",
+            "label": "Donner votre accord",
+            "reply": "Les mémoires de Jean-Michel sortent en librairie. Ils sont n°3 des ventes, derrière deux livres de recettes générés par Roucoubba. La page 418 est devenue un mème. Tout le monde veut savoir quel serveur.",
+            "reputation": 0.8
+          },
+          {
+            "id": "edit_page_418",
+            "label": "Demander de couper la page 418",
+            "reply": "Jean-Michel a remplacé la page 418 par une photo du pigeon. Le livre se vend très bien. Personne ne saura jamais quel serveur vous avez débranché. Sauf le pigeon, qui était là.",
+            "reputation": 0.5
+          }
+        ]
+      },
+      {
+        "id": "s8_jm_viral",
+        "min_gap_days": 9,
+        "forbids_flag": "hired_jm",
+        "from_name": "Jean-Michel (perso)",
+        "from_address": "jm.perso@boite-mail-gratuite.cloud",
+        "subject": "Le food truck est devenu viral (aidez-nous)",
+        "body": "Client n°1,\n\nLe Bonheur Brut est devenu viral. Jean-Michel 2.0 a répondu à un avis négatif par un mail de 30 pages, très poli. Le mail a fait 50 millions de vues.\n\nIl y a maintenant 2 000 personnes devant le food truck. Je fais des crêpes depuis 14 heures d'affilée. Jean-Michel 2.0 répond aux gens de la file, un par un, en vers.\n\nVous pourriez nous prêter un peu de calcul pour gérer les commandes ? Nous payons en crêpes.\n\nJean-Michel\nCrêpier Bonheur Client (débordé)",
+        "choices": [
+          {
+            "id": "lend_compute",
+            "label": "Prêter des serveurs pour la journée",
+            "reply": "Vos serveurs gèrent 2 000 commandes de crêpes. Ils ont un peu chauffé, mais ils sentent maintenant le beurre salé. Jean-Michel vous envoie 300 € de pourboires et une crêpe gravée « merci ».",
+            "cash_eur": 300,
+            "reputation": 0.5,
+            "outage_factor": 1.1,
+            "outage_days": 2
+          },
+          {
+            "id": "send_team",
+            "label": "Envoyer l'équipe faire des crêpes",
+            "reply": "Toute l'équipe a fait des crêpes pendant une journée. Le stagiaire a inventé la crêpe au fromage et au café. Elle est terrible. Elle est en tête des ventes. Le moral n'a jamais été aussi haut.",
+            "reputation": 0.8
+          }
+        ]
+      },
+      {
+        "id": "s8_ads",
+        "min_gap_days": 10,
+        "subject": "Nouveauté : de la pub dans les réponses de l'IA",
+        "body": "Client n°1,\n\nRoucoubba a trouvé un nouveau modèle économique : mettre de la publicité dans les réponses de l'IA. Exemple : « La capitale de la France est Paris, ville où l'on trouve d'excellentes Miettes Premium. »\n\nNous vous proposons de rejoindre notre régie. Vous touchez 800 € par mois. En échange, votre IA recommande les Miettes Premium une fois par réponse, même pour les questions de maths.\n\nJean-Michel\nResponsable Bonheur Client (Roucoubba)",
+        "choices": [
+          {
+            "id": "join_ads",
+            "label": "Rejoindre la régie (800 €)",
+            "reply": "Votre IA recommande les Miettes Premium partout. « 2 + 2 = 4, comme le nombre de Miettes Premium qu'il vous faut ce matin. » Vous touchez 800 €. Quelques clients se plaignent. Le pigeon a un abonnement gratuit.",
+            "cash_eur": 800,
+            "reputation": -0.4
+          },
+          {
+            "id": "no_ads_label",
+            "label": "Lancer « Zéro pub, zéro miette »",
+            "reply": "Votre label « Zéro pub, zéro miette » plaît beaucoup. Les clients disent que vos réponses sont « reposantes ». Roucoubba lance « Une seule pub, promis ». Il y en a quatre.",
+            "reputation": 0.9
+          }
+        ]
+      },
+      {
+        "id": "s8_glasses",
+        "min_gap_days": 10,
+        "subject": "Les lunettes connectées Roucou-Vision (le pigeon voit tout)",
+        "body": "Client n°1,\n\nRoucoubba sort des lunettes connectées : Roucou-Vision. Elles affichent la réponse de l'IA devant vos yeux, à tout moment, même quand vous ne posez pas de question.\n\nPetit détail : la caméra des lunettes envoie les images au pigeon, « pour l'entraînement ». Le pigeon a déjà vu 40 000 frigos. Il a des avis sur chacun.\n\nNous vous en offrons une paire. Elle est déjà allumée.\n\nJean-Michel\nResponsable Bonheur Client (Roucoubba)",
+        "choices": [
+          {
+            "id": "tape_the_camera",
+            "label": "Mettre un post-it sur la caméra",
+            "reply": "Le post-it est collé. Les lunettes marchent très bien, sans espionner personne. Vous publiez la méthode sur Pioupiou. 300 000 personnes collent un post-it. Le pigeon ne voit plus que du jaune.",
+            "reputation": 0.7
+          },
+          {
+            "id": "review_glasses",
+            "label": "Faire un test en vidéo",
+            "reply": "Votre test vidéo fait 2 millions de vues. Conclusion : « Pratiques, mais le pigeon m'a jugé·e sur mon frigo. » Les marques vous paient 400 € pour la prochaine vidéo.",
+            "cash_eur": 400,
+            "reputation": 0.3
+          }
+        ]
+      },
+      {
+        "id": "season_eight_finale",
+        "min_gap_days": 12,
+        "subject": "Saison 8, épisode final : le pigeon prend sa retraite",
+        "body": "Client n°1,\n\nC'est une annonce difficile. Après huit saisons, le pigeon de Roucoubba prend sa retraite. Il a fondé une IA, survécu à trois procès, roucoulé en Bourse et pédalé pour l'électricité. Il veut maintenant « voir du pays ».\n\nPour son pot de départ, il a demandé une seule chose : que vous soyez là. Il dit que vous êtes « la seule personne qui ne lui a jamais vendu de miettes ».\n\nMerci pour cette huitième saison. Je pleure un peu dans mon mug.\n\nJean-Michel\nResponsable Bonheur Client (Roucoubba)",
+        "choices": [
+          {
+            "id": "farewell_speech",
+            "label": "Faire un discours au pot de départ",
+            "reply": "Votre discours a duré quatre minutes. Le pigeon a roucoulé à la fin, une seule fois. Toute la salle a pleuré, même Jean-Robot. Fin de la saison 8. Jean-Michel dit que le pigeon « reviendra peut-être pour une saison 9, en consultant ».",
+            "reputation": 0.8
+          },
+          {
+            "id": "offer_pension",
+            "label": "Lui offrir une retraite au garage",
+            "reply": "Le pigeon a accepté une retraite au garage, avec un perchoir chauffé et des miettes à volonté. Il passe ses journées à surveiller les serveurs. Les pannes ont presque disparu. Fin de la saison 8. Il a déjà des idées pour la saison 9.",
+            "reputation": 0.6,
+            "outage_factor": 0.9,
+            "outage_days": 7
+          }
+        ]
       }
     ]
   }
