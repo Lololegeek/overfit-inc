@@ -109,3 +109,18 @@ func test_team_is_saved_and_restored() -> void:
 	assert_eq(restored.staff.candidates.size(), _company.staff.candidates.size())
 	assert_eq(restored.staff.next_id, _company.staff.next_id)
 	assert_eq(restored.stats.staff_hired, 1)
+
+
+func test_new_quirks_trade_one_strength_for_one_weakness() -> void:
+	var vibe: Array[Employee] = [Employee.new(1, "Test Vibe", &"intern", &"vibe_coder", 10000)]
+	var effects: StaffEffects = StaffEffects.of(vibe, _data.staff)
+	assert_gt(effects.outage_factor(), 1.0, "Le code « aux vibes » casse plus souvent.")
+	var hunter: StaffQuirk = _data.staff.find_quirk(&"bench_hunter")
+	assert_gt(float(hunter.effects[&"lab_speed"]), 0.0)
+	assert_lt(float(hunter.effects[&"reputation_per_day"]), 0.0)
+	for quirk_id: StringName in [&"vibe_coder", &"prompt_poet", &"bench_hunter", &"pigeon_friend"]:
+		var quirk: StaffQuirk = _data.staff.find_quirk(quirk_id)
+		assert_not_null(quirk, String(quirk_id))
+		assert_false(quirk.hidden)
+		for line: String in quirk.lines:
+			assert_true(line.contains("{name}"), line)
