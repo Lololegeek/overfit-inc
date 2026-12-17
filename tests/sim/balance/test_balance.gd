@@ -42,6 +42,8 @@ func _play(seed_value: int) -> Company:
 				gut.p("    " + line)
 		if report.bankrupt or report.victory:
 			break
+	for line: String in company.market.hall_of_fame:
+		gut.p("  " + line)
 	return company
 
 
