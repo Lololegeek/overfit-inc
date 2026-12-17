@@ -55,6 +55,27 @@
         "hype": -1, "reputation": 1.5, "backfire_chance": 0.1,
         "backfire": {"account": "wei", "text": "Pas besoin excuses {company} ! Chez Alibubba nous avons panne tous les jours et personne ne dit rien. Le secret : ne pas avoir de clients."},
         "backfire_hype": 2, "backfire_reputation": -0.5
+      },
+      {
+        "id": "agent_launch", "label": "Lancer un agent IA",
+        "text": "Nous lançons OverAgent, notre agent IA autonome. Il lit vos mails, réserve vos trains et, pour l'instant, a surtout commandé des pizzas.",
+        "hype": 5, "reputation": 0, "backfire_chance": 0.3,
+        "backfire": {"account": "client", "text": "L'agent de {company} a répondu à ma belle-mère à ma place. Elle a adoré. Moi beaucoup moins."},
+        "backfire_hype": -3, "backfire_reputation": -1
+      },
+      {
+        "id": "bench_chart", "label": "Graphique de benchmark",
+        "text": "Notre modèle bat tout le monde sur ce graphique. L'axe vertical commence à 99,2. Pure coïncidence.",
+        "hype": 4, "reputation": 0, "backfire_chance": 0.35,
+        "backfire": {"account": "gazette", "text": "Nous avons regardé l'axe du graphique de {company}. Il commence à 99,2 et finit à 99,3. Sacré bond en avant."},
+        "backfire_hype": -3, "backfire_reputation": -1.5
+      },
+      {
+        "id": "open_weights", "label": "Publier des poids ouverts",
+        "text": "Cadeau : on publie les poids de notre petit modèle en open source. Licence : faites-en ce que vous voulez, sauf des mugs.",
+        "hype": 3, "reputation": 1, "backfire_chance": 0.15,
+        "backfire": {"account": "kevin", "text": "J'ai téléchargé les poids de {company}. Je les revends sur un forum, avec un ventilateur offert. Le ventilateur ne marche pas."},
+        "backfire_hype": 0, "backfire_reputation": -0.5
       }
     ],
     "filler": [

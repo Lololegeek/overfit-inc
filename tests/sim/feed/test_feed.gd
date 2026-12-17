@@ -134,6 +134,18 @@ func test_the_player_posts_once_a_day_and_gains_hype() -> void:
 	assert_eq(_company.post_on_feed(&"meme", 5), "", "Le lendemain, c'est reparti.")
 
 
+func test_open_weights_bring_reputation() -> void:
+	var post: FeedPlayerPost = _data.feed.find_player_post(&"open_weights")
+	var chance: float = post.backfire_chance
+	post.backfire_chance = 0.0
+	var reputation: float = _company.reputation.value()
+	assert_eq(_company.post_on_feed(&"open_weights", 6), "")
+	post.backfire_chance = chance
+	assert_gt(_company.reputation.value(), reputation, "Publier des poids, ça plaît.")
+	for id: StringName in [&"agent_launch", &"bench_chart"]:
+		assert_not_null(_data.feed.find_player_post(id), String(id))
+
+
 func test_a_backfire_answers_the_post_and_costs_reputation() -> void:
 	var post: FeedPlayerPost = _data.feed.find_player_post(&"jab")
 	var chance: float = post.backfire_chance
