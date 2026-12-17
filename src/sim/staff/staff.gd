@@ -87,6 +87,13 @@ func add_special(name: String, role_id: StringName, quirk_id: StringName, salary
 	return employee
 
 
+## Départ volontaire (débauché, reconversion) : pas d'indemnité.
+func leave(employee_id: int) -> void:
+	var employee: Employee = find_employee(employee_id)
+	if employee != null:
+		employees.erase(employee)
+
+
 ## Licencie un employé : il part avec son indemnité (et l'agrafeuse).
 func fire(employee_id: int, settings: StaffSettings, ledger: Ledger, tick: int) -> String:
 	var employee: Employee = find_employee(employee_id)
@@ -113,6 +120,9 @@ func end_day(settings: StaffSettings, ledger: Ledger, reputation: Reputation, ti
 		reputation.change(drip)
 	if rng.chance(settings.event_chance_per_day):
 		report.lines.append("Équipe · %s" % anecdote(settings))
+	var happened: String = TeamEvents.roll(settings, self, ledger, reputation, rng, tick)
+	if not happened.is_empty():
+		report.lines.append("Équipe · %s" % happened)
 
 
 ## Une anecdote sur un employé au hasard (son métier ou son trait).

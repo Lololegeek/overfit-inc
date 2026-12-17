@@ -6,6 +6,7 @@
     "refresh_days": 7,
     "severance_days": 3,
     "event_chance_per_day": 0.3,
+    "team_event_chance_per_day": 0.08,
     "first_names": ["Kévin", "Jessica", "Mathis", "Inès", "Jean-Kévin", "Chloé", "Bryan", "Léa", "Enzo", "Manon", "Yanis", "Camille", "Dylan", "Sarah", "Théo", "Océane", "Nathan", "Jade", "Lucas", "Maëlys"],
     "last_names": [
       "Gradient",
@@ -187,6 +188,21 @@
           "{name} a proposé une offre « ULTRA PRO MAX+ » au livreur de pizzas. Le livreur a signé."
         ]
       }
+    ],
+    "team_events": [
+      {"id": "hackathon", "weight": 2, "min_staff": 2, "effect": "cash", "value": -60, "reputation": 0.8, "lines": ["{name} a organisé un hackathon le week-end. Résultat : une appli qui commande des pizzas par GPU. Les pizzas, elles, étaient bien réelles.", "Hackathon lancé par {name} : 48 heures, 3 Red Bull par personne, et un chatbot qui ne répond qu'en alexandrins. Les clients adorent."]},
+      {"id": "team_dinner", "weight": 1.5, "min_staff": 3, "effect": "cash", "value": -80, "reputation": 0.5, "lines": ["Repas d'équipe au kebab du coin, à l'initiative de {name}. Ambiance au top, sauce aussi.", "{name} a réservé le resto pour toute l'équipe. Personne n'a parlé de travail. Sauf de GPU. Tout le temps."]},
+      {"id": "poached_gogol", "weight": 1, "quirk": "ex_gogol", "effect": "quit", "reputation": -0.3, "lines": ["Gogol a rappelé {name} avec une offre « irréfusable » : un toboggan de bureau et une salle de sieste en forme de logo. {name} nous quitte.", "{name} retourne chez Gogol. Raison officielle : « les snacks ». Raison officieuse : les snacks."]},
+      {"id": "crypto_loss", "weight": 1.2, "quirk": "crypto", "effect": "cash", "value": -120, "lines": ["{name} a placé la caisse du café en BubbaCoin. Le BubbaCoin vaut maintenant un mug.", "{name} a acheté un NFT de serveur pour « diversifier l'infra ». Il ne calcule rien."]},
+      {"id": "scooter_crash", "weight": 1, "quirk": "scooter", "effect": "cash", "value": -90, "lines": ["{name} est arrivé·e en trottinette dans la vitrine du voisin. Le voisin demande réparation, la trottinette aussi.", "La trottinette de {name} a fini dans la baie de serveurs. Le serveur a perdu, la trottinette va bien."]},
+      {"id": "rust_rewrite", "weight": 1, "quirk": "rust", "effect": "reputation", "value": 0.7, "lines": ["{name} a réécrit le planificateur en Rust. Il tourne 40 % plus vite et personne d'autre ne peut le lire.", "{name} a converti le script de facturation en Rust. Le compilateur l'a félicité. C'est une première."]},
+      {"id": "viral_post", "weight": 1.5, "role": "community", "effect": "reputation", "value": 1.5, "lines": ["Un post de {name} sur « le garage qui veut battre OpenAI » fait deux millions de vues.", "{name} a publié une vidéo du pigeon qui surveille les serveurs. Elle est partout. Le pigeon a reçu des offres de sponsoring."]},
+      {"id": "researcher_raise", "weight": 1, "role": "researcher", "effect": "raise", "value": 1.15, "lines": ["{name} demande une augmentation en citant une étude de 2031 très convaincante. Accordée, par prudence.", "{name} menace de partir chez un concurrent avec ses 14 onglets d'arXiv ouverts. Augmentation accordée."]},
+      {"id": "lawyer_penalties", "weight": 1, "role": "lawyer", "effect": "cash", "value": 400, "lines": ["{name} a lu les CGU d'un hébergeur jusqu'au bout et a trouvé une clause de pénalités. Elle s'appliquait.", "{name} a obtenu un dédommagement pour une panne de 2019 qu'on n'avait même pas remarquée."]},
+      {"id": "sales_deal", "weight": 1.2, "role": "sales", "effect": "cash", "value": 250, "lines": ["{name} a vendu un abonnement annuel à un salon de coiffure. « Ils veulent une IA qui conseille les franges. »", "{name} a signé une boulangerie qui veut prédire la demande de croissants. Le modèle répond toujours « plus ».", "{name} a vendu une démo à un notaire. Il a payé en chèque. Un vrai chèque. On ne sait pas comment l'encaisser, mais c'est fait."]},
+      {"id": "intern_unplug", "weight": 1.2, "role": "intern", "effect": "reputation", "value": -0.6, "lines": ["{name} a débranché la baie pour recharger sa trottinette. Deux clients ont eu le temps de s'en apercevoir.", "{name} a « nettoyé » les vieux fichiers. Les vieux fichiers, c'étaient les modèles de prod."]},
+      {"id": "workaholic_vacation", "weight": 0.8, "quirk": "workaholic", "effect": "reputation", "value": 0.3, "lines": ["On a forcé {name} à prendre une semaine de vacances. {name} a quand même envoyé 37 mails depuis la plage. Tous très utiles.", "{name} a dormi trois nuits dans le garage. On lui a acheté un vrai lit. Il l'a mis à côté des serveurs."]},
+      {"id": "gpu_whisperer_fix", "weight": 0.8, "quirk": "gpu_whisperer", "effect": "cash", "value": 150, "lines": ["{name} a parlé doucement à un GPU qui surchauffait. Il a refroidi. On a économisé une réparation.", "{name} a réparé une carte graphique en lui fredonnant du Céline Dion. Ne posez pas de questions."]}
     ]
   }
 }
