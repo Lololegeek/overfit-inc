@@ -69,6 +69,8 @@ func test_best_season_rank_only_improves() -> void:
 func test_finishing_the_last_goal_wins_the_game() -> void:
 	_company.goals.completed = _data.goals.size() - 1
 	_company.stats.best_season_rank = 1
+	assert_eq(_company.check_goals(119, 0).size(), 0, "Une saison gagnée avant la Bourse ne suffit pas.")
+	_company.stats.best_listed_season_rank = 1
 	var done: Array[GoalDef] = _company.check_goals(120, 0)
 	assert_eq(done.size(), 1)
 	assert_true(done[0].victory)
@@ -88,3 +90,16 @@ func test_disabled_tracker_never_rewards() -> void:
 	_company.goals.enabled = false
 	_company.stats.contracts_signed = 5
 	assert_eq(_company.check_goals(0, 0).size(), 0)
+
+
+func test_the_listed_season_rank_counts_only_after_the_ipo() -> void:
+	var stats: CompanyStats = CompanyStats.new()
+	stats.record_season_rank(1, false)
+	assert_eq(stats.best_season_rank, 1)
+	assert_eq(stats.best_listed_season_rank, 0, "Pas encore en Bourse.")
+	stats.record_season_rank(3, true)
+	assert_eq(stats.best_listed_season_rank, 3)
+	stats.record_season_rank(1, true)
+	assert_eq(stats.best_listed_season_rank, 1)
+	var restored: CompanyStats = CompanyStats.from_dict(stats.to_dict())
+	assert_eq(restored.best_listed_season_rank, 1)

@@ -6,6 +6,8 @@ var contracts_signed: int = 0
 var contracts_completed: int = 0
 ## Meilleur rang au classement général en fin de saison (0 = jamais classé).
 var best_season_rank: int = 0
+## Meilleur rang en fin de saison, une fois l'entreprise en Bourse (0 = jamais).
+var best_listed_season_rank: int = 0
 ## Jours clos depuis le début de la partie.
 var days_played: int = 0
 ## Modèles maison terminés au labo.
@@ -25,15 +27,17 @@ var parties_thrown: int = 0
 var invested_cents: int = 0
 
 
-func record_season_rank(rank: int) -> void:
+func record_season_rank(rank: int, listed: bool = false) -> void:
 	if rank > 0 and (best_season_rank == 0 or rank < best_season_rank):
 		best_season_rank = rank
+	if listed and rank > 0 and (best_listed_season_rank == 0 or rank < best_listed_season_rank):
+		best_listed_season_rank = rank
 
 
 func to_dict() -> Dictionary:
 	return {
 		"contracts_signed": contracts_signed, "contracts_completed": contracts_completed,
-		"best_season_rank": best_season_rank, "days_played": days_played,
+		"best_season_rank": best_season_rank, "best_listed_season_rank": best_listed_season_rank, "days_played": days_played,
 		"trained_models": trained_models, "servers_built": servers_built,
 		"staff_hired": staff_hired, "outages": outages, "staff_fired": staff_fired,
 		"parties_thrown": parties_thrown, "invested_cents": invested_cents,
@@ -45,6 +49,7 @@ static func from_dict(data: Dictionary) -> CompanyStats:
 	stats.contracts_signed = SaveRead.int_of(data, "contracts_signed")
 	stats.contracts_completed = SaveRead.int_of(data, "contracts_completed")
 	stats.best_season_rank = SaveRead.int_of(data, "best_season_rank")
+	stats.best_listed_season_rank = SaveRead.int_of(data, "best_listed_season_rank")
 	stats.days_played = SaveRead.int_of(data, "days_played")
 	stats.trained_models = SaveRead.int_of(data, "trained_models")
 	stats.servers_built = SaveRead.int_of(data, "servers_built")

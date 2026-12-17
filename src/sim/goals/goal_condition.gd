@@ -14,6 +14,8 @@ const REPUTATION: StringName = &"reputation"
 const CASH_EUR: StringName = &"cash_eur"
 const BENCH_RANK: StringName = &"bench_rank"
 const SEASON_RANK: StringName = &"season_rank"
+## Meilleur rang de fin de saison une fois en Bourse : la victoire se joue coté·e.
+const LISTED_SEASON_RANK: StringName = &"listed_season_rank"
 const TRAINED_MODELS: StringName = &"trained_models"
 const STAFF_HIRED: StringName = &"staff_hired"
 const SERVERS_BUILT: StringName = &"servers_built"
@@ -42,7 +44,7 @@ const TYPES: Array[StringName] = [
 	CONTRACTS_SIGNED, CONTRACTS_COMPLETED, DAYS, RENTALS, TIER, REPUTATION, CASH_EUR, BENCH_RANK, SEASON_RANK,
 	TRAINED_MODELS, STAFF_HIRED, SERVERS_BUILT, FUNDING_ROUNDS, PUBLIC,
 	OUTAGES, STAFF_FIRED, STREET_PURCHASES, MEGAPROJECTS, SITES, HYPE, FEED_POSTS, FEED_BACKFIRES,
-	PARTIES, MORALE, SAGA_MAILS, SOLD, BUYOUTS_REFUSED, CHALLENGES,
+	PARTIES, MORALE, SAGA_MAILS, SOLD, BUYOUTS_REFUSED, CHALLENGES, LISTED_SEASON_RANK,
 ]
 
 var type: StringName
@@ -59,7 +61,7 @@ static func from_dict(data: Dictionary, context: String, reader: DataReader) -> 
 
 
 func is_ranking() -> bool:
-	return type == BENCH_RANK or type == SEASON_RANK
+	return type == BENCH_RANK or type == SEASON_RANK or type == LISTED_SEASON_RANK
 
 
 func is_met(company: Company) -> bool:
@@ -90,6 +92,8 @@ func measure(company: Company) -> float:
 			return best_bench_rank(company)
 		SEASON_RANK:
 			return company.stats.best_season_rank
+		LISTED_SEASON_RANK:
+			return company.stats.best_listed_season_rank
 		TRAINED_MODELS:
 			return company.stats.trained_models
 		STAFF_HIRED:

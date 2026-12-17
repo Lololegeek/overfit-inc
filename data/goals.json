@@ -256,9 +256,9 @@
     {
       "id": "season_winner",
       "title": "Devenir n°1 mondial",
-      "description": "Finir une saison premier du classement général, devant ClosedMind et tous les autres. C'est la fin du jeu : après, vous pouvez continuer en mode libre.",
+      "description": "Finir une saison en tête du classement général, une fois en Bourse, devant ClosedMind et tous les autres. Les actionnaires veulent le voir de leurs yeux. C'est la fin du jeu : après, vous pouvez continuer en mode libre.",
       "condition": {
-        "type": "season_rank",
+        "type": "listed_season_rank",
         "value": 1
       },
       "reward_cash_eur": 50000,

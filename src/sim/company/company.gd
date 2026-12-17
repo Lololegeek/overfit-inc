@@ -642,7 +642,7 @@ func end_day(day: int, tick: int) -> DayReport:
 	if report.tier_reached >= 0:
 		mailbox.add(MailWriter.tier_mail(data.tiers.at(report.tier_reached), day))
 	stats.days_played = maxi(stats.days_played, day + 1)
-	stats.record_season_rank(report.season_rank)
+	stats.record_season_rank(report.season_rank, funding.is_public)
 	stats.outages += report.outages
 	challenges.end_day(data.challenges, self, day, tick, report)
 	for goal: GoalDef in check_goals(day, tick):
