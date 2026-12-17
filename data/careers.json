@@ -9,6 +9,12 @@
         "conditions": [{"type": "sold", "value": 1}]
       },
       {
+        "id": "unbuyable",
+        "title": "Incorruptible",
+        "text": "Trois géants de l'IA ont voulu vous racheter. Trois fois, vous avez dit non. Nvidio vous envoie encore des vestes en cuir, au cas où.",
+        "conditions": [{"type": "buyouts_refused", "value": 3}]
+      },
+      {
         "id": "ipo_party",
         "title": "Licorne festive",
         "text": "Une entrée en Bourse et cinq fêtes d'équipe : vous avez sonné la cloche de la Bourse avec un kazoo.",
@@ -61,6 +67,18 @@
         "title": "Pilier de la rue",
         "text": "Kebab Prompt a donné votre nom à un kebab. Il n'est pas meilleur, mais il est à votre nom.",
         "conditions": [{"type": "street_purchases", "value": 15}]
+      },
+      {
+        "id": "challenge_king",
+        "title": "Bête de défis",
+        "text": "Douze défis de la semaine réussis. Votre semaine type : un défi, un café, un serveur qui chauffe, recommencer.",
+        "conditions": [{"type": "challenges", "value": 12}]
+      },
+      {
+        "id": "saga_fan",
+        "title": "Client n°1 pour toujours",
+        "text": "Quarante mails de Jean-Michel lus et répondus. Le pigeon vous connaît par votre prénom. Vous connaissez le sien : c'est « le pigeon ».",
+        "conditions": [{"type": "saga_mails", "value": 40}]
       },
       {
         "id": "listed_unicorn",

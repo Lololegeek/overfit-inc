@@ -166,6 +166,12 @@
         "condition": {"type": "saga_mails", "value": 25}
       },
       {
+        "id": "saga_five_seasons",
+        "name": "Cinq saisons de mugs",
+        "description": "Recevoir 33 mails de la saga Alibubba. À ce stade, Jean-Michel vous compte comme de la famille. Le pigeon aussi.",
+        "condition": {"type": "saga_mails", "value": 33}
+      },
+      {
         "id": "weekly_regular",
         "name": "Hebdo-maniaque",
         "description": "Réussir 5 défis de la semaine. Votre agenda a maintenant un agenda.",

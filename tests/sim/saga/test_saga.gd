@@ -209,6 +209,8 @@ func test_received_mails_count_for_the_saga_trophies() -> void:
 	assert_gte(_company.saga.received, 25, "Tous les chemins donnent le trophée des quatre saisons.")
 	_company.check_achievements(_company.saga.last_day)
 	assert_true(_company.achievements.is_unlocked(&"saga_veteran"))
+	assert_gte(_company.saga.received, 33, "Les cinq saisons donnent le trophée des cinq saisons.")
+	assert_true(_company.achievements.is_unlocked(&"saga_five_seasons"))
 	var restored: Company = CompanyCodec.decode(CompanyCodec.encode(_company), _data)
 	assert_eq(restored.saga.received, _company.saga.received)
 
@@ -224,3 +226,8 @@ func test_season_five_branches_on_the_terms_and_the_moon() -> void:
 	assert_false(careful.has(&"s5_article_47"), "Qui lit les conditions échappe à l'article 47.")
 	assert_false(careful.has(&"s5_moon_truth"), "Sans investissement, pas de visite à Villeurbanne.")
 	assert_true(careful.has(&"season_five_finale"))
+
+
+func test_the_careful_path_still_reaches_the_five_seasons_trophy() -> void:
+	_play_all({&"s5_closedbubba": &"read_all", &"s5_moon": &"ask_latency", &"buyout": &"pass_buyout", &"s4_reasoning": &"ask_hello", &"s4_ipo": &"pass"})
+	assert_gte(_company.saga.received, 33, "Même le chemin le plus court passe le seuil.")

@@ -45,3 +45,12 @@ func test_summary_lists_the_numbers_of_the_game() -> void:
 	assert_true(captions.has("trophées"))
 	assert_eq(str(summary.facts[2].get("value")), "42")
 	assert_eq(str(summary.facts[7].get("value")), "jamais classé")
+
+
+func test_new_titles_reward_refusals_challenges_and_the_saga() -> void:
+	var company: Company = Company.create(_data, 3)
+	company.acquisitions.refused = 3
+	assert_eq(_data.careers.title_for(company).id, &"unbuyable")
+	company = Company.create(_data, 3)
+	company.challenges.completed = 12
+	assert_eq(_data.careers.title_for(company).id, &"challenge_king")
