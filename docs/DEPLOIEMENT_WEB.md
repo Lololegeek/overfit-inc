@@ -15,6 +15,11 @@ Compatibility, sans threads, donc sans en-têtes COOP/COEP).
 3. Le projet Vercel `overfit-inc` (équipe « Loévan's projects ») est relié au
    dépôt. Il ignore tout sauf la branche `web` (commande « Ignored Build
    Step » : `[ "$VERCEL_GIT_COMMIT_REF" != "web" ]`).
+   Depuis v0.144.2, le `vercel.json` à la racine de `main` désactive aussi les
+   déploiements de `main` (`git.deploymentEnabled`). Sans lui, chaque push sur
+   `main` créait un déploiement annulé qui comptait dans la limite de
+   100 déploiements par jour de l'offre Hobby : le 17/12/2026, la limite a été
+   atteinte et la version en ligne est restée en v0.141.0 jusqu'au lendemain.
 4. Sur `web`, Vercel lance `bash vercel_build.sh`, qui recolle les morceaux et
    range le jeu dans `site/`, le dossier servi. Les fichiers de la branche
    viennent de `.github/web/`.
