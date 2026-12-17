@@ -87,3 +87,20 @@ func test_trophies_survive_a_save() -> void:
 	assert_true(copy.achievements.is_unlocked(&"first_contract"))
 	assert_eq(copy.achievements.unlocked[&"first_contract"], 7)
 	assert_eq(copy.stats.staff_fired, 2)
+
+
+func test_long_haul_trophies_wait_for_big_numbers() -> void:
+	_company.stats.outages = 99
+	_company.stats.contracts_completed = 200
+	var ids: Array[StringName] = []
+	for def: AchievementDef in _company.check_achievements(0):
+		ids.append(def.id)
+	assert_has(ids, &"contract_legend")
+	assert_does_not_have(ids, &"outage_legend", "99 pannes, ce n'est pas encore la collection complète.")
+	_company.stats.outages = 100
+	ids.clear()
+	for def: AchievementDef in _company.check_achievements(1):
+		ids.append(def.id)
+	assert_has(ids, &"outage_legend")
+	for id: StringName in [&"weekly_addict", &"feed_star", &"two_years"]:
+		assert_not_null(_data.achievements.find(id), String(id))

@@ -209,6 +209,36 @@
         "description": "Entrer en Bourse. Vous avez sonné la cloche si fort qu'elle est fêlée.",
         "condition": {"type": "public", "value": 1},
         "secret": true
+      },
+      {
+        "id": "weekly_addict",
+        "name": "Abonnement premium aux défis",
+        "description": "Réussir 20 défis de la semaine. Le calendrier de l'équipe n'a plus une case de libre, et c'est votre faute.",
+        "condition": {"type": "challenges", "value": 20}
+      },
+      {
+        "id": "feed_star",
+        "name": "Star de Pioupiou",
+        "description": "Publier 50 posts sur Pioupiou. Le stagiaire a demandé un salaire d'influenceur·se.",
+        "condition": {"type": "feed_posts", "value": 50}
+      },
+      {
+        "id": "contract_legend",
+        "name": "Usine à contrats",
+        "description": "Terminer 200 contrats. Le tampon « livré » est usé jusqu'à l'encre.",
+        "condition": {"type": "contracts_completed", "value": 200}
+      },
+      {
+        "id": "outage_legend",
+        "name": "Collection complète de pannes",
+        "description": "Subir 100 pannes. Wei vous a envoyé un diplôme. Il est arrivé en retard.",
+        "condition": {"type": "outages", "value": 100}
+      },
+      {
+        "id": "two_years",
+        "name": "Deux ans de garage",
+        "description": "Tenir 730 jours. Le pigeon a fondé une famille sur la baie de serveurs.",
+        "condition": {"type": "days", "value": 730}
       }
     ]
   }
