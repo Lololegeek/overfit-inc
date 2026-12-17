@@ -2,7 +2,7 @@
 
 Document de passation : il permet à un agent (ou un humain) qui reprend le projet sur une autre machine de continuer sans rien re-découvrir. À mettre à jour à chaque fin de session de travail.
 
-Dernière mise à jour : 17/12/2026, après le commit `03fd751` (journée de mises à jour v0.92.4 → v0.139.6 : volume, sauvegarde du monde, saga saisons 2 à 7, paliers corrigés, bilan de fin de partie, offres de rachat et fin « Vendu ! », défis de la semaine, événements d'équipe, mégaprojets Folies, 34 trophées, concurrent Roucoule AI, 38 événements, 13 Folies, nouveaux traits d'employé, réseau Pioupiou avec posts du joueur, nouveaux clients, moral de l'équipe, build web allégé). Les releases sont sur la page Releases du dépôt, avec un APK Android à chaque version.
+Dernière mise à jour : 17/12/2026, après le commit `6ab31f7` (journée de mises à jour v0.92.4 → v0.142.0 : volume, sauvegarde du monde, saga saisons 2 à 7, paliers corrigés, bilan de fin de partie, offres de rachat et fin « Vendu ! », défis de la semaine, événements d'équipe, mégaprojets Folies, 39 trophées, concurrent Roucoule AI, 38 événements, 13 Folies, nouveaux traits d'employé, réseau Pioupiou avec posts du joueur, nouveaux clients, moral de l'équipe, build web allégé). Les releases sont sur la page Releases du dépôt, avec un APK Android à chaque version.
 
 ## 1. Le jeu en bref
 
@@ -299,7 +299,7 @@ Piège : un script lancé avec `-s` n'a pas les autoloads (`EventBus`). Pour tes
 - Textures 3D en 512 px pour le web et Android depuis la v0.97.1 : `.pck` de 44 Mo, 40 Mo transférés.
 - Vérifié dans Firefox (rendu logiciel) jusqu'au bureau du PC dans le garage. FPS pas encore mesurés sur une vraie carte graphique.
 
-### Journée du 17/12/2026 (v0.92.4 → v0.139.6)
+### Journée du 17/12/2026 (v0.92.4 → v0.142.0)
 
 - v0.93.0 : volume des sons réglable (`AudioVolume`, panneau « Graphismes et son » du menu pause, sauvé avec les réglages).
 - v0.94.0 : la sauvegarde garde la zone et la position du joueur, la voiture et ses bosses (`WorldState`, clé optionnelle : les vieilles sauvegardes se chargent).
@@ -354,6 +354,9 @@ Piège : un script lancé avec `-s` n'a pas les autoloads (`EventBus`). Pour tes
 - v0.138.0 : 6 défis de la semaine (20 au total) : course au calcul, semaine à six chiffres, rush commercial, marathon de livraison, tempête de hype, « presque stable » (une panne tolérée).
 - v0.139.x : 4 clients (16 types) : Boulangerie 2.0, startup « wrapper » d'IA, essaim d'agents autonomes, Roucoule AI en sous-traitance, chacun avec son style de mail.
 - v0.139.5 : l'objectif final `season_winner` compte `listed_season_rank` (meilleur rang de fin de saison une fois en Bourse, `CompanyStats.best_listed_season_rank`). Avant, une saison 1 gagnée tôt validait la victoire dès l'entrée en Bourse (jour 111 sur la seed 22). Les trois seeds gagnent au jour 180.
+- v0.140.0 : 5 événements d'équipe liés aux nouveaux traits (retour arrière du code « aux vibes », prompt en alexandrins viral, scandale de benchmark, pigeon coursier, stand-up d'agents dès 3 personnes).
+- v0.141.0 : comptes Pioupiou « Agent Autonome n°7 » et « Boulangerie 2.0 », 8 posts de plus (44 au total).
+- v0.142.0 : 5 trophées de longue haleine (39 au total) : 20 défis, 50 posts, 200 contrats, 100 pannes, deux ans de jeu.
 - Chargement web : les textures sont déjà en WebP 512 px et les .glb ne sont pas exportés (textures extraites) ; pas de gain simple restant hors du moteur lui-même (`index.wasm`).
 - Joué en ligne dans Firefox (rendu logiciel) : écran titre, nouvelle partie, garage, marche jusqu'au PC et bureau Overfit OS avec toutes les icônes ; Pioupiou, Folies et Objectifs (trophées) ouverts et lisibles en v0.99.1 ; en v0.105.0, posts de bienvenue au jour 1, boutons « Publier aujourd'hui » (excuses grisées sans panne), publication d'un post et hype qui monte, vérifiés à l'écran ; en v0.113.0, embauche, carte de moral (70/100, +4 % de rendement) et fête d'équipe (85/100, bouton grisé ensuite) vérifiées à l'écran ; en v0.118.4, la Banque montre « dès 5 000 € gagnés (vous en êtes à 1 500 €) » ; en v0.125.0, démarrage, PC et Mail vérifiés. En rendu logiciel, le temps de jeu avance très lentement (2 h 30 de jeu en 5 minutes réelles à x3, au lieu d'un jour et demi) : impossible d'atteindre le jour 3 pour voir le défi de la semaine à l'écran.
 
