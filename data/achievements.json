@@ -113,8 +113,8 @@
       {
         "id": "all_follies",
         "name": "Collection complète",
-        "description": "Posséder tous les mégaprojets, Lune comprise. Il ne reste plus qu'à racheter Mars.",
-        "condition": {"type": "megaprojects", "value": 9},
+        "description": "Posséder tous les mégaprojets, Lune et AGI comprises. Il ne reste plus qu'à racheter Mars.",
+        "condition": {"type": "megaprojects", "value": 13},
         "secret": true
       },
       {

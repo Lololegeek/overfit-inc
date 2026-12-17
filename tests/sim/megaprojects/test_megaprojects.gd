@@ -66,6 +66,20 @@ func test_one_shot_effects_change_reputation_and_hype() -> void:
 	assert_gt(_company.funding.hype, hype)
 
 
+func test_late_follies_give_a_listed_company_something_to_spend() -> void:
+	var total: int = 0
+	for project: MegaprojectDef in _data.megaprojects.projects:
+		total += project.price_cents
+	assert_gte(total, 50_000_000 * 100, "Après l'entrée en Bourse (environ 30 M€), il reste de quoi rêver.")
+	_rich(4)
+	_company.ledger.credit(40_000_000 * 100, &"test", "IPO", 0)
+	var pay: float = _company.megaproject_factor(&"pay")
+	assert_eq(_company.buy_megaproject(&"chip_fab", 0), "")
+	assert_eq(_company.buy_megaproject(&"agi_announcement", 0), "")
+	assert_almost_eq(_company.megaproject_factor(&"electricity"), 0.75, 0.0001)
+	assert_almost_eq(_company.megaproject_factor(&"pay"), pay * 1.15, 0.0001)
+
+
 func test_owned_projects_survive_a_save() -> void:
 	_rich(4)
 	assert_eq(_company.buy_megaproject(&"overlink", 0), "")
