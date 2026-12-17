@@ -45,6 +45,8 @@ func buy(company: Company, shop_id: StringName, item_id: StringName, day: int, t
 		return StreetOutcome.refused("Cet article n'existe pas (ou plus).")
 	if not can_buy(shop_id, item_id, day):
 		return StreetOutcome.refused("Rupture de stock : revenez demain.")
+	if item.effect == &"morale" and company.staff.employees.is_empty():
+		return StreetOutcome.refused("Il faut une équipe à régaler. Pour l'instant, c'est vous et le serveur.")
 	if not company.sandbox and not company.ledger.can_afford(item.price_cents):
 		return StreetOutcome.refused("Pas assez d'argent, même pour ici.")
 	company.ledger.debit(item.price_cents, &"street", "%s : %s" % [shop.name, item.name], tick)
@@ -77,6 +79,8 @@ func _apply(company: Company, item: StreetItem, effect: StringName, amount: floa
 			company.reputation.change(amount)
 		&"hype":
 			company.funding.add_hype(amount)
+		&"morale":
+			company.staff.morale.change(amount)
 		&"lab_speed":
 			lab_bonus = maxf(amount, lab_bonus if day <= lab_until_day else 0.0)
 			lab_until_day = maxi(lab_until_day, day + item.days)

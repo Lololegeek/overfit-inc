@@ -100,3 +100,19 @@ func test_squat_raid_costs_reputation_instead_of_cash() -> void:
 			assert_lt(_company.reputation.value(), reputation, "La presse adore les descentes de police")
 			return
 	fail_test("La police finit toujours par passer.")
+
+
+func test_team_treats_need_a_team_and_move_morale() -> void:
+	assert_ne(_company.buy_street_item(&"kebab_prompt", &"team_platter", 2, 0).error, "", "Pas de plateau sans équipe.")
+	_company.staff.add_special("Noa Softmax", &"intern", &"suspiciously_normal", 1000, 0)
+	var item: StreetItem = _data.street.find_shop(&"kebab_prompt").find_item(&"team_platter")
+	for day: int in 40:
+		_company.street.end_day(day)
+		_company.staff.morale.value = 50.0
+		var outcome: StreetOutcome = _company.buy_street_item(&"kebab_prompt", &"team_platter", day, 0)
+		assert_eq(outcome.error, "")
+		var expected: float = 50.0 + (item.value if outcome.success else item.fail_value)
+		assert_almost_eq(_company.staff.morale.value, expected, 0.001)
+		if outcome.success:
+			return
+	fail_test("Le plateau kebab finit toujours par arriver.")

@@ -127,6 +127,18 @@
             "fail_chance": 0.2,
             "success_lines": ["Une photo du menu fait le tour des réseaux. On parle d'Overfit !", "Un influenceur a goûté. Il a parlé de vous entre deux bouchées."],
             "fail_lines": ["L'influenceur a parlé surtout de la sauce, pas de vous."]
+          },
+          {
+            "id": "team_platter",
+            "name": "Plateau kebab « Batch Size 32 » pour l'équipe",
+            "description": "Le moral de l'équipe remonte de 10. Sauf si la sauce blanche a tourné.",
+            "price_eur": 120,
+            "effect": "morale",
+            "value": 10,
+            "fail_chance": 0.15,
+            "fail_value": -6,
+            "success_lines": ["L'équipe dévore le plateau en silence. Puis quelqu'un dit « on devrait faire ça tous les vendredis ». Moral en hausse.", "Le kebab arrive tiède, mais avec des frites en bonus. L'équipe vous regarde comme une ou un vrai leader."],
+            "fail_lines": ["La sauce blanche avait un goût de « version bêta ». Après-midi difficile pour tout le monde.", "Le livreur s'est trompé : 32 salades de quinoa. L'équipe se sent trahie."]
           }
         ]
       },
@@ -243,6 +255,18 @@
             "fail_chance": 0.4,
             "success_lines": ["Le tweet explose : 2 millions de vues, dont 1,9 de bots. Ça compte quand même.", "Viral ! Même votre tante l'a partagé."],
             "fail_lines": ["Le tweet a fait 4 likes, dont l'agence et sa mère.", "Le tweet est devenu viral, mais à cause d'une faute d'orthographe."]
+          },
+          {
+            "id": "motivation_seminar",
+            "name": "Séminaire « Ton GPU intérieur »",
+            "description": "Une journée de coaching : moral +20. Ou un PowerPoint de 300 slides.",
+            "price_eur": 600,
+            "effect": "morale",
+            "value": 20,
+            "fail_chance": 0.35,
+            "fail_value": -8,
+            "success_lines": ["Le coach fait marcher l'équipe sur des braises (des cartes graphiques grillées). Tout le monde ressort transformé.", "Atelier « exprimez vos émotions en tokens ». Bizarrement, ça marche. Moral au beau fixe."],
+            "fail_lines": ["Le coach a passé la journée à vendre sa formation à 2 000 €. L'équipe est vidée.", "Exercice de confiance : se laisser tomber en arrière. Personne n'a rattrapé personne. Ambiance."]
           },
           {
             "id": "rebrand",

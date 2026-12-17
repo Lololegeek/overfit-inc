@@ -7,7 +7,7 @@ extends RefCounted
 ## Un échec peut frapper ailleurs (`fail_effect`) : le minage sur GPU volés
 ## rapporte de l'argent, la descente de police coûte de la réputation.
 
-const EFFECTS: Array[StringName] = [&"cash", &"reputation", &"hype", &"lab_speed", &"outage"]
+const EFFECTS: Array[StringName] = [&"cash", &"reputation", &"hype", &"lab_speed", &"outage", &"morale"]
 
 var id: StringName
 var name: String
