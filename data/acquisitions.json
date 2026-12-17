@@ -1,0 +1,65 @@
+{
+  "acquisitions": {
+    "min_tier": 3,
+    "chance_per_day": 0.03,
+    "cooldown_days": 45,
+    "expiry_days": 10,
+    "floor_eur_by_tier": [50000, 200000, 600000, 2000000, 8000000],
+    "revenue_multiple": 4.0,
+    "refuse_hype": 12.0,
+    "refuse_reputation": 2.0,
+    "expired_text": "Vous n'avez pas répondu à temps. L'acheteur a racheté une start-up de recettes de cookies à la place. Il dit que ce n'est « pas grave du tout ». Il a bloqué votre numéro.",
+    "buyers": [
+      {
+        "id": "closedmind",
+        "name": "ClosedMind",
+        "from_name": "Samuel A. · ClosedMind",
+        "from_address": "ceo@closedmind.ai",
+        "subject": "Une offre que notre modèle a jugée « raisonnable à 94 % »",
+        "body": "Bonjour,\n\nNotre IA a analysé votre entreprise pendant 0,3 seconde et a conclu qu'elle serait plus heureuse chez nous. Nous proposons de racheter Overfit Inc. pour {price}.\n\nVotre part, après dilution : {share}. Vos modèles deviendraient « ClosedMind Overfit Turbo Pro », votre bureau un open space de 4 000 m² sans fenêtres mais avec un baby-foot quantique.\n\nCette offre est confidentielle. Nous l'avons donc annoncée hier sur Pioupiou.\n\nSam, CEO (pour l'instant)",
+        "accept_label": "Vendre et partir à la plage",
+        "accept_reply": "« Excellent choix. Votre badge sera désactivé dans 4 minutes. Merci de laisser le Garage Box dans l'état où vous l'avez trouvé, c'est-à-dire en feu. »",
+        "refuse_label": "Overfit n'est pas à vendre",
+        "refuse_reply": "« Intéressant. Notre conseil d'administration vient de nous licencier puis de nous réembaucher en lisant votre refus. On reviendra. »"
+      },
+      {
+        "id": "gogol",
+        "name": "Gogol",
+        "from_name": "Gogol Corporate Development",
+        "from_address": "acquisitions@gogol.com",
+        "subject": "Overfit Inc. × Gogol (et son futur cimetière de produits)",
+        "body": "Bonjour,\n\nGogol souhaite intégrer Overfit Inc. à sa famille de produits, entre Gogol Wave, Gogol Plus et Gogol Reader. Nous proposons {price} pour l'ensemble.\n\nVotre part : {share}. Le produit sera maintenu au minimum 18 mois, sauf s'il marche, auquel cas il sera renommé quatre fois avant d'être arrêté.\n\nRépondez vite, notre équipe de rachat sera elle-même arrêtée au prochain trimestre.\n\nL'équipe Corp Dev",
+        "accept_label": "Rejoindre la famille Gogol",
+        "accept_reply": "« Bienvenue ! Votre produit s'appelle désormais Gogol Overfit Beta Labs Preview. Rendez-vous dans 18 mois pour la cérémonie d'arrêt. »",
+        "refuse_label": "Non merci, on veut vivre",
+        "refuse_reply": "« C'est noté. Nous allons lancer un concurrent interne, le promouvoir pendant deux ans, puis l'arrêter. Bonne journée. »"
+      },
+      {
+        "id": "nvidio",
+        "name": "Nvidio",
+        "from_name": "Jensen H. · Nvidio",
+        "from_address": "veste-en-cuir@nvidio.com",
+        "subject": "Je veux vos clients. Je vous paie avec vos propres GPU.",
+        "body": "Bonjour,\n\nVous m'avez acheté tellement de GPU que, techniquement, je possède déjà la moitié d'Overfit Inc. Je propose de racheter l'autre moitié et le reste pour {price}.\n\nVotre part : {share}. Bonus : une veste en cuir à votre taille, et un discours de 2 h 40 sur scène où je vous appelle « mon enfant » devant 20 000 personnes.\n\nLe prix de nos GPU augmente de 8 % pendant que vous lisez ce mail.\n\nJ.",
+        "accept_label": "Prendre la veste et le chèque",
+        "accept_reply": "« Magnifique. Les GPU que vous louiez vous seront désormais facturés au double, mais à vous-même, donc ça s'annule. Je crois. »",
+        "refuse_label": "Refuser la veste",
+        "refuse_reply": "« Personne ne refuse la veste. Je vais devoir en parler à mon tailleur. Et à votre fournisseur de GPU, c'est-à-dire moi. »",
+        "price_multiplier": 1.2
+      },
+      {
+        "id": "alibubba",
+        "name": "Alibubba",
+        "from_name": "Alibubba Rachat Express",
+        "from_address": "rachat@alibubba-cloud.cn.biz.net",
+        "subject": "RACHAT OVERFIT INC !! PRIX IMBATTABLE !! (paiement en tasses)",
+        "body": "Bonjour cher·e partenaire très précieux·se,\n\nAlibubba veut acheter Overfit Inc. Prix : {price} (valeur estimée de 3 conteneurs de tasses « World Best CEO », livraison sous 45 à 300 jours).\n\nVotre part : {share}. Paiement en tasses, en GPU « presque neufs » ou en bons de réduction Alibubba Cloud valables uniquement le 30 février.\n\nOffre valable jusqu'à épuisement du stock de tasses.\n\nBien à vous très cordialement,\nLe service Rachat (et aussi Livraison, et aussi Météo)",
+        "accept_label": "Accepter les tasses",
+        "accept_reply": "« MERCI !! Votre paiement est en route. Le bateau est parti. Enfin un bateau. Si le colis arrive en forme de lampe, c'est normal, c'est une lampe-tasse. »",
+        "refuse_label": "Refuser poliment les tasses",
+        "refuse_reply": "« Pas de problème !! Nous vous envoyons quand même 200 tasses en cadeau. Frais de douane à votre charge. »",
+        "price_multiplier": 0.6
+      }
+    ]
+  }
+}

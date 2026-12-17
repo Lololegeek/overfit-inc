@@ -14,6 +14,7 @@ static func encode(mailbox: Mailbox) -> Dictionary:
 				choices.append({"id": String(choice.id), "label": choice.label})
 			entry["choices"] = choices
 			entry["saga_chapter"] = String(mail.saga_chapter)
+			entry["acquisition_buyer"] = String(mail.acquisition_buyer)
 			entry["answer"] = mail.answer
 		messages.append(entry)
 	return {"next_id": mailbox._next_id, "messages": messages}
@@ -30,6 +31,7 @@ static func decode(data: Dictionary) -> Mailbox:
 		for choice: Dictionary in SaveRead.dicts(raw, "choices"):
 			mail.choices.append(MailChoice.new(SaveRead.id(choice, "id"), SaveRead.text(choice, "label")))
 		mail.saga_chapter = SaveRead.id(raw, "saga_chapter")
+		mail.acquisition_buyer = SaveRead.id(raw, "acquisition_buyer")
 		mail.answer = SaveRead.text(raw, "answer")
 		mailbox._messages.append(mail)
 	mailbox._next_id = maxi(SaveRead.int_of(data, "next_id", 1), mailbox._messages.size() + 1)

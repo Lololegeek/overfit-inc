@@ -32,11 +32,15 @@ const PARTIES: StringName = &"parties"
 const MORALE: StringName = &"morale"
 ## Mails de la saga Alibubba reçus.
 const SAGA_MAILS: StringName = &"saga_mails"
+## Overfit Inc. a été rachetée (1) ou non (0).
+const SOLD: StringName = &"sold"
+## Offres de rachat refusées.
+const BUYOUTS_REFUSED: StringName = &"buyouts_refused"
 const TYPES: Array[StringName] = [
 	CONTRACTS_SIGNED, CONTRACTS_COMPLETED, DAYS, RENTALS, TIER, REPUTATION, CASH_EUR, BENCH_RANK, SEASON_RANK,
 	TRAINED_MODELS, STAFF_HIRED, SERVERS_BUILT, FUNDING_ROUNDS, PUBLIC,
 	OUTAGES, STAFF_FIRED, STREET_PURCHASES, MEGAPROJECTS, SITES, HYPE, FEED_POSTS, FEED_BACKFIRES,
-	PARTIES, MORALE, SAGA_MAILS,
+	PARTIES, MORALE, SAGA_MAILS, SOLD, BUYOUTS_REFUSED,
 ]
 
 var type: StringName
@@ -116,6 +120,10 @@ func measure(company: Company) -> float:
 			return company.staff.morale.value if not company.staff.employees.is_empty() else 0.0
 		SAGA_MAILS:
 			return company.saga.received
+		SOLD:
+			return 1.0 if company.acquisitions.sold else 0.0
+		BUYOUTS_REFUSED:
+			return company.acquisitions.refused
 	return 0.0
 
 
@@ -135,6 +143,8 @@ func progress_text(company: Company) -> String:
 			return "%s / %s" % [Money.format(int(current * 100.0)), Money.format(int(value * 100.0))]
 		PUBLIC:
 			return "Cotée en Bourse" if current >= 1.0 else "Pas encore cotée"
+		SOLD:
+			return "Rachetée" if current >= 1.0 else "Toujours indépendante"
 	return "%d / %d" % [int(current), int(value)]
 
 

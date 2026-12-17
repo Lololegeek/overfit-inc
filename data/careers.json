@@ -3,6 +3,12 @@
   "careers": {
     "titles": [
       {
+        "id": "golden_exit",
+        "title": "Exit doré",
+        "text": "Vous avez vendu le garage à un géant de l'IA. Le chèque est réel, le baby-foot quantique aussi. Le canapé, lui, n'a jamais signé.",
+        "conditions": [{"type": "sold", "value": 1}]
+      },
+      {
         "id": "ipo_party",
         "title": "Licorne festive",
         "text": "Une entrée en Bourse et cinq fêtes d'équipe : vous avez sonné la cloche de la Bourse avec un kazoo.",

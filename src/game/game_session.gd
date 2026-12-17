@@ -15,6 +15,8 @@ signal loaded
 signal goal_completed(goal: GoalDef)
 ## Le dernier objectif est atteint : le joueur a fini le jeu.
 signal won(goal: GoalDef)
+## Overfit Inc. vient d'être rachetée : la partie se termine par une vente.
+signal sold
 ## Un trophée vient d'être débloqué.
 signal achievement_unlocked(achievement: AchievementDef)
 
@@ -99,7 +101,11 @@ func sell_server(deployment_id: StringName) -> String:
 
 
 func answer_mail(mail_id: int, choice_id: StringName) -> String:
-	return _notify(company.answer_mail(mail_id, choice_id, time.clock.day(), time.clock.tick()))
+	var was_sold: bool = company.acquisitions.sold
+	var error: String = _notify(company.answer_mail(mail_id, choice_id, time.clock.day(), time.clock.tick()))
+	if error.is_empty() and company.acquisitions.sold and not was_sold:
+		sold.emit()
+	return error
 
 
 func pitch(investor_id: StringName, style_id: StringName) -> PitchOutcome:

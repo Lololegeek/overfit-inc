@@ -1,13 +1,21 @@
 class_name VictoryOverlay
 extends CanvasLayer
-## Écran de victoire : Overfit Inc. finit une saison numéro 1 mondial. On peut
-## continuer en mode libre ou recommencer.
+## Écran de victoire : Overfit Inc. finit une saison numéro 1 mondial, ou se
+## fait racheter par un géant (la fin « Vendu ! »). On peut continuer en mode
+## libre ou recommencer.
 
 signal continue_requested
 signal restart_requested
 
+const WIN_TITLE: String = "Numéro 1 mondial"
+const EXIT_TITLE: String = "Vendu !"
+const WIN_CONTINUE: String = "Continuer en mode libre"
+const EXIT_CONTINUE: String = "Rester comme consultant·e (mode libre)"
+
+var _title: Label
 var _summary: Label
 var _career: VBoxContainer
+var _keep_going: Button
 
 
 func _init() -> void:
@@ -31,20 +39,21 @@ func _init() -> void:
 	emblem.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	emblem.custom_minimum_size = Vector2(0, 96)
 	rows.add_child(emblem)
-	var title: Label = UiKit.label("Numéro 1 mondial", 52, UiKit.GOLD, UiKit.FONT_BLACK)
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	rows.add_child(title)
+	_title = UiKit.label(WIN_TITLE, 52, UiKit.GOLD, UiKit.FONT_BLACK)
+	_title.name = "VictoryTitle"
+	_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	rows.add_child(_title)
 	_summary = OsStyle.label("", OsStyle.SIZE_BODY, OsStyle.TEXT, true)
 	_summary.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	rows.add_child(_summary)
 	_career = OsStyle.column(0)
 	rows.add_child(_career)
-	var keep_going: Button = UiKit.menu_button("Continuer en mode libre", true)
-	keep_going.name = "ContinueButton"
-	keep_going.pressed.connect(func() -> void:
+	_keep_going = UiKit.menu_button(WIN_CONTINUE, true)
+	_keep_going.name = "ContinueButton"
+	_keep_going.pressed.connect(func() -> void:
 		visible = false
 		continue_requested.emit())
-	rows.add_child(keep_going)
+	rows.add_child(_keep_going)
 	var restart: Button = UiKit.menu_button("Nouvelle partie", false, 44)
 	restart.name = "RestartButton"
 	restart.pressed.connect(func() -> void: restart_requested.emit())
@@ -52,9 +61,27 @@ func _init() -> void:
 
 
 func show_victory(company: Company, day: int) -> void:
+	_title.text = WIN_TITLE
+	_keep_going.text = WIN_CONTINUE
 	_summary.text = "Jour %d : Overfit Inc. finit la saison en tête du classement général, devant ClosedMind et tous les grands labos.\n\nCommuniqué officiel : « Nous avons atteint l'AGI. » (Annonce Générée Incorrectement.) Le garage, lui, est toujours un garage." % [day + 1]
 	_fill_career(company)
 	visible = true
+
+
+## Fin « Vendu ! » : un géant a racheté Overfit Inc.
+func show_exit(company: Company, settings: AcquisitionSettings, day: int) -> void:
+	var buyer: AcquisitionBuyer = settings.find_buyer(company.acquisitions.sold_to)
+	var buyer_name: String = buyer.name if buyer != null else "un géant de l'IA"
+	_title.text = EXIT_TITLE
+	_keep_going.text = EXIT_CONTINUE
+	_summary.text = "Jour %d : Overfit Inc. est rachetée par %s. Votre part : %s.\n\nLe garage devient « Campus Innovation Overfit by %s ». Le canapé reste. Personne n'a jamais su pourquoi." % [
+			day + 1, buyer_name, Money.format(company.acquisitions.sold_share_cents), buyer_name]
+	_fill_career(company)
+	visible = true
+
+
+func title_text() -> String:
+	return _title.text
 
 
 func _fill_career(company: Company) -> void:

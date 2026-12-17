@@ -17,6 +17,8 @@ var read: bool = false
 var choices: Array[MailChoice] = []
 ## Chapitre de la saga qui a envoyé ce mail (vide sinon).
 var saga_chapter: StringName = &""
+## Acheteur d'une offre de rachat (vide sinon).
+var acquisition_buyer: StringName = &""
 ## Réponse donnée et ce qu'on vous a répondu (vide tant qu'on n'a pas répondu).
 var answer: String = ""
 

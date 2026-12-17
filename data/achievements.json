@@ -166,6 +166,20 @@
         "condition": {"type": "saga_mails", "value": 25}
       },
       {
+        "id": "not_for_sale",
+        "name": "Pas à vendre",
+        "description": "Refuser deux offres de rachat. Votre boîte mail est désormais surveillée par trois cabinets d'avocats.",
+        "condition": {"type": "buyouts_refused", "value": 2},
+        "secret": true
+      },
+      {
+        "id": "golden_exit",
+        "name": "Exit !",
+        "description": "Vendre Overfit Inc. à un géant de l'IA. Le garage pleure, votre banquier danse.",
+        "condition": {"type": "sold", "value": 1},
+        "secret": true
+      },
+      {
         "id": "ipo",
         "name": "Ding ding ding",
         "description": "Entrer en Bourse. Vous avez sonné la cloche si fort qu'elle est fêlée.",

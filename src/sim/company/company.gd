@@ -36,6 +36,8 @@ var lab: Lab
 var infra: Infrastructure
 var staff: Staff
 var saga: Saga = Saga.new()
+## Offres de rachat par les géants de l'IA (une fin de partie alternative).
+var acquisitions: Acquisitions
 var street: StreetMarket
 var funding: Funding
 ## API au token et chatbot à abonnements.
@@ -77,6 +79,7 @@ static func create(game_data: GameData, seed_value: int) -> Company:
 	company.street = StreetMarket.create(seed_value)
 	company.products = Products.create(game_data.products, seed_value)
 	company.feed = Feed.create(seed_value)
+	company.acquisitions = Acquisitions.create(seed_value)
 	company.feed.welcome(game_data.feed, company)
 	company.mailbox.add(MailWriter.welcome_mail())
 	var gpu: GpuSpec = game_data.gpus.find(company.settings.starting_gpu)
@@ -504,9 +507,11 @@ func buy_street_item(shop_id: StringName, item_id: StringName, day: int, tick: i
 	return street.buy(self, shop_id, item_id, day, tick)
 
 
-## Répond à un mail qui propose des choix (la saga Alibubba).
+## Répond à un mail qui propose des choix (la saga Alibubba, une offre de rachat).
 func answer_mail(mail_id: int, choice_id: StringName, day: int, tick: int) -> String:
 	var mail: MailMessage = mailbox.find(mail_id)
+	if mail != null and not mail.acquisition_buyer.is_empty():
+		return acquisitions.answer(data.acquisitions, self, mail, choice_id, day, tick)
 	if mail == null or mail.saga_chapter.is_empty():
 		return "Ce mail n'attend pas de réponse."
 	return saga.answer(self, mail, choice_id, day, tick)
@@ -621,6 +626,7 @@ func end_day(day: int, tick: int) -> DayReport:
 	if saga_mail != null:
 		mailbox.add(saga_mail)
 		report.lines.append("Mail · %s : %s" % [saga_mail.from_name, saga_mail.subject])
+	acquisitions.end_day(data.acquisitions, self, day, report)
 	if market.season.is_last_day(day):
 		mailbox.add(MailWriter.season_mail(market.last_season_lines, day))
 	elif (day + 1) % GAZETTE_EVERY_DAYS == 0 and not market.news.is_empty():

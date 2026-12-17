@@ -64,6 +64,7 @@ func _ready() -> void:
 	_session.goal_completed.connect(_on_goal_completed)
 	_session.achievement_unlocked.connect(_on_achievement_unlocked)
 	_session.won.connect(_on_won)
+	_session.sold.connect(_on_sold)
 	_session.changed.connect(_update_cash)
 	_computer.bind(_session)
 	_computer.stand_up_requested.connect(_stand_up)
@@ -258,13 +259,23 @@ func _on_achievement_unlocked(achievement: AchievementDef) -> void:
 
 
 func _on_won(_goal: GoalDef) -> void:
+	_freeze_for_ending()
+	_victory.show_victory(_session.company, _time.clock.day())
+
+
+## Fin alternative : Overfit Inc. a été vendue à un géant.
+func _on_sold() -> void:
+	_freeze_for_ending()
+	_victory.show_exit(_session.company, _session.data.acquisitions, _time.clock.day())
+
+
+func _freeze_for_ending() -> void:
 	_time.set_speed(TimeScale.Speed.PAUSED)
 	if _player.state() == FirstPersonPlayer.State.SEATED:
 		_stand_up()
 	_world.stop_driving()
 	_player.set_locked(true)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	_victory.show_victory(_session.company, _time.clock.day())
 
 
 func _update_cash() -> void:
