@@ -48,12 +48,15 @@ func _tier_card(company: Company) -> PanelContainer:
 		return card
 	var bar: ProgressBar = ProgressBar.new()
 	bar.max_value = next.min_cash_cents
-	bar.value = clampi(company.ledger.balance_cents(), 0, next.min_cash_cents)
+	bar.value = clampi(company.tier_progress_cents(), 0, next.min_cash_cents)
 	bar.show_percentage = false
 	bar.custom_minimum_size = Vector2(0, 8)
 	rows.add_child(bar)
-	rows.add_child(OsStyle.label("Prochain palier : %s, dès %s en trésorerie. %s" % [next.name, Money.format(next.min_cash_cents),
-			next.unlock_text], OsStyle.SIZE_SMALL, OsStyle.TEXT_FAINT, true))
+	rows.add_child(OsStyle.label("Prochain palier : %s, dès %s gagnés (vous en êtes à %s). %s" % [next.name,
+			Money.format(next.min_cash_cents), Money.format(company.tier_progress_cents()), next.unlock_text],
+			OsStyle.SIZE_SMALL, OsStyle.TEXT_FAINT, true))
+	rows.add_child(OsStyle.label("Compte : la trésorerie, sans l'argent levé ni les prêts. Ce que vous investissez (labo, lieux, matériel) ne vous fait pas reculer.",
+			OsStyle.SIZE_SMALL, OsStyle.TEXT_FAINT, true))
 	return card
 
 

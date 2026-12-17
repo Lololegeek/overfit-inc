@@ -68,6 +68,23 @@ func test_raised_money_does_not_count_for_tiers() -> void:
 	assert_eq(_company.tier.index, 0, "Lever n'est pas gagner.")
 
 
+func test_investing_and_borrowing_do_not_move_tier_progress() -> void:
+	_company.ledger.credit(200_000_00, &"contract", "Gros contrat", 0)
+	var start: int = _company.tier_progress_cents()
+	_raise_next(0)
+	assert_eq(_company.tier_progress_cents(), start, "Lever n'avance pas.")
+	assert_eq(_company.take_loan(&"small", 0), "")
+	var loan: LoanOffer = _data.loans.find(&"small")
+	start -= loan.total_due_cents() - loan.amount_cents
+	assert_eq(_company.tier_progress_cents(), start, "Emprunter n'avance pas (les intérêts, eux, comptent).")
+	_company.tier.index = maxi(_company.tier.index, _data.infra.find_site(&"warehouse").min_tier)
+	assert_eq(_company.buy_site(&"warehouse", 0), "")
+	assert_eq(_company.tier_progress_cents(), start, "Investir l'argent levé ne fait pas reculer.")
+	assert_gt(_company.stats.invested_cents, 0)
+	var restored: CompanyStats = CompanyStats.from_dict(_company.stats.to_dict())
+	assert_eq(restored.invested_cents, _company.stats.invested_cents)
+
+
 func test_hype_and_reputation_raise_the_valuation() -> void:
 	var round_def: FundingRound = _data.funding.rounds[0]
 	var investor: Investor = _data.funding.investors_for(round_def.id)[0]

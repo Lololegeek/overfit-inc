@@ -79,6 +79,7 @@ func start(plan: TrainingPlan, company: Company, day: int, tick: int) -> String:
 	var data_cost: int = plan.data_cost_cents(settings)
 	if data_cost > 0:
 		company.ledger.debit(data_cost, &"training", "Labo : données d'entraînement", tick)
+		company.stats.invested_cents += data_cost
 	run = TrainingRun.new()
 	run.plan = plan
 	run.model_id = StringName("%s%d" % [MODEL_ID_PREFIX, next_number])
@@ -116,6 +117,7 @@ func advance(company: Company, day: int, tick: int, report: DayReport) -> ModelS
 		return null
 	if cost > 0:
 		company.ledger.debit(cost, &"training", "Labo : %s" % cluster.name, tick)
+		company.stats.invested_cents += cost
 		report.add_expense(cost, "Labo, location de calcul : %s" % Money.format_signed(-cost))
 	run.progress_pf_days += cluster.pf_days_per_day * company.lab_speed_multiplier()
 	if not run.is_done() and rng.chance(cluster.incident_chance_per_day):

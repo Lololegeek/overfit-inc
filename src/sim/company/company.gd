@@ -86,6 +86,14 @@ static func create(game_data: GameData, seed_value: int) -> Company:
 	return company
 
 
+## Argent qui compte pour les paliers : la trésorerie, sans l'argent levé ni
+## les prêts encore dus, plus ce qui a été investi (labo, lieux, matériel).
+## On grandit avec ce qu'on gagne ; dépenser l'argent des VC dans des GPU ne
+## fait pas reculer, l'empocher ne fait pas avancer.
+func tier_progress_cents() -> int:
+	return ledger.balance_cents() - funding.raised_total_cents - loans.outstanding_cents() + stats.invested_cents
+
+
 ## Passe la partie en mode Sandbox : un milliard d'euros, tous les paliers,
 ## plus de faillite ni d'objectifs. On joue pour le plaisir de tout casser.
 func enable_sandbox(tick: int) -> void:
@@ -249,6 +257,7 @@ func buy_site(site_id: StringName, tick: int) -> String:
 	if not ledger.can_afford(site.price_cents):
 		return "Pas assez d'argent : il faut %s." % Money.format(site.price_cents)
 	ledger.debit(site.price_cents, &"infra", "Achat : %s" % site.name, tick)
+	stats.invested_cents += site.price_cents
 	infra.sites.append(site_id)
 	return ""
 
@@ -275,6 +284,7 @@ func build_server(site_id: StringName, gpu_id: StringName, count: int, day: int,
 		return "Pas assez d'argent : il faut %s." % Money.format(price)
 	var deployment: Deployment = ServerShop.build(infra, site, gpu, count, price)
 	ledger.debit(price, &"infra", "Matériel : %s" % deployment.name, tick)
+	stats.invested_cents += price
 	_deployments.append(deployment)
 	stats.servers_built += 1
 	return ""
@@ -294,6 +304,7 @@ func sell_server(deployment_id: StringName, tick: int) -> String:
 	var resale: int = ServerShop.resale_cents(data.infra, deployment)
 	if resale > 0:
 		ledger.credit(resale, &"infra", "Revente : %s" % deployment.name, tick)
+		stats.invested_cents = maxi(0, stats.invested_cents - resale)
 	_deployments.erase(deployment)
 	return ""
 
@@ -375,7 +386,7 @@ func rent_server(offer_id: StringName, day: int, tick: int) -> String:
 	if is_bankrupt():
 		return "Une entreprise en faillite ne loue plus rien."
 	if offer.min_tier > tier.index:
-		return "Serveur réservé au palier « %s » : la trésorerie doit atteindre %s." % [
+		return "Serveur réservé au palier « %s » : il faut avoir gagné %s." % [
 			data.tiers.at(offer.min_tier).name, Money.format(data.tiers.at(offer.min_tier).min_cash_cents)]
 	var price: int = rent_price_cents(offer, day)
 	var setup: int = roundi(offer.setup_fee_cents * events.multiplier(&"rent_multiplier", day))
@@ -618,8 +629,7 @@ func end_day(day: int, tick: int) -> DayReport:
 		_top_up_sandbox(tick)
 	funding.end_day(data.funding, reputation.value(), _hype_gain(stats.contracts_completed - completed_before,
 			released != null, report.season_rank), report)
-	# L'argent levé ne fait pas grandir : seul l'argent gagné compte pour les paliers.
-	tier.check(ledger.balance_cents() - funding.raised_total_cents, data.tiers, report)
+	tier.check(tier_progress_cents(), data.tiers, report)
 	if report.tier_reached >= 0:
 		mailbox.add(MailWriter.tier_mail(data.tiers.at(report.tier_reached), day))
 	stats.days_played = maxi(stats.days_played, day + 1)
