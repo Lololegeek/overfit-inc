@@ -473,6 +473,143 @@
             "reputation": 1.2
           }
         ]
+      },
+      {
+        "id": "bubbagpt_two",
+        "from_name": "Équipe Produit Alibubba",
+        "from_address": "produit@alibubba-ultra-pro-max.cloud",
+        "min_gap_days": 10,
+        "subject": "🚀 BubbaGPT 2 : maintenant avec 8 paramètres",
+        "body": "Client n°1,\n\nSaison 3, épisode 1 : notre équipe produit (deux stagiaires et le frigo) a le plaisir de vous présenter BubbaGPT 2.\n\nNouveautés :\n• 8 paramètres au lieu de 7 (+14 %, nos investisseurs pleurent de joie)\n• Il répond « Félicitations » à toutes les questions, même « quelle heure est-il ? »\n• Fenêtre de contexte : une phrase. Courte.\n\nNous vous offrons un accès en avant-première pour 60 €. C'est cher, mais c'est en avant.\n\nL'Équipe Produit\n(le frigo a relu)",
+        "choices": [
+          {
+            "id": "beta",
+            "label": "Tester en avant-première (60 €)",
+            "reply": "Accès activé ! Vous avez demandé à BubbaGPT 2 de résumer un contrat. Il a répondu « Félicitations ». Vous lui avez demandé pourquoi. Il a répondu « Félicitations ». Votre équipe trouve ça étrangement motivant.",
+            "cash_eur": -60,
+            "reputation": 0.4
+          },
+          {
+            "id": "no_beta",
+            "label": "Non merci",
+            "reply": "Félicitations ! (BubbaGPT 2 a écrit cette réponse tout seul. Nous ne savons pas l'arrêter.)"
+          }
+        ]
+      },
+      {
+        "id": "owner_board",
+        "from_name": "Conseil d'administration d'Alibubba",
+        "from_address": "board@alibubba-ultra-pro-max.cloud",
+        "min_gap_days": 8,
+        "requires_flag": "owns_alibubba",
+        "subject": "Premier conseil d'administration (présents : le pigeon, le frigo)",
+        "body": "Cher Propriétaire,\n\nLe conseil d'administration d'Alibubba s'est réuni pour la première fois. Étaient présents :\n• Le pigeon (Directeur de la Sécurité Physique)\n• Le frigo (Serveur de secours, voix consultative)\n• Un carton marqué « NE PAS JETER », personne ne sait pourquoi\n\nOrdre du jour : qui dirige Alibubba au quotidien ? Le conseil propose deux options et s'abstient, car il est composé d'un pigeon et d'un frigo.\n\nLe Secrétaire de séance\n(le carton)",
+        "choices": [
+          {
+            "id": "jm_ceo",
+            "label": "Nommer Jean-Michel PDG",
+            "reply": "Jean-Michel a pleuré pendant quarante minutes, puis il a renommé toutes les salles de réunion « Salle du Bonheur ». Les serveurs d'Alibubba n'ont jamais aussi bien tourné. Personne ne comprend comment.",
+            "reputation": 0.8,
+            "outage_factor": 0.6,
+            "outage_days": 30,
+            "flag": "jm_ceo"
+          },
+          {
+            "id": "merge",
+            "label": "Fusionner avec votre entreprise (+600 €)",
+            "reply": "Fusion terminée. Vous récupérez 600 € de trésorerie, 40 000 mugs de plus et un frigo qui exige un bureau avec fenêtre. Les clients trouvent la fusion « courageuse », ce qui n'est pas un compliment.",
+            "cash_eur": 600,
+            "reputation": -0.5
+          }
+        ]
+      },
+      {
+        "id": "pigeon_cloud",
+        "from_name": "Roucoul Junior, PDG de PigeonCloud",
+        "from_address": "pdg@pigeoncloud.coo",
+        "min_gap_days": 8,
+        "forbids_flag": "owns_alibubba",
+        "subject": "PigeonCloud : la migration de vos données par pigeon voyageur",
+        "body": "Cher client,\n\nDepuis le rachat d'Alibubba par ma famille (payé en miettes, l'acte est notarié), j'ai lancé PigeonCloud, le premier cloud vraiment dans les nuages.\n\nNotre offre phare : la migration de vos données par pigeon voyageur.\n• Débit : une clé USB par pigeon\n• Latence : 3 jours, 5 s'il pleut\n• Sécurité : nos pigeons ne lisent pas (nous avons vérifié)\n\nPour 100 €, je vous migre tout. Mon cousin s'occupe de la redondance. Il vole en sens inverse, au cas où.\n\nRoucoul Junior\nPDG, fondateur, et accessoirement pigeon",
+        "choices": [
+          {
+            "id": "migrate",
+            "label": "Signer la migration (100 €)",
+            "reply": "Migration lancée ! 42 pigeons sont partis avec vos clés USB. 41 sont arrivés. Le 42e a ouvert une boulangerie à Lisbonne avec les baies d'Alibubba. Bizarrement, vos serveurs tombent beaucoup moins en panne depuis.",
+            "cash_eur": -100,
+            "outage_factor": 0.8,
+            "outage_days": 30
+          },
+          {
+            "id": "no_pigeon",
+            "label": "Refuser (vous avez peur des pigeons)",
+            "reply": "Je comprends. Beaucoup de gens ont peur de nous. Je laisse quand même une plume sur votre rebord de fenêtre, en signe de respect mutuel.",
+            "reputation": 0.3
+          }
+        ]
+      },
+      {
+        "id": "mug_meme",
+        "from_name": "Jean-Michel ✨",
+        "from_address": "jm@bonheur-client-forever.fr",
+        "min_gap_days": 8,
+        "subject": "LE MUG EST DEVENU UN MÈME SUR PIOUPIOU 😱",
+        "body": "Patron, ancien client, ami,\n\nJe ne sais pas qui a commencé, mais tout Pioupiou poste des photos du mug fissuré « J'ai survécu à Alibubba » avec la légende « mon code en production ». Il y a 2 millions de partages. ClosedMind a fait un communiqué pour dire qu'il n'avait « aucun lien avec ce mug ».\n\nDeux options :\n1. On sort un mug Overfit (fissuré aussi, pour l'authenticité) et on surfe sur la vague\n2. On reste dignes, comme des gens qui n'ont jamais eu de mug\n\nJean-Michel\n(j'ai mis 4 heures à écrire ce mail, j'étais trop ému)",
+        "choices": [
+          {
+            "id": "sell_overfit_mugs",
+            "label": "Sortir le mug Overfit (+250 €)",
+            "reply": "Rupture de stock en 11 minutes ! 250 € encaissés. Le mug Overfit fuit un peu moins que celui d'Alibubba, ce que les fans trouvent « trop corporate ». Le pigeon en a commandé trois.",
+            "cash_eur": 250,
+            "reputation": 0.3
+          },
+          {
+            "id": "stay_dignified",
+            "label": "Rester dignes",
+            "reply": "Votre silence a été remarqué. La Gazette de l'IA titre « Enfin une startup qui ne vend pas de mug ». C'est l'article le plus positif jamais écrit sur vous.",
+            "reputation": 0.8
+          }
+        ]
+      },
+      {
+        "id": "happiness_summit",
+        "min_gap_days": 10,
+        "subject": "Invitation : Sommet Mondial du Bonheur Client (sur le bateau, réparé)",
+        "body": "Client n°1,\n\nVous êtes invité·e au premier Sommet Mondial du Bonheur Client, à bord du bateau du séminaire, qui a été réparé (il flotte de nouveau, à 80 %).\n\nProgramme :\n• 9 h : conférence « La panne, une opportunité de se parler »\n• 11 h : atelier « Rédiger un mail de félicitations sans raison »\n• 14 h : remise du prix du Client de l'Année (c'est vous : personne d'autre n'est nommé)\n• 16 h : naufrage (facultatif)\n\nParticipation aux frais : 300 €. Le gilet de sauvetage est inclus. Le sauvetage, non.\n\nJean-Michel\nMaître de cérémonie",
+        "choices": [
+          {
+            "id": "attend",
+            "label": "Y aller (300 €)",
+            "reply": "Quelle journée ! Vous avez reçu le prix du Client de l'Année : un mug en or (fissuré). Le discours de Jean-Michel a duré 52 minutes. Le bateau a coulé à 16 h 04, pile à l'heure. Tout le monde a applaudi. La presse parle de vous en bien.",
+            "cash_eur": -300,
+            "reputation": 1.5
+          },
+          {
+            "id": "send_pigeon",
+            "label": "Envoyer le pigeon à votre place",
+            "reply": "Le pigeon a reçu le prix à votre place et a fait un discours très court (« rrrou »). La salle était debout. Il est désormais plus célèbre que vous dans le milieu du cloud.",
+            "reputation": 0.3
+          }
+        ]
+      },
+      {
+        "id": "season_three_finale",
+        "min_gap_days": 12,
+        "subject": "Dernier mail (vraiment) (cette fois c'est sûr) (presque)",
+        "body": "Client n°1,\n\nC'est mon dernier mail. Mon thérapeute dit que je dois « apprendre à ne plus écrire à mon client n°1 tous les dix jours ». Il a sûrement raison, il est très cher.\n\nAlors je voulais vous dire merci. Pour les mugs. Pour le bateau. Pour le pigeon. Pour avoir répondu, parfois, même quand c'était « se désabonner ».\n\nJe ne vous écrirai plus. Sauf pour les fêtes. Et les anniversaires. Et si une panne arrive. Et si je m'ennuie.\n\nAvec tout mon bonheur client,\nJean-Michel",
+        "choices": [
+          {
+            "id": "see_you",
+            "label": "Répondre « À bientôt, Jean-Michel »",
+            "reply": "Jean-Michel a imprimé votre réponse en A0 et l'a encadrée au-dessus du frigo. Fin de la saison 3. Pour de vrai, cette fois. Sauf si.",
+            "reputation": 0.5
+          },
+          {
+            "id": "silence",
+            "label": "Ne rien répondre",
+            "reply": "Pas de réponse ? Jean-Michel l'a pris comme une preuve de pudeur. Il vous a envoyé un mug pour vous remercier de ne pas le faire pleurer. Fin de la saison 3. Probablement."
+          }
+        ]
       }
     ]
   }

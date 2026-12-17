@@ -173,3 +173,15 @@ func test_old_saves_with_jean_michel_get_the_flag() -> void:
 	_company.staff.add_special("Jean-Michel Bonheur", _data.saga.hire_role, _data.saga.hire_quirk, 100, 0)
 	_company.saga.sync_hire(_data.saga, _company.staff)
 	assert_true(_company.saga.has_flag(Saga.HIRED_FLAG))
+
+
+func test_season_three_branches_on_the_buyout() -> void:
+	var owner: Array[StringName] = _play_all({&"buyout": &"buy"})
+	assert_true(owner.has(&"owner_board"), "Le propriétaire d'Alibubba réunit son conseil.")
+	assert_false(owner.has(&"pigeon_cloud"))
+	assert_true(owner.has(&"season_three_finale"))
+	before_each()
+	var declined: Array[StringName] = _play_all({&"buyout": &"pass_buyout"})
+	assert_true(declined.has(&"pigeon_cloud"), "Sans rachat, le pigeon lance PigeonCloud.")
+	assert_false(declined.has(&"owner_board"))
+	assert_true(declined.has(&"season_three_finale"))
