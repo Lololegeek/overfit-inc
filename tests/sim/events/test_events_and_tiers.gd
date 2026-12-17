@@ -134,7 +134,7 @@ func test_heatwave_doubles_the_garage_power_bill_from_the_next_day() -> void:
 	for company: Company in [_company, calm] as Array[Company]:
 		company.events.enabled = false
 		company.goals.enabled = false
-	_trigger(&"heatwave", 20)
+	_trigger(&"garage_heatwave", 20)
 	var home: Deployment = calm.find_deployment(Company.HOME_DEPLOYMENT)
 	var bill: int = home.electricity_cents_per_day(calm.settings.electricity_eur_per_kwh)
 	assert_gt(bill, 0)
@@ -176,11 +176,11 @@ func test_every_event_has_an_effect_and_lines() -> void:
 
 
 func test_morale_events_need_a_team_and_move_morale() -> void:
-	var heatwave: EventDef = _data.events.find(&"heatwave")
+	var heatwave: EventDef = _data.events.find(&"garage_heatwave")
 	assert_true(heatwave.needs_team())
 	_company.staff.add_special("Lou Batch", &"intern", &"suspiciously_normal", 1000, 0)
 	var before: float = _company.staff.morale.value
-	_trigger(&"heatwave")
+	_trigger(&"garage_heatwave")
 	assert_almost_eq(_company.staff.morale.value, before + heatwave.value, 0.001)
 	_trigger(&"office_cat")
 	assert_gt(_company.staff.morale.value, before + heatwave.value)
