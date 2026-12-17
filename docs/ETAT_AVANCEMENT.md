@@ -2,7 +2,7 @@
 
 Document de passation : il permet à un agent (ou un humain) qui reprend le projet sur une autre machine de continuer sans rien re-découvrir. À mettre à jour à chaque fin de session de travail.
 
-Dernière mise à jour : 17/12/2026, après le commit `5d0c748` (journée de mises à jour v0.92.4 → v0.122.0 : volume, sauvegarde du monde, saga saisons 2, 3 et 4, paliers corrigés, bilan de fin de partie, événements d'équipe, mégaprojets Folies, 26 trophées, réseau Pioupiou avec posts du joueur, nouveaux clients, moral de l'équipe, build web allégé). Les releases sont sur la page Releases du dépôt, avec un APK Android à chaque version.
+Dernière mise à jour : 17/12/2026, après le commit `8ac0e4e` (journée de mises à jour v0.92.4 → v0.128.0 : volume, sauvegarde du monde, saga saisons 2 à 5, paliers corrigés, bilan de fin de partie, offres de rachat et fin « Vendu ! », défis de la semaine, événements d'équipe, mégaprojets Folies, 32 trophées, réseau Pioupiou avec posts du joueur, nouveaux clients, moral de l'équipe, build web allégé). Les releases sont sur la page Releases du dépôt, avec un APK Android à chaque version.
 
 ## 1. Le jeu en bref
 
@@ -299,7 +299,7 @@ Piège : un script lancé avec `-s` n'a pas les autoloads (`EventBus`). Pour tes
 - Textures 3D en 512 px pour le web et Android depuis la v0.97.1 : `.pck` de 44 Mo, 40 Mo transférés.
 - Vérifié dans Firefox (rendu logiciel) jusqu'au bureau du PC dans le garage. FPS pas encore mesurés sur une vraie carte graphique.
 
-### Journée du 17/12/2026 (v0.92.4 → v0.122.0)
+### Journée du 17/12/2026 (v0.92.4 → v0.128.0)
 
 - v0.93.0 : volume des sons réglable (`AudioVolume`, panneau « Graphismes et son » du menu pause, sauvé avec les réglages).
 - v0.94.0 : la sauvegarde garde la zone et la position du joueur, la voiture et ses bosses (`WorldState`, clé optionnelle : les vieilles sauvegardes se chargent).
@@ -333,8 +333,14 @@ Piège : un script lancé avec `-s` n'a pas les autoloads (`EventBus`). Pour tes
 - v0.120.0 : bilan de fin de partie sur les écrans de victoire et de faillite (`src/sim/career/`, `data/careers.json`, `src/ui/menus/career_card.gd`) : un titre drôle selon la façon de jouer (11 titres, le premier qui correspond l'emporte, « Âme du garage » par défaut) et 8 tuiles de chiffres.
 - v0.121.0 : deux trophées de la saga (28 au total), condition `saga_mails` (`Saga.received`, sauvegardé).
 - v0.122.0 : Jean-Michel a un compte Pioupiou et annonce chaque mail de la saga (réaction `saga`).
+- v0.123.0 : offres de rachat (`src/sim/acquisitions/`, `data/acquisitions.json`) : dès le palier Licorne, hors Sandbox et hors Bourse, ClosedMind, Gogol, Nvidio ou Alibubba (paiement en tasses) peuvent écrire pour racheter Overfit Inc. (3 % de chance par jour, 45 jours entre deux offres, 10 jours pour répondre). Prix : le plus haut entre un plancher par palier et 4 ans de revenu du jour, × le coefficient de l'acheteur ; le fondateur touche sa part après dilution. Accepter termine la partie sur l'écran « Vendu ! » (`VictoryOverlay.show_exit`, signal `GameSession.sold`) ; refuser donne de la hype et un peu de réputation. Titre « Exit doré », trophées secrets « Pas à vendre » et « Exit ! », conditions `sold` et `buyouts_refused`.
+- v0.124.0 : rumeurs de rachat sur Pioupiou (réaction `buyout`).
+- v0.125.0 : saison 5 de la saga, l'ère ClosedBubba, 10 mails (48 chapitres) : conditions d'utilisation de 412 pages et article 47 sur les mugs, logo penché, data center « lunaire » à Villeurbanne, le pigeon PDG, podcast ou promotion de Jean-Michel, enquête européenne, défusion. Drapeaux `accepted_tos`, `moon_investor`.
+- v0.126.0 : défi de la semaine (`src/sim/challenges/`, `data/challenges.json`, carte `ChallengeCard` dans Objectifs) : à partir du jour 3, un petit objectif de 7 jours tiré au hasard (mode `gain` : faire monter un compteur, ou `cap` : le garder bas), prime × le palier (`cash_scale_by_tier` des événements) et hype. Trophée « Hebdo-maniaque » (5 défis), condition `challenges`. v0.127.1 : le bilan du jour annonce chaque nouveau défi. v0.128.0 : 14 défis (dont 3 réservés aux paliers hauts) et réactions Pioupiou `challenge`.
+- v0.128.1 : le bilan du jour rappelle une offre de rachat deux jours avant qu'elle n'expire.
+- v0.127.0 : titres « Incorruptible », « Bête de défis », « Client n°1 pour toujours » (14 titres) et trophée « Cinq saisons de mugs » (33 mails de la saga, atteignable sur tous les chemins).
 - Chargement web : les textures sont déjà en WebP 512 px et les .glb ne sont pas exportés (textures extraites) ; pas de gain simple restant hors du moteur lui-même (`index.wasm`).
-- Joué en ligne dans Firefox (rendu logiciel) : écran titre, nouvelle partie, garage, marche jusqu'au PC et bureau Overfit OS avec toutes les icônes ; Pioupiou, Folies et Objectifs (trophées) ouverts et lisibles en v0.99.1 ; en v0.105.0, posts de bienvenue au jour 1, boutons « Publier aujourd'hui » (excuses grisées sans panne), publication d'un post et hype qui monte, vérifiés à l'écran ; en v0.113.0, embauche, carte de moral (70/100, +4 % de rendement) et fête d'équipe (85/100, bouton grisé ensuite) vérifiées à l'écran ; en v0.118.4, la Banque montre « dès 5 000 € gagnés (vous en êtes à 1 500 €) ».
+- Joué en ligne dans Firefox (rendu logiciel) : écran titre, nouvelle partie, garage, marche jusqu'au PC et bureau Overfit OS avec toutes les icônes ; Pioupiou, Folies et Objectifs (trophées) ouverts et lisibles en v0.99.1 ; en v0.105.0, posts de bienvenue au jour 1, boutons « Publier aujourd'hui » (excuses grisées sans panne), publication d'un post et hype qui monte, vérifiés à l'écran ; en v0.113.0, embauche, carte de moral (70/100, +4 % de rendement) et fête d'équipe (85/100, bouton grisé ensuite) vérifiées à l'écran ; en v0.118.4, la Banque montre « dès 5 000 € gagnés (vous en êtes à 1 500 €) » ; en v0.125.0, démarrage, PC et Mail vérifiés. En rendu logiciel, le temps de jeu avance très lentement (2 h 30 de jeu en 5 minutes réelles à x3, au lieu d'un jour et demi) : impossible d'atteindre le jour 3 pour voir le défi de la semaine à l'écran.
 
 ## 5. Tâche en cours
 
@@ -349,7 +355,7 @@ Rien en cours. Points à vérifier en jouant :
 1. Essayer le jeu pour de vrai (section 5) et corriger ce qui gêne, surtout sur téléphone.
 2. Équilibrer l'API et les abonnements en jouant (aujourd'hui : quelques euros par jour au Garage, 30 à 80 € par jour au palier Startup sur la RX 6600, qui sature vite en VRAM). Économie : depuis la v0.118.4, le bot d'équilibrage entre en Bourse vers le jour 110 et gagne au jour 180 ; il plafonne à 10 serveurs, un vrai joueur ira plus vite. Les Folies (v0.97.0) donnent de quoi dépenser ; reste à vérifier en jouant si les levées sont trop généreuses.
 3. Monde : façades en kit pour l'entrepôt et le data center (kit Poly Haven « modular_factory_facade » déjà téléchargé), réduire encore les appels de dessin de la rue en enfilade (regrouper en rangées les décors identiques).
-4. Contenu : saison 5 de la saga ?, plus de titres de fin de partie et de trophées.
+4. Contenu : saison 6 de la saga ?, vérifier à l'écran l'écran « Vendu ! » et la carte du défi de la semaine (testés seulement par GUT).
 5. Mesurer les FPS sur un vrai téléphone (l'outil `tools/street_fps.tscn` existe, les chiffres RX 6600 sont en section 4).
 6. Dette connue :
    - le zip Windows pèse environ 108 Mo (textures complètes) ; l'APK et le build web sont plus légers depuis la v0.97.1 ;
