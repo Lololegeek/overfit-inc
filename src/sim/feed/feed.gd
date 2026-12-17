@@ -15,6 +15,9 @@ var _megaprojects_seen: int = 0
 ## Dernier jour où le joueur a publié, et dernier jour avec une panne.
 var last_player_day: int = -1
 var last_outage_day: int = -1
+## Posts publiés par le joueur, et bad buzz subis.
+var published: int = 0
+var backfires: int = 0
 
 
 static func create(seed_value: int) -> Feed:
@@ -57,7 +60,7 @@ func end_day(settings: FeedSettings, company: Company, report: DayReport, day: i
 func post_blocker(post: FeedPlayerPost, day: int) -> String:
 	if last_player_day == day:
 		return "Un post par jour : vous avez déjà publié aujourd'hui."
-	if post.after_outage and last_outage_day < day - 1:
+	if post.after_outage and (last_outage_day < 0 or last_outage_day < day - 1):
 		return "Il faut d'abord une panne pour s'excuser."
 	return ""
 
@@ -72,6 +75,7 @@ func post_as_player(settings: FeedSettings, company: Company, id: StringName, da
 	if not blocker.is_empty():
 		return blocker
 	last_player_day = day
+	published += 1
 	var line: FeedLine = FeedLine.new()
 	line.account_id = FeedSettings.PLAYER_ACCOUNT
 	line.text = post.text
@@ -79,6 +83,7 @@ func post_as_player(settings: FeedSettings, company: Company, id: StringName, da
 	company.funding.add_hype(post.hype)
 	company.reputation.change(post.reputation)
 	if rng.chance(post.backfire_chance):
+		backfires += 1
 		_publish(settings, company, post.backfire, day, true)
 		company.funding.add_hype(post.backfire_hype)
 		company.reputation.change(post.backfire_reputation)
@@ -122,7 +127,8 @@ func to_dict() -> Dictionary:
 	for post: FeedPost in posts:
 		raw.append(post.to_dict())
 	return {"rng": rng.to_dict(), "posts": raw, "megaprojects_seen": _megaprojects_seen,
-			"last_player_day": last_player_day, "last_outage_day": last_outage_day}
+			"last_player_day": last_player_day, "last_outage_day": last_outage_day,
+			"published": published, "backfires": backfires}
 
 
 func load_dict(data: Dictionary) -> void:
@@ -130,6 +136,8 @@ func load_dict(data: Dictionary) -> void:
 	_megaprojects_seen = SaveRead.int_of(data, "megaprojects_seen")
 	last_player_day = SaveRead.int_of(data, "last_player_day", -1)
 	last_outage_day = SaveRead.int_of(data, "last_outage_day", -1)
+	published = SaveRead.int_of(data, "published")
+	backfires = SaveRead.int_of(data, "backfires")
 	posts.clear()
 	for raw: Dictionary in SaveRead.dicts(data, "posts"):
 		posts.append(FeedPost.from_dict(raw))

@@ -75,6 +75,18 @@
         "condition": {"type": "hype", "value": 90}
       },
       {
+        "id": "influencer",
+        "name": "Influenceur·se de garage",
+        "description": "Publier 10 posts sur Pioupiou. Vos posts font plus de vues que vos modèles.",
+        "condition": {"type": "feed_posts", "value": 10}
+      },
+      {
+        "id": "bad_buzz",
+        "name": "Bad buzz en série",
+        "description": "Subir 3 bad buzz sur Pioupiou. Le community manager, c'est vous, et ça se voit.",
+        "condition": {"type": "feed_backfires", "value": 3}
+      },
+      {
         "id": "saint_sla",
         "name": "Sainteté du SLA",
         "description": "Atteindre 90 de réputation. Même Wei vous cite en exemple.",

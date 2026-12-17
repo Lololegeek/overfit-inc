@@ -25,10 +25,12 @@ const STREET_PURCHASES: StringName = &"street_purchases"
 const MEGAPROJECTS: StringName = &"megaprojects"
 const SITES: StringName = &"sites"
 const HYPE: StringName = &"hype"
+const FEED_POSTS: StringName = &"feed_posts"
+const FEED_BACKFIRES: StringName = &"feed_backfires"
 const TYPES: Array[StringName] = [
 	CONTRACTS_SIGNED, CONTRACTS_COMPLETED, DAYS, RENTALS, TIER, REPUTATION, CASH_EUR, BENCH_RANK, SEASON_RANK,
 	TRAINED_MODELS, STAFF_HIRED, SERVERS_BUILT, FUNDING_ROUNDS, PUBLIC,
-	OUTAGES, STAFF_FIRED, STREET_PURCHASES, MEGAPROJECTS, SITES, HYPE,
+	OUTAGES, STAFF_FIRED, STREET_PURCHASES, MEGAPROJECTS, SITES, HYPE, FEED_POSTS, FEED_BACKFIRES,
 ]
 
 var type: StringName
@@ -98,6 +100,10 @@ func measure(company: Company) -> float:
 			return company.infra.sites.size()
 		HYPE:
 			return company.funding.hype
+		FEED_POSTS:
+			return company.feed.published
+		FEED_BACKFIRES:
+			return company.feed.backfires
 	return 0.0
 
 

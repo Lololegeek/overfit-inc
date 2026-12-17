@@ -125,3 +125,21 @@ func test_player_post_days_are_saved() -> void:
 	copy.load_dict(_company.feed.to_dict())
 	assert_eq(copy.last_player_day, 6)
 	assert_ne(copy.post_blocker(_data.feed.find_player_post(&"meme"), 6), "")
+
+
+func test_three_bad_buzz_unlock_a_trophy() -> void:
+	var post: FeedPlayerPost = _data.feed.find_player_post(&"big_claim")
+	var chance: float = post.backfire_chance
+	post.backfire_chance = 1.0
+	for day: int in 3:
+		_company.post_on_feed(&"big_claim", day)
+	post.backfire_chance = chance
+	assert_eq(_company.feed.published, 3)
+	assert_eq(_company.feed.backfires, 3)
+	_company.check_achievements(3)
+	assert_true(_company.achievements.is_unlocked(&"bad_buzz"))
+	assert_false(_company.achievements.is_unlocked(&"influencer"))
+
+
+func test_no_apologies_on_the_first_day() -> void:
+	assert_ne(_company.post_on_feed(&"apology", 0), "")
