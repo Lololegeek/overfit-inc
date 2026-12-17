@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "challenges": {
+    "first_day": 3,
+    "list": [
+      {
+        "id": "deliver",
+        "title": "Livraison express",
+        "text": "Terminez 2 contrats cette semaine. Le client n'a pas besoin de savoir que le serveur est un micro-ondes.",
+        "condition": {"type": "contracts_completed", "value": 2},
+        "reward_eur": 80,
+        "reward_hype": 2
+      },
+      {
+        "id": "sign",
+        "title": "Commercial·e de choc",
+        "text": "Signez 3 contrats cette semaine. Promettez tout, livrez ce que vous pouvez.",
+        "condition": {"type": "contracts_signed", "value": 3},
+        "reward_eur": 60,
+        "reward_hype": 2
+      },
+      {
+        "id": "no_outage",
+        "title": "Semaine sans panne",
+        "text": "Zéro panne pendant 7 jours. Wei, du support Alibubba, dit que c'est « techniquement impossible mais spirituellement possible ».",
+        "condition": {"type": "outages", "value": 0},
+        "mode": "cap",
+        "reward_eur": 100,
+        "reward_hype": 3
+      },
+      {
+        "id": "influence",
+        "title": "Influence de garage",
+        "text": "Publiez 3 posts sur Pioupiou cette semaine. Le stagiaire a déjà préparé 40 mèmes.",
+        "condition": {"type": "feed_posts", "value": 3},
+        "reward_eur": 40,
+        "reward_hype": 5
+      },
+      {
+        "id": "profit",
+        "title": "Semaine rentable",
+        "text": "Faites grimper la trésorerie cette semaine. Oui, ça veut dire gagner plus que ce qu'on dépense. Révolutionnaire.",
+        "condition": {"type": "cash_eur", "value": 150},
+        "scale_value": true,
+        "reward_eur": 60,
+        "reward_hype": 1
+      },
+      {
+        "id": "polish",
+        "title": "Image de marque",
+        "text": "Gagnez 2 points de réputation cette semaine. Un SLA tenu vaut mieux que trois communiqués.",
+        "condition": {"type": "reputation", "value": 2},
+        "reward_eur": 70,
+        "reward_hype": 2
+      },
+      {
+        "id": "shopping",
+        "title": "Commerce de proximité",
+        "text": "Faites 2 achats dans les boutiques de la rue. Kévin a besoin de payer son loyer.",
+        "condition": {"type": "street_purchases", "value": 2},
+        "reward_eur": 30,
+        "reward_hype": 1
+      },
+      {
+        "id": "buzz",
+        "title": "Faire parler de soi",
+        "text": "Gagnez 8 points de hype cette semaine. Une annonce fracassante, un clash, un mème : tout est bon.",
+        "condition": {"type": "hype", "value": 8},
+        "min_tier": 1,
+        "reward_eur": 50,
+        "reward_hype": 0
+      },
+      {
+        "id": "party",
+        "title": "Team building obligatoire",
+        "text": "Organisez une fête d'équipe cette semaine. L'ambiance est un indicateur clé de performance (c'est écrit sur le mug).",
+        "condition": {"type": "parties", "value": 1},
+        "min_tier": 2,
+        "reward_eur": 50,
+        "reward_hype": 2
+      },
+      {
+        "id": "build",
+        "title": "Tournevis en main",
+        "text": "Montez au moins un serveur maison cette semaine. Les vis en trop, c'est normal.",
+        "condition": {"type": "servers_built", "value": 1},
+        "min_tier": 2,
+        "reward_eur": 90,
+        "reward_hype": 2
+      },
+      {
+        "id": "train",
+        "title": "Un modèle maison",
+        "text": "Sortez un modèle de votre labo cette semaine. Même petit. Même s'il ne sait compter que jusqu'à deux.",
+        "condition": {"type": "trained_models", "value": 1},
+        "min_tier": 2,
+        "reward_eur": 120,
+        "reward_hype": 4
+      }
+    ]
+  }
+}

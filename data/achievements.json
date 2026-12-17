@@ -166,6 +166,12 @@
         "condition": {"type": "saga_mails", "value": 25}
       },
       {
+        "id": "weekly_regular",
+        "name": "Hebdo-maniaque",
+        "description": "Réussir 5 défis de la semaine. Votre agenda a maintenant un agenda.",
+        "condition": {"type": "challenges", "value": 5}
+      },
+      {
         "id": "not_for_sale",
         "name": "Pas à vendre",
         "description": "Refuser deux offres de rachat. Votre boîte mail est désormais surveillée par trois cabinets d'avocats.",

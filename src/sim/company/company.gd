@@ -38,6 +38,8 @@ var staff: Staff
 var saga: Saga = Saga.new()
 ## Offres de rachat par les géants de l'IA (une fin de partie alternative).
 var acquisitions: Acquisitions
+## Défi de la semaine (petit objectif de 7 jours avec prime).
+var challenges: WeeklyChallenges
 var street: StreetMarket
 var funding: Funding
 ## API au token et chatbot à abonnements.
@@ -80,6 +82,7 @@ static func create(game_data: GameData, seed_value: int) -> Company:
 	company.products = Products.create(game_data.products, seed_value)
 	company.feed = Feed.create(seed_value)
 	company.acquisitions = Acquisitions.create(seed_value)
+	company.challenges = WeeklyChallenges.create(seed_value)
 	company.feed.welcome(game_data.feed, company)
 	company.mailbox.add(MailWriter.welcome_mail())
 	var gpu: GpuSpec = game_data.gpus.find(company.settings.starting_gpu)
@@ -641,6 +644,7 @@ func end_day(day: int, tick: int) -> DayReport:
 	stats.days_played = maxi(stats.days_played, day + 1)
 	stats.record_season_rank(report.season_rank)
 	stats.outages += report.outages
+	challenges.end_day(data.challenges, self, day, tick, report)
 	for goal: GoalDef in check_goals(day, tick):
 		report.goals_completed.append(goal)
 		report.lines.append("Objectif atteint : %s (%s)." % [goal.title, goal.reward_text()])

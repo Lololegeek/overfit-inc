@@ -1,0 +1,99 @@
+extends GutTest
+## Défis de la semaine : tirage, prime en cas de réussite, défi « cap »,
+## échec, roulement et sauvegarde.
+
+var _data: GameData
+var _company: Company
+
+
+func before_all() -> void:
+	_data = GameData.load_all()
+
+
+func before_each() -> void:
+	_company = Company.create(_data, 4)
+	_company.goals.enabled = false
+
+
+func _force(id: StringName, day: int) -> ChallengeDef:
+	var def: ChallengeDef = _data.challenges.find(id)
+	var challenges: WeeklyChallenges = _company.challenges
+	challenges.current = id
+	challenges.start_day = day
+	challenges.start_value = def.condition.measure(_company)
+	challenges.target = def.target(_data.events.cash_scale(_company.tier.index))
+	challenges.done = false
+	return def
+
+
+func _end(day: int) -> DayReport:
+	var report: DayReport = DayReport.new()
+	_company.challenges.end_day(_data.challenges, _company, day, 0, report)
+	return report
+
+
+func test_data_loads_the_challenges() -> void:
+	assert_true(_data.is_valid(), str(_data.errors()))
+	assert_gte(_data.challenges.size(), 8)
+	assert_gte(_data.challenges.available(0, &"").size(), 4, "Assez de défis dès le garage.")
+
+
+func test_a_challenge_starts_after_the_first_days() -> void:
+	_end(0)
+	assert_false(_company.challenges.active(), "Pas de défi le premier jour.")
+	_end(_data.challenges.first_day - 1)
+	assert_true(_company.challenges.active())
+	assert_eq(_company.challenges.start_day, _data.challenges.first_day)
+	assert_lte(_data.challenges.find(_company.challenges.current).min_tier, _company.tier.index)
+
+
+func test_a_gain_challenge_pays_once_when_reached() -> void:
+	var def: ChallengeDef = _force(&"influence", 10)
+	var before: int = _company.ledger.balance_cents()
+	_company.feed.published += 3
+	var report: DayReport = _end(11)
+	assert_true(_company.challenges.done)
+	assert_eq(_company.challenges.completed, 1)
+	assert_eq(_company.ledger.balance_cents() - before, WeeklyChallenges.reward_cents(def, _company))
+	assert_eq(report.lines.size(), 1)
+	_end(12)
+	assert_eq(_company.challenges.completed, 1, "Une seule prime par défi.")
+
+
+func test_a_cap_challenge_is_judged_at_the_end_of_the_week() -> void:
+	_force(&"no_outage", 10)
+	_end(12)
+	assert_false(_company.challenges.done, "Le défi sans panne se juge en fin de semaine.")
+	_end(16)
+	assert_eq(_company.challenges.completed, 1)
+	assert_true(_company.challenges.active(), "Un nouveau défi suit.")
+	assert_ne(_company.challenges.current, &"no_outage", "Pas deux fois le même d'affilée.")
+	assert_eq(_company.challenges.start_day, 17)
+
+
+func test_a_missed_challenge_counts_as_failed() -> void:
+	_force(&"no_outage", 10)
+	_company.stats.outages += 2
+	var report: DayReport = _end(16)
+	assert_eq(_company.challenges.completed, 0)
+	assert_eq(_company.challenges.failed, 1)
+	assert_true(report.lines[0].contains("raté"))
+
+
+func test_no_challenge_in_sandbox() -> void:
+	_company.sandbox = true
+	_end(10)
+	assert_false(_company.challenges.active())
+
+
+func test_challenges_count_for_a_trophy_and_survive_a_save() -> void:
+	_force(&"deliver", 10)
+	_company.challenges.completed = 4
+	_company.challenges.start_value -= 2.0
+	_end(11)
+	_company.check_achievements(11)
+	assert_true(_company.achievements.is_unlocked(&"weekly_regular"))
+	var restored: Company = CompanyCodec.decode(CompanyCodec.encode(_company), _data)
+	assert_eq(restored.challenges.current, &"deliver")
+	assert_eq(restored.challenges.completed, 5)
+	assert_true(restored.challenges.done)

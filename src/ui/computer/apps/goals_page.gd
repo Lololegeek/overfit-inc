@@ -25,6 +25,7 @@ func refresh() -> void:
 	]
 	add_child(OsStyle.app_hero(OsApps.GOALS, "Du garage au numéro 1 mondial. Une étape à la fois, un café à la fois.", tiles))
 	add_child(_current_card(goal, company))
+	add_child(ChallengeCard.build(company, _session.data.challenges, _session.time.clock.day()))
 	var list: PanelContainer = OsStyle.card()
 	list.name = "Campaign"
 	var rows: VBoxContainer = OsStyle.column(4)

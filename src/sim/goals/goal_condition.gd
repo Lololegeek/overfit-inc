@@ -36,11 +36,13 @@ const SAGA_MAILS: StringName = &"saga_mails"
 const SOLD: StringName = &"sold"
 ## Offres de rachat refusées.
 const BUYOUTS_REFUSED: StringName = &"buyouts_refused"
+## Défis de la semaine réussis.
+const CHALLENGES: StringName = &"challenges"
 const TYPES: Array[StringName] = [
 	CONTRACTS_SIGNED, CONTRACTS_COMPLETED, DAYS, RENTALS, TIER, REPUTATION, CASH_EUR, BENCH_RANK, SEASON_RANK,
 	TRAINED_MODELS, STAFF_HIRED, SERVERS_BUILT, FUNDING_ROUNDS, PUBLIC,
 	OUTAGES, STAFF_FIRED, STREET_PURCHASES, MEGAPROJECTS, SITES, HYPE, FEED_POSTS, FEED_BACKFIRES,
-	PARTIES, MORALE, SAGA_MAILS, SOLD, BUYOUTS_REFUSED,
+	PARTIES, MORALE, SAGA_MAILS, SOLD, BUYOUTS_REFUSED, CHALLENGES,
 ]
 
 var type: StringName
@@ -124,6 +126,8 @@ func measure(company: Company) -> float:
 			return 1.0 if company.acquisitions.sold else 0.0
 		BUYOUTS_REFUSED:
 			return company.acquisitions.refused
+		CHALLENGES:
+			return company.challenges.completed
 	return 0.0
 
 
