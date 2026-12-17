@@ -13,6 +13,7 @@ func before_all() -> void:
 func before_each() -> void:
 	_company = Company.create(_data, 33)
 	_company.goals.enabled = false
+	_company.feed.posts.clear()
 
 
 func test_feed_data_is_valid() -> void:
@@ -20,6 +21,18 @@ func test_feed_data_is_valid() -> void:
 	assert_gte(_data.feed.filler.size(), 20)
 	for trigger: StringName in FeedSettings.TRIGGERS:
 		assert_false(_data.feed.reaction_lines(trigger).is_empty(), "Pas de réaction pour %s" % trigger)
+
+
+func test_a_new_game_starts_with_welcome_posts() -> void:
+	var fresh: Company = Company.create(_data, 7)
+	assert_eq(fresh.feed.posts.size(), 4)
+	var about: int = 0
+	for post: FeedPost in fresh.feed.posts:
+		assert_eq(post.day, 0)
+		assert_false(post.text.contains("{company}"))
+		if post.about_you:
+			about += 1
+	assert_eq(about, 2, "Deux réactions à l'ouverture de l'entreprise.")
 
 
 func test_each_evening_adds_posts() -> void:

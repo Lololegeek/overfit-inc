@@ -20,6 +20,17 @@ static func create(seed_value: int) -> Feed:
 	return feed
 
 
+## Premiers posts d'une nouvelle partie, pour que le fil ne soit pas vide au
+## jour 1 : deux réactions à l'ouverture de l'entreprise et deux posts du réseau.
+func welcome(settings: FeedSettings, company: Company) -> void:
+	for i: int in mini(2, settings.filler.size()):
+		_publish(settings, company, settings.filler[rng.next_int_range(0, settings.filler.size() - 1)], 0, false)
+	var lines: Array[FeedLine] = settings.reaction_lines(&"launch")
+	for i: int in mini(2, lines.size()):
+		var line: FeedLine = lines.pop_at(rng.next_int_range(0, lines.size() - 1))
+		_publish(settings, company, line, 0, true)
+
+
 ## Publie les posts du soir de la journée `day` d'après le rapport du jour.
 func end_day(settings: FeedSettings, company: Company, report: DayReport, day: int) -> void:
 	var triggers: Array[StringName] = _triggers(company, report)

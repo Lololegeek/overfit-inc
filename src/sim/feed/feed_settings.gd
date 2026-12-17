@@ -5,7 +5,7 @@ extends RefCounted
 
 const DEFAULT_PATH: String = "res://data/pioupiou.json"
 const ROOT_KEY: String = "pioupiou"
-const TRIGGERS: Array[StringName] = [&"outage", &"sla_fail", &"sla_good", &"tier", &"goal", &"megaproject"]
+const TRIGGERS: Array[StringName] = [&"outage", &"sla_fail", &"sla_good", &"tier", &"goal", &"megaproject", &"launch"]
 
 var posts_per_day_min: int = 2
 var posts_per_day_max: int = 4

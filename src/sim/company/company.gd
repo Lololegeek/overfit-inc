@@ -75,6 +75,7 @@ static func create(game_data: GameData, seed_value: int) -> Company:
 	company.street = StreetMarket.create(seed_value)
 	company.products = Products.create(game_data.products, seed_value)
 	company.feed = Feed.create(seed_value)
+	company.feed.welcome(game_data.feed, company)
 	company.mailbox.add(MailWriter.welcome_mail())
 	var gpu: GpuSpec = game_data.gpus.find(company.settings.starting_gpu)
 	var home: Deployment = Deployment.new(HOME_DEPLOYMENT, HOME_DEPLOYMENT_NAME, gpu, company.settings.starting_gpu_count)

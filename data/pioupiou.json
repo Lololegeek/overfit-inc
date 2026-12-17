@@ -71,6 +71,12 @@
       "megaproject": [
         {"account": "groquette", "text": "{company} achète des trucs absurdes avec son argent ? Enfin quelqu'un qui me comprend."},
         {"account": "gazette", "text": "Folie des grandeurs : {company} vient de s'offrir quelque chose que personne n'a demandé. Les actionnaires applaudissent nerveusement."}
+      ],
+      "launch": [
+        {"account": "gazette", "text": "Une nouvelle startup d'IA, {company}, ouvre dans un garage. Capital : une carte graphique et beaucoup d'optimisme."},
+        {"account": "wei", "text": "Bienvenue à {company} ! Chez Alibubba nous avons serveurs pas chers pour vous. Presque toujours allumés. Presque."},
+        {"account": "closedmind", "text": "Nous saluons l'arrivée de {company} sur le marché. Nous ne sommes pas du tout inquiets. Nous avons juste avancé notre prochaine annonce."},
+        {"account": "kevin", "text": "J'ai vu passer {company}. Un garage, une RX 6600 et un rêve. Je like par solidarité, et un peu par pitié."}
       ]
     }
   }
