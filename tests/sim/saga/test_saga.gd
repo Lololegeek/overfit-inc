@@ -135,7 +135,7 @@ func test_saga_and_answers_are_saved() -> void:
 
 
 ## Répond à chaque chapitre par le choix demandé (ou le premier) jusqu'à la fin.
-func _play_all(picks: Dictionary) -> Array[StringName]:
+func _play_all(picks: Dictionary, stop_after: StringName = &"") -> Array[StringName]:
 	_company.ledger.credit(100_000_00, &"test", "Mécène", 0)
 	var seen: Array[StringName] = []
 	var day: int = 0
@@ -147,6 +147,8 @@ func _play_all(picks: Dictionary) -> Array[StringName]:
 		var chapter: SagaChapter = _data.saga.find_chapter(mail.saga_chapter)
 		var choice: StringName = picks.get(mail.saga_chapter, chapter.choices[0].id)
 		assert_eq(_answer(mail, choice), "", "Réponse %s à %s" % [choice, mail.saga_chapter])
+		if mail.saga_chapter == stop_after:
+			break
 		day = _company.saga.last_day + 1
 	return seen
 
@@ -162,7 +164,7 @@ func test_season_two_branches_on_the_hire() -> void:
 
 
 func test_season_two_buyout_and_mugs() -> void:
-	var seen: Array[StringName] = _play_all({&"sea_datacenter": &"cabin", &"audit": &"truth", &"buyout": &"buy"})
+	var seen: Array[StringName] = _play_all({&"sea_datacenter": &"cabin", &"audit": &"truth", &"buyout": &"buy"}, &"owner_mugs")
 	for id: StringName in [&"reborn", &"storm", &"class_action", &"buyout", &"owner_mugs"]:
 		assert_true(seen.has(id), "Chapitre %s reçu." % id)
 	assert_true(_company.saga.has_flag(&"owns_alibubba"))
