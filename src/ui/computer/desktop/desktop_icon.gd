@@ -1,8 +1,10 @@
 class_name DesktopIcon
 extends Button
 ## Icône d'application sur le bureau : un clic la sélectionne, un double-clic
-## ouvre l'application (un simple toucher sur écran tactile). Une pastille peut
-## signaler des éléments en attente.
+## ou un nouveau clic sur l'icône déjà sélectionnée ouvre l'application (un
+## simple toucher sur écran tactile). Le second cas rattrape les double-clics
+## trop lents, fréquents dans un navigateur qui affiche peu d'images par
+## seconde. Une pastille peut signaler des éléments en attente.
 
 signal activated(app_id: StringName)
 
@@ -68,6 +70,10 @@ func badge_count_text() -> String:
 
 func _gui_input(event: InputEvent) -> void:
 	var click: InputEventMouseButton = event as InputEventMouseButton
-	if click != null and click.button_index == MOUSE_BUTTON_LEFT and click.pressed and click.double_click:
+	if click == null or click.button_index != MOUSE_BUTTON_LEFT or not click.pressed:
+		return
+	# Appelé avant que le bouton ne traite le clic : button_pressed dit encore
+	# si l'icône était déjà sélectionnée.
+	if click.double_click or button_pressed:
 		activate()
 		accept_event()

@@ -46,6 +46,27 @@ func test_double_click_on_an_icon_opens_its_window() -> void:
 	assert_not_null(_overlay().taskbar().button_of(OsApps.BANK), "La barre des tâches montre l'application.")
 
 
+func test_a_second_click_on_a_selected_icon_opens_it() -> void:
+	var icon: DesktopIcon = _overlay().icons().icon_of(OsApps.GOALS)
+	var click: InputEventMouseButton = InputEventMouseButton.new()
+	click.button_index = MOUSE_BUTTON_LEFT
+	click.pressed = true
+	icon._gui_input(click)
+	assert_false(_windows().is_open(OsApps.GOALS), "Le premier clic ne fait que sélectionner.")
+	icon.button_pressed = true
+	icon._gui_input(click)
+	assert_true(_windows().is_open(OsApps.GOALS), "Un clic sur l'icône déjà sélectionnée l'ouvre.")
+
+
+func test_a_real_double_click_opens_the_icon() -> void:
+	var click: InputEventMouseButton = InputEventMouseButton.new()
+	click.button_index = MOUSE_BUTTON_LEFT
+	click.pressed = true
+	click.double_click = true
+	_overlay().icons().icon_of(OsApps.FOLIES)._gui_input(click)
+	assert_true(_windows().is_open(OsApps.FOLIES))
+
+
 func test_opening_an_app_twice_keeps_a_single_window() -> void:
 	var first: OsWindow = _overlay().open_app(OsApps.CLIENT_HUB)
 	_overlay().open_app(OsApps.BANK)
