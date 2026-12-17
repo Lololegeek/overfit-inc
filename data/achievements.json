@@ -142,6 +142,18 @@
         "condition": {"type": "funding_rounds", "value": 4}
       },
       {
+        "id": "party_animal",
+        "name": "Chief Happiness Officer",
+        "description": "Organiser 5 fêtes d'équipe. Le karaoké connaît maintenant toutes les paroles de « Gradient Descent (Remix) ».",
+        "condition": {"type": "parties", "value": 5}
+      },
+      {
+        "id": "dream_team",
+        "name": "Ambiance de start-up",
+        "description": "Faire monter le moral de l'équipe à 90. Quelqu'un a installé un baby-foot. Personne n'y joue, mais c'est l'idée.",
+        "condition": {"type": "morale", "value": 90}
+      },
+      {
         "id": "ipo",
         "name": "Ding ding ding",
         "description": "Entrer en Bourse. Vous avez sonné la cloche si fort qu'elle est fêlée.",

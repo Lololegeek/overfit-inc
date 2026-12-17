@@ -549,7 +549,10 @@ func fire(employee_id: int, tick: int) -> String:
 
 ## Fête d'équipe : remonte le moral, coûte des pizzas (plus chères en grandissant).
 func throw_party(day: int, tick: int) -> String:
-	return staff.throw_party(data.staff, ledger, day, tick, data.events.cash_scale(tier.index), sandbox)
+	var error: String = staff.throw_party(data.staff, ledger, day, tick, data.events.cash_scale(tier.index), sandbox)
+	if error.is_empty():
+		stats.parties_thrown += 1
+	return error
 
 
 func party_cost_cents() -> int:

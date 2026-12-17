@@ -135,3 +135,20 @@ func test_morale_is_saved() -> void:
 	var restored: Company = CompanyCodec.decode(CompanyCodec.encode(_company), _data)
 	assert_almost_eq(restored.staff.morale.value, _company.staff.morale.value, 0.001)
 	assert_eq(restored.staff.morale.last_party_day, 4)
+
+
+func test_parties_count_toward_the_party_trophy() -> void:
+	var party: GoalCondition = GoalCondition.new()
+	party.type = GoalCondition.PARTIES
+	party.value = 1.0
+	var mood: GoalCondition = GoalCondition.new()
+	mood.type = GoalCondition.MORALE
+	mood.value = 80.0
+	assert_almost_eq(mood.measure(_company), 0.0, 0.001, "Pas d'équipe, pas de moral à mesurer.")
+	_hire(2)
+	assert_eq(_company.throw_party(0, 0), "")
+	assert_eq(_company.stats.parties_thrown, 1)
+	assert_gte(party.measure(_company), party.value)
+	assert_gte(mood.measure(_company), mood.value)
+	var restored: Company = CompanyCodec.decode(CompanyCodec.encode(_company), _data)
+	assert_eq(restored.stats.parties_thrown, 1)
