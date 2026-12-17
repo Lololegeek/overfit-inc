@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Exporte les builds Windows et Web d'une version et les zippe dans dist/,
+# Exporte les builds Windows et Web d'une version et les zippe dans dist/
+# (textures 3D plafonnées à 512 px pour le Web et Android),
 # puis tente l'APK Android (un échec Android n'empêche pas la release).
 # Usage : export_builds.sh X.Y.Z   (Godot doit être dans le PATH)
 set -euo pipefail
@@ -18,6 +19,11 @@ godot --headless --path . --import
 mkdir -p build/windows build/web dist
 
 godot --headless --path . --export-release "Windows Desktop" build/windows/OverfitInc.exe
+
+# Web et téléphone : textures 3D plafonnées pour charger plus vite (Windows garde le 1024 px).
+bash "$(dirname "$0")/limit_textures.sh" 512
+godot --headless --path . --import
+
 godot --headless --path . --export-release "Web" build/web/index.html
 
 for file in build/windows/OverfitInc.exe build/web/index.html; do

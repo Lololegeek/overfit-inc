@@ -35,9 +35,15 @@ extraites des modèles sont en « Lossy » (WebP) pour cette raison : en
 Mesuré en v0.91.6 : environ 80 Mo transférés au premier lancement (Brotli),
 dont 47 Mo de textures de murs et sols (`assets/textures/surfaces`, 1024 px,
 compressées VRAM, que Brotli réduit peu). Aux visites suivantes, le
-navigateur revalide (304) sans retélécharger. Piste non retenue pour
-l'instant : `process/size_limit=512` sur ces textures (environ −35 Mo, murs
-un peu moins nets, sur PC aussi).
+navigateur revalide (304) sans retélécharger.
+
+Depuis v0.97.1, `export_builds.sh` exporte d'abord Windows en pleine
+résolution, puis lance `.github/scripts/limit_textures.sh 512` (qui met
+`process/size_limit=512` dans les `.import` des textures de
+`assets/textures/surfaces` et `assets/models`), réimporte et exporte le Web et
+Android. Ces deux builds perdent environ 35 Mo de textures (murs un peu moins
+nets de près), le PC n'y perd rien. Les fichiers `.import` du dépôt restent à
+0 : la limite n'existe que dans le CI.
 
 Depuis v0.92.3, l'écran titre s'affiche avant le chargement de la scène de
 jeu (`src/game/boot.tscn`). Sans threads sur le web,
