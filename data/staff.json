@@ -200,7 +200,7 @@
       {
         "id": "vibe_coder",
         "name": "Code « aux vibes »",
-        "productivity": 1.25,
+        "productivity": 1.15,
         "effects": {
           "outage_reduction": -0.08
         },
@@ -226,7 +226,7 @@
         "name": "Obsession des benchmarks",
         "productivity": 1.0,
         "effects": {
-          "lab_speed": 0.1,
+          "lab_speed": 0.05,
           "reputation_per_day": -0.01
         },
         "lines": [
