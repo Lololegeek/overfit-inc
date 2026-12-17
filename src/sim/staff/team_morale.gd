@@ -10,6 +10,8 @@ const MAX_VALUE: float = 100.0
 var value: float = 70.0
 ## Jour de la dernière fête d'équipe (-1 : jamais).
 var last_party_day: int = -1
+## Vrai une fois l'alerte « moral bas » donnée, jusqu'à ce qu'il remonte.
+var low_warned: bool = false
 
 
 static func create(settings: MoraleSettings) -> TeamMorale:
@@ -33,6 +35,17 @@ func productivity(settings: MoraleSettings) -> float:
 
 func is_low(settings: MoraleSettings) -> bool:
 	return value < settings.low_threshold
+
+
+## Vrai le premier soir où le moral est bas (une alerte par passage sous le seuil).
+func take_low_warning(settings: MoraleSettings) -> bool:
+	if not is_low(settings):
+		low_warned = false
+		return false
+	if low_warned:
+		return false
+	low_warned = true
+	return true
 
 
 ## Soirée : retour doux vers la cible, puis le stress des pannes du jour.
@@ -74,9 +87,10 @@ func mood() -> String:
 
 
 func to_dict() -> Dictionary:
-	return {"value": value, "last_party_day": last_party_day}
+	return {"value": value, "last_party_day": last_party_day, "low_warned": low_warned}
 
 
 func load_dict(data: Dictionary) -> void:
 	value = clampf(SaveRead.float_of(data, "value", value), MIN_VALUE, MAX_VALUE)
 	last_party_day = SaveRead.int_of(data, "last_party_day", -1)
+	low_warned = SaveRead.bool_of(data, "low_warned", false)

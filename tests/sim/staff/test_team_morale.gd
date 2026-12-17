@@ -154,11 +154,20 @@ func test_parties_count_toward_the_party_trophy() -> void:
 	assert_eq(restored.stats.parties_thrown, 1)
 
 
-func test_the_day_report_warns_when_morale_turns_low() -> void:
-	_hire(2)
-	_company.staff.morale.value = _settings().low_threshold + 0.5
-	var report: DayReport = DayReport.new()
-	report.outages = _settings().max_outages_counted
-	_company.staff.end_day(_data.staff, _company.ledger, _company.reputation, 0, report)
-	assert_true(_company.staff.morale.is_low(_settings()))
-	assert_true(report.lines.any(func(line: String) -> bool: return line.contains("Le moral passe sous")))
+func test_the_day_report_warns_once_when_morale_turns_low() -> void:
+	_hire(6)
+	_company.staff.morale.value = 5.0
+	var warned: Callable = func(report: DayReport) -> bool:
+		return report.lines.any(func(line: String) -> bool: return line.contains("Le moral passe sous"))
+	var first: DayReport = DayReport.new()
+	_company.staff.end_day(_data.staff, _company.ledger, _company.reputation, 0, first)
+	assert_true(warned.call(first))
+	var second: DayReport = DayReport.new()
+	_company.staff.end_day(_data.staff, _company.ledger, _company.reputation, 0, second)
+	assert_false(warned.call(second), "Une seule alerte tant que le moral reste bas.")
+	_company.staff.morale.value = 80.0
+	_company.staff.end_day(_data.staff, _company.ledger, _company.reputation, 0, DayReport.new())
+	_company.staff.morale.value = 5.0
+	var third: DayReport = DayReport.new()
+	_company.staff.end_day(_data.staff, _company.ledger, _company.reputation, 0, third)
+	assert_true(warned.call(third), "Nouvelle alerte après être remonté.")
