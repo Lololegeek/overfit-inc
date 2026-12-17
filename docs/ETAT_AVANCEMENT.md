@@ -2,7 +2,7 @@
 
 Document de passation : il permet à un agent (ou un humain) qui reprend le projet sur une autre machine de continuer sans rien re-découvrir. À mettre à jour à chaque fin de session de travail.
 
-Dernière mise à jour : 17/12/2026, après le commit `aa148e8` (journée de mises à jour v0.92.4 → v0.118.0 : volume, sauvegarde du monde, saga saisons 2 et 3, événements d'équipe, mégaprojets Folies, 26 trophées, réseau Pioupiou avec posts du joueur, nouveaux clients, moral de l'équipe, build web allégé). Les releases sont sur la page Releases du dépôt, avec un APK Android à chaque version.
+Dernière mise à jour : 17/12/2026, après le commit `5d0c748` (journée de mises à jour v0.92.4 → v0.122.0 : volume, sauvegarde du monde, saga saisons 2, 3 et 4, paliers corrigés, bilan de fin de partie, événements d'équipe, mégaprojets Folies, 26 trophées, réseau Pioupiou avec posts du joueur, nouveaux clients, moral de l'équipe, build web allégé). Les releases sont sur la page Releases du dépôt, avec un APK Android à chaque version.
 
 ## 1. Le jeu en bref
 
@@ -299,7 +299,7 @@ Piège : un script lancé avec `-s` n'a pas les autoloads (`EventBus`). Pour tes
 - Textures 3D en 512 px pour le web et Android depuis la v0.97.1 : `.pck` de 44 Mo, 40 Mo transférés.
 - Vérifié dans Firefox (rendu logiciel) jusqu'au bureau du PC dans le garage. FPS pas encore mesurés sur une vraie carte graphique.
 
-### Journée du 17/12/2026 (v0.92.4 → v0.118.0)
+### Journée du 17/12/2026 (v0.92.4 → v0.122.0)
 
 - v0.93.0 : volume des sons réglable (`AudioVolume`, panneau « Graphismes et son » du menu pause, sauvé avec les réglages).
 - v0.94.0 : la sauvegarde garde la zone et la position du joueur, la voiture et ses bosses (`WorldState`, clé optionnelle : les vieilles sauvegardes se chargent).
@@ -326,8 +326,15 @@ Piège : un script lancé avec `-s` n'a pas les autoloads (`EventBus`). Pour tes
 - v0.116.1 : une alerte dans le bilan du jour quand le moral passe sous le seuil (une par passage, `TeamMorale.take_low_warning`).
 - v0.117.0 : dix posts Pioupiou de plus, surtout du support Alibubba.
 - v0.118.0 : deux achats de rue à effet `morale` : plateau kebab pour l'équipe (Kebab du Prompt) et séminaire de motivation (agence Buzz & Buzzwords), refusés sans équipe, avec un ratage qui fait baisser le moral.
+- v0.118.2 : le test d'équilibrage imprime les recettes et dépenses des 30 derniers jours par catégorie (tous les 90 jours).
+- v0.118.3 : paliers corrigés. Ils comptent `Company.tier_progress_cents()` : trésorerie moins l'argent levé et les prêts encore dus, plus ce qui a été investi (`CompanyStats.invested_cents` : labo, lieux, matériel, moins les reventes). Avant, entraîner des modèles avec l'argent des levées faisait reculer, et un prêt faisait avancer. La Banque affiche la vraie progression (« dès 5 000 € gagnés, vous en êtes à… »).
+- v0.118.4 : palier Hyperscaler à 1,2 M€ gagnés (au lieu de 600 k€). Bot d'équilibrage : Bourse vers le jour 110 et victoire au jour 180 sur les trois graines (avant : jour 184, jamais, jour 283).
+- v0.119.0 : saison 4 de la saga Alibubba, 11 mails (38 chapitres) : BubbaThink, l'AGI (« Alibubba Gère l'Imprimante »), le datacenter dans un volcan, l'action BUBA cotée à Rungis et son assemblée au karaoké, le Syndicat des Pigeons du Cloud (grève ou accord selon le rachat), le TEDx ou le livre de Jean-Michel, la fusion finale en ClosedBubba. Nouveaux drapeaux : `bubbathink_beta`, `bubba_shareholder`.
+- v0.120.0 : bilan de fin de partie sur les écrans de victoire et de faillite (`src/sim/career/`, `data/careers.json`, `src/ui/menus/career_card.gd`) : un titre drôle selon la façon de jouer (11 titres, le premier qui correspond l'emporte, « Âme du garage » par défaut) et 8 tuiles de chiffres.
+- v0.121.0 : deux trophées de la saga (28 au total), condition `saga_mails` (`Saga.received`, sauvegardé).
+- v0.122.0 : Jean-Michel a un compte Pioupiou et annonce chaque mail de la saga (réaction `saga`).
 - Chargement web : les textures sont déjà en WebP 512 px et les .glb ne sont pas exportés (textures extraites) ; pas de gain simple restant hors du moteur lui-même (`index.wasm`).
-- Joué en ligne dans Firefox (rendu logiciel) : écran titre, nouvelle partie, garage, marche jusqu'au PC et bureau Overfit OS avec toutes les icônes ; Pioupiou, Folies et Objectifs (trophées) ouverts et lisibles en v0.99.1 ; en v0.105.0, posts de bienvenue au jour 1, boutons « Publier aujourd'hui » (excuses grisées sans panne), publication d'un post et hype qui monte, vérifiés à l'écran ; en v0.113.0, embauche, carte de moral (70/100, +4 % de rendement) et fête d'équipe (85/100, bouton grisé ensuite) vérifiées à l'écran.
+- Joué en ligne dans Firefox (rendu logiciel) : écran titre, nouvelle partie, garage, marche jusqu'au PC et bureau Overfit OS avec toutes les icônes ; Pioupiou, Folies et Objectifs (trophées) ouverts et lisibles en v0.99.1 ; en v0.105.0, posts de bienvenue au jour 1, boutons « Publier aujourd'hui » (excuses grisées sans panne), publication d'un post et hype qui monte, vérifiés à l'écran ; en v0.113.0, embauche, carte de moral (70/100, +4 % de rendement) et fête d'équipe (85/100, bouton grisé ensuite) vérifiées à l'écran ; en v0.118.4, la Banque montre « dès 5 000 € gagnés (vous en êtes à 1 500 €) ».
 
 ## 5. Tâche en cours
 
@@ -340,9 +347,9 @@ Rien en cours. Points à vérifier en jouant :
 ## 6. Prochaines étapes (ordre conseillé)
 
 1. Essayer le jeu pour de vrai (section 5) et corriger ce qui gêne, surtout sur téléphone.
-2. Équilibrer l'API et les abonnements en jouant (aujourd'hui : quelques euros par jour au Garage, 30 à 80 € par jour au palier Startup sur la RX 6600, qui sature vite en VRAM). Économie : avec les levées, le bot d'équilibrage dépasse 5 M€ dès le jour 60 puis stagne jusqu'à l'IPO. Les Folies (v0.97.0) donnent de quoi dépenser ; reste à vérifier en jouant si les levées sont trop généreuses.
+2. Équilibrer l'API et les abonnements en jouant (aujourd'hui : quelques euros par jour au Garage, 30 à 80 € par jour au palier Startup sur la RX 6600, qui sature vite en VRAM). Économie : depuis la v0.118.4, le bot d'équilibrage entre en Bourse vers le jour 110 et gagne au jour 180 ; il plafonne à 10 serveurs, un vrai joueur ira plus vite. Les Folies (v0.97.0) donnent de quoi dépenser ; reste à vérifier en jouant si les levées sont trop généreuses.
 3. Monde : façades en kit pour l'entrepôt et le data center (kit Poly Haven « modular_factory_facade » déjà téléchargé), réduire encore les appels de dessin de la rue en enfilade (regrouper en rangées les décors identiques).
-4. Contenu : saison 4 de la saga, plus de posts Pioupiou (réactions aux sorties des concurrents ?) et de trophées.
+4. Contenu : saison 5 de la saga ?, plus de titres de fin de partie et de trophées.
 5. Mesurer les FPS sur un vrai téléphone (l'outil `tools/street_fps.tscn` existe, les chiffres RX 6600 sont en section 4).
 6. Dette connue :
    - le zip Windows pèse environ 108 Mo (textures complètes) ; l'APK et le build web sont plus légers depuis la v0.97.1 ;
