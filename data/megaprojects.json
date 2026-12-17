@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "megaprojects": {
+    "projects": [
+      {
+        "id": "wei_hotline",
+        "name": "Ligne directe avec le support d'Alibubba",
+        "description": "Un vrai humain chez Alibubba, joignable 24 h sur 24. Moins de pannes partout.",
+        "price_eur": 150000,
+        "min_tier": 3,
+        "effects": {"outage": 0.85},
+        "buy_lines": ["On vous a donné le numéro de Wei. Wei ne répond qu'en GIF, mais il répond vite."]
+      },
+      {
+        "id": "founder_statue",
+        "name": "Statue de vous en GPU fondus",
+        "description": "Quatre mètres de haut devant le garage. Réputation +1,5, gloire éternelle.",
+        "price_eur": 180000,
+        "min_tier": 3,
+        "effects": {"reputation": 1.5},
+        "buy_lines": ["La statue brille au soleil. Les pigeons l'ont déjà adoptée."]
+      },
+      {
+        "id": "prompt_school",
+        "name": "École « 42 Prompts »",
+        "description": "Vous formez vos propres chercheurs et chercheuses. Labo 20 % plus rapide.",
+        "price_eur": 300000,
+        "min_tier": 3,
+        "effects": {"lab_speed": 1.2},
+        "buy_lines": ["Premier cours : « Comment demander poliment à un modèle de ne pas inventer de sources »."]
+      },
+      {
+        "id": "brussels_lobbyist",
+        "name": "Lobbyiste à Bruxelles (en CDI)",
+        "description": "Les clients paient 10 % de plus, « par conformité réglementaire ».",
+        "price_eur": 400000,
+        "min_tier": 3,
+        "effects": {"pay": 1.1},
+        "buy_lines": ["Il a déjà déjeuné avec trois commissaires et une plante verte qu'il a prise pour un député."]
+      },
+      {
+        "id": "server_bunker",
+        "name": "Bunker antiatomique pour les serveurs",
+        "description": "Vos machines survivent à tout, même au stagiaire. Pannes réduites de 40 %.",
+        "price_eur": 600000,
+        "min_tier": 4,
+        "effects": {"outage": 0.6},
+        "buy_lines": ["Le bunker est livré avec des conserves pour dix ans. Le stagiaire a déjà mangé celles aux lentilles."]
+      },
+      {
+        "id": "garden_reactor",
+        "name": "Mini-centrale nucléaire de jardin",
+        "description": "Électricité divisée par deux. Le voisinage brille un peu la nuit.",
+        "price_eur": 900000,
+        "min_tier": 4,
+        "effects": {"electricity": 0.5},
+        "buy_lines": ["Le voisin a arrêté de se plaindre du bruit. Il a arrêté d'avoir besoin d'une lampe de poche aussi."]
+      },
+      {
+        "id": "overlink",
+        "name": "Constellation de satellites OverLink",
+        "description": "Vos API arrivent dans le monde entier. 25 % d'offres en plus chaque jour.",
+        "price_eur": 1200000,
+        "min_tier": 4,
+        "effects": {"offers": 1.25},
+        "buy_lines": ["Les satellites dessinent votre logo dans le ciel. Les astronomes ont porté plainte, puis demandé un devis."]
+      },
+      {
+        "id": "buy_pioupiou",
+        "name": "Racheter Pioupiou, le réseau social",
+        "description": "400 millions de comptes, dont 3 humains. Énorme hype, un peu de réputation en moins.",
+        "price_eur": 2000000,
+        "min_tier": 4,
+        "effects": {"hype": 40, "reputation": -1},
+        "buy_lines": ["Vous possédez maintenant 400 millions de bots. Ils vous adorent. Ils adorent aussi les cryptos d'un certain Kévin."]
+      },
+      {
+        "id": "moon_datacenter",
+        "name": "Datacenter sur la Lune",
+        "description": "Refroidissement gratuit, zéro voisin. Moins de pannes, électricité −30 %, labo +30 %.",
+        "price_eur": 5000000,
+        "min_tier": 4,
+        "effects": {"outage": 0.5, "electricity": 0.7, "lab_speed": 1.3},
+        "buy_lines": ["Le ping est de 2,6 secondes. Les clients pensent que c'est le modèle qui réfléchit très fort."]
+      }
+    ]
+  }
+}

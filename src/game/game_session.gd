@@ -114,6 +114,10 @@ func buy_street_item(shop_id: StringName, item_id: StringName) -> StreetOutcome:
 	return outcome
 
 
+func buy_megaproject(id: StringName) -> String:
+	return _notify(company.buy_megaproject(id, time.clock.tick()))
+
+
 func hire(candidate_id: int) -> String:
 	return _notify(company.hire(candidate_id, time.clock.day()))
 

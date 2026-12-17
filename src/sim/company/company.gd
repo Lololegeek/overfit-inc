@@ -40,6 +40,8 @@ var street: StreetMarket
 var funding: Funding
 ## API au token et chatbot à abonnements.
 var products: Products
+## Mégaprojets de fin de partie (effets permanents).
+var megaprojects: Megaprojects = Megaprojects.new()
 ## Mode Sandbox : argent illimité, ni faillite ni campagne.
 var sandbox: bool = false
 var _contracts: Array[Contract] = []
@@ -454,6 +456,16 @@ func open_first_day(day: int) -> int:
 	return _generate_offers(day)
 
 
+## Multiplicateur permanent des mégaprojets achetés pour cet effet.
+func megaproject_factor(effect: StringName) -> float:
+	return megaprojects.factor(data.megaprojects, effect)
+
+
+## Achète un mégaprojet de fin de partie. Renvoie l'erreur, ou "".
+func buy_megaproject(id: StringName, tick: int) -> String:
+	return megaprojects.buy(self, id, tick)
+
+
 ## Achète un article dans une boutique de la rue.
 func buy_street_item(shop_id: StringName, item_id: StringName, day: int, tick: int) -> StreetOutcome:
 	return street.buy(self, shop_id, item_id, day, tick)
@@ -520,7 +532,8 @@ func training_cluster(cluster_id: StringName) -> TrainingCluster:
 
 ## Multiplie la vitesse d'entraînement du labo (chercheurs et chercheuses).
 func lab_speed_multiplier() -> float:
-	return maxf(0.1, 1.0 + staff_effects().value(StaffEffects.LAB_SPEED)) * street.lab_factor()
+	return maxf(0.1, 1.0 + staff_effects().value(StaffEffects.LAB_SPEED)) * street.lab_factor() \
+			* megaproject_factor(&"lab_speed")
 
 
 ## Clôt la journée `day` : règle les contrats, paie les charges, renouvelle les offres.
@@ -597,7 +610,7 @@ func end_day(day: int, tick: int) -> DayReport:
 
 ## Multiplie les chances de panne (serveurs loués et achetés) : l'équipe MLOps les réduit.
 func outage_multiplier() -> float:
-	return staff_effects().outage_factor()
+	return staff_effects().outage_factor() * megaproject_factor(&"outage")
 
 
 ## Multiplicateur de pannes de chaque hébergeur pour la journée `day`.
@@ -615,7 +628,7 @@ func _settle(contract: Contract, day: int, tick: int, report: DayReport) -> void
 	contract.days_served += 1
 	if result.ok:
 		report.contracts_met += 1
-		var pay: int = roundi(contract.daily_pay_cents * events.multiplier(&"pay_multiplier", day)
+		var pay: int = roundi(contract.daily_pay_cents * events.multiplier(&"pay_multiplier", day) * megaproject_factor(&"pay")
 				* (1.0 + staff_effects().value(StaffEffects.PAY_BONUS)))
 		ledger.credit(pay, &"contract", "Contrat : %s" % contract.client_name, tick)
 		report.add_income(pay, "%s : SLA tenu, %s" % [contract.client_name, Money.format_signed(pay)])
@@ -640,7 +653,7 @@ func _pay_fixed_costs(day: int, tick: int, report: DayReport) -> void:
 		report.add_expense(settings.rent_per_day_cents, "Loyer du garage : %s" % Money.format_signed(-settings.rent_per_day_cents))
 	for deployment: Deployment in _deployments:
 		var cost: int = roundi(deployment.electricity_cents_per_day(settings.electricity_eur_per_kwh)
-				* site_pue(deployment) * events.multiplier(&"electricity_multiplier", day))
+				* site_pue(deployment) * events.multiplier(&"electricity_multiplier", day) * megaproject_factor(&"electricity"))
 		if cost > 0:
 			ledger.debit(cost, &"power", "Électricité : %s" % deployment.name, tick)
 			report.add_expense(cost, "Électricité %s : %s" % [deployment.name, Money.format_signed(-cost)])
@@ -654,7 +667,7 @@ func _pay_fixed_costs(day: int, tick: int, report: DayReport) -> void:
 func _generate_offers(day: int) -> int:
 	var expected: float = (settings.offers_per_day(reputation.value()) + tier.current(data.tiers).offers_bonus
 			+ staff_effects().value(StaffEffects.OFFERS_BONUS)) \
-			* events.multiplier(&"offers_multiplier", day)
+			* events.multiplier(&"offers_multiplier", day) * megaproject_factor(&"offers")
 	var count: int = int(expected) + (1 if rng.chance(expected - int(expected)) else 0)
 	var room: int = settings.max_open_offers - offers().size()
 	count = mini(count, room)
