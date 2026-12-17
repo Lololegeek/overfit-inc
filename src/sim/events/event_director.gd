@@ -26,7 +26,9 @@ func roll(company: Company, day: int, tick: int, report: DayReport) -> EventDef:
 	if not enabled:
 		return null
 	for def: EventDef in company.data.events.all():
-		if day < def.min_day or not rng.chance(def.chance_per_day):
+		if day < def.min_day or (def.needs_team() and company.staff.employees.is_empty()):
+			continue
+		if not rng.chance(def.chance_per_day):
 			continue
 		trigger(def, company, day, tick, report)
 		return def
@@ -49,6 +51,8 @@ func trigger(def: EventDef, company: Company, day: int, tick: int, report: DayRe
 	match def.effect:
 		&"reputation":
 			company.reputation.change(def.value)
+		&"morale":
+			company.staff.morale.change(def.value)
 		&"cash":
 			if def.value >= 0.0:
 				company.ledger.credit(cash_cents, &"event", def.name, tick)

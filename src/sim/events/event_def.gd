@@ -5,7 +5,9 @@ extends RefCounted
 
 const EFFECTS: Array[StringName] = [&"home_outage", &"provider_outage", &"offers_multiplier",
 		&"rent_multiplier", &"rival_penalty", &"reputation", &"cash", &"pay_multiplier",
-		&"electricity_multiplier", &"rival_boost"]
+		&"electricity_multiplier", &"rival_boost", &"morale"]
+## Effets qui demandent une équipe (sinon l'événement ne tombe pas).
+const TEAM_EFFECTS: Array[StringName] = [&"morale"]
 ## Effets qui frappent le jour même ; les autres comptent à partir du lendemain.
 const SAME_DAY_EFFECTS: Array[StringName] = [&"home_outage", &"provider_outage"]
 
@@ -35,6 +37,10 @@ static func from_dict(data: Dictionary, context: String, reader: DataReader) -> 
 	def.days = reader.read_int(data, "days", context, 1, 365)
 	def.lines = reader.read_string_list(data, "lines", context)
 	return def
+
+
+func needs_team() -> bool:
+	return effect in TEAM_EFFECTS
 
 
 func is_same_day() -> bool:

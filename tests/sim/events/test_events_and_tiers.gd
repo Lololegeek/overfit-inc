@@ -173,3 +173,29 @@ func test_every_event_has_an_effect_and_lines() -> void:
 			assert_not_null(_company.market.find_rival(def.target), String(def.id))
 		if def.effect == &"provider_outage":
 			assert_not_null(_data.providers.find(def.target), String(def.id))
+
+
+func test_morale_events_need_a_team_and_move_morale() -> void:
+	var heatwave: EventDef = _data.events.find(&"heatwave")
+	assert_true(heatwave.needs_team())
+	_company.staff.add_special("Lou Batch", &"intern", &"suspiciously_normal", 1000, 0)
+	var before: float = _company.staff.morale.value
+	_trigger(&"heatwave")
+	assert_almost_eq(_company.staff.morale.value, before + heatwave.value, 0.001)
+	_trigger(&"office_cat")
+	assert_gt(_company.staff.morale.value, before + heatwave.value)
+
+
+func test_morale_events_skip_a_company_without_staff() -> void:
+	var saved: Dictionary[StringName, float] = {}
+	for def: EventDef in _data.events.all():
+		saved[def.id] = def.chance_per_day
+		def.chance_per_day = 1.0 if def.needs_team() else 0.0
+	var seen: bool = false
+	for day: int in 40:
+		var report: DayReport = DayReport.new()
+		if _company.events.roll(_company, 30 + day, 0, report) != null:
+			seen = true
+	for def: EventDef in _data.events.all():
+		def.chance_per_day = saved[def.id]
+	assert_false(seen, "Sans équipe, pas d'histoire de moral.")
