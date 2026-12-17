@@ -172,6 +172,12 @@
         "condition": {"type": "saga_mails", "value": 33}
       },
       {
+        "id": "saga_six_seasons",
+        "name": "Six saisons de roucoulements",
+        "description": "Recevoir 40 mails de la saga Alibubba. Vous comprenez le « rou ». Le pigeon le sait, et il en profite.",
+        "condition": {"type": "saga_mails", "value": 40}
+      },
+      {
         "id": "weekly_regular",
         "name": "Hebdo-maniaque",
         "description": "Réussir 5 défis de la semaine. Votre agenda a maintenant un agenda.",

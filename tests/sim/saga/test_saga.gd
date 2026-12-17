@@ -211,6 +211,8 @@ func test_received_mails_count_for_the_saga_trophies() -> void:
 	assert_true(_company.achievements.is_unlocked(&"saga_veteran"))
 	assert_gte(_company.saga.received, 33, "Les cinq saisons donnent le trophée des cinq saisons.")
 	assert_true(_company.achievements.is_unlocked(&"saga_five_seasons"))
+	assert_gte(_company.saga.received, 40, "Les six saisons donnent le trophée des six saisons.")
+	assert_true(_company.achievements.is_unlocked(&"saga_six_seasons"))
 	var restored: Company = CompanyCodec.decode(CompanyCodec.encode(_company), _data)
 	assert_eq(restored.saga.received, _company.saga.received)
 
@@ -231,3 +233,23 @@ func test_season_five_branches_on_the_terms_and_the_moon() -> void:
 func test_the_careful_path_still_reaches_the_five_seasons_trophy() -> void:
 	_play_all({&"s5_closedbubba": &"read_all", &"s5_moon": &"ask_latency", &"buyout": &"pass_buyout", &"s4_reasoning": &"ask_hello", &"s4_ipo": &"pass"})
 	assert_gte(_company.saga.received, 33, "Même le chemin le plus court passe le seuil.")
+
+
+func test_season_six_branches_on_the_pigeon_lab_and_the_agents() -> void:
+	var curious: Array[StringName] = _play_all({&"s6_jm_agent": &"agent_vs_agent", &"s6_pigeon_ipo": &"buy_roucoule"})
+	for id: StringName in [&"s6_roucoule", &"s6_roucoule_logs", &"s6_jm_agent", &"s6_agents_wedding", &"s6_mug_points", &"s6_gpu_shortage", &"s6_pigeon_ipo", &"s6_pigeon_dividend", &"season_six_finale"]:
+		assert_true(curious.has(id), "Chapitre %s reçu." % id)
+	assert_true(curious.has(&"s6_jm_twin") != curious.has(&"s6_jm_replaced"), "Jean-Michel a un seul chapitre, selon l'embauche.")
+	assert_true(curious.find(&"season_five_finale") < curious.find(&"s6_roucoule"), "La saison 6 suit la saison 5.")
+	before_each()
+	var careful: Array[StringName] = _play_all({&"s6_roucoule": &"harder_bench", &"s6_jm_agent": &"pay_mugs", &"s6_pigeon_ipo": &"write_analysis"})
+	assert_false(careful.has(&"s6_roucoule_logs"), "Sans Roucoule-7B, pas de journaux volés.")
+	assert_false(careful.has(&"s6_agents_wedding"), "Sans agent contre agent, pas de mariage.")
+	assert_false(careful.has(&"s6_pigeon_dividend"), "Sans actions, pas de dividende.")
+	assert_true(careful.has(&"season_six_finale"))
+
+
+func test_the_careful_path_still_reaches_the_six_seasons_trophy() -> void:
+	_play_all({&"s5_closedbubba": &"read_all", &"s5_moon": &"ask_latency", &"buyout": &"pass_buyout", &"s4_reasoning": &"ask_hello", &"s4_ipo": &"pass",
+			&"s6_roucoule": &"harder_bench", &"s6_jm_agent": &"pay_mugs", &"s6_pigeon_ipo": &"write_analysis"})
+	assert_gte(_company.saga.received, 40, "Même le chemin le plus court donne les six saisons.")

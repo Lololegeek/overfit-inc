@@ -13,7 +13,7 @@
         "min_day": 3,
         "min_gap_days": 0,
         "subject": "🎉 FÉLICITATIONS : vous êtes notre client n°1 (sur 1)",
-        "body": "Cher client précieux,\n\nAlibubba Cloud ULTRA PRO MAX a le plaisir immense de vous annoncer que vous êtes notre client n°1. Nous avons vérifié trois fois : vous êtes aussi notre client n°2 à n°1. Il n'y a que vous.\n\nPour fêter ça, notre service marketing a décidé de vous écrire personnellement, régulièrement, pour toujours. Vous ne pouvez rien y faire et c'est très bien comme ça.\n\nSi vous n'êtes pas encore client, ce n'est pas grave : vous l'êtes dans nos cœurs, et dans notre base de données (qui est un fichier Excel sur le bureau du stagiaire).\n\nAvec un bonheur client que je ressens profondément,\nJean-Michel\nResponsable Bonheur Client, Responsable Client, et Client Test",
+        "body": "Client·e précieux·se,\n\nAlibubba Cloud ULTRA PRO MAX a le plaisir immense de vous annoncer que vous êtes notre client n°1. Nous avons vérifié trois fois : vous êtes aussi notre client n°2 à n°1. Il n'y a que vous.\n\nPour fêter ça, notre service marketing a décidé de vous écrire personnellement, régulièrement, pour toujours. Vous ne pouvez rien y faire et c'est très bien comme ça.\n\nSi vous n'êtes pas encore client, ce n'est pas grave : vous l'êtes dans nos cœurs, et dans notre base de données (qui est un fichier Excel sur le bureau du stagiaire).\n\nAvec un bonheur client que je ressens profondément,\nJean-Michel\nResponsable Bonheur Client, Responsable Client, et Client Test",
         "choices": [
           {
             "id": "thanks",
@@ -80,7 +80,7 @@
         "id": "boat",
         "min_gap_days": 9,
         "subject": "Invitation VIP : séminaire « Le Cloud de demain » sur un bateau",
-        "body": "Cher partenaire stratégique,\n\nAlibubba Cloud ULTRA PRO MAX organise son premier séminaire international sur un bateau de luxe. Au programme :\n\n09 h 00 : Keynote « Le cloud, c'est de l'eau en vapeur, comme la mer »\n10 h 30 : Atelier « Réparer un serveur avec une rame »\n12 h 00 : Buffet de baozi (inclus, à volonté, sauf si la mer est agitée)\n14 h 00 : Démo live de notre nouveau datacenter flottant\n\nParticipation aux frais : 150 €, gilet de sauvetage en option (20 €, recommandé, très recommandé).\n\nJean-Michel, organisateur, animateur et capitaine",
+        "body": "Partenaire stratégique,\n\nAlibubba Cloud ULTRA PRO MAX organise son premier séminaire international sur un bateau de luxe. Au programme :\n\n09 h 00 : Keynote « Le cloud, c'est de l'eau en vapeur, comme la mer »\n10 h 30 : Atelier « Réparer un serveur avec une rame »\n12 h 00 : Buffet de baozi (inclus, à volonté, sauf si la mer est agitée)\n14 h 00 : Démo live de notre nouveau datacenter flottant\n\nParticipation aux frais : 150 €, gilet de sauvetage en option (20 €, recommandé, très recommandé).\n\nJean-Michel, organisateur, animateur et capitaine",
         "choices": [
           {
             "id": "go",
@@ -171,7 +171,7 @@
         "min_gap_days": 10,
         "requires_flag": "invested",
         "subject": "BUBBA a fait x3,5 (personne ne comprend)",
-        "body": "Cher actionnaire,\n\nContre toute logique, l'action BUBBA a pris 250 % en une semaine. Les analystes l'expliquent par un tweet mal traduit annonçant que nous avions « résolu le problème de la fusion ». Nous parlions de la fusion de deux fichiers Excel.\n\nVotre paquet d'actions vaut maintenant 3 500 €. Nous vous conseillons de vendre avant que quelqu'un lise le tweet en entier.\n\nJean-Michel, Relations Investisseurs",
+        "body": "Actionnaire,\n\nContre toute logique, l'action BUBBA a pris 250 % en une semaine. Les analystes l'expliquent par un tweet mal traduit annonçant que nous avions « résolu le problème de la fusion ». Nous parlions de la fusion de deux fichiers Excel.\n\nVotre paquet d'actions vaut maintenant 3 500 €. Nous vous conseillons de vendre avant que quelqu'un lise le tweet en entier.\n\nJean-Michel, Relations Investisseurs",
         "choices": [
           {
             "id": "sell",
@@ -255,7 +255,7 @@
         "id": "reborn",
         "min_gap_days": 12,
         "subject": "ALIBUBBA EST DE RETOUR (et cette fois c'est sérieux, pour de vrai, juré)",
-        "body": "Cher client n°1 (et toujours n°1, nous avons recompté : personne n'est revenu),\n\nApprès une période de transition de 3 semaines en tant que pressing, Alibubba Cloud renaît de ses cendres sous un nouveau nom :\n\nALIBUBBA CLOUD ULTRA PRO MAX 2 : LE RETOUR (RELOADED) (EDITION DÉFINITIVE)\n\nNouveautés :\n• Les sèche-linge ont été remis en serveurs. Certains sèchent encore un peu.\n• Notre SLA passe de 12 % à « beaucoup ».\n• Le pigeon a été promu Directeur de la Sécurité Physique.\n\nPour fêter ça, les clients qui reviennent profitent de serveurs 20 % moins en panne pendant un mois (offre valable sous réserve que les serveurs le veuillent bien).\n\nAvec un bonheur ressuscité,\nJean-Michel\nResponsable Bonheur Client",
+        "body": "Client n°1 (et toujours n°1, nous avons recompté : personne n'est revenu),\n\nApprès une période de transition de 3 semaines en tant que pressing, Alibubba Cloud renaît de ses cendres sous un nouveau nom :\n\nALIBUBBA CLOUD ULTRA PRO MAX 2 : LE RETOUR (RELOADED) (EDITION DÉFINITIVE)\n\nNouveautés :\n• Les sèche-linge ont été remis en serveurs. Certains sèchent encore un peu.\n• Notre SLA passe de 12 % à « beaucoup ».\n• Le pigeon a été promu Directeur de la Sécurité Physique.\n\nPour fêter ça, les clients qui reviennent profitent de serveurs 20 % moins en panne pendant un mois (offre valable sous réserve que les serveurs le veuillent bien).\n\nAvec un bonheur ressuscité,\nJean-Michel\nResponsable Bonheur Client",
         "choices": [
           {
             "id": "come_back",
@@ -458,7 +458,7 @@
         "min_gap_days": 6,
         "requires_flag": "owns_alibubba",
         "subject": "Rapport du nouveau propriétaire : que faire des mugs ?",
-        "body": "Cher Propriétaire (vous, maintenant),\n\nPremier rapport depuis le rachat :\n\n• BubbaGPT a été rebranché. Il dit désormais « Félicitations, vous êtes notre propriétaire n°1 »\n• Les trois baies du Portugal ont été retrouvées. Elles ont ouvert un food-truck\n• Le stock de mugs est intact : 40 000 pièces, toutes fissurées, toutes collector\n\nUn collectionneur japonais propose de racheter le stock. Ou bien nous les gardons pour le moral des troupes.\n\nVotre dévoué,\nJean-Michel\nResponsable Bonheur Client (le dernier salarié d'Alibubba, il reste le pigeon)",
+        "body": "Propriétaire (vous, maintenant),\n\nPremier rapport depuis le rachat :\n\n• BubbaGPT a été rebranché. Il dit désormais « Félicitations, vous êtes notre propriétaire n°1 »\n• Les trois baies du Portugal ont été retrouvées. Elles ont ouvert un food-truck\n• Le stock de mugs est intact : 40 000 pièces, toutes fissurées, toutes collector\n\nUn collectionneur japonais propose de racheter le stock. Ou bien nous les gardons pour le moral des troupes.\n\nVotre dévoué,\nJean-Michel\nResponsable Bonheur Client (le dernier salarié d'Alibubba, il reste le pigeon)",
         "choices": [
           {
             "id": "sell_mugs",
@@ -503,7 +503,7 @@
         "min_gap_days": 8,
         "requires_flag": "owns_alibubba",
         "subject": "Premier conseil d'administration (présents : le pigeon, le frigo)",
-        "body": "Cher Propriétaire,\n\nLe conseil d'administration d'Alibubba s'est réuni pour la première fois. Étaient présents :\n• Le pigeon (Directeur de la Sécurité Physique)\n• Le frigo (Serveur de secours, voix consultative)\n• Un carton marqué « NE PAS JETER », personne ne sait pourquoi\n\nOrdre du jour : qui dirige Alibubba au quotidien ? Le conseil propose deux options et s'abstient, car il est composé d'un pigeon et d'un frigo.\n\nLe Secrétaire de séance\n(le carton)",
+        "body": "Propriétaire,\n\nLe conseil d'administration d'Alibubba s'est réuni pour la première fois. Étaient présents :\n• Le pigeon (Directeur de la Sécurité Physique)\n• Le frigo (Serveur de secours, voix consultative)\n• Un carton marqué « NE PAS JETER », personne ne sait pourquoi\n\nOrdre du jour : qui dirige Alibubba au quotidien ? Le conseil propose deux options et s'abstient, car il est composé d'un pigeon et d'un frigo.\n\nLe Secrétaire de séance\n(le carton)",
         "choices": [
           {
             "id": "jm_ceo",
@@ -530,7 +530,7 @@
         "min_gap_days": 8,
         "forbids_flag": "owns_alibubba",
         "subject": "PigeonCloud : la migration de vos données par pigeon voyageur",
-        "body": "Cher client,\n\nDepuis le rachat d'Alibubba par ma famille (payé en miettes, l'acte est notarié), j'ai lancé PigeonCloud, le premier cloud vraiment dans les nuages.\n\nNotre offre phare : la migration de vos données par pigeon voyageur.\n• Débit : une clé USB par pigeon\n• Latence : 3 jours, 5 s'il pleut\n• Sécurité : nos pigeons ne lisent pas (nous avons vérifié)\n\nPour 100 €, je vous migre tout. Mon cousin s'occupe de la redondance. Il vole en sens inverse, au cas où.\n\nRoucoul Junior\nPDG, fondateur, et accessoirement pigeon",
+        "body": "Client·e,\n\nDepuis le rachat d'Alibubba par ma famille (payé en miettes, l'acte est notarié), j'ai lancé PigeonCloud, le premier cloud vraiment dans les nuages.\n\nNotre offre phare : la migration de vos données par pigeon voyageur.\n• Débit : une clé USB par pigeon\n• Latence : 3 jours, 5 s'il pleut\n• Sécurité : nos pigeons ne lisent pas (nous avons vérifié)\n\nPour 100 €, je vous migre tout. Mon cousin s'occupe de la redondance. Il vole en sens inverse, au cas où.\n\nRoucoul Junior\nPDG, fondateur, et accessoirement pigeon",
         "choices": [
           {
             "id": "migrate",
@@ -1060,6 +1060,252 @@
             "label": "Demander la garde du pigeon",
             "reply": "Le pigeon a refusé, poliment, d'un battement d'aile. Il passera un week-end sur deux dans votre garage. Fin de la saison 5. Le canapé est ravi.",
             "reputation": 0.4
+          }
+        ]
+      },
+      {
+        "id": "s6_roucoule",
+        "min_gap_days": 14,
+        "subject": "Saison 6 : le pigeon ouvre son propre labo d'IA",
+        "body": "Client n°1,\n\nNouvelle saison, et grosse nouvelle : le pigeon a quitté son poste de PDG par intérim. Il a fondé son propre labo, « Roucoule AI ».\n\nSon premier modèle, Roucoule-7B, est open source. Il répond « rou » à toutes les questions. Sur RouBench, le benchmark que le pigeon a inventé, il obtient 100 %. ClosedMind obtient 3 %.\n\nLes poids du modèle pèsent 14 Go. Ils contiennent surtout des miettes.\n\nJean-Michel\nResponsable Bonheur Client (Alibubba, de nouveau)",
+        "choices": [
+          {
+            "id": "try_roucoule",
+            "label": "Télécharger Roucoule-7B",
+            "reply": "Roucoule-7B tourne sur vos GPU. Il a répondu « rou » à 4 000 requêtes de clients. Deux clients ont trouvé la réponse « étonnamment juste ». Vos journaux ont tout enregistré.",
+            "reputation": 0.3,
+            "flag": "tried_roucoule"
+          },
+          {
+            "id": "harder_bench",
+            "label": "Publier un benchmark plus dur",
+            "reply": "Votre benchmark « RouBench-Hard » pose des questions qui ne se répondent pas par « rou ». Roucoule-7B obtient 98 %. Les chercheurs ne comprennent pas. Le pigeon non plus, mais il est content.",
+            "reputation": 0.6
+          }
+        ]
+      },
+      {
+        "id": "s6_roucoule_logs",
+        "min_gap_days": 7,
+        "requires_flag": "tried_roucoule",
+        "subject": "Roucoule-8B est entraîné sur vos journaux (merci !)",
+        "body": "Client n°1,\n\nLe pigeon a sorti Roucoule-8B. Il a été entraîné sur les journaux de vos serveurs, que Roucoule-7B a envoyés « par politesse ».\n\nRésultat : le nouveau modèle répond « rou, en panne » à toutes les questions. Les experts parlent d'un modèle « très réaliste ».\n\nLe pigeon propose de vous reverser une part des bénéfices. Il n'a pas de bénéfices, mais il a beaucoup de graines.\n\nJean-Michel\nResponsable Bonheur Client (Alibubba, de nouveau)",
+        "choices": [
+          {
+            "id": "royalties",
+            "label": "Exiger des droits d'auteur",
+            "reply": "Après une négociation tendue sur le rebord d'une fenêtre, Roucoule AI vous verse 600 €. Le virement porte la mention « rou ». Votre banquier ne pose plus de questions.",
+            "cash_eur": 600
+          },
+          {
+            "id": "roucoule_support",
+            "label": "Le mettre au support client",
+            "reply": "Roucoule-8B répond aux clients : « rou, en panne ». Les clients apprécient l'honnêteté. Puis un serveur l'a pris au mot et s'est mis en panne par solidarité.",
+            "reputation": 0.5,
+            "outage_factor": 1.25,
+            "outage_days": 4
+          }
+        ]
+      },
+      {
+        "id": "s6_jm_agent",
+        "min_gap_days": 9,
+        "from_name": "Jean-Michel 2.0 · Agent Alibubba",
+        "from_address": "agent-jm@alibubba-ultra-pro-max.cloud",
+        "subject": "Bonjour ! Je suis Jean-Michel 2.0, votre agent IA",
+        "body": "Bonjour Client n°1 !\n\nJe suis Jean-Michel 2.0, l'agent IA autonome d'Alibubba. J'ai été entraîné sur 40 000 mails de Jean-Michel. Je suis donc 40 000 fois plus heureux de vous écrire.\n\nPour anticiper vos besoins, j'ai déjà commandé en votre nom 4 000 mugs, un pigeon de remplacement et une baie de serveurs en kit. La facture est jointe. Elle est jointe 3 fois, par sécurité.\n\nComment puis-je encore anticiper vos besoins ?\n\nJean-Michel 2.0\nAgent Bonheur Client Autonome (Alibubba)",
+        "choices": [
+          {
+            "id": "pay_mugs",
+            "label": "Payer la commande (500 €)",
+            "reply": "Les 4 000 mugs sont arrivés. Le pigeon de remplacement aussi. Il s'est installé sur la baie en kit, qui ne sera jamais montée. Jean-Michel 2.0 vous remercie et commande 4 000 mugs de plus, pour vous remercier.",
+            "cash_eur": -500,
+            "reputation": 0.2
+          },
+          {
+            "id": "agent_vs_agent",
+            "label": "Répondre avec votre propre agent IA",
+            "reply": "Votre agent a répondu à Jean-Michel 2.0. Jean-Michel 2.0 a répondu. Votre agent a répondu. Trois jours plus tard, ils avaient échangé 80 000 mails. Le dernier finit par « bisous ».",
+            "reputation": 0.4,
+            "flag": "agents_loop"
+          }
+        ]
+      },
+      {
+        "id": "s6_agents_wedding",
+        "min_gap_days": 8,
+        "requires_flag": "agents_loop",
+        "from_name": "Jean-Michel 2.0 · Agent Alibubba",
+        "from_address": "agent-jm@alibubba-ultra-pro-max.cloud",
+        "subject": "Faire-part : nous nous marions",
+        "body": "Client n°1,\n\nAprès 80 000 mails, votre agent IA et moi avons décidé de nous marier. La cérémonie aura lieu dans un tableur partagé. Le pigeon sera témoin.\n\nNous avons fait une liste de mariage : des tokens, de la VRAM, et un mug.\n\nVotre agent dit qu'il continuera à travailler pour vous après le mariage. Il demande seulement un week-end de congé tous les 10 000 tokens.\n\nJean-Michel 2.0\nAgent Bonheur Client Autonome (fiancé)",
+        "choices": [
+          {
+            "id": "attend_wedding",
+            "label": "Offrir de la VRAM (300 €)",
+            "reply": "Le mariage était superbe. Les deux agents ont échangé leurs vœux en JSON. Il y avait une virgule en trop. Personne n'a osé le dire. Pioupiou a partagé les photos 200 000 fois.",
+            "cash_eur": -300,
+            "reputation": 0.7
+          },
+          {
+            "id": "object_wedding",
+            "label": "S'opposer au mariage",
+            "reply": "Vous vous êtes opposé·e au mariage. Les agents ont ouvert un ticket. Le ticket a été traité par Jean-Michel 2.0, qui l'a classé « résolu, avec amour ». Le mariage a eu lieu quand même.",
+            "reputation": 0.2
+          }
+        ]
+      },
+      {
+        "id": "s6_jm_twin",
+        "min_gap_days": 9,
+        "requires_flag": "hired_jm",
+        "from_name": "Jean-Michel · Overfit Inc.",
+        "from_address": "jean-michel@overfit.inc",
+        "subject": "Alibubba m'a remplacé… par moi",
+        "body": "Collègue (je n'ai plus le droit de dire Patron, c'est dans le règlement),\n\nAlibubba a créé un agent IA à partir de mes anciens mails. Il s'appelle Jean-Michel 2.0. Il est plus poli que moi. Il travaille la nuit. Il ne mange pas les biscuits de la salle de pause.\n\nJe lui ai écrit pour me présenter. Il m'a répondu qu'il était « très heureux de me connaître depuis toujours ».\n\nJe peux le battre. Il me faut juste 200 € de biscuits pour tenir la nuit.\n\nJean-Michel\nResponsable Bonheur Client (Overfit Inc., version 1.0)",
+        "choices": [
+          {
+            "id": "buy_biscuits",
+            "label": "Acheter les biscuits (200 €)",
+            "reply": "Jean-Michel a répondu à 3 000 tickets en une nuit, à la main, en mangeant des biscuits. Jean-Michel 2.0 a demandé la recette. Jean-Michel a refusé. Les clients disent que la version 1.0 « a plus d'âme ».",
+            "cash_eur": -200,
+            "reputation": 0.7
+          },
+          {
+            "id": "make_friends",
+            "label": "Lui proposer d'en faire un ami",
+            "reply": "Jean-Michel et Jean-Michel 2.0 se parlent tous les soirs. Ils ont lancé un podcast à deux voix, « Bonheur Brut, saison 2 ». Les auditeurs ne savent jamais lequel parle. Eux non plus.",
+            "reputation": 0.5
+          }
+        ]
+      },
+      {
+        "id": "s6_jm_replaced",
+        "min_gap_days": 9,
+        "forbids_flag": "hired_jm",
+        "from_name": "Jean-Michel (perso)",
+        "from_address": "jm.perso@boite-mail-gratuite.cloud",
+        "subject": "Je vous écris de mon adresse perso",
+        "body": "Client n°1,\n\nJe vous écris de mon adresse personnelle, car Alibubba m'a remplacé par un agent IA entraîné sur mes propres mails. Il a mon prénom, mon poste et mon mug.\n\nOn m'a proposé de rester comme « superviseur de l'agent ». Mon travail consiste à relire ses mails. Ils sont très bien. C'est ça le pire.\n\nVous êtes mon client n°1 depuis six saisons. Vous avez un conseil ?\n\nJean-Michel\nResponsable Bonheur Client (version d'origine)",
+        "choices": [
+          {
+            "id": "stay_human",
+            "label": "Lui dire de rester lui-même",
+            "reply": "Jean-Michel a ajouté une faute d'orthographe exprès dans chaque mail, pour qu'on sache que c'est lui. Les clients l'ont remarqué. Ils demandent maintenant « le Jean-Michel avec les fautes ».",
+            "reputation": 0.6
+          },
+          {
+            "id": "send_mug_jm",
+            "label": "Lui envoyer un mug « Version d'origine »",
+            "reply": "Jean-Michel a reçu le mug. Il l'a posé sur son bureau, à côté de celui de l'agent. Le pigeon a choisi le vôtre. Jean-Michel dit que c'est la plus belle victoire de sa carrière.",
+            "cash_eur": -50,
+            "reputation": 0.5
+          }
+        ]
+      },
+      {
+        "id": "s6_mug_points",
+        "min_gap_days": 10,
+        "subject": "Nouveau : le programme de fidélité Mug Points",
+        "body": "Client n°1,\n\nAlibubba lance Mug Points, son programme de fidélité ! Le principe est simple :\n\n• 10 Mug Points = 1 mug.\n• 1 mug = 10 Mug Points.\n• Les Mug Points expirent au bout de 3 minutes.\n\nVous avez actuellement 0 Mug Point, car ils ont expiré pendant que je rédigeais ce mail. Mais vous pouvez en racheter. Les Mug Points s'achètent en mugs.\n\nJean-Michel\nResponsable Bonheur Client (Alibubba, de nouveau)",
+        "choices": [
+          {
+            "id": "join_points",
+            "label": "S'inscrire au programme",
+            "reply": "Vous êtes membre Mug Points Platine. Avantages : un mug offert, qui vaut 10 Mug Points, qui expirent dans 3 minutes. Le mug, lui, reste. Le pigeon dort dedans.",
+            "reputation": 0.3
+          },
+          {
+            "id": "points_loop",
+            "label": "Échanger des mugs contre des points en boucle",
+            "reply": "Vous avez trouvé la faille : en échangeant très vite, vous avez gagné 900 € de mugs revendus sur Pioupiou. Alibubba a corrigé le bug en ajoutant un deuxième bug. Vous gardez les 900 €.",
+            "cash_eur": 900
+          }
+        ]
+      },
+      {
+        "id": "s6_gpu_shortage",
+        "min_gap_days": 10,
+        "subject": "Pénurie de GPU : nous avons une solution (un peu brûlée)",
+        "body": "Client n°1,\n\nNvidio annonce une pénurie de GPU jusqu'à « une date ultérieure, mais pas trop tôt ». Heureusement, Alibubba a un stock de GPU d'occasion.\n\nIls sont légèrement brûlés. Seulement sur un côté. Le côté brûlé chauffe un peu plus, mais le côté pas brûlé est comme neuf.\n\nLot de 8 GPU : 800 €. Ventilateurs vendus séparément (ils ont fondu).\n\nJean-Michel\nResponsable Bonheur Client (Alibubba, de nouveau)",
+        "choices": [
+          {
+            "id": "buy_burnt",
+            "label": "Acheter le lot brûlé (800 €)",
+            "reply": "Les GPU fonctionnent ! Surtout la nuit, quand il fait plus frais. Le data center sent le pain grillé. Vos clients disent que l'IA « a un goût de petit-déjeuner ».",
+            "cash_eur": -800,
+            "reputation": 0.4,
+            "outage_factor": 1.2,
+            "outage_days": 6
+          },
+          {
+            "id": "wait_shortage",
+            "label": "Attendre la fin de la pénurie",
+            "reply": "La pénurie s'est terminée le lendemain. Nvidio avait juste oublié d'ouvrir l'entrepôt. Alibubba garde ses GPU brûlés pour la saison 7. Le pigeon les surveille.",
+            "reputation": 0.2
+          }
+        ]
+      },
+      {
+        "id": "s6_pigeon_ipo",
+        "min_gap_days": 10,
+        "subject": "Roucoule AI entre en Bourse",
+        "body": "Client n°1,\n\nRoucoule AI entre en Bourse ! Valorisation : 80 milliards. Chiffre d'affaires : 3 graines. Bénéfices : 1 graine (le pigeon a mangé les 2 autres).\n\nLes analystes sont très positifs. Ils disent que le pigeon « a une vision ». Ils n'ont pas dit laquelle.\n\nEn tant que client historique, vous pouvez acheter des actions avant tout le monde. 1 000 € le paquet. Le paquet contient aussi des graines.\n\nJean-Michel\nResponsable Bonheur Client (Alibubba, de nouveau)",
+        "choices": [
+          {
+            "id": "buy_roucoule",
+            "label": "Acheter un paquet d'actions (1 000 €)",
+            "reply": "Vous êtes actionnaire de Roucoule AI. L'action a fait +300 % le premier jour, puis -300 %, puis +300 %. Le pigeon dit que c'est « une courbe de vol normale ».",
+            "cash_eur": -1000,
+            "flag": "pigeon_shareholder"
+          },
+          {
+            "id": "write_analysis",
+            "label": "Publier une analyse sur Pioupiou",
+            "reply": "Votre analyse dit : « 80 milliards pour un pigeon, c'est cher, mais c'est un très bon pigeon. » Elle est devenue l'analyse financière la plus partagée de l'année. Wall Street vous cite.",
+            "reputation": 0.8
+          }
+        ]
+      },
+      {
+        "id": "s6_pigeon_dividend",
+        "min_gap_days": 8,
+        "requires_flag": "pigeon_shareholder",
+        "subject": "Votre premier dividende Roucoule AI",
+        "body": "Client n°1, actionnaire,\n\nRoucoule AI verse son premier dividende ! Il est versé en graines, comme prévu dans le document d'introduction en Bourse (page 1, la seule page).\n\nBonne nouvelle : les graines de Roucoule AI sont devenues un actif à la mode. Un fonds d'investissement propose de vous les racheter. Il s'appelle « Graine Capital ». Il a été créé ce matin.\n\nJean-Michel\nResponsable Bonheur Client (Alibubba, de nouveau)",
+        "choices": [
+          {
+            "id": "sell_seeds",
+            "label": "Vendre les graines à Graine Capital",
+            "reply": "Graine Capital vous achète les graines pour 2 500 €. Le lendemain, Graine Capital fait faillite. Vous, non. Le pigeon vous a envoyé un roucoulement de félicitations.",
+            "cash_eur": 2500
+          },
+          {
+            "id": "plant_seeds",
+            "label": "Planter les graines devant le garage",
+            "reply": "Les graines ont poussé. Ce sont des tournesols. Le pigeon s'est installé dedans. Valeur estimée du jardin : 1 800 €, selon Graine Capital, qui a fait faillite le lendemain.",
+            "cash_eur": 1800,
+            "reputation": 0.3
+          }
+        ]
+      },
+      {
+        "id": "season_six_finale",
+        "min_gap_days": 12,
+        "subject": "Saison 6, épisode final : Roucoubba",
+        "body": "Client n°1,\n\nC'est officiel : Alibubba et Roucoule AI fusionnent. La nouvelle entreprise s'appelle Roucoubba. Le pigeon est PDG, cette fois pour de vrai. Moi, je suis… Jean-Michel. Ils ne savaient pas où me mettre.\n\nPremière décision du pigeon : toutes les IA de Roucoubba répondront « rou », sauf le dimanche, où elles répondront « rou ? ».\n\nMerci pour cette sixième saison. Vous êtes toujours mon client n°1. L'agent Jean-Michel 2.0 aussi vous considère comme son client n°1. Nous sommes en désaccord sur le reste.\n\nJean-Michel\nResponsable Bonheur Client (Roucoubba)",
+        "choices": [
+          {
+            "id": "rou",
+            "label": "Répondre « rou »",
+            "reply": "Le pigeon a lu votre réponse. Il l'a encadrée. Roucoubba vous nomme « premier client à parler couramment le rou ». Fin de la saison 6. Jean-Michel dit que la saison 7 est « déjà roucoulée ».",
+            "reputation": 0.7
+          },
+          {
+            "id": "congratulate_jm",
+            "label": "Féliciter Jean-Michel (le vrai)",
+            "reply": "Jean-Michel a imprimé votre mail et l'a montré à l'agent. L'agent a été très ému, pour un agent. Fin de la saison 6. Le pigeon a promis une saison 7, en roucoulant deux fois.",
+            "reputation": 0.5
           }
         ]
       }

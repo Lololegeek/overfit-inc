@@ -76,7 +76,7 @@
     {
       "client_id": "enterprise",
       "from_domain": "megacorp-holding-international.com",
-      "greetings": ["Bonjour,", "Cher partenaire,", "Madame, Monsieur,"],
+      "greetings": ["Bonjour,", "Partenaire,", "Madame, Monsieur,"],
       "subjects": ["Appel d'offres n°2026-IA-0042 (lot 7)", "Synchronisation stratégique T3", "Validation par 14 comités nécessaire", "Projet « Phénix » (nom de code, ne pas diffuser)"],
       "intros": [
         "Dans le cadre de notre transformation digitale, accélérée, souveraine et responsable, nous recherchons : {request}",
@@ -107,7 +107,7 @@
     {
       "client_id": "town_hall",
       "from_domain": "mairie-du-village.fr",
-      "greetings": ["Madame, Monsieur,", "Bonjour,", "Cher prestataire,"],
+      "greetings": ["Madame, Monsieur,", "Bonjour,", "Prestataire,"],
       "subjects": ["Demande de prestation (délibération n° 2026-047)", "Projet numérique de la commune", "Suite au conseil municipal de mardi", "Modernisation (enfin)"],
       "intros": [
         "Le conseil municipal a voté à 7 voix contre 6, l'adjoint aux fêtes s'étant abstenu, le projet suivant : {request}",
@@ -141,7 +141,7 @@
     {
       "client_id": "law_firm",
       "from_domain": "maitres-associes.avocat.fr",
-      "greetings": ["Maître,", "Madame, Monsieur,", "Cher confrère numérique,"],
+      "greetings": ["Maître,", "Madame, Monsieur,", "Confrère ou consœur numérique,"],
       "subjects": ["Proposition de collaboration (confidentiel)", "Mission d'assistance juridique", "Objet : prestation (sous réserve de tous droits)", "Lettre officielle (non contractuelle)"],
       "intros": [
         "Notre cabinet, fondé en 1887 et numérisé en 2025, souhaite vous confier : {request}",
