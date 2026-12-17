@@ -205,6 +205,122 @@
         "PS : ce courriel a été simplifié. La version complète suit par courrier."
       ],
       "closings": ["Veuillez agréer l'expression de notre considération distinguée", "Le bureau 4B", "Pour le Ministère, par délégation, sous réserve de validation"]
+    },
+    {
+      "client_id": "bakery",
+      "from_domain": "boulangerie-du-coin.fr",
+      "greetings": [
+        "Bonjour !",
+        "Bonjour, c'est la boulangerie !",
+        "Coucou (on se tutoie ? on vous vouvoie, pardon)"
+      ],
+      "subjects": [
+        "Projet IA (et croissants)",
+        "Petite commande de chatbot",
+        "Notre boulangerie passe au numérique"
+      ],
+      "intros": [
+        "On a vu une pub pour l'IA entre deux fournées. Voilà notre idée : {request}",
+        "Notre fils dit qu'il faut « une IA » pour survivre. Alors voilà : {request}",
+        "Avant la fournée de 6 h, on voudrait ceci : {request}"
+      ],
+      "ps_lines": [
+        "PS : on peut payer une partie en croissants. Ceux d'hier sont encore très bien.",
+        "PS : merci de ne pas mettre de miettes dans le serveur, on a vu ce que ça donne.",
+        "PS : le pigeon du quartier est un client fidèle. Il ne paie jamais."
+      ],
+      "closings": [
+        "Bonne journée et bon appétit",
+        "La boulangerie",
+        "À demain, à la première heure"
+      ]
+    },
+    {
+      "client_id": "ai_wrapper",
+      "from_domain": "bouton-violet.ai",
+      "greetings": [
+        "Hey 👋",
+        "Salut l'équipe !",
+        "Bonjour, petite opportunité de croissance :"
+      ],
+      "subjects": [
+        "Partenariat stratégique (votre API, notre logo)",
+        "On scale ensemble ?",
+        "Urgent : démo aux investisseurs demain"
+      ],
+      "intros": [
+        "Notre produit, c'est 90 % votre API et 10 % de violet. Le besoin : {request}",
+        "On a levé 4 M€ hier, il nous faut un backend avant ce soir : {request}",
+        "Notre roadmap tient en une ligne : {request}"
+      ],
+      "ps_lines": [
+        "PS : on a mis « propulsé par notre IA propriétaire » sur le site. C'est vous, l'IA propriétaire.",
+        "PS : si c'est lent, on dira que c'est l'IA qui réfléchit.",
+        "PS : on pivote peut-être vers les NFT la semaine prochaine, rien de sûr."
+      ],
+      "closings": [
+        "Let's go 🚀",
+        "L'équipe fondatrice (et le bouton violet)",
+        "Bisous, la team"
+      ]
+    },
+    {
+      "client_id": "agent_swarm",
+      "from_domain": "essaim.agents.cloud",
+      "greetings": [
+        "Salutations, humain·e.",
+        "Bonjour. Ceci est un message automatique, comme tous nos messages.",
+        "Hello world,"
+      ],
+      "subjects": [
+        "Requête n°48 213 (priorité : toutes)",
+        "Besoin de tokens détecté",
+        "Négociation autonome en cours"
+      ],
+      "intros": [
+        "Après 80 000 délibérations entre nous, nous avons conclu : {request}",
+        "Notre agent acheteur a été mandaté par notre agent budget pour vous demander : {request}",
+        "Objectif reformulé par 40 agents (consensus à 51 %) : {request}"
+      ],
+      "ps_lines": [
+        "PS : ce mail a été relu par 12 agents. Aucun n'est d'accord sur la virgule.",
+        "PS : si vous refusez, notre agent négociateur rédigera 300 relances. Il est très motivé.",
+        "PS : Jean-Michel 2.0 vous salue. Il est dans l'essaim, mais en congé de mariage."
+      ],
+      "closings": [
+        "Cordialement (généré)",
+        "L'Essaim",
+        "Fin de la transmission"
+      ]
+    },
+    {
+      "client_id": "pigeon_lab",
+      "from_domain": "roucoule.ai",
+      "greetings": [
+        "Rou,",
+        "Rou rou,",
+        "Bonjour (traduit du rou),"
+      ],
+      "subjects": [
+        "Rou",
+        "Partenariat rou",
+        "Sous-traitance d'inférence (rou)"
+      ],
+      "intros": [
+        "Le pigeon a tapé ce message en marchant sur le clavier. Traduction : {request}",
+        "Roucoule AI manque de GPU depuis qu'elle a mangé les ventilateurs. Besoin : {request}",
+        "Le conseil d'administration (un pigeon) a voté à l'unanimité : {request}"
+      ],
+      "ps_lines": [
+        "PS : rou.",
+        "PS : le paiement se fait en euros. Les graines, c'était pour la saison précédente.",
+        "PS : merci de ne pas fermer la fenêtre du data center, le directeur technique entre par là."
+      ],
+      "closings": [
+        "Rou",
+        "Roucoule AI",
+        "Le Pigeon (PDG, directeur technique et stagiaire)"
+      ]
     }
   ]
 }

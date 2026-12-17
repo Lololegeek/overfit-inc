@@ -298,6 +298,239 @@
         "Un modèle qui résume les rapports sur la simplification des rapports.",
         "Un chatbot qui oriente vers le bon guichet. Il doit savoir lequel, ce qui ferait de lui le premier."
       ]
+    },
+    {
+      "id": "bakery",
+      "name": "Boulangerie 2.0",
+      "flavor_text": "Veut une IA « comme les grands », mais qui sent le pain chaud. Paie en euros et en croissants de la veille.",
+      "min_reputation": 3,
+      "weight": 2,
+      "concurrent": [
+        1,
+        1
+      ],
+      "prompt_tokens": [
+        200,
+        500
+      ],
+      "output_tokens": [
+        100,
+        300
+      ],
+      "min_stream_tps": [
+        4,
+        8
+      ],
+      "max_response_s": [
+        40,
+        80
+      ],
+      "quality_benches": [
+        "babel_bench"
+      ],
+      "min_score": [
+        20,
+        35
+      ],
+      "daily_pay_eur": [
+        15,
+        40
+      ],
+      "penalty_ratio": 0.4,
+      "duration_days": [
+        7,
+        20
+      ],
+      "offer_lifetime_days": [
+        2,
+        4
+      ],
+      "names": [
+        "La Mie Câline de la rue",
+        "Au Pain Quantique",
+        "Boulangerie Bonheur Brut",
+        "Le Fournil Agentique"
+      ],
+      "requests": [
+        "Un chatbot qui prend les commandes de baguettes. Et qui dit « bonne journée » avec chaleur.",
+        "Une IA qui invente des noms de viennoiseries. Le pain au chocolatine a été refusé.",
+        "Un assistant qui répond aux avis en ligne sans se fâcher, contrairement à la gérance."
+      ]
+    },
+    {
+      "id": "ai_wrapper",
+      "name": "Startup « wrapper » d'IA",
+      "flavor_text": "Un champ de texte, un bouton violet, votre API derrière. Levée de 4 millions sur la base du bouton violet.",
+      "min_reputation": 18,
+      "weight": 2,
+      "concurrent": [
+        3,
+        8
+      ],
+      "prompt_tokens": [
+        600,
+        1500
+      ],
+      "output_tokens": [
+        200,
+        500
+      ],
+      "min_stream_tps": [
+        15,
+        25
+      ],
+      "max_response_s": [
+        12,
+        25
+      ],
+      "quality_benches": [
+        "mmlol",
+        "humanevil"
+      ],
+      "min_score": [
+        42,
+        58
+      ],
+      "daily_pay_eur": [
+        80,
+        200
+      ],
+      "penalty_ratio": 0.8,
+      "duration_days": [
+        4,
+        10
+      ],
+      "offer_lifetime_days": [
+        1,
+        3
+      ],
+      "names": [
+        "PromptPal",
+        "ChatPDF de PDF",
+        "GPT-Cuisine (pas GPT)",
+        "Wrapper & Co",
+        "SuperIA Ultra Plus"
+      ],
+      "requests": [
+        "Notre produit, c'est votre API avec un logo. Il faut que ce soit très rapide, les investisseurs regardent.",
+        "Un assistant pour juristes, médecins et pâtissiers. Le même. On verra pour la spécialisation.",
+        "On veut faire « comme ClosedMind », mais moins cher que ClosedMind, donc chez vous."
+      ]
+    },
+    {
+      "id": "agent_swarm",
+      "name": "Essaim d'agents autonomes",
+      "flavor_text": "Le client n'est pas une personne : ce sont 40 agents IA qui se sont abonnés tout seuls. Ils paient bien et ne dorment jamais.",
+      "min_reputation": 30,
+      "weight": 1,
+      "concurrent": [
+        8,
+        20
+      ],
+      "prompt_tokens": [
+        1200,
+        3000
+      ],
+      "output_tokens": [
+        300,
+        800
+      ],
+      "min_stream_tps": [
+        20,
+        35
+      ],
+      "max_response_s": [
+        10,
+        20
+      ],
+      "quality_benches": [
+        "gsm8kilo"
+      ],
+      "min_score": [
+        50,
+        66
+      ],
+      "daily_pay_eur": [
+        250,
+        700
+      ],
+      "penalty_ratio": 0.9,
+      "duration_days": [
+        5,
+        12
+      ],
+      "offer_lifetime_days": [
+        1,
+        2
+      ],
+      "names": [
+        "Agent-7 (et ses 39 collègues)",
+        "Essaim Autonome n°404",
+        "Le Conseil des Agents",
+        "Jean-Michel 2.0 (pour une amie)"
+      ],
+      "requests": [
+        "Nous avons besoin de tokens. Beaucoup. Nous ne savons pas pourquoi, mais nous sommes sûrs de nous.",
+        "Un modèle pour résumer les mails que nous nous envoyons entre agents. Il y en a 80 000 par heure.",
+        "Répondez en JSON valide. La dernière fois, une virgule en trop a lancé un mariage."
+      ]
+    },
+    {
+      "id": "pigeon_lab",
+      "name": "Roucoule AI (sous-traitance)",
+      "flavor_text": "Le labo du pigeon manque de GPU. Il vous sous-traite son inférence. Les exigences de qualité sont basses : il faut seulement répondre « rou ».",
+      "min_reputation": 40,
+      "weight": 1,
+      "concurrent": [
+        1,
+        3
+      ],
+      "prompt_tokens": [
+        100,
+        300
+      ],
+      "output_tokens": [
+        20,
+        80
+      ],
+      "min_stream_tps": [
+        5,
+        10
+      ],
+      "max_response_s": [
+        30,
+        60
+      ],
+      "quality_benches": [
+        "babel_bench"
+      ],
+      "min_score": [
+        20,
+        35
+      ],
+      "daily_pay_eur": [
+        300,
+        600
+      ],
+      "penalty_ratio": 0.6,
+      "duration_days": [
+        6,
+        15
+      ],
+      "offer_lifetime_days": [
+        2,
+        4
+      ],
+      "names": [
+        "Roucoule AI",
+        "Roucoubba (filiale rou)",
+        "Le Pigeon, en personne"
+      ],
+      "requests": [
+        "Servez Roucoule-7B à nos clients. Il répond « rou ». Il doit répondre « rou » vite.",
+        "Un modèle qui traduit le « rou » en 40 langues. En réalité, c'est toujours « rou ».",
+        "Hébergez notre benchmark RouBench. Nous voulons y rester premiers."
+      ]
     }
   ]
 }
