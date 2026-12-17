@@ -24,6 +24,10 @@ var last_report: DayReport = null
 var slots: SaveSlots = SaveSlots.new()
 ## Emplacement de la sauvegarde automatique (0 = aucun).
 var active_slot: int = 0
+## Fournit la place dans le monde 3D à sauvegarder (renvoie un Dictionary).
+var world_provider: Callable = Callable()
+## Place dans le monde relue avec la dernière partie chargée.
+var loaded_world: Dictionary = {}
 
 
 func _ready() -> void:
@@ -161,7 +165,7 @@ func take_loan(offer_id: StringName) -> String:
 
 ## Sauvegarde la partie dans un emplacement, qui devient celui de la sauvegarde automatique.
 func save_game(slot: int) -> String:
-	var error: String = slots.write(slot, SaveCodec.encode(company, time.clock, int(Time.get_unix_time_from_system())))
+	var error: String = slots.write(slot, _encode())
 	if error.is_empty():
 		active_slot = slot
 		changed.emit()
@@ -176,6 +180,7 @@ func load_game(slot: int) -> String:
 	if game == null:
 		return errors[0] if not errors.is_empty() else "Sauvegarde illisible."
 	company = game.company
+	loaded_world = game.world
 	last_report = null
 	active_slot = slot
 	time.jump_to(game.clock.tick())
@@ -206,6 +211,15 @@ func read_all_mail() -> void:
 	changed.emit()
 
 
+func _encode() -> Dictionary:
+	var world: Dictionary = {}
+	if world_provider.is_valid():
+		var provided: Variant = world_provider.call()
+		if provided is Dictionary:
+			world = provided
+	return SaveCodec.encode(company, time.clock, int(Time.get_unix_time_from_system()), world)
+
+
 func _notify(error: String) -> String:
 	if error.is_empty():
 		_announce_goals(company.check_goals(time.clock.day(), time.clock.tick()))
@@ -223,7 +237,7 @@ func _announce_goals(goals: Array[GoalDef]) -> void:
 func _on_day_started(day: int) -> void:
 	last_report = company.end_day(day - 1, time.clock.tick())
 	if active_slot > 0 and not last_report.bankrupt:
-		slots.write(active_slot, SaveCodec.encode(company, time.clock, int(Time.get_unix_time_from_system())))
+		slots.write(active_slot, _encode())
 	day_closed.emit(last_report)
 	changed.emit()
 	_announce_goals(last_report.goals_completed)

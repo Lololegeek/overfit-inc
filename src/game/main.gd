@@ -238,7 +238,7 @@ func _start_sandbox() -> void:
 
 func _load_from_title(slot: int) -> void:
 	var error: String = _session.load_game(slot)
-	_hud.show_toast(error if not error.is_empty() else "Partie chargée : bon retour au garage.")
+	_hud.show_toast(error if not error.is_empty() else "Partie chargée : on reprend là où vous en étiez.")
 	_resume_play()
 
 

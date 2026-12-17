@@ -242,3 +242,33 @@ func test_street_shop_sells_something_cheap() -> void:
 	assert_ne(world.shop_panel.last_result(), "")
 	world.shop_panel.close()
 	assert_true(_player().is_walking())
+
+
+func test_world_place_is_saved_and_restored() -> void:
+	var world: WorldController = _world()
+	_interactable("FrontDoor").interact()
+	var car: OverfitCar = world.car()
+	car.position += Vector3(6.0, 0.0, 0.0)
+	car.set_dents(2)
+	_player().teleport(world.zones.street_point(Vector3(3.0, 0.05, 5.0)), 0.7)
+	var saved: Dictionary = world.capture_state()
+	_interactable_in_street_garage_door(world).interact()
+	assert_eq(world.zone(), WorldZones.GARAGE)
+	car.position -= Vector3(6.0, 0.0, 0.0)
+	car.set_dents(0)
+	world.restore_state(saved)
+	assert_eq(world.zone(), WorldZones.STREET)
+	assert_almost_eq(_player().global_position.z, world.zones.street_point(Vector3(3.0, 0.05, 5.0)).z, 0.01)
+	assert_eq(car.dents, 2)
+	assert_almost_eq(car.position.x, world.zones.data.street.car_position.x + 6.0, 0.01)
+
+
+func test_unknown_zone_restores_to_the_garage() -> void:
+	var world: WorldController = _world()
+	_interactable("FrontDoor").interact()
+	world.restore_state({"zone": "office:nulle_part"})
+	assert_eq(world.zone(), WorldZones.GARAGE)
+
+
+func _interactable_in_street_garage_door(world: WorldController) -> Interactable:
+	return world.zones.street().get_node("Buildings/Building_garage/Door") as Interactable

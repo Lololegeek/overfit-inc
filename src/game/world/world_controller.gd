@@ -53,6 +53,8 @@ var _busy: bool = false
 var _shown_kmh: int = -1
 ## Instant (ms) jusqu'auquel on tient un kebab (0 : rien en main).
 var _snack_until: int = 0
+## Voiture relue d'une sauvegarde, posée dès que la rue est construite.
+var _pending_car: WorldState = null
 
 
 func setup(world_data: WorldData, session: GameSession, player: FirstPersonPlayer, hud: GameHud,
@@ -72,6 +74,62 @@ func setup(world_data: WorldData, session: GameSession, player: FirstPersonPlaye
 	shop_panel.closed.connect(_on_shop_closed)
 	shop_panel.purchased.connect(_on_purchased)
 	_session.changed.connect(_on_session_changed)
+	_session.world_provider = capture_state
+	_session.loaded.connect(_on_session_loaded)
+
+
+## Place actuelle du joueur et de la voiture, pour la sauvegarde.
+func capture_state() -> Dictionary:
+	var state: WorldState = WorldState.new()
+	state.zone = zones.current
+	if _player != null and _player.is_inside_tree() and not is_driving():
+		state.has_player = true
+		state.player_position = _player.global_position
+		state.player_yaw = _player.rotation.y
+	if _car != null and _car.is_inside_tree():
+		state.has_car = true
+		state.car_position = _car.position
+		state.car_yaw = _car.rotation.y
+		state.car_dents = _car.dents
+	elif _pending_car != null:
+		state.has_car = true
+		state.car_position = _pending_car.car_position
+		state.car_yaw = _pending_car.car_yaw
+		state.car_dents = _pending_car.car_dents
+	return state.to_dict()
+
+
+## Remet le joueur et la voiture où ils étaient. Une zone inconnue (lieu
+## revendu, sauvegarde ancienne) ramène au garage.
+func restore_state(values: Dictionary) -> void:
+	if values.is_empty():
+		return
+	var state: WorldState = WorldState.from_dict(values)
+	if state.has_car:
+		_pending_car = state
+		if _car != null:
+			_place_car()
+	if is_driving():
+		stop_driving()
+	var target: StringName = state.zone
+	if target == WorldZones.STREET:
+		zones.street()
+	elif String(target).begins_with(WorldZones.OFFICE_PREFIX):
+		var site_id: StringName = StringName(String(target).trim_prefix(WorldZones.OFFICE_PREFIX))
+		var site: SiteDef = _session.data.infra.find_site(site_id)
+		if site == null or zones.office(site_id, site.name) == null:
+			target = WorldZones.GARAGE
+	elif target != WorldZones.GARAGE:
+		target = WorldZones.GARAGE
+	zones.show_zone(target)
+	look.set_outdoor(target == WorldZones.STREET)
+	if state.has_player and target == state.zone:
+		_player.teleport(state.player_position, state.player_yaw)
+	elif target == WorldZones.GARAGE:
+		_player.teleport(GARAGE_SPAWN, 0.0)
+	if target == WorldZones.STREET:
+		refresh_sites()
+	zone_changed.emit(target)
 
 
 func zone() -> StringName:
@@ -271,6 +329,8 @@ func _on_zone_built(root: Node3D) -> void:
 	_car.position = zones.data.street.car_position
 	_car.rotation_degrees.y = zones.data.street.car_rotation
 	root.add_child(_car)
+	if _pending_car != null:
+		_place_car()
 	_car.crashed.connect(_on_car_crashed)
 	_car.dented.connect(_on_car_dented)
 	var flock: PigeonFlock = root.get_node_or_null("Pigeons") as PigeonFlock
@@ -318,6 +378,17 @@ func _on_shop_closed() -> void:
 	_player.set_locked(false)
 	_hud.set_crosshair_visible(true)
 	menu_closed.emit()
+
+
+func _place_car() -> void:
+	_car.position = _pending_car.car_position
+	_car.rotation = Vector3(0.0, _pending_car.car_yaw, 0.0)
+	_car.set_dents(_pending_car.car_dents)
+	_pending_car = null
+
+
+func _on_session_loaded() -> void:
+	restore_state(_session.loaded_world)
 
 
 func _on_session_changed() -> void:

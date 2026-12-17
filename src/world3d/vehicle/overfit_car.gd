@@ -113,6 +113,13 @@ func take_hit() -> void:
 	dented.emit(dents)
 
 
+## Remet les bosses d'une sauvegarde, sans alarme ni message.
+func set_dents(count: int) -> void:
+	dents = maxi(0, count)
+	if _body != null:
+		_body.scale.y = maxf(MIN_BODY_SCALE, 1.0 - DENT_SQUASH * float(dents))
+
+
 func honk() -> void:
 	SoundLibrary.play_at(self, &"horn", Vector3(0, 0.8, 1.6), -2.0, 50.0)
 
