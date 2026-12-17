@@ -610,6 +610,246 @@
             "reply": "Pas de réponse ? Jean-Michel l'a pris comme une preuve de pudeur. Il vous a envoyé un mug pour vous remercier de ne pas le faire pleurer. Fin de la saison 3. Probablement."
           }
         ]
+      },
+      {
+        "id": "s4_reasoning",
+        "min_gap_days": 14,
+        "subject": "Saison 4 : je n'ai pas tenu (BubbaThink est là)",
+        "body": "Client n°1,\n\nJe sais. J'avais promis. Mais Alibubba vient de sortir son premier modèle « qui réfléchit », et je ne pouvais pas garder ça pour moi.\n\nBubbaThink, la fiche :\n• Il réfléchit avant de répondre. Longtemps. Pour « bonjour », comptez 11 jours.\n• Sa chaîne de pensée est visible. Elle fait 900 pages et parle surtout de pizza.\n• Il tourne sur un seul serveur, celui du fond, qui est aussi le grille-pain.\n\nL'accès anticipé coûte 150 €. Les places sont limitées (à une : la vôtre, personne d'autre n'a répondu).\n\nAvec un bonheur qui réfléchit,\nJean-Michel\nResponsable Bonheur Client",
+        "choices": [
+          {
+            "id": "beta",
+            "label": "Prendre l'accès anticipé (150 €)",
+            "reply": "Bienvenue dans la bêta ! Votre première question est partie. BubbaThink a répondu « Hmm. » au bout de 2 jours, puis s'est remis à réfléchir. Nous vous tenons au courant. Le grille-pain chauffe.",
+            "cash_eur": -150,
+            "reputation": 0.4,
+            "flag": "bubbathink_beta"
+          },
+          {
+            "id": "ask_hello",
+            "label": "Demander ce qu'il répond à « bonjour »",
+            "reply": "Au bout de 11 jours, BubbaThink a répondu « bonjour ? », avec un point d'interrogation. Les chercheurs d'Alibubba parlent d'une « percée dans le doute ». Ils ont fêté ça au mousseux."
+          }
+        ]
+      },
+      {
+        "id": "s4_reasoning_result",
+        "min_gap_days": 6,
+        "requires_flag": "bubbathink_beta",
+        "subject": "Résultat de votre question (19 jours de réflexion)",
+        "body": "Client n°1,\n\nBubbaThink a fini de réfléchir à votre question ! Voici sa réponse complète, après 19 jours et 3 coupures de courant :\n\n« Il faut acheter plus de mugs. »\n\nNous ne savons pas quelle était votre question. Lui non plus, il l'a oubliée vers le jour 6. Mais il est très sûr de lui.\n\nPetit souci : la facture de calcul est arrivée, et elle est plus grosse que prévu. Ou plus petite. Le stagiaire a inversé les colonnes, donc nous vous devons 300 €.\n\nJean-Michel\nResponsable Bonheur Client",
+        "choices": [
+          {
+            "id": "refund",
+            "label": "Encaisser les 300 €",
+            "reply": "Le virement est parti ! Le stagiaire a été promu Directeur Financier pour avoir « créé de la valeur pour le client ». Il ne sait toujours pas comment.",
+            "cash_eur": 300
+          },
+          {
+            "id": "frame",
+            "label": "Encadrer la réponse",
+            "reply": "« Il faut acheter plus de mugs » trône maintenant au-dessus de votre bureau. Les visiteurs le prennent pour une citation de grand patron. Deux d'entre eux l'ont postée sur LinkedOut.",
+            "reputation": 0.6
+          }
+        ]
+      },
+      {
+        "id": "s4_agi",
+        "min_gap_days": 9,
+        "subject": "📢 COMMUNIQUÉ OFFICIEL : ALIBUBBA A ATTEINT L'AGI",
+        "body": "Client n°1,\n\nC'est historique. Ce matin à 9 h 12, Alibubba Cloud a atteint l'AGI.\n\nAGI, chez nous, veut dire « Alibubba Gère l'Imprimante ». BubbaThink a réussi, seul, à imprimer une page recto verso. Le service a pleuré. Le pigeon a fait une sieste.\n\nPar précaution, notre comité d'éthique (le pigeon, encore) propose une pause de six mois dans l'entraînement des IA plus puissantes que l'imprimante.\n\nSignez-vous la pétition ?\n\nAvec un bonheur général et artificiel,\nJean-Michel\nResponsable Bonheur Client",
+        "choices": [
+          {
+            "id": "sign",
+            "label": "Signer la pétition",
+            "reply": "Vous êtes signataire n°2, juste après le pigeon. La presse spécialisée parle d'un « mouvement qui prend de l'ampleur ». Le mouvement fait deux personnes et un oiseau.",
+            "reputation": 0.5
+          },
+          {
+            "id": "demo",
+            "label": "Demander une démo",
+            "reply": "La démo a eu lieu en visio. BubbaThink a imprimé, avec succès, une photo de mug. Puis il a refusé d'imprimer quoi que ce soit d'autre, « par principe ». Les chercheurs appellent ça l'alignement.",
+            "reputation": 0.3
+          }
+        ]
+      },
+      {
+        "id": "s4_volcano",
+        "min_gap_days": 10,
+        "subject": "🌋 Nouveau datacenter : dans un volcan (le refroidissement, c'est surfait)",
+        "body": "Client n°1,\n\nAprès le datacenter flottant, Alibubba innove encore : notre nouveau site est installé dans un volcan en activité.\n\nAvantages :\n• Le chauffage est gratuit.\n• Les serveurs sont « trempés comme de l'acier ».\n• En cas de surchauffe, on dit que c'est le volcan.\n\nPour les clients courageux qui migrent une machine là-bas, nous offrons une prime de bravoure de 400 €. Les machines tiendront. Probablement. Le volcan est classé « calme » depuis mardi.\n\nJean-Michel\nResponsable Bonheur Client",
+        "choices": [
+          {
+            "id": "migrate",
+            "label": "Migrer une machine dans le volcan (+400 €)",
+            "reply": "Votre machine est installée sur une corniche, entre deux coulées. Elle a déjà redémarré trois fois « à cause d'un petit tremblement ». La prime est versée. Le technicien porte un casque de pompier et un sourire nerveux.",
+            "cash_eur": 400,
+            "outage_factor": 1.3,
+            "outage_days": 15
+          },
+          {
+            "id": "no_lava",
+            "label": "Refuser poliment",
+            "reply": "Sage décision. Un autre client a accepté : sa machine fait maintenant office de barbecue pour l'équipe d'astreinte. Elle a un excellent score aux benchmarks de grillades.",
+            "reputation": 0.2
+          }
+        ]
+      },
+      {
+        "id": "s4_ipo",
+        "min_gap_days": 10,
+        "subject": "Alibubba entre en Bourse ! (celle du marché de Rungis)",
+        "body": "Client n°1,\n\nGrande nouvelle : Alibubba Cloud est désormais cotée en Bourse. Pas la grande, celle du marché de Rungis, entre les endives et les poireaux. Le code de l'action est BUBA.\n\nPrix d'introduction : 10 € l'action. Nos analystes (le stagiaire devenu Directeur Financier) prévoient « une forte hausse, ou une forte baisse, en tout cas une forte variation ».\n\nNous réservons 10 actions à nos clients fidèles. Soit 100 €. Soit vous.\n\nJean-Michel\nResponsable Bonheur Client",
+        "choices": [
+          {
+            "id": "buy",
+            "label": "Acheter 10 actions BUBA (100 €)",
+            "reply": "Félicitations, vous êtes actionnaire ! L'action a ouvert à 10 €, monté à 14 € quand le pigeon est passé devant la caméra, puis redescendu à 3 € quand il est reparti. C'est normal, c'est la Bourse.",
+            "cash_eur": -100,
+            "flag": "bubba_shareholder"
+          },
+          {
+            "id": "pass",
+            "label": "Laisser passer",
+            "reply": "Pas d'actions pour vous. Le lot a été racheté par un grossiste en endives, qui siège maintenant au conseil d'administration. Il a proposé de remplacer les serveurs par des cagettes. La motion a failli passer."
+          }
+        ]
+      },
+      {
+        "id": "s4_shareholders",
+        "min_gap_days": 6,
+        "requires_flag": "bubba_shareholder",
+        "subject": "Convocation : assemblée générale des actionnaires (au karaoké)",
+        "body": "Actionnaire n°1,\n\nVous êtes convoqué·e à l'assemblée générale annuelle d'Alibubba Cloud, qui se tiendra au karaoké « Le Micro d'Or », salle du fond.\n\nOrdre du jour :\n1. Lecture des comptes (en chanson)\n2. Vote du dividende, qui sera payé en mugs\n3. Questions diverses (le pigeon a préparé un PowerPoint)\n\nL'action BUBA vaut aujourd'hui 3 €. Vous pouvez aussi revendre vos actions à la sortie, auprès du grossiste en endives, qui rachète tout.\n\nJean-Michel\nResponsable Bonheur Client",
+        "choices": [
+          {
+            "id": "sell",
+            "label": "Revendre les actions (30 €)",
+            "reply": "Le grossiste vous a payé 30 €, dont 4 € en poireaux. Vous avez perdu 70 €, mais gagné une histoire à raconter et une botte de poireaux.",
+            "cash_eur": 30
+          },
+          {
+            "id": "keep",
+            "label": "Garder les actions, par amour",
+            "reply": "Vous gardez vos 10 actions. À l'AG, vous avez chanté les comptes sur l'air d'un tube des années 80. Standing ovation. Le procès-verbal vous qualifie d'« actionnaire de référence ».",
+            "reputation": 0.7
+          }
+        ]
+      },
+      {
+        "id": "s4_pigeon_union",
+        "min_gap_days": 8,
+        "requires_flag": "owns_alibubba",
+        "subject": "Préavis de grève : le Syndicat des Pigeons du Cloud",
+        "body": "Propriétaire d'Alibubba (ça me fait toujours bizarre de vous appeler comme ça),\n\nLes pigeons du datacenter ont créé un syndicat : le SPC, Syndicat des Pigeons du Cloud. Ils sont désormais 14. On ne sait pas d'où viennent les 13 autres.\n\nLeurs revendications :\n• des graines bio,\n• une prime de risque pour le datacenter volcanique,\n• le droit de roucouler pendant les réunions.\n\nSans accord, ils menacent de ne plus surveiller les serveurs. Personne ne savait qu'ils les surveillaient.\n\nJean-Michel\nResponsable Bonheur Client",
+        "choices": [
+          {
+            "id": "deal",
+            "label": "Signer l'accord (200 € de graines)",
+            "reply": "Accord signé ! Les pigeons ont repris le travail avec enthousiasme. Les pannes ont baissé de 3 %. Personne ne comprend pourquoi, mais personne n'ose y toucher.",
+            "cash_eur": -200,
+            "reputation": 0.6,
+            "outage_factor": 0.85,
+            "outage_days": 20
+          },
+          {
+            "id": "refuse",
+            "label": "Refuser les revendications",
+            "reply": "Grève générale ! Les pigeons occupent le toit et roucoulent en rythme. Les serveurs tournent comme d'habitude, ce qui pose de vraies questions sur leur rôle.",
+            "reputation": -0.3
+          }
+        ]
+      },
+      {
+        "id": "s4_pigeon_strike",
+        "min_gap_days": 8,
+        "forbids_flag": "owns_alibubba",
+        "subject": "Info service : grève des pigeons chez Alibubba",
+        "body": "Client n°1,\n\nPetite info service : les pigeons du datacenter sont en grève. Ils ont créé le SPC, Syndicat des Pigeons du Cloud, et réclament des graines bio.\n\nConséquence : les serveurs ne sont plus surveillés. Nous ne savions pas qu'ils l'étaient. Par prudence, nous vous annonçons quelques pannes en plus pendant une semaine ou deux.\n\nUne cagnotte de soutien aux pigeons est ouverte (50 €). Elle est gérée par le pigeon. Il ne sait pas compter, donc tout ce qui arrive est un succès.\n\nJean-Michel\nResponsable Bonheur Client",
+        "choices": [
+          {
+            "id": "support",
+            "label": "Soutenir les pigeons (50 €)",
+            "reply": "Merci ! Les graines bio sont arrivées, les pigeons ont repris le service en moins de deux jours. Ils vous ont envoyé une plume en signe de reconnaissance. Elle est dans le mug.",
+            "cash_eur": -50,
+            "reputation": 0.5
+          },
+          {
+            "id": "neutral",
+            "label": "Rester neutre",
+            "reply": "Vous restez neutre. La grève dure deux semaines. Les serveurs tombent un peu plus souvent, ce qui, chez Alibubba, se voit à peine.",
+            "outage_factor": 1.15,
+            "outage_days": 12
+          }
+        ]
+      },
+      {
+        "id": "s4_jm_tedx",
+        "from_name": "Jean-Michel Bonheur (chez vous)",
+        "from_address": "jean-michel@overfit.inc",
+        "min_gap_days": 10,
+        "requires_flag": "hired_jm",
+        "subject": "Je vais parler à un TEDx (en votre nom) (si vous voulez)",
+        "body": "Chef,\n\nLe TEDx de la zone industrielle m'invite à parler ! Le titre de ma conférence : « Le bonheur client, c'est moi ».\n\nJe parlerai de mon parcours : d'Alibubba au garage, du pigeon au conseil d'administration, des mugs à l'AGI. Je représenterai fièrement notre entreprise.\n\nSeul souci : il me faut une tenue. J'ai repéré un costume à 120 €. Sinon, je viens en pull Alibubba, il a encore la tache de café de 2019.\n\nJean-Michel Bonheur\nResponsable Bonheur Client (Interne)",
+        "choices": [
+          {
+            "id": "suit",
+            "label": "Payer le costume (120 €)",
+            "reply": "Conférence magnifique. Jean-Michel a pleuré à la minute 3, le public à la minute 4. La vidéo tourne sur Pioupiou, avec votre logo en grand derrière lui. Trois personnes ont postulé chez vous rien que pour travailler avec lui.",
+            "cash_eur": -120,
+            "reputation": 1.2
+          },
+          {
+            "id": "sweater",
+            "label": "Y aller en pull Alibubba",
+            "reply": "Jean-Michel est monté sur scène en pull Alibubba taché. Il a dit « authenticité » onze fois. La salle a adoré. Alibubba a cru qu'il était revenu et lui a envoyé un contrat.",
+            "reputation": 0.6
+          }
+        ]
+      },
+      {
+        "id": "s4_jm_book",
+        "from_name": "Jean-Michel ✨ JM Unboxe",
+        "from_address": "jm.unboxe@influenceurs-cloud.biz",
+        "min_gap_days": 10,
+        "forbids_flag": "hired_jm",
+        "subject": "Mon livre sort ! « Client n°1 » (c'est vous)",
+        "body": "Coucou c'est Jean-Michel !!\n\nMon premier livre sort en librairie (une librairie, celle de ma tante). Il s'appelle « Client n°1 : comment j'ai survécu au bonheur client », et il vous est dédié.\n\nExtrait de la quatrième de couverture : « Il y a eu des pannes. Il y a eu des mugs. Il y a eu ce client, qui répondait parfois. »\n\nL'exemplaire dédicacé coûte 25 €. La dédicace dit « À mon client n°1, sans qui ce livre ferait 12 pages ». Il en fait 14.\n\nBisous éditoriaux,\nJean-Michel\nAuteur, Influenceur, Ancien Responsable Bonheur Client",
+        "choices": [
+          {
+            "id": "buy_book",
+            "label": "Acheter l'exemplaire dédicacé (25 €)",
+            "reply": "Vous l'avez lu en 6 minutes. Votre chapitre préféré est « Le jour où le pigeon a signé le SLA ». Vous avez posté une photo du livre, qui fait plus de vues que le livre n'a de lecteurs.",
+            "cash_eur": -25,
+            "reputation": 0.5
+          },
+          {
+            "id": "right_of_reply",
+            "label": "Demander un droit de réponse",
+            "reply": "Jean-Michel a ajouté votre droit de réponse en annexe : une page blanche avec « Le client n'a pas souhaité commenter ». Les critiques parlent du « passage le plus fort du livre ».",
+            "reputation": 0.3
+          }
+        ]
+      },
+      {
+        "id": "season_four_finale",
+        "min_gap_days": 12,
+        "subject": "Saison 4, épisode final : la grande fusion",
+        "body": "Client n°1,\n\nC'est officiel : Alibubba Cloud fusionne avec ClosedMind. La nouvelle entreprise s'appellera ClosedBubba.\n\nCe que ça change :\n• Les modèles seront fermés, comme chez ClosedMind.\n• Les serveurs aussi, comme chez Alibubba.\n• Le pigeon garde son poste. C'était une condition non négociable du pigeon.\n\nLe SLA de la nouvelle entité est de 12 %, comme avant, mais en plus confidentiel.\n\nMerci d'avoir été là pendant quatre saisons. Je ne dis plus « dernier mail ». J'ai compris que ça ne marchait pas.\n\nAvec un bonheur fusionné,\nJean-Michel\nResponsable Bonheur Client",
+        "choices": [
+          {
+            "id": "mug",
+            "label": "Envoyer un mug de félicitations",
+            "reply": "ClosedBubba a reçu votre mug. Il trône dans la salle du conseil, entre le pigeon et le grossiste en endives. Fin de la saison 4. À la saison prochaine, sans doute.",
+            "reputation": 0.5
+          },
+          {
+            "id": "sla",
+            "label": "Demander le SLA par écrit",
+            "reply": "Réponse de ClosedBubba : « Le SLA est confidentiel, mais il est de 12 %. » Le service juridique a ajouté « (environ) ». Fin de la saison 4. Jean-Michel vous embrasse.",
+            "reputation": 0.2
+          }
+        ]
       }
     ]
   }

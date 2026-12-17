@@ -187,3 +187,17 @@ func test_season_three_branches_on_the_buyout() -> void:
 	assert_true(declined.has(&"pigeon_cloud"), "Sans rachat, le pigeon lance PigeonCloud.")
 	assert_false(declined.has(&"owner_board"))
 	assert_true(declined.has(&"season_three_finale"))
+
+
+func test_season_four_branches_on_beta_shares_and_buyout() -> void:
+	var owner: Array[StringName] = _play_all({&"buyout": &"buy"})
+	for id: StringName in [&"s4_reasoning", &"s4_reasoning_result", &"s4_agi", &"s4_volcano", &"s4_shareholders", &"s4_pigeon_union", &"season_four_finale"]:
+		assert_true(owner.has(id), "Chapitre %s reçu." % id)
+	assert_false(owner.has(&"s4_pigeon_strike"))
+	assert_true(owner.find(&"season_three_finale") < owner.find(&"s4_reasoning"), "La saison 4 suit la saison 3.")
+	before_each()
+	var other: Array[StringName] = _play_all({&"buyout": &"pass_buyout", &"s4_reasoning": &"ask_hello", &"s4_ipo": &"pass"})
+	assert_false(other.has(&"s4_reasoning_result"), "Sans bêta, pas de résultat.")
+	assert_false(other.has(&"s4_shareholders"), "Sans actions, pas d'assemblée.")
+	assert_true(other.has(&"s4_pigeon_strike"))
+	assert_true(other.has(&"season_four_finale"))
