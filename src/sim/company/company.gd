@@ -555,6 +555,7 @@ func end_day(day: int, tick: int) -> DayReport:
 	street.end_day(day + 1)
 	var released: ModelSpec = lab.advance(self, day, tick, report)
 	market.end_day(self, data, day, report)
+	saga.sync_hire(data.saga, staff)
 	var saga_mail: MailMessage = saga.tick(data.saga, day)
 	if saga_mail != null:
 		mailbox.add(saga_mail)

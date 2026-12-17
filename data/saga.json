@@ -219,7 +219,8 @@
             "id": "hire",
             "label": "Embaucher Jean-Michel (120 €/jour)",
             "reply": "Jean-Michel rejoint Overfit Inc. ! Premier jour : arrivée à 6 h avec des baozi, un mug fissuré et un classeur intitulé « Toutes les pannes du monde, classées par odeur ». Vos serveurs ne savent pas encore ce qui les attend.",
-            "hire": true
+            "hire": true,
+            "flag": "hired_jm"
           },
           {
             "id": "decline",
@@ -247,6 +248,229 @@
             "label": "Prendre les 40 000 mugs",
             "reply": "Livraison prévue demain par 14 camions. Votre garage est plein de mugs. Vous les revendez en « édition collector » et en tirez 400 €. Jean-Michel pleure d'émotion.",
             "cash_eur": 400
+          }
+        ]
+      },
+      {
+        "id": "reborn",
+        "min_gap_days": 12,
+        "subject": "ALIBUBBA EST DE RETOUR (et cette fois c'est sérieux, pour de vrai, juré)",
+        "body": "Cher client n°1 (et toujours n°1, nous avons recompté : personne n'est revenu),\n\nApprès une période de transition de 3 semaines en tant que pressing, Alibubba Cloud renaît de ses cendres sous un nouveau nom :\n\nALIBUBBA CLOUD ULTRA PRO MAX 2 : LE RETOUR (RELOADED) (EDITION DÉFINITIVE)\n\nNouveautés :\n• Les sèche-linge ont été remis en serveurs. Certains sèchent encore un peu.\n• Notre SLA passe de 12 % à « beaucoup ».\n• Le pigeon a été promu Directeur de la Sécurité Physique.\n\nPour fêter ça, les clients qui reviennent profitent de serveurs 20 % moins en panne pendant un mois (offre valable sous réserve que les serveurs le veuillent bien).\n\nAvec un bonheur ressuscité,\nJean-Michel\nResponsable Bonheur Client",
+        "choices": [
+          {
+            "id": "come_back",
+            "label": "Revenir chez eux",
+            "reply": "Bon retour à la maison ! Nous avons gardé votre place au chaud (littéralement : c'était à côté d'un sèche-linge). Le pigeon vous salue d'un battement d'aile solennel.",
+            "outage_factor": 0.8,
+            "outage_days": 30,
+            "reputation": 0.2,
+            "flag": "reborn_client"
+          },
+          {
+            "id": "never",
+            "label": "Jamais de la vie",
+            "reply": "Nous comprenons votre réticence et la classons dans la catégorie « oui, mais plus tard ». Notre CRM vous a déjà réinscrit. Il est très têtu, c'est un fichier Excel avec des macros."
+          }
+        ]
+      },
+      {
+        "id": "bubbagpt",
+        "min_gap_days": 8,
+        "subject": "🤖 Découvrez BubbaGPT, l'IA entraînée sur 100 % de nos mails",
+        "body": "Client n°1,\n\nLa course à l'IA ne pouvait pas se faire sans nous. Voici BubbaGPT, notre modèle de langage maison !\n\nFiche technique :\n• Entraîné sur l'intégralité des mails du service client (soit 41 mails, tous écrits par moi)\n• 7 paramètres (nous visions 7 milliards, le stagiaire a mal lu)\n• Contexte : 3 mots\n• Il répond à toute question par « Félicitations, vous êtes notre client n°1 »\n\nNous cherchons des bêta-testeurs prestigieux. Vous avez été choisi parce que vous êtes le seul à ouvrir nos mails.\n\nJean-Michel\nResponsable Bonheur Client",
+        "choices": [
+          {
+            "id": "test",
+            "label": "Tester BubbaGPT",
+            "reply": "Merci ! Vous avez demandé à BubbaGPT « quelle heure est-il ? ». Il a répondu « Félicitations, vous êtes notre client n°1 ». Score au benchmark : 100 % sur la question « Suis-je client n°1 ? », 0 % sur tout le reste. Votre rapport de test circule sur les forums et fait beaucoup rire les chercheurs.",
+            "reputation": 0.6
+          },
+          {
+            "id": "firewall",
+            "label": "Le bloquer dans le pare-feu",
+            "reply": "BubbaGPT a bien été bloqué. Il vous a quand même envoyé 4 000 mails de félicitations, par fax. Nous ne savions pas qu'il savait faxer. Lui non plus."
+          }
+        ]
+      },
+      {
+        "id": "jm_inside",
+        "from_name": "Jean-Michel Bonheur (chez vous)",
+        "from_address": "jean-michel@overfit.inc",
+        "min_gap_days": 8,
+        "requires_flag": "hired_jm",
+        "subject": "Compte rendu de ma première réunion de cadrage du bonheur",
+        "body": "Patron (je peux dire Patron ? j'ai toujours rêvé de dire Patron),\n\nVoici le compte rendu de ma première semaine chez vous :\n\n• J'ai rangé les serveurs par couleur. Ils sont tous noirs, donc j'ai fait un seul groupe, c'était rapide.\n• J'ai appelé Alibubba en me faisant passer pour un client mécontent. On m'a passé… moi-même, sur mon ancien poste. J'étais très gentil. J'ai obtenu un remboursement.\n• J'ai collé un mug « J'ai survécu à Alibubba » sur chaque baie, pour le moral.\n\nVoulez-vous que je reverse le remboursement à l'entreprise ou que je l'investisse dans un deuxième pigeon ?\n\nJean-Michel Bonheur\nResponsable Bonheur Client (Interne)",
+        "choices": [
+          {
+            "id": "refund",
+            "label": "Verser le remboursement (250 €)",
+            "reply": "C'est fait ! 250 € sur le compte de l'entreprise. Alibubba ne sait toujours pas qui a appelé. Moi non plus d'ailleurs, il y avait beaucoup d'écho.",
+            "cash_eur": 250
+          },
+          {
+            "id": "pigeon2",
+            "label": "Investir dans un deuxième pigeon",
+            "reply": "Le deuxième pigeon s'appelle Roucoul Junior. Il n'a pas de rôle précis, mais l'équipe travaille mieux quand il est là. Les clients qui visitent le garage le trouvent « très corporate ».",
+            "reputation": 0.8
+          }
+        ]
+      },
+      {
+        "id": "jm_influencer",
+        "from_name": "Jean-Michel ✨ JM Unboxe",
+        "from_address": "jm.unboxe@influenceurs-cloud.biz",
+        "min_gap_days": 8,
+        "forbids_flag": "hired_jm",
+        "subject": "Collab ? 🙏 (je suis influenceur maintenant)",
+        "body": "Coucou c'est Jean-Michel !!\n\nDepuis que je ne travaille plus chez Alibubba, je me suis lancé comme influenceur cloud. Ma chaîne « JM Unboxe Ton Datacenter » compte déjà 12 abonnés (dont ma mère, deux fois, et le pigeon).\n\nJe vous propose une collab : je fais une vidéo où je déballe un de vos serveurs en criant « INCROYABLE » tous les trois mots. Le tout pour 80 € seulement, et un code promo JMBONHEUR qui ne donne droit à rien mais qui a beaucoup de style.\n\nBisous cloud ☁️\nJean-Michel\nInfluenceur, Créateur de Contenu, Ancien Responsable Bonheur Client",
+        "choices": [
+          {
+            "id": "sponsor",
+            "label": "Sponsoriser la vidéo (80 €)",
+            "reply": "LA VIDÉO EST EN LIGNE ! 340 vues, dont 300 de ma mère. Les commentaires disent « c'est qui ce type » et « incroyable » (c'est moi qui l'ai écrit). Votre nom de marque apparaît 47 fois. C'est historique.",
+            "cash_eur": -80,
+            "reputation": 0.9
+          },
+          {
+            "id": "no_collab",
+            "label": "Pas de collab",
+            "reply": "Pas de souci ! Je fais quand même la vidéo, gratuitement, et je dis du bien de vous, parce que vous étiez mon client n°1. Elle s'appelle « Le client qui m'a dit non (ÉMOUVANT) ». Elle fait 12 vues.",
+            "reputation": 0.2
+          }
+        ]
+      },
+      {
+        "id": "sea_datacenter",
+        "min_gap_days": 9,
+        "subject": "Notre datacenter part en mer (refroidissement : l'océan)",
+        "body": "Client n°1,\n\nGrande innovation : pour réduire nos coûts de climatisation, nous avons déplacé le datacenter sur le bateau du séminaire « Le Cloud de demain ». Le refroidissement se fait désormais par immersion directe. Dans la mer.\n\nAvantages :\n• Température idéale\n• Latence très variable selon la houle\n• Les mouettes ont remplacé le pigeon, qui a le mal de mer\n\nNous vous proposons une cabine-serveur à bord pour 200 €. Les serveurs y sont beaucoup moins en panne (l'eau froide leur fait un bien fou), tant qu'il n'y a pas de tempête. Il n'y a jamais de tempête. Enfin presque.\n\nJean-Michel\nResponsable Bonheur Client (à bord, en gilet de sauvetage)",
+        "choices": [
+          {
+            "id": "cabin",
+            "label": "Louer une cabine-serveur (200 €)",
+            "reply": "Bienvenue à bord ! Votre serveur dort en cabine 12, couchette du haut. Il a vue sur mer et un petit hublot. Son taux de panne a chuté de moitié. Il a aussi commencé à parler avec un accent de marin.",
+            "cash_eur": -200,
+            "outage_factor": 0.5,
+            "outage_days": 25,
+            "flag": "sea_server"
+          },
+          {
+            "id": "seasick",
+            "label": "Non, j'ai le mal de mer",
+            "reply": "Nous respectons votre estomac. Votre réponse a été mise dans une bouteille et jetée à la mer, selon notre nouvelle procédure de traitement des mails."
+          }
+        ]
+      },
+      {
+        "id": "storm",
+        "min_gap_days": 4,
+        "requires_flag": "sea_server",
+        "subject": "⚠️ Petite tempête (rien de grave) (c'est grave)",
+        "body": "Client n°1,\n\nUne petite tempête de force 11 traverse actuellement notre datacenter flottant. Quelques précisions :\n\n• Votre serveur est en sécurité, il est attaché avec du scotch double face\n• Trois baies sont parties en direction du Portugal. Elles fonctionnent toujours, nous recevons leur ping\n• Le capitaine est aussi notre DSI, il fait de son mieux\n\nDeux options s'offrent à vous : nous aider à écoper (gratuit, bonne ambiance), ou souscrire l'Assurance Tempête Premium à 120 €, qui consiste à ce que je tienne votre serveur dans mes bras jusqu'à la fin de la tempête.\n\nJean-Michel\nResponsable Bonheur Client (trempé)",
+        "choices": [
+          {
+            "id": "bail",
+            "label": "Aider à écoper",
+            "reply": "Merci pour ce moment de solidarité ! Vous avez écopé avec un mug « J'ai survécu à Alibubba », qui a enfin trouvé sa véritable utilité. L'équipage vous a nommé Matelot d'Honneur.",
+            "reputation": 0.5
+          },
+          {
+            "id": "insure",
+            "label": "Assurance Tempête Premium (120 €)",
+            "reply": "Votre serveur a passé la nuit dans mes bras. Il est sec, je ne le suis pas. Il tourne désormais mieux que jamais (il dit que c'était « une expérience qui fait grandir »).",
+            "cash_eur": -120,
+            "outage_factor": 0.7,
+            "outage_days": 15
+          }
+        ]
+      },
+      {
+        "id": "audit",
+        "min_gap_days": 10,
+        "subject": "Petit service entre amis (ne le répétez pas)",
+        "body": "Client n°1,\n\nUn auditeur de la Commission européenne vient vérifier si Alibubba Cloud a « au moins un client réel ». Nous avons pensé à vous, notre client le plus réel.\n\nPourriez-vous lui confirmer que :\n• Nos serveurs ne sont jamais en panne\n• Notre datacenter n'est pas un bateau\n• Le pigeon n'a jamais eu accès aux données personnelles\n\nEn échange, nous vous offrons un « geste commercial » de 500 € (en vrais euros cette fois, nous avons vendu le bateau).\n\nJean-Michel\nResponsable Bonheur Client\nPS : ce mail s'autodétruira dans 5 secondes. Nous n'avons pas réussi à le programmer, merci de le supprimer vous-même.",
+        "choices": [
+          {
+            "id": "lie",
+            "label": "Mentir pour eux (500 €)",
+            "reply": "Merci infiniment ! L'auditeur a tout noté. Il a aussi noté que vous aviez l'air de lire une fiche en louchant sur le pigeon. Votre réputation en prend un coup, mais votre trésorerie se porte à merveille.",
+            "cash_eur": 500,
+            "reputation": -1.5
+          },
+          {
+            "id": "truth",
+            "label": "Dire la vérité",
+            "reply": "L'auditeur vous remercie chaleureusement pour votre honnêteté et repart avec 214 pages de notes, une plume de pigeon sous scellés et une photo du bateau. Alibubba vous en veut un peu. Le pigeon, lui, a pris un avocat.",
+            "reputation": 1.5,
+            "flag": "whistleblower"
+          },
+          {
+            "id": "ghost",
+            "label": "Faire le mort",
+            "reply": "Vous n'avez pas répondu. Alibubba a interprété votre silence comme un « oui » et l'auditeur comme un « non ». Les deux sont contents. Personne ne comprend rien."
+          }
+        ]
+      },
+      {
+        "id": "class_action",
+        "from_name": "Maître Roucoul, avocat du pigeon",
+        "from_address": "cabinet@roucoul-avocats.coo",
+        "min_gap_days": 5,
+        "requires_flag": "whistleblower",
+        "subject": "Victoire : Le Pigeon c/ Alibubba (votre part du gâteau)",
+        "body": "Madame, Monsieur,\n\nGrâce à votre témoignage auprès de l'auditeur européen, l'action collective des Pigeons Lésés contre Alibubba Cloud ULTRA PRO MAX 2 a été gagnée.\n\nLe tribunal a condamné Alibubba à verser 1,2 million d'euros aux pigeons, 300 € à vous, et 40 000 mugs à la ville (qui n'en voulait pas).\n\nMon client vous adresse ses remerciements les plus sincères. Il vous a aussi laissé quelque chose sur le pare-brise de votre voiture. C'est un signe d'affection chez les pigeons.\n\nMaître Roucoul\nAvocat du Pigeon, Docteur en Droit Volatile",
+        "choices": [
+          {
+            "id": "crumbs",
+            "label": "Accepter (300 €)",
+            "reply": "Virement effectué. Mon client insiste pour que vous sachiez qu'il ne vous a pas volé votre kebab la semaine dernière. C'était son cousin.",
+            "cash_eur": 300,
+            "reputation": 0.5
+          }
+        ]
+      },
+      {
+        "id": "buyout",
+        "min_gap_days": 12,
+        "subject": "Proposition de rachat : Alibubba pour 1 € (sérieux)",
+        "body": "Client n°1,\n\nAprès le bateau, la tempête, l'auditeur, le pressing et le pigeon, la direction d'Alibubba a pris une décision difficile : vendre l'entreprise.\n\nVous êtes le seul acheteur envisagé (vous êtes le seul client, c'est logique). Le prix : 1 €. Ce prix inclut :\n• Tous les serveurs (dont trois au Portugal)\n• BubbaGPT et ses 7 paramètres\n• Le pigeon, Directeur de la Sécurité Physique (CDI, non négociable)\n• 40 000 mugs (encore eux)\n\nSi vous rachetez, nos serveurs deviennent les vôtres et je vous promets qu'ils tomberont beaucoup moins en panne : ils auront enfin un vrai patron.\n\nJean-Michel\nResponsable Bonheur Client\nPS : le 1 € peut se payer en mug.",
+        "choices": [
+          {
+            "id": "buy",
+            "label": "Racheter Alibubba pour 1 €",
+            "reply": "FÉLICITATIONS ! Vous êtes désormais propriétaire d'Alibubba Cloud ULTRA PRO MAX 2 : LE RETOUR (RELOADED) (EDITION DÉFINITIVE). Le pigeon vous a serré la patte. Les serveurs tombent deux fois et demie moins en panne depuis qu'ils savent qui commande.",
+            "cash_eur": -1,
+            "reputation": 1.0,
+            "outage_factor": 0.4,
+            "outage_days": 90,
+            "flag": "owns_alibubba"
+          },
+          {
+            "id": "pass_buyout",
+            "label": "Décliner",
+            "reply": "Nous comprenons. L'entreprise sera donc vendue à notre deuxième choix : le pigeon. Il a payé en miettes. Il est désormais votre fournisseur. Bonne chance.",
+            "reputation": 0.2
+          }
+        ]
+      },
+      {
+        "id": "owner_mugs",
+        "min_gap_days": 6,
+        "requires_flag": "owns_alibubba",
+        "subject": "Rapport du nouveau propriétaire : que faire des mugs ?",
+        "body": "Cher Propriétaire (vous, maintenant),\n\nPremier rapport depuis le rachat :\n\n• BubbaGPT a été rebranché. Il dit désormais « Félicitations, vous êtes notre propriétaire n°1 »\n• Les trois baies du Portugal ont été retrouvées. Elles ont ouvert un food-truck\n• Le stock de mugs est intact : 40 000 pièces, toutes fissurées, toutes collector\n\nUn collectionneur japonais propose de racheter le stock. Ou bien nous les gardons pour le moral des troupes.\n\nVotre dévoué,\nJean-Michel\nResponsable Bonheur Client (le dernier salarié d'Alibubba, il reste le pigeon)",
+        "choices": [
+          {
+            "id": "sell_mugs",
+            "label": "Vendre les mugs (900 €)",
+            "reply": "Vendu ! Le collectionneur était ravi. Il a payé 900 € et a demandé un autographe du pigeon. Le pigeon a signé d'une patte ferme. Fin de la saison 2. Probablement.",
+            "cash_eur": 900
+          },
+          {
+            "id": "keep_mugs",
+            "label": "Les garder pour le moral",
+            "reply": "Chaque employé reçoit 2 000 mugs. Le moral est au plus haut, la place disponible au plus bas. Votre réputation de patron « un peu bizarre mais généreux » se répand dans toute la rue.",
+            "reputation": 1.2
           }
         ]
       }

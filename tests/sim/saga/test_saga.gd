@@ -132,3 +132,44 @@ func test_saga_and_answers_are_saved() -> void:
 	assert_eq(saved.saga_chapter, &"goodwill")
 	assert_eq(saved.choices.size(), 3)
 	assert_eq(saved.answer, goodwill.answer)
+
+
+## Répond à chaque chapitre par le choix demandé (ou le premier) jusqu'à la fin.
+func _play_all(picks: Dictionary) -> Array[StringName]:
+	_company.ledger.credit(100_000_00, &"test", "Mécène", 0)
+	var seen: Array[StringName] = []
+	var day: int = 0
+	while true:
+		var mail: MailMessage = _next_mail(day)
+		if mail == null:
+			break
+		seen.append(mail.saga_chapter)
+		var chapter: SagaChapter = _data.saga.find_chapter(mail.saga_chapter)
+		var choice: StringName = picks.get(mail.saga_chapter, chapter.choices[0].id)
+		assert_eq(_answer(mail, choice), "", "Réponse %s à %s" % [choice, mail.saga_chapter])
+		day = _company.saga.last_day + 1
+	return seen
+
+
+func test_season_two_branches_on_the_hire() -> void:
+	var hired: Array[StringName] = _play_all({&"resignation": &"hire"})
+	assert_true(hired.has(&"jm_inside"), "Jean-Michel écrit de chez vous.")
+	assert_false(hired.has(&"jm_influencer"))
+	before_each()
+	var free: Array[StringName] = _play_all({&"resignation": &"decline"})
+	assert_true(free.has(&"jm_influencer"), "Sans embauche, il devient influenceur.")
+	assert_false(free.has(&"jm_inside"))
+
+
+func test_season_two_buyout_and_mugs() -> void:
+	var seen: Array[StringName] = _play_all({&"sea_datacenter": &"cabin", &"audit": &"truth", &"buyout": &"buy"})
+	for id: StringName in [&"reborn", &"storm", &"class_action", &"buyout", &"owner_mugs"]:
+		assert_true(seen.has(id), "Chapitre %s reçu." % id)
+	assert_true(_company.saga.has_flag(&"owns_alibubba"))
+	assert_lt(_company.saga.outage_factor(_company.saga.last_day), 1.0)
+
+
+func test_old_saves_with_jean_michel_get_the_flag() -> void:
+	_company.staff.add_special("Jean-Michel Bonheur", _data.saga.hire_role, _data.saga.hire_quirk, 100, 0)
+	_company.saga.sync_hire(_data.saga, _company.staff)
+	assert_true(_company.saga.has_flag(Saga.HIRED_FLAG))

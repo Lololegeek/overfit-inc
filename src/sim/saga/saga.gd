@@ -22,6 +22,21 @@ func has_flag(flag: StringName) -> bool:
 	return flags.has(flag)
 
 
+## Drapeau posé quand l'employé de la saga travaille chez vous (saison 2).
+const HIRED_FLAG: StringName = &"hired_jm"
+
+
+## Pose `HIRED_FLAG` si l'employé de la saga est dans l'équipe (sauvegardes
+## d'avant la saison 2, où l'embauche ne posait pas de drapeau).
+func sync_hire(settings: SagaSettings, staff: Staff) -> void:
+	if has_flag(HIRED_FLAG):
+		return
+	for employee: Employee in staff.employees:
+		if employee.quirk_id == settings.hire_quirk:
+			flags.append(HIRED_FLAG)
+			return
+
+
 ## Facteur appliqué aux pannes de l'hébergeur de la saga le jour `day`.
 func outage_factor(day: int) -> float:
 	return boost_factor if day < boost_until_day else 1.0
