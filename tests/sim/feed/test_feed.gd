@@ -80,6 +80,21 @@ func test_the_season_ranking_gets_a_reaction() -> void:
 	assert_true(_has_reaction_from(_data.feed.reaction_lines(&"season_flop")), "Une saison ratée aussi.")
 
 
+func test_a_rival_release_is_announced_on_the_feed() -> void:
+	var report: DayReport = DayReport.new()
+	report.releases = 1
+	_company.feed.end_day(_data.feed, _company, report, 5)
+	var texts: Array[String] = []
+	for line: FeedLine in _data.feed.reaction_lines(&"rival_release"):
+		texts.append(line.text)
+	var found: bool = false
+	for post: FeedPost in _company.feed.posts:
+		if texts.has(post.text):
+			found = true
+			assert_false(post.about_you, "Une sortie de concurrent ne parle pas de vous.")
+	assert_true(found, "La sortie est annoncée.")
+
+
 func _has_reaction_from(lines: Array[FeedLine]) -> bool:
 	for post: FeedPost in _company.feed.posts:
 		if not post.about_you:

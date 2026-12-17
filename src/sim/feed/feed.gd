@@ -48,6 +48,9 @@ func end_day(settings: FeedSettings, company: Company, report: DayReport, day: i
 		var lines: Array[FeedLine] = settings.reaction_lines(trigger)
 		if not lines.is_empty():
 			_publish(settings, company, lines[rng.next_int_range(0, lines.size() - 1)], day, true)
+	var releases: Array[FeedLine] = settings.reaction_lines(&"rival_release")
+	if report.releases > 0 and not releases.is_empty():
+		_publish(settings, company, releases[rng.next_int_range(0, releases.size() - 1)], day, false)
 	var count: int = rng.next_int_range(settings.posts_per_day_min, settings.posts_per_day_max)
 	for i: int in count:
 		if settings.filler.is_empty():

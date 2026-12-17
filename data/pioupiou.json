@@ -126,6 +126,16 @@
         {"account": "gazette", "text": "Fin de saison : {company} termine loin du podium. Leur communiqué parle de « saison d'apprentissage »."},
         {"account": "dev", "text": "Classement de la saison : {company} est dans le tableau. Pas en haut, mais dans le tableau. On prend."},
         {"account": "deepsick", "text": "Nous avons battu {company} au classement avec un budget de 12 euros et un stagiaire. Le stagiaire est très fier."}
+      ],
+      "rival_release": [
+        {"account": "closedmind", "text": "Notre nouveau modèle est disponible. Il est meilleur sur tous les benchmarks que nous avons choisis nous-mêmes."},
+        {"account": "deepsick", "text": "Nouveau modèle, entraîné pour le prix d'un kebab. Sauce blanche incluse dans les poids."},
+        {"account": "groquette", "text": "Mon nouveau modèle est le plus drôle du monde. Il l'a dit lui-même, et il ne ment jamais. Sauf le mardi."},
+        {"account": "pomme", "text": "Présentation de Pomme Intelligence 2. Elle fait la même chose que la 1, mais avec des coins plus arrondis."},
+        {"account": "mistrale", "text": "Notre nouveau modèle parle français, anglais et a des opinions très arrêtées sur le beurre doux."},
+        {"account": "perplexe", "text": "Nouveau modèle en ligne. Nous avons vérifié ses réponses avec nos propres réponses. Tout concorde."},
+        {"account": "wei", "text": "Alibubba sort Qwan nouvelle version ! Plus rapide, plus grand, moins de pannes (chiffre non contractuel)."},
+        {"account": "dev", "text": "Encore un modèle sorti cette nuit. J'ai pas fini de lire le précédent. J'ai pas fini mon café non plus."}
       ]
     }
   }
