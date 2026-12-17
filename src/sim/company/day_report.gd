@@ -15,6 +15,8 @@ var outages: int = 0
 var days_in_red: int = 0
 ## Vrai le soir où l'entreprise fait faillite.
 var bankrupt: bool = false
+## Démissions dues au moral ce soir-là.
+var staff_quits: int = 0
 ## Modèles sortis par les concurrents ce jour-là.
 var releases: int = 0
 ## Rang du joueur au palmarès, le soir où une saison se termine (0 sinon ou non classé).

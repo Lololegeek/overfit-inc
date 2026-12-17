@@ -122,6 +122,17 @@
         {"account": "wei", "text": "Bravo {company} ! Grande partie de vos benchmarks tournait sur serveurs Alibubba. Petite partie a planté, mais pas pendant mesure."},
         {"account": "groquette", "text": "{company} sur le podium ? J'exige un recomptage. Par mon IA. Qui me donne toujours raison."}
       ],
+      "party": [
+        {"account": "dev", "text": "Pot d'équipe chez {company} ce soir. Quelqu'un a entraîné un modèle à choisir la musique. Il ne passe que des génériques de dessins animés. Personne ne se plaint."},
+        {"account": "kevin", "text": "Vu des pizzas entrer dans le garage de {company}. Beaucoup de pizzas. Soit c'est une fête, soit c'est leur nouveau système de refroidissement."},
+        {"account": "wei", "text": "Félicitation {company} pour fête d'équipe ! Chez Alibubba aussi on fait fête quand serveurs remarchent. Donc environ une fois par mois."},
+        {"account": "groquette", "text": "{company} fait des fêtes d'équipe. Chez Groquette on n'en a pas besoin : je dis aux gens qu'ils sont heureux, et ils le sont."}
+      ],
+      "team_quit": [
+        {"account": "dev", "text": "Je viens de quitter {company}. Je pars faire du pain. Le pain, quand ça gonfle trop, au moins c'est bon."},
+        {"account": "closedmind", "text": "Nous sommes ravis d'accueillir un·e ancien·ne de {company} dans nos équipes. Nous ne dirons pas ce qu'on lui a promis. Mais c'était beaucoup."},
+        {"account": "gazette", "text": "Ambiance tendue chez {company} : un départ de plus. La direction parle de « réalignement des talents avec leurs aspirations personnelles »."}
+      ],
       "season_flop": [
         {"account": "gazette", "text": "Fin de saison : {company} termine loin du podium. Leur communiqué parle de « saison d'apprentissage »."},
         {"account": "dev", "text": "Classement de la saison : {company} est dans le tableau. Pas en haut, mais dans le tableau. On prend."},

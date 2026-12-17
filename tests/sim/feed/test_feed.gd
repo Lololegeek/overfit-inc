@@ -183,3 +183,17 @@ func test_three_bad_buzz_unlock_a_trophy() -> void:
 
 func test_no_apologies_on_the_first_day() -> void:
 	assert_ne(_company.post_on_feed(&"apology", 0), "")
+
+
+func test_parties_and_resignations_get_a_reaction() -> void:
+	_company.staff.add_special("Sam Dropout", &"intern", &"suspiciously_normal", 1000, 0)
+	_company.staff.add_special("Max Pool", &"intern", &"suspiciously_normal", 1000, 0)
+	assert_eq(_company.throw_party(3, 0), "")
+	_company.feed.end_day(_data.feed, _company, DayReport.new(), 3)
+	assert_true(_has_reaction_from(_data.feed.reaction_lines(&"party")), "Une fête d'équipe, ça se voit sur Pioupiou.")
+	_company.feed.posts.clear()
+	var report: DayReport = DayReport.new()
+	report.staff_quits = 1
+	_company.feed.end_day(_data.feed, _company, report, 4)
+	assert_true(_has_reaction_from(_data.feed.reaction_lines(&"team_quit")))
+	assert_false(_has_reaction_from(_data.feed.reaction_lines(&"party")), "La fête d'hier n'est plus une nouvelle.")

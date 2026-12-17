@@ -43,7 +43,7 @@ func welcome(settings: FeedSettings, company: Company) -> void:
 func end_day(settings: FeedSettings, company: Company, report: DayReport, day: int) -> void:
 	if report.outages > 0:
 		last_outage_day = day
-	var triggers: Array[StringName] = _triggers(company, report)
+	var triggers: Array[StringName] = _triggers(company, report, day)
 	for trigger: StringName in triggers:
 		var lines: Array[FeedLine] = settings.reaction_lines(trigger)
 		if not lines.is_empty():
@@ -95,7 +95,7 @@ func post_as_player(settings: FeedSettings, company: Company, id: StringName, da
 	return ""
 
 
-func _triggers(company: Company, report: DayReport) -> Array[StringName]:
+func _triggers(company: Company, report: DayReport, day: int) -> Array[StringName]:
 	var result: Array[StringName] = []
 	if report.outages > 0:
 		result.append(&"outage")
@@ -109,6 +109,10 @@ func _triggers(company: Company, report: DayReport) -> Array[StringName]:
 		result.append(&"goal")
 	if report.season_rank >= 1:
 		result.append(&"podium" if report.season_rank <= PODIUM_SIZE else &"season_flop")
+	if company.staff.morale.last_party_day == day:
+		result.append(&"party")
+	if report.staff_quits > 0:
+		result.append(&"team_quit")
 	var owned: int = company.megaprojects.owned.size()
 	if owned > _megaprojects_seen:
 		result.append(&"megaproject")

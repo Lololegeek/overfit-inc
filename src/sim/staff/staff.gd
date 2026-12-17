@@ -169,6 +169,7 @@ func _end_day_morale(settings: StaffSettings, report: DayReport) -> void:
 		return
 	var employee: Employee = employees[rng.next_int_range(0, employees.size() - 1)]
 	employees.erase(employee)
+	report.staff_quits += 1
 	report.lines.append("Équipe · %s" % Provider.pick_line(settings.morale.quit_lines, rng).replace("{name}", employee.name))
 
 
