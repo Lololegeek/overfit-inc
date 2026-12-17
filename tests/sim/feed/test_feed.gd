@@ -251,3 +251,12 @@ func test_agents_and_the_bakery_post_on_pioupiou() -> void:
 		authors.append(post.account_id)
 	assert_true(authors.has(&"agent7"), "L'agent autonome poste.")
 	assert_true(authors.has(&"boulangerie"), "La boulangerie poste.")
+
+
+func test_the_feed_talks_about_the_season_eight_news() -> void:
+	assert_gte(_data.feed.filler.size(), 50)
+	var texts: String = ""
+	for post: FeedLine in _data.feed.filler:
+		texts += post.text + "\n"
+	assert_string_contains(texts, "RouBench")
+	assert_string_contains(texts, "syndicat")

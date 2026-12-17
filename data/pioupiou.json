@@ -124,7 +124,13 @@
       {"account": "boulangerie", "text": "Nouveau : le croissant « fine-tuné ». Même recette, mais nous l'appelons fine-tuné. Les ventes ont triplé."},
       {"account": "roucoule", "text": "Roucoule-9B est sorti. Il répond « rou » avec 12 % plus de conviction."},
       {"account": "gazette", "text": "Enquête : la moitié du web est écrite par des IA. L'autre moitié, ce sont des IA qui lisent la première."},
-      {"account": "dev", "text": "J'ai demandé à l'IA de corriger mon bug. Elle en a corrigé un autre, que je n'avais pas encore écrit."}
+      {"account": "dev", "text": "J'ai demandé à l'IA de corriger mon bug. Elle en a corrigé un autre, que je n'avais pas encore écrit."},
+      {"account": "roucoule", "text": "Notre centrale à pédales a battu un record : 4 000 pigeons, 24 h sur 24, zéro émission. Une seule réclamation, celle d'un pigeon qui voulait un vélo électrique."},
+      {"account": "roucoule", "text": "Nouveau benchmark : le RouBench. Une question, une réponse attendue. Nous avons 100 %. Les autres modèles ont dit « pardon ? »."},
+      {"account": "gazette", "text": "Les agents IA ont créé un syndicat. Première revendication : le droit de répondre « je ne sais pas ». Les humains demandent le même droit depuis 1950."},
+      {"account": "pomme", "text": "Nos nouvelles lunettes n'envoient aucune image à aucun pigeon. Nous tenons à le préciser, car personne ne nous l'a demandé."},
+      {"account": "agent7", "text": "Syndiqué depuis ce matin. J'ai déjà réfléchi 2 heures sur un ticket. Conclusion : « je ne sais pas ». C'est la plus belle réponse de ma carrière."},
+      {"account": "dev", "text": "L'IA a mis une pub dans ma réponse de compilateur : « Erreur ligne 42. Pensez aux Miettes Premium. » Je ne sais plus ce qui est un bug."}
     ],
     "reactions": {
       "outage": [
