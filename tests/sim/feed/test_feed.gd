@@ -69,6 +69,27 @@ func test_a_new_megaproject_is_commented_once() -> void:
 	assert_eq(about, 1)
 
 
+func test_the_season_ranking_gets_a_reaction() -> void:
+	var report: DayReport = DayReport.new()
+	report.season_rank = 2
+	_company.feed.end_day(_data.feed, _company, report, 30)
+	assert_true(_has_reaction_from(_data.feed.reaction_lines(&"podium")), "Un podium fait réagir.")
+	_company.feed.posts.clear()
+	report.season_rank = 7
+	_company.feed.end_day(_data.feed, _company, report, 60)
+	assert_true(_has_reaction_from(_data.feed.reaction_lines(&"season_flop")), "Une saison ratée aussi.")
+
+
+func _has_reaction_from(lines: Array[FeedLine]) -> bool:
+	for post: FeedPost in _company.feed.posts:
+		if not post.about_you:
+			continue
+		for line: FeedLine in lines:
+			if post.text == line.text.replace("{company}", Feed.COMPANY_NAME):
+				return true
+	return false
+
+
 func test_only_the_latest_posts_are_kept() -> void:
 	for day: int in 40:
 		_company.feed.end_day(_data.feed, _company, DayReport.new(), day)

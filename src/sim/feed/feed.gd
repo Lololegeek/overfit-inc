@@ -8,6 +8,8 @@ const RNG_SALT: int = 0xB1D5
 const COMPANY_NAME: String = "Overfit Inc."
 ## Les posts sur vous font plus de likes si vous possédez Pioupiou.
 const OWNER_PROJECT: StringName = &"buy_pioupiou"
+## Places du classement de fin de saison qui valent un podium.
+const PODIUM_SIZE: int = 3
 
 var rng: RngService
 var posts: Array[FeedPost] = []
@@ -102,6 +104,8 @@ func _triggers(company: Company, report: DayReport) -> Array[StringName]:
 		result.append(&"tier")
 	if not report.goals_completed.is_empty():
 		result.append(&"goal")
+	if report.season_rank >= 1:
+		result.append(&"podium" if report.season_rank <= PODIUM_SIZE else &"season_flop")
 	var owned: int = company.megaprojects.owned.size()
 	if owned > _megaprojects_seen:
 		result.append(&"megaproject")

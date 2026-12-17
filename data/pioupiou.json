@@ -115,6 +115,17 @@
         {"account": "wei", "text": "Bienvenue à {company} ! Chez Alibubba nous avons serveurs pas chers pour vous. Presque toujours allumés. Presque."},
         {"account": "closedmind", "text": "Nous saluons l'arrivée de {company} sur le marché. Nous ne sommes pas du tout inquiets. Nous avons juste avancé notre prochaine annonce."},
         {"account": "kevin", "text": "J'ai vu passer {company}. Un garage, une RX 6600 et un rêve. Je like par solidarité, et un peu par pitié."}
+      ],
+      "podium": [
+        {"account": "gazette", "text": "Surprise au classement de la saison : {company} monte sur le podium. Le garage a été repeint pour l'occasion."},
+        {"account": "closedmind", "text": "Nous félicitons {company} pour sa place sur le podium. Notre service juridique relit déjà les conditions du classement."},
+        {"account": "wei", "text": "Bravo {company} ! Grande partie de vos benchmarks tournait sur serveurs Alibubba. Petite partie a planté, mais pas pendant mesure."},
+        {"account": "groquette", "text": "{company} sur le podium ? J'exige un recomptage. Par mon IA. Qui me donne toujours raison."}
+      ],
+      "season_flop": [
+        {"account": "gazette", "text": "Fin de saison : {company} termine loin du podium. Leur communiqué parle de « saison d'apprentissage »."},
+        {"account": "dev", "text": "Classement de la saison : {company} est dans le tableau. Pas en haut, mais dans le tableau. On prend."},
+        {"account": "deepsick", "text": "Nous avons battu {company} au classement avec un budget de 12 euros et un stagiaire. Le stagiaire est très fier."}
       ]
     }
   }

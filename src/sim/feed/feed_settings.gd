@@ -7,7 +7,7 @@ const DEFAULT_PATH: String = "res://data/pioupiou.json"
 const ROOT_KEY: String = "pioupiou"
 ## Compte du joueur, pour ses propres posts.
 const PLAYER_ACCOUNT: StringName = &"you"
-const TRIGGERS: Array[StringName] = [&"outage", &"sla_fail", &"sla_good", &"tier", &"goal", &"megaproject", &"launch"]
+const TRIGGERS: Array[StringName] = [&"outage", &"sla_fail", &"sla_good", &"tier", &"goal", &"megaproject", &"launch", &"podium", &"season_flop"]
 
 var posts_per_day_min: int = 2
 var posts_per_day_max: int = 4
