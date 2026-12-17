@@ -143,7 +143,7 @@
         "name": "Supercalculateur Groquette (100 000 GPU, un seul câble)",
         "memory_gb": 40960,
         "pf_days_per_day": 20000,
-        "eur_per_day": 12000,
+        "eur_per_day": 25000,
         "min_tier": 3,
         "incident_chance_per_day": 0.06,
         "flavor_text": "Le PDG de Groquette Labs vous le loue entre deux tweets. Le câble d'alimentation est en photo sur son profil."
