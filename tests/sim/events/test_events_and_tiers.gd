@@ -165,6 +165,22 @@ func test_rival_boost_raises_scores_without_passing_the_ceiling() -> void:
 	assert_lte(rival.score(&"mmlol"), ceiling - 0.5)
 
 
+func test_the_pigeon_release_lifts_roucoule_ai() -> void:
+	var rival: NpcModel = _company.market.find_rival(&"roucoule_ai").latest()
+	var before: float = rival.score(&"mmlol")
+	_trigger(&"roucoule_release")
+	assert_gt(rival.score(&"mmlol"), before, "Le pigeon monte au classement.")
+
+
+func test_a_vibe_coded_deploy_takes_the_garage_down_and_the_agent_spends() -> void:
+	_trigger(&"vibe_coded_deploy", 20)
+	_company.events.apply_outages(_company.deployments(), 20)
+	assert_true(_company.find_deployment(Company.HOME_DEPLOYMENT).is_down(), "Le script a éteint le garage.")
+	var before: int = _company.ledger.balance_cents()
+	_trigger(&"agent_shopping")
+	assert_lt(_company.ledger.balance_cents(), before, "L'agent IA a fait les courses.")
+
+
 func test_every_event_has_an_effect_and_lines() -> void:
 	for def: EventDef in _data.events.all():
 		assert_true(def.effect in EventDef.EFFECTS, String(def.id))
