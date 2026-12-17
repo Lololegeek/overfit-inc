@@ -152,3 +152,13 @@ func test_parties_count_toward_the_party_trophy() -> void:
 	assert_gte(mood.measure(_company), mood.value)
 	var restored: Company = CompanyCodec.decode(CompanyCodec.encode(_company), _data)
 	assert_eq(restored.stats.parties_thrown, 1)
+
+
+func test_the_day_report_warns_when_morale_turns_low() -> void:
+	_hire(2)
+	_company.staff.morale.value = _settings().low_threshold + 0.5
+	var report: DayReport = DayReport.new()
+	report.outages = _settings().max_outages_counted
+	_company.staff.end_day(_data.staff, _company.ledger, _company.reputation, 0, report)
+	assert_true(_company.staff.morale.is_low(_settings()))
+	assert_true(report.lines.any(func(line: String) -> bool: return line.contains("Le moral passe sous")))

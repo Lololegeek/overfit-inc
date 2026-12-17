@@ -164,7 +164,10 @@ func end_day(settings: StaffSettings, ledger: Ledger, reputation: Reputation, ti
 func _end_day_morale(settings: StaffSettings, report: DayReport) -> void:
 	if settings.morale == null:
 		return
+	var was_low: bool = morale.is_low(settings.morale)
 	morale.end_day(settings.morale, report.outages)
+	if morale.is_low(settings.morale) and not was_low:
+		report.lines.append("Équipe · Le moral passe sous %d. Quelqu'un a mis son statut LinkedOut sur « À l'écoute d'opportunités ». Une fête d'équipe aiderait." % roundi(settings.morale.low_threshold))
 	if employees.is_empty() or not morale.is_low(settings.morale) or not rng.chance(settings.morale.quit_chance_low):
 		return
 	var employee: Employee = employees[rng.next_int_range(0, employees.size() - 1)]
