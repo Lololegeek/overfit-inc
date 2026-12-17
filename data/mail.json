@@ -128,7 +128,7 @@
       "subjects": ["Besoin d'aide pour notre jeu", "Proposition pour notre early access", "PNJ qui parlent (sérieux)", "On sort la semaine prochaine (on croit)"],
       "intros": [
         "Notre jeu sort bientôt (le « bientôt » des studios indés) et on a besoin de ça : {request}",
-        "Notre lead dev est parti élever des chèvres, alors : {request}",
+        "Notre lead dev a quitté le studio pour élever des chèvres, alors : {request}",
         "Le Kickstarter a marché mieux que prévu, donc on peut enfin payer quelqu'un : {request}"
       ],
       "ps_lines": [
@@ -154,6 +154,57 @@
         "PS : ce post-scriptum ne vaut pas engagement."
       ],
       "closings": ["Je vous prie d'agréer l'expression de mes salutations distinguées", "Bien confraternellement", "Sous toutes réserves"]
+    },
+    {
+      "client_id": "farm",
+      "from_domain": "gaec-des-trois-vaches.fr",
+      "greetings": ["Bonjour,", "Salut,", "Bonjour depuis la cour de la ferme,"],
+      "subjects": ["Demande pour la ferme", "Le numérique (subvention)", "Question sur l'IA et les vaches", "Mon fils m'a montré votre site"],
+      "intros": [
+        "On a eu une subvention pour « moderniser l'exploitation », alors voilà : {request}",
+        "Je vous écris depuis le tracteur, le réseau passe mieux en haut du champ : {request}",
+        "Le conseiller de la chambre d'agriculture nous a dit qu'il fallait de l'IA. Donc : {request}"
+      ],
+      "ps_lines": [
+        "PS : on peut payer en partie en œufs, si ça vous arrange.",
+        "PS : si vous passez, mettez des bottes.",
+        "PS : le coq ne fait pas partie du projet. Il a refusé."
+      ],
+      "closings": ["Bien à vous", "Cordialement, de la part de toute la ferme", "Bonne journée (il pleut ici)"]
+    },
+    {
+      "client_id": "crypto_dao",
+      "from_domain": "moondao-du-garage.xyz",
+      "greetings": ["gm,", "GM GM GM,", "Salut fren,", "Yo,"],
+      "subjects": ["Proposition de partenariat 🌕", "URGENT (le marché n'attend pas)", "Vote de gouvernance n°847 adopté", "On a besoin de vous avant le prochain halving"],
+      "intros": [
+        "La communauté a voté (3 votes pour, 1 bot contre) : {request}",
+        "Notre trésorerie est entièrement décentralisée dans le portefeuille de Kévin, donc on peut payer : {request}",
+        "On ne peut rien dire sur la feuille de route, à part ça : {request}"
+      ],
+      "ps_lines": [
+        "PS : paiement en euros, rassurez-vous. On a vendu les jetons juste avant de vous écrire.",
+        "PS : si le service tombe, la communauté le saura en 4 secondes. Et vous aussi.",
+        "PS : WAGMI. Surtout vous, si ça marche."
+      ],
+      "closings": ["WAGMI", "LFG 🚀", "Bisous décentralisés", "La DAO (enfin, nous quatre)"]
+    },
+    {
+      "client_id": "ministry",
+      "from_domain": "simplification.gouv-du-garage.fr",
+      "greetings": ["Madame, Monsieur,", "À l'attention du prestataire retenu (sous réserve),", "Bonjour,"],
+      "subjects": ["Marché public n° 2026-SIMPL-000017 (lot 3, tranche 2)", "Suite à la circulaire du 4 mars", "Consultation simplifiée (version longue)", "Projet de simplification (phase de cadrage de la phase de cadrage)"],
+      "intros": [
+        "Après validation par onze comités et un douzième créé pour l'occasion, nous souhaitons : {request}",
+        "Conformément à l'arrêté relatif aux arrêtés, nous lançons le projet suivant : {request}",
+        "Dans le cadre du plan national « Moins de papiers », dont la présentation fait 312 pages : {request}"
+      ],
+      "ps_lines": [
+        "PS : merci de renvoyer ce mail imprimé, signé, scanné, puis réimprimé.",
+        "PS : le paiement intervient sous 30 jours ouvrés, ou 90, selon la lune.",
+        "PS : ce courriel a été simplifié. La version complète suit par courrier."
+      ],
+      "closings": ["Veuillez agréer l'expression de notre considération distinguée", "Le bureau 4B", "Pour le Ministère, par délégation, sous réserve de validation"]
     }
   ]
 }

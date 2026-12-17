@@ -223,6 +223,81 @@
         "Un chatbot qui répond aux clients sans jamais dire « c'est gratuit ». Rien n'est gratuit.",
         "Un outil qui facture automatiquement chaque minute passée à lire nos mails. Y compris celui-ci."
       ]
+    },
+    {
+      "id": "farm",
+      "name": "Ferme connectée",
+      "flavor_text": "Une exploitation agricole qui a reçu une subvention « numérique ». Le wifi s'arrête au poulailler.",
+      "min_reputation": 5,
+      "weight": 2,
+      "concurrent": [1, 2],
+      "prompt_tokens": [200, 600],
+      "output_tokens": [100, 250],
+      "min_stream_tps": [4, 8],
+      "max_response_s": [60, 180],
+      "quality_benches": ["babel_bench"],
+      "min_score": [25, 40],
+      "daily_pay_eur": [20, 50],
+      "penalty_ratio": 0.3,
+      "duration_days": [10, 30],
+      "offer_lifetime_days": [2, 5],
+      "names": ["GAEC des Trois Vaches", "La Ferme du Bon Prompt", "EARL Tracteur & Data", "Le Poulailler Augmenté"],
+      "requests": [
+        "Une IA qui prédit quand Marguerite va vêler. Marguerite n'a pas été consultée.",
+        "Un assistant qui remplit les dossiers de la PAC. Ils font 140 pages et changent tous les ans.",
+        "Un chatbot pour le distributeur de lait du village. Il doit dire bonjour et rendre la monnaie.",
+        "Une IA qui traduit ce que disent les poules. On a déjà une théorie, on veut une confirmation."
+      ]
+    },
+    {
+      "id": "crypto_dao",
+      "name": "DAO crypto",
+      "flavor_text": "Une organisation « décentralisée » de 4 personnes et 12 000 portefeuilles. Paie très bien, s'énerve très vite.",
+      "min_reputation": 25,
+      "weight": 1,
+      "concurrent": [5, 15],
+      "prompt_tokens": [200, 600],
+      "output_tokens": [100, 300],
+      "min_stream_tps": [25, 40],
+      "max_response_s": [5, 10],
+      "quality_benches": ["gsm8kilo"],
+      "min_score": [50, 65],
+      "daily_pay_eur": [300, 900],
+      "penalty_ratio": 3.0,
+      "duration_days": [3, 8],
+      "offer_lifetime_days": [1, 2],
+      "names": ["MoonDAO du Garage", "BubbaCoin Foundation", "Décentralisé SAS", "WAGMI & Fils", "La DAO des Lapins Pixelisés"],
+      "requests": [
+        "Un bot de trading qui achète quand ça monte et vend quand ça monte encore plus.",
+        "Une IA qui répond « bientôt sur les exchanges » à toutes les questions de la communauté.",
+        "Un modèle qui écrit notre livre blanc. Le précédent avait été écrit par un autre livre blanc.",
+        "Un assistant qui explique aux investisseurs pourquoi le jeton a perdu 94 %, de façon positive."
+      ]
+    },
+    {
+      "id": "ministry",
+      "name": "Ministère de la Simplification",
+      "flavor_text": "Le plus gros client possible. Douze signatures par décision, un budget énorme, une patience de cathédrale.",
+      "min_reputation": 75,
+      "weight": 1,
+      "concurrent": [10, 30],
+      "prompt_tokens": [3000, 8000],
+      "output_tokens": [500, 1500],
+      "min_stream_tps": [6, 12],
+      "max_response_s": [90, 240],
+      "quality_benches": ["gsm8kilo", "babel_bench"],
+      "min_score": [65, 82],
+      "daily_pay_eur": [1500, 4000],
+      "penalty_ratio": 1.0,
+      "duration_days": [40, 90],
+      "offer_lifetime_days": [4, 8],
+      "names": ["Ministère de la Simplification", "Direction des Formulaires Uniques", "Agence Nationale du Cerfa", "Secrétariat d'État au Numérique (bureau 4B)"],
+      "requests": [
+        "Une IA qui simplifie nos démarches. Le cahier des charges fait 600 pages, en trois exemplaires.",
+        "Un assistant qui répond aux usagers 24 h sur 24, sauf entre 12 h et 14 h, par tradition.",
+        "Un modèle qui résume les rapports sur la simplification des rapports.",
+        "Un chatbot qui oriente vers le bon guichet. Il doit savoir lequel, ce qui ferait de lui le premier."
+      ]
     }
   ]
 }
