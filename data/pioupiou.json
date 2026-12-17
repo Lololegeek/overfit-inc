@@ -10,6 +10,7 @@
       {"id": "closedmind", "name": "ClosedMind", "handle": "@closedmind", "color": "#9aa3ff"},
       {"id": "groquette", "name": "PDG de Groquette", "handle": "@groquette_boss", "color": "#ff5c8a"},
       {"id": "pomme", "name": "Pomme", "handle": "@pomme", "color": "#d9d9d9"},
+      {"id": "roucoule", "name": "Roucoule AI", "handle": "@roucoule_ai", "color": "#a8b5c4"},
       {"id": "mistrale", "name": "Mistrale IA", "handle": "@mistrale_ia", "color": "#ffb347"},
       {"id": "deepsick", "name": "DeepSick Labs", "handle": "@deepsick", "color": "#5ec8ff"},
       {"id": "perplexe", "name": "Perplexe", "handle": "@perplexe", "color": "#6fe3c1"},
@@ -76,6 +77,9 @@
       {"account": "groquette", "text": "Notre IA est la plus drôle du monde. Je le sais, c'est moi qui ai écrit les blagues."},
       {"account": "groquette", "text": "Sondage : faut-il racheter la Lune ? Oui / Oui mais en tweet."},
       {"account": "pomme", "text": "Pomme Intelligence arrive bientôt. Plus précisément : plus tard. Encore plus précisément : on verra."},
+      {"account": "roucoule", "text": "rou"},
+      {"account": "roucoule", "text": "rou rou. rou ? ROU. (Traduction officielle : « Notre prochain modèle sera le plus sûr du monde. »)"},
+      {"account": "roucoule", "text": "Roucoule AI recrute ! Profil recherché : sait voler, aime les graines, a déjà vu un GPU de loin."},
       {"account": "pomme", "text": "Nous avons réinventé le copier-coller. Disponible en 2029 sur les modèles Pro Max Ultra."},
       {"account": "mistrale", "text": "Nouvelle levée de fonds record. On garde le même croissant au petit-déjeuner, par respect des valeurs."},
       {"account": "mistrale", "text": "Notre modèle parle 40 langues et râle dans les 40."},
@@ -180,6 +184,7 @@
         {"account": "jean_michel", "text": "{company} a refusé le rachat !! Je savais que j'étais irremplaçable. Le pigeon aussi est soulagé, il avait peur d'être revendu avec les meubles."}
       ],
       "rival_release": [
+        {"account": "roucoule", "text": "Nouveau modèle Roucoule disponible. Il dit « rou » 12 % plus vite. Benchmarks en pièce jointe : une plume."},
         {"account": "closedmind", "text": "Notre nouveau modèle est disponible. Il est meilleur sur tous les benchmarks que nous avons choisis nous-mêmes."},
         {"account": "deepsick", "text": "Nouveau modèle, entraîné pour le prix d'un kebab. Sauce blanche incluse dans les poids."},
         {"account": "groquette", "text": "Mon nouveau modèle est le plus drôle du monde. Il l'a dit lui-même, et il ne ment jamais. Sauf le mardi."},

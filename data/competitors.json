@@ -497,6 +497,47 @@
         "Pomme annonce que Pomme Intelligence sera disponible « au printemps ». Elle ne précise pas lequel.",
         "Pomme Intelligence résume vos notifications. Votre banque, votre mère et votre alarme incendie deviennent « 3 messages sans importance »."
       ]
+    },
+    {
+      "id": "roucoule_ai",
+      "name": "Roucoule AI",
+      "tagline": "Le labo d'IA du pigeon. Existe depuis toujours, d'après le pigeon.",
+      "personality": "Imprévisible : sorties au hasard, parfois un bond énorme, parfois rien du tout (« rou »).",
+      "release_every_days": [
+        8,
+        40
+      ],
+      "score_gain": [
+        0.0,
+        5.0
+      ],
+      "starting_scores": {
+        "mmlol": 70,
+        "humanevil": 64,
+        "gsm8kilo": 72,
+        "babel_bench": 88
+      },
+      "model_family": "Roucoule",
+      "model_suffixes": [
+        "7B",
+        "8B (entraîné sur vos journaux)",
+        "Rou",
+        "Rou ?",
+        "Graine Edition",
+        "Plume Pro"
+      ],
+      "announcement_lines": [
+        "Roucoule AI sort {model}. Il répond « rou » à tout. Sur RouBench, il fait 100 %.",
+        "{model} est disponible en open source. Les poids pèsent 14 Go, dont 13 Go de miettes.",
+        "Le pigeon présente {model} depuis le rebord d'une fenêtre. La démo a été interrompue par un chat.",
+        "{model} sort un dimanche. Il répond donc « rou ? » au lieu de « rou ». Les chercheurs parlent d'un modèle de raisonnement."
+      ],
+      "drama_lines": [
+        "Roucoule AI lève 2 milliards. Le pigeon dépense tout en graines. Les investisseurs saluent « une vision long terme ».",
+        "Le pigeon de Roucoule AI refuse de témoigner devant le Sénat. Il est parti par la fenêtre de la salle d'audience.",
+        "Fuite chez Roucoule AI : le modèle secret s'appelle « rou ». Personne n'est surpris.",
+        "Roucoule AI ouvre un bureau sur chaque statue de la ville. Le loyer est gratuit, la mairie est moins contente."
+      ]
     }
   ]
 }

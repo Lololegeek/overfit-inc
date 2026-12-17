@@ -99,6 +99,19 @@ func test_missing_fields_fall_back_to_a_playable_game() -> void:
 	assert_eq(game.company.market.rivals.size(), _data.competitors.size())
 
 
+func test_a_competitor_added_by_an_update_joins_an_old_save() -> void:
+	var company: Company = _busy_company(41)
+	var data: Dictionary = CompanyCodec.encode(company)
+	var rivals: Array = data["market"]["rivals"]
+	var dropped: String = rivals.pop_back()["id"]
+	var restored: Company = CompanyCodec.decode(data, _data)
+	assert_eq(restored.market.rivals.size(), _data.competitors.size(), "Le nouveau concurrent rejoint la vieille partie.")
+	var ids: Array[StringName] = []
+	for npc: NpcCompany in restored.market.rivals:
+		ids.append(npc.def.id)
+	assert_true(ids.has(StringName(dropped)))
+
+
 func test_floats_survive_json_bit_for_bit() -> void:
 	var values: Array = [91.31075668334961, 0.1 + 0.2, -3.5e-12, 14.950000000000001]
 	var text: String = JSON.stringify(ExactFloats.pack({"v": values}))

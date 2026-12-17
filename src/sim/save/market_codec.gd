@@ -34,5 +34,13 @@ static func decode_into(market: Market, data: Dictionary, competitors: Competito
 			npc.models.append(NpcModel.new(SaveRead.text(model, "name"), SaveRead.int_of(model, "day"), SaveRead.scores(model, "scores")))
 		if not npc.models.is_empty():
 			rivals.append(npc)
-	if not rivals.is_empty():
-		market.rivals = rivals
+	if rivals.is_empty():
+		return
+	# Un concurrent ajouté par une mise à jour garde sa place, tout neuf.
+	var loaded: Dictionary = {}
+	for npc: NpcCompany in rivals:
+		loaded[npc.def.id] = true
+	for fresh: NpcCompany in market.rivals:
+		if not loaded.has(fresh.def.id):
+			rivals.append(fresh)
+	market.rivals = rivals
