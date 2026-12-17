@@ -3,8 +3,8 @@
   "clients": [
     {
       "id": "student",
-      "name": "Étudiant fauché",
-      "flavor_text": "Paie en retard, en petite monnaie, parfois en tickets restaurant. Mais il paie.",
+      "name": "Étudiant·e fauché·e",
+      "flavor_text": "Paie en retard, en petite monnaie, parfois en tickets restaurant. Mais ça paie.",
       "min_reputation": 0,
       "weight": 4,
       "concurrent": [1, 2],
@@ -29,7 +29,7 @@
     {
       "id": "startup",
       "name": "Startup « disruptive »",
-      "flavor_text": "Trois fondateurs, un baby-foot, zéro client. Le pitch contient le mot « agentique » onze fois.",
+      "flavor_text": "Une équipe fondatrice de trois personnes, un baby-foot, zéro client. Le pitch contient le mot « agentique » onze fois.",
       "min_reputation": 8,
       "weight": 3,
       "concurrent": [2, 5],
@@ -54,7 +54,7 @@
     {
       "id": "smb",
       "name": "PME du coin",
-      "flavor_text": "Le patron imprime ses mails. Il veut « une IA comme à la télé » mais en français, et pas trop chère.",
+      "flavor_text": "La direction imprime ses mails. Elle veut « une IA comme à la télé » mais en français, et pas trop chère.",
       "min_reputation": 20,
       "weight": 3,
       "concurrent": [4, 10],
@@ -126,8 +126,8 @@
     },
     {
       "id": "influencer",
-      "name": "Influenceur crypto",
-      "flavor_text": "Paie bien, veut tout pour hier, ne lit jamais les conditions. Pénalités salées : il a un public.",
+      "name": "Influenceur·se crypto",
+      "flavor_text": "Paie bien, veut tout pour hier, ne lit jamais les conditions. Pénalités salées : ce compte a un public.",
       "min_reputation": 10,
       "weight": 2,
       "concurrent": [2, 6],

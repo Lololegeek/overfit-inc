@@ -75,7 +75,7 @@
         "valuation_multiplier": 1.0,
         "chance_bonus": 0.0,
         "description": "Le célèbre accélérateur qui pose une seule question à chaque pitch : « pourquoi ? ». Puis encore « pourquoi ? ».",
-        "success_lines": ["Après 14 « pourquoi ? », vous avez répondu « parce que ». Le jury a trouvé ça visionnaire. Vous êtes pris dans la promo Hiver 2027."],
+        "success_lines": ["Après 14 « pourquoi ? », vous avez répondu « parce que ». Le jury a trouvé ça visionnaire. Votre dossier est retenu dans la promo Hiver 2027."],
         "failure_lines": ["Au 9e « pourquoi ? », vous avez répondu « je sais plus ». Le jury salue votre honnêteté et vous montre la sortie, très gentiment."]
       },
       {

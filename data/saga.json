@@ -277,7 +277,7 @@
         "id": "bubbagpt",
         "min_gap_days": 8,
         "subject": "🤖 Découvrez BubbaGPT, l'IA entraînée sur 100 % de nos mails",
-        "body": "Client n°1,\n\nLa course à l'IA ne pouvait pas se faire sans nous. Voici BubbaGPT, notre modèle de langage maison !\n\nFiche technique :\n• Entraîné sur l'intégralité des mails du service client (soit 41 mails, tous écrits par moi)\n• 7 paramètres (nous visions 7 milliards, le stagiaire a mal lu)\n• Contexte : 3 mots\n• Il répond à toute question par « Félicitations, vous êtes notre client n°1 »\n\nNous cherchons des bêta-testeurs prestigieux. Vous avez été choisi parce que vous êtes le seul à ouvrir nos mails.\n\nJean-Michel\nResponsable Bonheur Client",
+        "body": "Client n°1,\n\nLa course à l'IA ne pouvait pas se faire sans nous. Voici BubbaGPT, notre modèle de langage maison !\n\nFiche technique :\n• Entraîné sur l'intégralité des mails du service client (soit 41 mails, tous écrits par moi)\n• 7 paramètres (nous visions 7 milliards, le stagiaire a mal lu)\n• Contexte : 3 mots\n• Il répond à toute question par « Félicitations, vous êtes notre client n°1 »\n\nNous cherchons des bêta-testeurs prestigieux. Nous vous avons sélectionné·e parce que personne d'autre n'ouvre nos mails.\n\nJean-Michel\nResponsable Bonheur Client",
         "choices": [
           {
             "id": "test",
@@ -433,7 +433,7 @@
         "id": "buyout",
         "min_gap_days": 12,
         "subject": "Proposition de rachat : Alibubba pour 1 € (sérieux)",
-        "body": "Client n°1,\n\nAprès le bateau, la tempête, l'auditeur, le pressing et le pigeon, la direction d'Alibubba a pris une décision difficile : vendre l'entreprise.\n\nVous êtes le seul acheteur envisagé (vous êtes le seul client, c'est logique). Le prix : 1 €. Ce prix inclut :\n• Tous les serveurs (dont trois au Portugal)\n• BubbaGPT et ses 7 paramètres\n• Le pigeon, Directeur de la Sécurité Physique (CDI, non négociable)\n• 40 000 mugs (encore eux)\n\nSi vous rachetez, nos serveurs deviennent les vôtres et je vous promets qu'ils tomberont beaucoup moins en panne : ils auront enfin un vrai patron.\n\nJean-Michel\nResponsable Bonheur Client\nPS : le 1 € peut se payer en mug.",
+        "body": "Client n°1,\n\nAprès le bateau, la tempête, l'auditeur, le pressing et le pigeon, la direction d'Alibubba a pris une décision difficile : vendre l'entreprise.\n\nVous êtes la seule piste de rachat envisagée (vous êtes notre unique clientèle, c'est logique). Le prix : 1 €. Ce prix inclut :\n• Tous les serveurs (dont trois au Portugal)\n• BubbaGPT et ses 7 paramètres\n• Le pigeon, Directeur de la Sécurité Physique (CDI, non négociable)\n• 40 000 mugs (encore eux)\n\nSi vous rachetez, nos serveurs deviennent les vôtres et je vous promets qu'ils tomberont beaucoup moins en panne : ils auront enfin un vrai patron.\n\nJean-Michel\nResponsable Bonheur Client\nPS : le 1 € peut se payer en mug.",
         "choices": [
           {
             "id": "buy",
