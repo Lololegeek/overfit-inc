@@ -502,20 +502,20 @@
       "id": "roucoule_ai",
       "name": "Roucoule AI",
       "tagline": "Le labo d'IA du pigeon. Existe depuis toujours, d'après le pigeon.",
-      "personality": "Imprévisible : sorties au hasard, parfois un bond énorme, parfois rien du tout (« rou »).",
+      "personality": "Imprévisible : sorties au hasard, parfois un joli bond, souvent rien du tout (« rou »).",
       "release_every_days": [
-        8,
-        40
+        14,
+        45
       ],
       "score_gain": [
         0.0,
-        5.0
+        2.2
       ],
       "starting_scores": {
         "mmlol": 70,
         "humanevil": 64,
         "gsm8kilo": 72,
-        "babel_bench": 88
+        "babel_bench": 83
       },
       "model_family": "Roucoule",
       "model_suffixes": [
