@@ -178,6 +178,12 @@
         "condition": {"type": "saga_mails", "value": 40}
       },
       {
+        "id": "saga_seven_seasons",
+        "name": "Sept saisons, une miette",
+        "description": "Recevoir 48 mails de la saga Alibubba. Le pigeon vous a offert une miette. C'est plus que ce qu'il a donné à ses actionnaires.",
+        "condition": {"type": "saga_mails", "value": 48}
+      },
+      {
         "id": "weekly_regular",
         "name": "Hebdo-maniaque",
         "description": "Réussir 5 défis de la semaine. Votre agenda a maintenant un agenda.",

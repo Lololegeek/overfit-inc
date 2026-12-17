@@ -213,6 +213,8 @@ func test_received_mails_count_for_the_saga_trophies() -> void:
 	assert_true(_company.achievements.is_unlocked(&"saga_five_seasons"))
 	assert_gte(_company.saga.received, 40, "Les six saisons donnent le trophée des six saisons.")
 	assert_true(_company.achievements.is_unlocked(&"saga_six_seasons"))
+	assert_gte(_company.saga.received, 48, "Les sept saisons donnent le trophée des sept saisons.")
+	assert_true(_company.achievements.is_unlocked(&"saga_seven_seasons"))
 	var restored: Company = CompanyCodec.decode(CompanyCodec.encode(_company), _data)
 	assert_eq(restored.saga.received, _company.saga.received)
 
@@ -253,3 +255,27 @@ func test_the_careful_path_still_reaches_the_six_seasons_trophy() -> void:
 	_play_all({&"s5_closedbubba": &"read_all", &"s5_moon": &"ask_latency", &"buyout": &"pass_buyout", &"s4_reasoning": &"ask_hello", &"s4_ipo": &"pass",
 			&"s6_roucoule": &"harder_bench", &"s6_jm_agent": &"pay_mugs", &"s6_pigeon_ipo": &"write_analysis"})
 	assert_gte(_company.saga.received, 40, "Même le chemin le plus court donne les six saisons.")
+
+
+func test_season_seven_branches_on_the_rules_and_the_lawsuit() -> void:
+	var careful: Array[StringName] = _play_all({})
+	for id: StringName in [&"s7_regulation", &"s7_audit", &"s7_distill", &"s7_lawsuit", &"s7_humanoid", &"s7_slop", &"s7_quantum", &"season_seven_finale"]:
+		assert_true(careful.has(id), "Chapitre %s reçu." % id)
+	assert_false(careful.has(&"s7_fine"), "Un formulaire rempli évite l'amende.")
+	assert_true(careful.has(&"s7_jm_raise") != careful.has(&"s7_jm_food_truck"), "Jean-Michel a un seul chapitre, selon l'embauche.")
+	assert_true(careful.find(&"season_six_finale") < careful.find(&"s7_regulation"), "La saison 7 suit la saison 6.")
+	before_each()
+	var lazy: Array[StringName] = _play_all({&"s7_regulation": &"skip_form", &"s7_distill": &"distill_back"})
+	assert_true(lazy.has(&"s7_fine"), "Sans formulaire, l'amende tombe.")
+	assert_false(lazy.has(&"s7_audit"))
+	assert_false(lazy.has(&"s7_lawsuit"), "Sans plainte, pas de procès.")
+	assert_true(lazy.has(&"season_seven_finale"))
+
+
+func test_the_shortest_path_still_reaches_the_seven_seasons_trophy() -> void:
+	_play_all({&"s5_closedbubba": &"read_all", &"s5_moon": &"ask_latency", &"buyout": &"pass_buyout", &"s4_reasoning": &"ask_hello", &"s4_ipo": &"pass",
+			&"s6_roucoule": &"harder_bench", &"s6_jm_agent": &"pay_mugs", &"s6_pigeon_ipo": &"write_analysis",
+			&"s7_regulation": &"skip_form", &"s7_distill": &"distill_back"})
+	assert_gte(_company.saga.received, 48, "Même le chemin le plus court donne les sept saisons.")
+	_company.check_achievements(_company.saga.last_day)
+	assert_true(_company.achievements.is_unlocked(&"saga_seven_seasons"))

@@ -1308,6 +1308,253 @@
             "reputation": 0.5
           }
         ]
+      },
+      {
+        "id": "s7_regulation",
+        "min_gap_days": 14,
+        "subject": "Saison 7 : le Règlement européen sur les IA (et les pigeons)",
+        "body": "Client n°1,\n\nNouvelle saison, nouvelle loi : l'Europe adopte le Règlement IA-Rou. Toute IA doit déclarer son niveau de risque, ses données d'entraînement et son nombre de pigeons.\n\nRoucoubba a rempli le formulaire. Il fait 300 pages. Le pigeon a coché « risque minimal » sur toutes les cases, puis il s'est assis sur le tampon.\n\nVotre formulaire est en pièce jointe. Il fait 300 pages aussi. Les 299 premières sont des conditions générales.\n\nJean-Michel\nResponsable Bonheur Client (Roucoubba)",
+        "choices": [
+          {
+            "id": "fill_form",
+            "label": "Remplir les 300 pages",
+            "reply": "Trois nuits blanches et 40 cafés plus tard, le formulaire est rempli. Case 212 : « Votre IA a-t-elle des sentiments ? » Vous avez répondu « seulement le lundi ». L'administration a validé.",
+            "reputation": 0.6,
+            "flag": "ai_compliant"
+          },
+          {
+            "id": "skip_form",
+            "label": "Mettre le formulaire sous la pile",
+            "reply": "Le formulaire est sous la pile. La pile est sous le pigeon. Le pigeon ne bougera pas avant le printemps. Vous économisez 400 € de cabinet de conseil.",
+            "cash_eur": 400
+          }
+        ]
+      },
+      {
+        "id": "s7_audit",
+        "min_gap_days": 8,
+        "requires_flag": "ai_compliant",
+        "subject": "Visite de l'auditeur de conformité",
+        "body": "Client n°1,\n\nBonne nouvelle : votre formulaire IA-Rou est si bien rempli que l'Europe vous envoie un auditeur, pour vérifier que c'est vrai.\n\nL'auditeur arrive demain. Il s'appelle Roger. Il a demandé un bureau calme, une prise électrique et « pas de pigeons, par pitié ».\n\nJe vous préviens : le pigeon a lu le mail.\n\nJean-Michel\nResponsable Bonheur Client (Roucoubba)",
+        "choices": [
+          {
+            "id": "welcome_auditor",
+            "label": "Préparer un bureau calme",
+            "reply": "Roger a passé la journée au garage. Il a testé votre IA, compté vos GPU et bu votre café. Rapport final : « conforme, café correct ». Le pigeon a signé le rapport à sa place, mais c'était déjà validé.",
+            "reputation": 0.8
+          },
+          {
+            "id": "pigeon_tour",
+            "label": "Laisser le pigeon faire la visite",
+            "reply": "Le pigeon a guidé Roger dans tout le garage, en marchant très lentement devant lui. Roger a validé l'audit en 12 minutes pour pouvoir partir. Record européen.",
+            "reputation": 0.5
+          }
+        ]
+      },
+      {
+        "id": "s7_fine",
+        "min_gap_days": 8,
+        "forbids_flag": "ai_compliant",
+        "subject": "Amende IA-Rou : 1 € par roucoulement",
+        "body": "Client n°1,\n\nL'Europe a trouvé votre formulaire IA-Rou sous le pigeon. Elle vous inflige une amende : 1 € par roucoulement enregistré dans vos journaux de serveurs.\n\nVos journaux contiennent 700 roucoulements. Le pigeon de Roucoubba en a ajouté 12 000 cette nuit « pour rire ».\n\nJe peux vous aider à contester. J'ai déjà rempli le formulaire de contestation. Il fait 300 pages.\n\nJean-Michel\nResponsable Bonheur Client (Roucoubba)",
+        "choices": [
+          {
+            "id": "pay_fine",
+            "label": "Payer les 700 roucoulements (700 €)",
+            "reply": "Vous avez payé 700 €. L'Europe a annulé les 12 000 roucoulements nocturnes, car « le pigeon n'est pas un utilisateur déclaré ». Le pigeon a fait une réclamation.",
+            "cash_eur": -700,
+            "reputation": 0.3
+          },
+          {
+            "id": "contest_fine",
+            "label": "Contester avec le formulaire de 300 pages",
+            "reply": "Votre contestation a été acceptée, car personne n'a eu le courage de lire les 300 pages. L'amende est annulée. Votre serveur, lui, a planté en imprimant le dossier.",
+            "reputation": 0.2,
+            "outage_factor": 1.2,
+            "outage_days": 3
+          }
+        ]
+      },
+      {
+        "id": "s7_distill",
+        "min_gap_days": 10,
+        "subject": "Roucoubba a « distillé » votre modèle (pardon)",
+        "body": "Client n°1,\n\nPetit incident : un stagiaire de Roucoubba a posé 40 millions de questions à votre IA en une nuit. Avec les réponses, il a entraîné Roucou-Distill, un modèle qui vous ressemble beaucoup.\n\nIl est 10 fois moins cher que le vôtre. Il répond comme vous, mais il finit chaque phrase par « rou ».\n\nLe stagiaire a été promu. Il s'appelle Jean-Michel Junior. Aucun lien de parenté, mais il a déjà son propre mug.\n\nJean-Michel\nResponsable Bonheur Client (Roucoubba)",
+        "choices": [
+          {
+            "id": "sue_roucoubba",
+            "label": "Porter plainte (300 € d'avocat)",
+            "reply": "Votre plainte est déposée. Roucoubba répond qu'elle « s'est seulement inspirée », comme un pigeon s'inspire d'une baguette posée sur un banc.",
+            "cash_eur": -300,
+            "reputation": 0.3,
+            "flag": "distill_lawsuit"
+          },
+          {
+            "id": "distill_back",
+            "label": "Distiller leur modèle en retour",
+            "reply": "Vous avez posé 40 millions de questions à Roucou-Distill. Votre nouveau modèle répond comme vous, mais finit chaque phrase par « rou, rou ». Il est 100 fois moins cher. Personne ne sait qui a copié qui.",
+            "reputation": 0.5
+          }
+        ]
+      },
+      {
+        "id": "s7_lawsuit",
+        "min_gap_days": 9,
+        "requires_flag": "distill_lawsuit",
+        "subject": "Le procès : votre juge est une IA",
+        "body": "Client n°1,\n\nVotre procès contre Roucoubba aura lieu demain. Pour gagner du temps, le tribunal a remplacé la juge par une IA.\n\nProblème : l'IA du tribunal a été entraînée par Roucoubba. Elle répond « rou » à toutes les plaidoiries. Votre avocat dit que c'est « un bon signe, dans l'ensemble ».\n\nLe pigeon sera présent en tant que témoin, accusé et public.\n\nJean-Michel\nResponsable Bonheur Client (Roucoubba)",
+        "choices": [
+          {
+            "id": "plead_human",
+            "label": "Exiger une juge humaine",
+            "reply": "La juge humaine est revenue. Elle a écouté les deux parties, regardé le pigeon, puis condamné Roucoubba à vous verser 1 500 €. Le pigeon a fait appel. L'appel a été rejeté, car il était en roucoulement.",
+            "cash_eur": 1500,
+            "reputation": 0.5
+          },
+          {
+            "id": "plead_rou",
+            "label": "Plaider en « rou »",
+            "reply": "Votre plaidoirie en « rou » a ému l'IA du tribunal aux larmes, ou à quelque chose d'approchant. Victoire. Roucoubba vous verse 900 € et un mug « Jurisprudence ».",
+            "cash_eur": 900,
+            "reputation": 0.7
+          }
+        ]
+      },
+      {
+        "id": "s7_humanoid",
+        "min_gap_days": 10,
+        "subject": "Livraison : votre robot humanoïde Jean-Robot",
+        "body": "Client n°1,\n\nRoucoubba lance son robot humanoïde, Jean-Robot. Il marche, il parle, il range les câbles. Il a été entraîné sur des vidéos de Jean-Michel. Il fait donc des pauses café toutes les 12 minutes.\n\nVous avez gagné un exemplaire au tirage au sort des clients n°1 (vous étiez la seule participation). Il arrive aujourd'hui, dans un carton. Le carton est le robot. Il faut le déplier.\n\nJean-Michel\nResponsable Bonheur Client (Roucoubba)",
+        "choices": [
+          {
+            "id": "keep_robot",
+            "label": "Le garder au data center",
+            "reply": "Jean-Robot range les câbles la nuit. Les pannes baissent. Le jour, il fait des pauses café devant la machine, même s'il ne boit pas. Il dit que « c'est pour l'ambiance ».",
+            "reputation": 0.4,
+            "outage_factor": 0.85,
+            "outage_days": 7
+          },
+          {
+            "id": "robot_influencer",
+            "label": "Le lancer sur Pioupiou",
+            "reply": "Jean-Robot a posté une vidéo de lui en train de plier un t-shirt. 4 millions de vues. Le t-shirt était mal plié. Personne ne l'a remarqué. Les marques vous envoient 700 € de sponsoring.",
+            "cash_eur": 700,
+            "reputation": 0.3
+          }
+        ]
+      },
+      {
+        "id": "s7_jm_raise",
+        "min_gap_days": 9,
+        "requires_flag": "hired_jm",
+        "from_name": "Jean-Michel · Overfit Inc.",
+        "from_address": "jean-michel@overfit.inc",
+        "subject": "Demande d'augmentation (en mugs)",
+        "body": "Cher·e collègue,\n\nCela fait sept saisons que je travaille avec vous. Je pense mériter une augmentation. Pas en euros : en mugs. J'en voudrais un de plus par mois.\n\nJe sais que ce n'est pas rien. Mais Jean-Robot en reçoit deux, alors qu'il ne boit pas.\n\nJe reste à votre disposition pour en discuter autour d'un café, dans un mug.\n\nJean-Michel\nResponsable Bonheur Client (Overfit Inc., 7 saisons d'ancienneté)",
+        "choices": [
+          {
+            "id": "give_mugs",
+            "label": "Lui offrir trois mugs par mois (90 €)",
+            "reply": "Jean-Michel a pleuré de joie dans son nouveau mug, qui ne fuyait pas. Il a répondu à 4 000 tickets dans la semaine. Jean-Robot a demandé la même chose. Refusé.",
+            "cash_eur": -90,
+            "reputation": 0.7
+          },
+          {
+            "id": "title_raise",
+            "label": "Lui donner un nouveau titre",
+            "reply": "Jean-Michel est maintenant « Directeur Bonheur Client Senior Principal ». Le titre ne tient pas sur son badge. Il a agrafé un deuxième badge. Il n'a jamais été aussi fier.",
+            "reputation": 0.5
+          }
+        ]
+      },
+      {
+        "id": "s7_jm_food_truck",
+        "min_gap_days": 9,
+        "forbids_flag": "hired_jm",
+        "from_name": "Jean-Michel (perso)",
+        "from_address": "jm.perso@boite-mail-gratuite.cloud",
+        "subject": "On ouvre un food truck (avec l'agent)",
+        "body": "Client n°1,\n\nJean-Michel 2.0 et moi avons démissionné de Roucoubba le même jour, à la même minute. Il dit que c'est une coïncidence. Je pense qu'il a lu mon brouillon.\n\nNous ouvrons un food truck : « Le Bonheur Brut ». Je fais les crêpes. Lui répond aux avis en ligne. Il répond même aux avis que personne n'a écrits.\n\nVous voulez être notre premier client ? Le premier client a droit à une crêpe et à un mail de remerciement très long.\n\nJean-Michel\nCrêpier Bonheur Client (indépendant)",
+        "choices": [
+          {
+            "id": "order_crepe",
+            "label": "Commander une crêpe (8 €)",
+            "reply": "La crêpe était excellente. Le mail de remerciement faisait 14 pages. Jean-Michel 2.0 a laissé un avis 5 étoiles sur votre propre entreprise, pour vous remercier d'avoir mangé.",
+            "cash_eur": -8,
+            "reputation": 0.4
+          },
+          {
+            "id": "cater_garage",
+            "label": "Les inviter au garage pour toute l'équipe (400 €)",
+            "reply": "Le food truck s'est garé devant le garage. L'équipe a mangé 200 crêpes. Le pigeon en a volé 40. Le moral est au plus haut, et Jean-Michel a enfin trouvé sa vocation.",
+            "cash_eur": -400,
+            "reputation": 0.8
+          }
+        ]
+      },
+      {
+        "id": "s7_slop",
+        "min_gap_days": 10,
+        "subject": "Nouveau service : Slop Premium",
+        "body": "Client n°1,\n\nRoucoubba lance Slop Premium : des millions d'articles, de vidéos et de recettes générés chaque jour, garantis sans aucun humain dedans.\n\nNotre best-seller : « 10 astuces pour plier un pigeon », vu 80 millions de fois. Aucun pigeon n'a été plié. Le pigeon a vérifié.\n\nVous pouvez revendre notre Slop sous votre propre marque. Le Slop se vend 300 € le million de mots, ou 200 € si vous ne le lisez pas.\n\nJean-Michel\nResponsable Bonheur Client (Roucoubba)",
+        "choices": [
+          {
+            "id": "resell_slop",
+            "label": "Revendre le Slop sans le lire",
+            "reply": "Vous avez revendu un million de mots à un site de recettes. Le site a publié « Crêpe au silicium, prête en 4 nanosecondes ». Bénéfice : 600 €. Le site vous écrit pour en avoir plus.",
+            "cash_eur": 600,
+            "reputation": -0.3
+          },
+          {
+            "id": "human_label",
+            "label": "Lancer le label « Écrit par des humains »",
+            "reply": "Votre label « Écrit par des humains (et un peu de café) » est un succès. Les clients aiment savoir qu'une vraie personne a fait des fautes de frappe. Roucoubba a lancé « Écrit par des pigeons ». Ça marche aussi.",
+            "reputation": 0.9
+          }
+        ]
+      },
+      {
+        "id": "s7_quantum",
+        "min_gap_days": 10,
+        "subject": "Offre spéciale : le GPU quantique",
+        "body": "Client n°1,\n\nRoucoubba vend le premier GPU quantique ! Tant que personne ne le regarde, il est à la fois en marche et en panne. Il calcule toutes les réponses possibles en même temps, puis il vous donne « rou ».\n\nPrix de lancement : 1 200 €. Ou 0 €. Les deux en même temps, jusqu'à ce que vous ouvriez la facture.\n\nLe pigeon a regardé le prototype. Il est tombé en panne. Le prototype, pas le pigeon.\n\nJean-Michel\nResponsable Bonheur Client (Roucoubba)",
+        "choices": [
+          {
+            "id": "buy_quantum",
+            "label": "Acheter sans regarder (1 200 €)",
+            "reply": "Le GPU quantique est installé dans un carton fermé. Vos clients reçoivent des réponses parfaites tant que personne ne vérifie. Un client a vérifié. Panne. Il est revenu le lendemain, ravi.",
+            "cash_eur": -1200,
+            "reputation": 0.7,
+            "outage_factor": 1.15,
+            "outage_days": 5
+          },
+          {
+            "id": "observe_quantum",
+            "label": "Demander une démo et le regarder",
+            "reply": "Vous avez regardé le GPU. Il a planté. Vous avez détourné les yeux. Il a remarché. Vous publiez un article : « Le GPU de Schrödinger ». 200 000 lectures, la science est ravie.",
+            "reputation": 0.5
+          }
+        ]
+      },
+      {
+        "id": "season_seven_finale",
+        "min_gap_days": 12,
+        "subject": "Saison 7, épisode final : la Roucoubba-AGI",
+        "body": "Client n°1,\n\nRoucoubba annonce ce matin avoir atteint l'AGI : une IA générale de pigeon. Elle sait voler, roucouler, voler les miettes des autres et lever 900 milliards.\n\nPremier acte de la Roucoubba-AGI : elle a demandé à vous parler, à vous. Elle dit que vous êtes « la seule entreprise à ne jamais avoir eu peur du pigeon ».\n\nMerci pour cette septième saison. Le pigeon vous attend sur le toit du garage. Il a apporté une miette, en signe de paix.\n\nJean-Michel\nResponsable Bonheur Client (Roucoubba)",
+        "choices": [
+          {
+            "id": "share_crumb",
+            "label": "Partager la miette",
+            "reply": "Vous avez partagé la miette avec le pigeon, sur le toit, au coucher du soleil. Pioupiou a appelé ça « le traité de paix le plus important de l'histoire de l'IA ». Fin de la saison 7. Jean-Michel dit que la saison 8 est « en cours d'entraînement ».",
+            "reputation": 0.8
+          },
+          {
+            "id": "offer_job",
+            "label": "Proposer un poste à la Roucoubba-AGI",
+            "reply": "La Roucoubba-AGI a accepté un poste de stagiaire chez vous. Elle a demandé un mug et un perchoir. Elle range très bien les câbles. Fin de la saison 7. Le pigeon promet une saison 8, « quand l'entraînement aura convergé ».",
+            "reputation": 0.6
+          }
+        ]
       }
     ]
   }
