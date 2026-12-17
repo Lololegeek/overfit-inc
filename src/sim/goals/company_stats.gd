@@ -14,6 +14,10 @@ var trained_models: int = 0
 var servers_built: int = 0
 ## Personnes embauchées (même parties depuis).
 var staff_hired: int = 0
+## Pannes subies (serveurs loués et achetés).
+var outages: int = 0
+## Personnes licenciées.
+var staff_fired: int = 0
 
 
 func record_season_rank(rank: int) -> void:
@@ -26,7 +30,7 @@ func to_dict() -> Dictionary:
 		"contracts_signed": contracts_signed, "contracts_completed": contracts_completed,
 		"best_season_rank": best_season_rank, "days_played": days_played,
 		"trained_models": trained_models, "servers_built": servers_built,
-		"staff_hired": staff_hired,
+		"staff_hired": staff_hired, "outages": outages, "staff_fired": staff_fired,
 	}
 
 
@@ -39,4 +43,6 @@ static func from_dict(data: Dictionary) -> CompanyStats:
 	stats.trained_models = SaveRead.int_of(data, "trained_models")
 	stats.servers_built = SaveRead.int_of(data, "servers_built")
 	stats.staff_hired = SaveRead.int_of(data, "staff_hired")
+	stats.outages = SaveRead.int_of(data, "outages")
+	stats.staff_fired = SaveRead.int_of(data, "staff_fired")
 	return stats

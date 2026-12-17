@@ -15,6 +15,8 @@ signal loaded
 signal goal_completed(goal: GoalDef)
 ## Le dernier objectif est atteint : le joueur a fini le jeu.
 signal won(goal: GoalDef)
+## Un trophée vient d'être débloqué.
+signal achievement_unlocked(achievement: AchievementDef)
 
 @export var time: GameTime
 
@@ -227,8 +229,14 @@ func _encode() -> Dictionary:
 func _notify(error: String) -> String:
 	if error.is_empty():
 		_announce_goals(company.check_goals(time.clock.day(), time.clock.tick()))
+		_announce_achievements()
 		changed.emit()
 	return error
+
+
+func _announce_achievements() -> void:
+	for achievement: AchievementDef in company.check_achievements(time.clock.day()):
+		achievement_unlocked.emit(achievement)
 
 
 func _announce_goals(goals: Array[GoalDef]) -> void:
@@ -245,5 +253,6 @@ func _on_day_started(day: int) -> void:
 	day_closed.emit(last_report)
 	changed.emit()
 	_announce_goals(last_report.goals_completed)
+	_announce_achievements()
 	if last_report.bankrupt:
 		bankrupted.emit(last_report)

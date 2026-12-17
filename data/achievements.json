@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "achievements": {
+    "list": [
+      {
+        "id": "first_outage",
+        "name": "Bienvenue dans le cloud",
+        "description": "Subir sa première panne. Wei, du support d'Alibubba, vous envoie un GIF de chat compatissant.",
+        "condition": {"type": "outages", "value": 1}
+      },
+      {
+        "id": "outage_regular",
+        "name": "Abonné·e aux pannes",
+        "description": "Subir 25 pannes. Alibubba vous propose une carte de fidélité : la 26e panne est offerte.",
+        "condition": {"type": "outages", "value": 25}
+      },
+      {
+        "id": "street_regular",
+        "name": "Client·e fidèle de la rue",
+        "description": "Faire 10 achats dans les boutiques bancales. Kévin connaît votre prénom, et votre code de carte.",
+        "condition": {"type": "street_purchases", "value": 10}
+      },
+      {
+        "id": "street_legend",
+        "name": "Légende du quartier",
+        "description": "Faire 50 achats dans la rue. Le kebab a nommé un menu en votre honneur.",
+        "condition": {"type": "street_purchases", "value": 50}
+      },
+      {
+        "id": "first_contract",
+        "name": "Il y a quelqu'un ?",
+        "description": "Signer un premier contrat. Un vrai client, qui paie, avec un vrai SLA. Respirez.",
+        "condition": {"type": "contracts_signed", "value": 1}
+      },
+      {
+        "id": "contract_machine",
+        "name": "Usine à SLA",
+        "description": "Terminer 50 contrats. Vos clients ne savent plus faire sans vous, ni sans vos pannes.",
+        "condition": {"type": "contracts_completed", "value": 50}
+      },
+      {
+        "id": "full_office",
+        "name": "Open space",
+        "description": "Embaucher 10 personnes. La machine à café tient le coup, la Wi-Fi moins.",
+        "condition": {"type": "staff_hired", "value": 10}
+      },
+      {
+        "id": "hr_of_the_year",
+        "name": "DRH de l'année",
+        "description": "Licencier 3 personnes. LinkedOut a déjà publié trois posts « nouvelle aventure ».",
+        "condition": {"type": "staff_fired", "value": 3}
+      },
+      {
+        "id": "first_model",
+        "name": "C'est notre modèle à nous",
+        "description": "Terminer un premier modèle maison au labo. Il hallucine moins que prévu, plus que promis.",
+        "condition": {"type": "trained_models", "value": 1}
+      },
+      {
+        "id": "screwdriver",
+        "name": "Tournevis d'or",
+        "description": "Monter 5 serveurs à vous. Il reste toujours une vis en trop, personne ne sait d'où.",
+        "condition": {"type": "servers_built", "value": 5}
+      },
+      {
+        "id": "landlord",
+        "name": "Agent immobilier",
+        "description": "Posséder 3 lieux. Le garage reste le préféré, par nostalgie et par flemme.",
+        "condition": {"type": "sites", "value": 3}
+      },
+      {
+        "id": "max_hype",
+        "name": "Bulle spéculative",
+        "description": "Atteindre 90 de hype. Personne ne sait ce que fait l'entreprise, tout le monde veut investir.",
+        "condition": {"type": "hype", "value": 90}
+      },
+      {
+        "id": "saint_sla",
+        "name": "Sainteté du SLA",
+        "description": "Atteindre 90 de réputation. Même Wei vous cite en exemple.",
+        "condition": {"type": "reputation", "value": 90}
+      },
+      {
+        "id": "one_year",
+        "name": "Un an dans le garage",
+        "description": "Jouer 365 jours. Le lit de camp a pris votre forme.",
+        "condition": {"type": "days", "value": 365}
+      },
+      {
+        "id": "ten_millions",
+        "name": "Dix millions et un lit de camp",
+        "description": "Avoir 10 M€ en banque. Vous dormez toujours dans le garage, par principe.",
+        "condition": {"type": "cash_eur", "value": 10000000}
+      },
+      {
+        "id": "first_folly",
+        "name": "Folie des grandeurs",
+        "description": "Acheter un premier mégaprojet. Votre comptable a démissionné par mail, en majuscules.",
+        "condition": {"type": "megaprojects", "value": 1}
+      },
+      {
+        "id": "all_follies",
+        "name": "Collection complète",
+        "description": "Posséder tous les mégaprojets, Lune comprise. Il ne reste plus qu'à racheter Mars.",
+        "condition": {"type": "megaprojects", "value": 9},
+        "secret": true
+      },
+      {
+        "id": "ipo",
+        "name": "Ding ding ding",
+        "description": "Entrer en Bourse. Vous avez sonné la cloche si fort qu'elle est fêlée.",
+        "condition": {"type": "public", "value": 1},
+        "secret": true
+      }
+    ]
+  }
+}

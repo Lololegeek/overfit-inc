@@ -42,6 +42,8 @@ var funding: Funding
 var products: Products
 ## Mégaprojets de fin de partie (effets permanents).
 var megaprojects: Megaprojects = Megaprojects.new()
+## Trophées débloqués (succès drôles, hors campagne).
+var achievements: AchievementTracker = AchievementTracker.new()
 ## Mode Sandbox : argent illimité, ni faillite ni campagne.
 var sandbox: bool = false
 var _contracts: Array[Contract] = []
@@ -450,6 +452,13 @@ func check_goals(day: int, tick: int) -> Array[GoalDef]:
 	return goals.check(self, day, tick)
 
 
+## Trophées débloqués depuis le dernier appel (aucun en mode Sandbox).
+func check_achievements(day: int) -> Array[AchievementDef]:
+	if sandbox:
+		return []
+	return achievements.check(self, data.achievements, day)
+
+
 ## Offres du premier jour de partie.
 func open_first_day(day: int) -> int:
 	staff.refresh_candidates(data.staff, tier.index, day)
@@ -519,7 +528,10 @@ func hire(candidate_id: int, day: int) -> String:
 
 
 func fire(employee_id: int, tick: int) -> String:
-	return staff.fire(employee_id, data.staff, ledger, tick)
+	var error: String = staff.fire(employee_id, data.staff, ledger, tick)
+	if error.is_empty():
+		stats.staff_fired += 1
+	return error
 
 
 ## Grappe d'entraînement par son identifiant : une grappe louée, ou vos
@@ -587,6 +599,7 @@ func end_day(day: int, tick: int) -> DayReport:
 		mailbox.add(MailWriter.tier_mail(data.tiers.at(report.tier_reached), day))
 	stats.days_played = maxi(stats.days_played, day + 1)
 	stats.record_season_rank(report.season_rank)
+	stats.outages += report.outages
 	for goal: GoalDef in check_goals(day, tick):
 		report.goals_completed.append(goal)
 		report.lines.append("Objectif atteint : %s (%s)." % [goal.title, goal.reward_text()])

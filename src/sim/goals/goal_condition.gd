@@ -19,9 +19,16 @@ const STAFF_HIRED: StringName = &"staff_hired"
 const SERVERS_BUILT: StringName = &"servers_built"
 const FUNDING_ROUNDS: StringName = &"funding_rounds"
 const PUBLIC: StringName = &"public"
+const OUTAGES: StringName = &"outages"
+const STAFF_FIRED: StringName = &"staff_fired"
+const STREET_PURCHASES: StringName = &"street_purchases"
+const MEGAPROJECTS: StringName = &"megaprojects"
+const SITES: StringName = &"sites"
+const HYPE: StringName = &"hype"
 const TYPES: Array[StringName] = [
 	CONTRACTS_SIGNED, CONTRACTS_COMPLETED, DAYS, RENTALS, TIER, REPUTATION, CASH_EUR, BENCH_RANK, SEASON_RANK,
 	TRAINED_MODELS, STAFF_HIRED, SERVERS_BUILT, FUNDING_ROUNDS, PUBLIC,
+	OUTAGES, STAFF_FIRED, STREET_PURCHASES, MEGAPROJECTS, SITES, HYPE,
 ]
 
 var type: StringName
@@ -79,6 +86,18 @@ func measure(company: Company) -> float:
 			return company.funding.rounds_done()
 		PUBLIC:
 			return 1.0 if company.funding.is_public else 0.0
+		OUTAGES:
+			return company.stats.outages
+		STAFF_FIRED:
+			return company.stats.staff_fired
+		STREET_PURCHASES:
+			return company.street.purchases
+		MEGAPROJECTS:
+			return company.megaprojects.owned.size()
+		SITES:
+			return company.infra.sites.size()
+		HYPE:
+			return company.funding.hype
 	return 0.0
 
 

@@ -62,6 +62,7 @@ func _ready() -> void:
 	_title.sandbox_requested.connect(_start_sandbox)
 	_title.load_requested.connect(_load_from_title)
 	_session.goal_completed.connect(_on_goal_completed)
+	_session.achievement_unlocked.connect(_on_achievement_unlocked)
 	_session.won.connect(_on_won)
 	_session.changed.connect(_update_cash)
 	_computer.bind(_session)
@@ -244,6 +245,13 @@ func _load_from_title(slot: int) -> void:
 
 func _on_goal_completed(goal: GoalDef) -> void:
 	var line: String = "Objectif atteint : %s (%s)" % [goal.title, goal.reward_text()]
+	_hud.show_toast(line)
+	if _computer.visible:
+		_computer.notify(line)
+
+
+func _on_achievement_unlocked(achievement: AchievementDef) -> void:
+	var line: String = "Trophée débloqué : %s" % achievement.name
 	_hud.show_toast(line)
 	if _computer.visible:
 		_computer.notify(line)
