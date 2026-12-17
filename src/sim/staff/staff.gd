@@ -107,7 +107,8 @@ func fire(employee_id: int, settings: StaffSettings, ledger: Ledger, tick: int) 
 
 
 ## Fin de journée : salaires, réputation apportée par l'équipe, et parfois une anecdote.
-func end_day(settings: StaffSettings, ledger: Ledger, reputation: Reputation, tick: int, report: DayReport) -> void:
+func end_day(settings: StaffSettings, ledger: Ledger, reputation: Reputation, tick: int, report: DayReport,
+		cash_scale: float = 1.0) -> void:
 	if employees.is_empty():
 		return
 	var payroll: int = payroll_cents()
@@ -120,7 +121,7 @@ func end_day(settings: StaffSettings, ledger: Ledger, reputation: Reputation, ti
 		reputation.change(drip)
 	if rng.chance(settings.event_chance_per_day):
 		report.lines.append("Équipe · %s" % anecdote(settings))
-	var happened: String = TeamEvents.roll(settings, self, ledger, reputation, rng, tick)
+	var happened: String = TeamEvents.roll(settings, self, ledger, reputation, rng, tick, cash_scale)
 	if not happened.is_empty():
 		report.lines.append("Équipe · %s" % happened)
 

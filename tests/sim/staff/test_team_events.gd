@@ -68,6 +68,15 @@ func test_raise_and_cash_effects() -> void:
 	assert_eq(_company.ledger.balance_cents() - before, 25000)
 
 
+func test_cash_team_events_grow_with_the_scale() -> void:
+	var seller: Employee = _company.staff.add_special("Jade Prompt", &"sales", &"buzzwords", 5000, 0)
+	var before: int = _company.ledger.balance_cents()
+	var line: String = TeamEvents.apply(_event(&"sales_deal"), seller, _company.staff, _company.ledger,
+			_company.reputation, RngService.new(3), 0, 20.0)
+	assert_eq(_company.ledger.balance_cents() - before, 500000, "Une scale-up signe de plus gros contrats.")
+	assert_true(line.contains(Money.format_signed(500000)))
+
+
 func test_team_events_show_up_in_day_reports() -> void:
 	var expected: PackedStringArray = []
 	for index: int in 4:

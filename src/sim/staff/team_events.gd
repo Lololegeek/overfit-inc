@@ -20,7 +20,7 @@ static func targets(event: TeamEvent, staff: Staff) -> Array[Employee]:
 ## Tente un événement (selon la probabilité du jour). Renvoie la ligne du
 ## rapport, ou "" s'il ne s'est rien passé.
 static func roll(settings: StaffSettings, staff: Staff, ledger: Ledger, reputation: Reputation,
-		rng: RngService, tick: int) -> String:
+		rng: RngService, tick: int, cash_scale: float = 1.0) -> String:
 	if staff.employees.is_empty() or not rng.chance(settings.team_event_chance_per_day):
 		return ""
 	var pool: Array[TeamEvent] = candidates(settings, staff)
@@ -28,16 +28,17 @@ static func roll(settings: StaffSettings, staff: Staff, ledger: Ledger, reputati
 		return ""
 	var event: TeamEvent = _pick(pool, rng)
 	var who: Array[Employee] = targets(event, staff)
-	return apply(event, who[rng.next_int_range(0, who.size() - 1)], staff, ledger, reputation, rng, tick)
+	return apply(event, who[rng.next_int_range(0, who.size() - 1)], staff, ledger, reputation, rng, tick, cash_scale)
 
 
-## Applique `event` à `employee` et renvoie la ligne du rapport.
+## Applique `event` à `employee` et renvoie la ligne du rapport. Les montants
+## sont multipliés par `cash_scale` (il grandit avec le palier de l'entreprise).
 static func apply(event: TeamEvent, employee: Employee, staff: Staff, ledger: Ledger, reputation: Reputation,
-		rng: RngService, tick: int) -> String:
+		rng: RngService, tick: int, cash_scale: float = 1.0) -> String:
 	var line: String = Provider.pick_line(event.lines, rng).replace("{name}", employee.name)
 	match event.effect:
 		&"cash":
-			var cents: int = roundi(event.value * Provider.CENTS_PER_EURO)
+			var cents: int = roundi(event.value * Provider.CENTS_PER_EURO * maxf(0.0, cash_scale))
 			if cents > 0:
 				ledger.credit(cents, &"staff_event", line, tick)
 			elif cents < 0:

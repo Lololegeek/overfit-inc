@@ -587,7 +587,7 @@ func end_day(day: int, tick: int) -> DayReport:
 	RentalDesk.charge(_deployments, data.providers, rng, ledger, tick, report)
 	RentalDesk.clear_outages(_deployments)
 	loans.pay_day(ledger, tick, report)
-	staff.end_day(data.staff, ledger, reputation, tick, report)
+	staff.end_day(data.staff, ledger, reputation, tick, report, data.events.cash_scale(tier.index))
 	street.end_day(day + 1)
 	var released: ModelSpec = lab.advance(self, day, tick, report)
 	market.end_day(self, data, day, report)
