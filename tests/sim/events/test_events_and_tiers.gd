@@ -92,6 +92,17 @@ func test_cash_and_reputation_events() -> void:
 	assert_gt(_company.reputation.value(), reputation)
 
 
+func test_cash_events_grow_with_the_tier() -> void:
+	_company.tier.index = 3
+	var balance: int = _company.ledger.balance_cents()
+	var report: DayReport = _trigger(&"tax_audit")
+	var expected: int = roundi(25_000 * _data.events.cash_scale(3))
+	assert_gt(expected, 25_000, "Une licorne paie une plus grosse amende.")
+	assert_eq(_company.ledger.balance_cents(), balance - expected)
+	assert_true(report.lines[0].contains(Money.format(expected)), "Le montant est dans la phrase.")
+	assert_false(report.lines[0].contains(EventCatalog.AMOUNT_TAG))
+
+
 func test_events_make_the_news() -> void:
 	var report: DayReport = _trigger(&"weights_leak")
 	assert_eq(report.events, [&"weights_leak"] as Array[StringName])

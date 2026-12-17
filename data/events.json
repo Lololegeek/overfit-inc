@@ -1,5 +1,6 @@
 {
   "version": 1,
+  "cash_scale_by_tier": [1, 4, 20, 100, 400],
   "events": [
     {
       "id": "power_cut",
@@ -91,8 +92,8 @@
       "value": -250,
       "days": 1,
       "lines": [
-        "Contrôle fiscal : l'administration découvre que le garage est aussi le siège social, la salle serveur et votre chambre. Amende de 250 €.",
-        "Un courrier recommandé vous réclame 250 € pour « usage professionnel non déclaré d'un lit de camp ». Vous payez, par principe."
+        "Contrôle fiscal : l'administration découvre que le garage est aussi le siège social, la salle serveur et votre chambre. Amende de {amount}.",
+        "Un courrier recommandé vous réclame {amount} pour « usage professionnel non déclaré d'un lit de camp ». Vous payez, par principe."
       ]
     },
     {
@@ -104,8 +105,8 @@
       "value": 400,
       "days": 1,
       "lines": [
-        "Un inconnu vous vire 400 € « pour soutenir l'IA souveraine du garage ». Il demande juste que le modèle dise « to the moon » de temps en temps.",
-        "Votre oncle a entendu parler de « l'IA » au repas de famille et vous envoie 400 €. Il veut des parts. Vous lui promettez un t-shirt."
+        "Un inconnu vous vire {amount} « pour soutenir l'IA souveraine du garage ». Il demande juste que le modèle dise « to the moon » de temps en temps.",
+        "Votre oncle a entendu parler de « l'IA » au repas de famille et vous envoie {amount}. Il veut des parts. Vous lui promettez un t-shirt."
       ]
     },
     {
@@ -196,8 +197,8 @@
       "value": -180,
       "days": 1,
       "lines": [
-        "Votre cousin « s'y connaît en informatique ». Il a installé trois antivirus et une barre d'outils. Facture du réparateur : 180 €.",
-        "Votre cousin a voulu « optimiser » la RX 6600 en la passant au four. Elle survit. Le four, non : 180 €."
+        "Votre cousin « s'y connaît en informatique ». Il a installé trois antivirus et une barre d'outils. Facture du réparateur : {amount}.",
+        "Votre cousin a voulu « optimiser » la RX 6600 en la passant au four. Elle survit. Le four, non : {amount}."
       ]
     },
     {
@@ -209,8 +210,8 @@
       "value": 500,
       "days": 1,
       "lines": [
-        "Mamie a vu un reportage sur l'IA. Elle vous envoie 500 € « pour ton entreprise d'ordinateurs ». Elle veut 10 % des parts et des nouvelles le dimanche.",
-        "Mamie a vendu sa collection de timbres pour investir dans Overfit Inc. : 500 €. Elle exige une place au conseil d'administration."
+        "Mamie a vu un reportage sur l'IA. Elle vous envoie {amount} « pour ton entreprise d'ordinateurs ». Elle veut 10 % des parts et des nouvelles le dimanche.",
+        "Mamie a vendu sa collection de timbres pour investir dans Overfit Inc. : {amount}. Elle exige une place au conseil d'administration."
       ]
     },
     {
@@ -222,8 +223,8 @@
       "value": -400,
       "days": 1,
       "lines": [
-        "Le règlement européen sur l'IA s'applique : vous remplissez 40 pages de conformité pour un chatbot de mairie. Frais d'avocat : 400 €.",
-        "Un contrôleur européen vérifie que votre IA est « à risque minimal ». Elle l'est. Le contrôle coûte 400 €."
+        "Le règlement européen sur l'IA s'applique : vous remplissez 40 pages de conformité pour un chatbot de mairie. Frais d'avocat : {amount}.",
+        "Un contrôleur européen vérifie que votre IA est « à risque minimal ». Elle l'est. Le contrôle coûte {amount}."
       ]
     },
     {
@@ -261,8 +262,8 @@
       "value": 800,
       "days": 1,
       "lines": [
-        "Vous gagnez un hackathon avec un projet codé à 4 h du matin et une démo qui a marché par miracle. Prix : 800 €.",
-        "Premier prix d'un hackathon sur l'« IA responsable » : 800 € et un sweat trop grand."
+        "Vous gagnez un hackathon avec un projet codé à 4 h du matin et une démo qui a marché par miracle. Prix : {amount}.",
+        "Premier prix d'un hackathon sur l'« IA responsable » : {amount} et un sweat trop grand."
       ]
     },
     {

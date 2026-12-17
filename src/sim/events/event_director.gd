@@ -36,6 +36,10 @@ func roll(company: Company, day: int, tick: int, report: DayReport) -> EventDef:
 ## Déclenche un événement précis (aussi utilisé par les tests).
 func trigger(def: EventDef, company: Company, day: int, tick: int, report: DayReport) -> void:
 	var line: String = Provider.pick_line(def.lines, rng)
+	var cash_cents: int = 0
+	if def.effect == &"cash":
+		cash_cents = roundi(absf(def.value) * 100.0 * company.data.events.cash_scale(company.tier.index))
+		line = line.replace(EventCatalog.AMOUNT_TAG, Money.format(cash_cents))
 	report.events.append(def.id)
 	report.lines.append("Événement · %s" % line)
 	history.push_front("Jour %d · %s" % [day + 1, line])
@@ -46,11 +50,10 @@ func trigger(def: EventDef, company: Company, day: int, tick: int, report: DayRe
 		&"reputation":
 			company.reputation.change(def.value)
 		&"cash":
-			var cents: int = roundi(absf(def.value) * 100.0)
 			if def.value >= 0.0:
-				company.ledger.credit(cents, &"event", def.name, tick)
+				company.ledger.credit(cash_cents, &"event", def.name, tick)
 			else:
-				company.ledger.debit(cents, &"event", def.name, tick)
+				company.ledger.debit(cash_cents, &"event", def.name, tick)
 		&"rival_penalty":
 			var rival: NpcCompany = company.market.find_rival(def.target)
 			if rival != null:
