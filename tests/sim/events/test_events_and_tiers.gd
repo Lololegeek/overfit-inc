@@ -134,7 +134,7 @@ func test_heatwave_doubles_the_garage_power_bill_from_the_next_day() -> void:
 	for company: Company in [_company, calm] as Array[Company]:
 		company.events.enabled = false
 		company.goals.enabled = false
-	_trigger(&"garage_heatwave", 20)
+	_trigger(&"heatwave", 20)
 	var home: Deployment = calm.find_deployment(Company.HOME_DEPLOYMENT)
 	var bill: int = home.electricity_cents_per_day(calm.settings.electricity_eur_per_kwh)
 	assert_gt(bill, 0)
