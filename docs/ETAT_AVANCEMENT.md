@@ -2,7 +2,7 @@
 
 Document de passation : il permet à un agent (ou un humain) qui reprend le projet sur une autre machine de continuer sans rien re-découvrir. À mettre à jour à chaque fin de session de travail.
 
-Dernière mise à jour : 17/12/2026, après le commit `3e6d811` (journée de mises à jour v0.92.4 → v0.132.0 : volume, sauvegarde du monde, saga saisons 2 à 6, paliers corrigés, bilan de fin de partie, offres de rachat et fin « Vendu ! », défis de la semaine, événements d'équipe, mégaprojets Folies, 33 trophées, concurrent Roucoule AI, réseau Pioupiou avec posts du joueur, nouveaux clients, moral de l'équipe, build web allégé). Les releases sont sur la page Releases du dépôt, avec un APK Android à chaque version.
+Dernière mise à jour : 17/12/2026, après le commit `03a767b` (journée de mises à jour v0.92.4 → v0.136.0 : volume, sauvegarde du monde, saga saisons 2 à 6, paliers corrigés, bilan de fin de partie, offres de rachat et fin « Vendu ! », défis de la semaine, événements d'équipe, mégaprojets Folies, 33 trophées, concurrent Roucoule AI, 38 événements, 13 Folies, nouveaux traits d'employé, réseau Pioupiou avec posts du joueur, nouveaux clients, moral de l'équipe, build web allégé). Les releases sont sur la page Releases du dépôt, avec un APK Android à chaque version.
 
 ## 1. Le jeu en bref
 
@@ -299,7 +299,7 @@ Piège : un script lancé avec `-s` n'a pas les autoloads (`EventBus`). Pour tes
 - Textures 3D en 512 px pour le web et Android depuis la v0.97.1 : `.pck` de 44 Mo, 40 Mo transférés.
 - Vérifié dans Firefox (rendu logiciel) jusqu'au bureau du PC dans le garage. FPS pas encore mesurés sur une vraie carte graphique.
 
-### Journée du 17/12/2026 (v0.92.4 → v0.132.0)
+### Journée du 17/12/2026 (v0.92.4 → v0.136.0)
 
 - v0.93.0 : volume des sons réglable (`AudioVolume`, panneau « Graphismes et son » du menu pause, sauvé avec les réglages).
 - v0.94.0 : la sauvegarde garde la zone et la position du joueur, la voiture et ses bosses (`WorldState`, clé optionnelle : les vieilles sauvegardes se chargent).
@@ -343,6 +343,13 @@ Piège : un script lancé avec `-s` n'a pas les autoloads (`EventBus`). Pour tes
 - v0.130.0 : Pioupiou commente le refus d'une offre de rachat (réaction `buyout_refused`, `Acquisitions.last_refuse_day`).
 - v0.131.0 : saison 6 de la saga, 11 mails (59 chapitres) : Roucoule AI, le labo du pigeon (Roucoule-7B qui répond « rou », entraîné ensuite sur vos journaux), Jean-Michel 2.0 l'agent IA qui commande à votre place (et peut épouser votre propre agent), Jean-Michel remplacé par lui-même (deux variantes selon l'embauche), Mug Points, GPU brûlés, entrée en Bourse du pigeon et dividende en graines, fusion Roucoubba. Trophée « Six saisons de roucoulements » (40 mails, 33 trophées). Formules d'appel « Cher … » rendues épicènes dans les anciens mails.
 - v0.132.0 : 13e concurrent, Roucoule AI (sorties au hasard entre 8 et 40 jours, bonds de 0 à 5 points), avec son compte Pioupiou. `MarketCodec` ajoute aux vieilles sauvegardes les concurrents arrivés avec une mise à jour.
+- v0.133.0 → v0.133.2 : 9 événements (injection de prompt, déploiement « vibe-codé », agent qui fait des achats, sortie de Roucoule AI, démo accélérée de Gogol, poids publiés le week-end, bug du tarif d'électricité, conférence, visite du pigeon), 38 au total. Les lignes d'un événement `cash` doivent contenir `{amount}`. Roucoule AI calmé (sorties tous les 14 à 45 jours, bonds de 0 à 2,2 points).
+- v0.134.0 : 4 Folies de fin de partie : essaim d'agents (2,5 M€), rachat de Roucoule AI (8 M€), usine de puces (12 M€), annonce de l'AGI (20 M€, la réputation en prend un coup). Le trophée « toutes les Folies » demande les 13.
+- v0.134.1 → v0.134.2 : le bot d'équilibrage affiche le palmarès des saisons ; Groquette bridée (bonds max 4 points, événement de calcul à 3) : les seeds 11, 22 et 33 regagnent au jour 180.
+- v0.134.3 : le HUD affiche « Étape n sur 19 » pour l'objectif en cours.
+- v0.135.0 : posts Pioupiou du joueur : lancement d'agent, graphique de benchmark, poids ouverts (réputation).
+- v0.135.1 : textes des clients, de la levée de fonds et de la saga sans genre imposé.
+- v0.136.0 : 4 traits d'employé (code « aux vibes », prompts en alexandrins, obsession des benchmarks, ami·e des pigeons), noms de traits et descriptions de métiers rendus épicènes.
 - Chargement web : les textures sont déjà en WebP 512 px et les .glb ne sont pas exportés (textures extraites) ; pas de gain simple restant hors du moteur lui-même (`index.wasm`).
 - Joué en ligne dans Firefox (rendu logiciel) : écran titre, nouvelle partie, garage, marche jusqu'au PC et bureau Overfit OS avec toutes les icônes ; Pioupiou, Folies et Objectifs (trophées) ouverts et lisibles en v0.99.1 ; en v0.105.0, posts de bienvenue au jour 1, boutons « Publier aujourd'hui » (excuses grisées sans panne), publication d'un post et hype qui monte, vérifiés à l'écran ; en v0.113.0, embauche, carte de moral (70/100, +4 % de rendement) et fête d'équipe (85/100, bouton grisé ensuite) vérifiées à l'écran ; en v0.118.4, la Banque montre « dès 5 000 € gagnés (vous en êtes à 1 500 €) » ; en v0.125.0, démarrage, PC et Mail vérifiés. En rendu logiciel, le temps de jeu avance très lentement (2 h 30 de jeu en 5 minutes réelles à x3, au lieu d'un jour et demi) : impossible d'atteindre le jour 3 pour voir le défi de la semaine à l'écran.
 
