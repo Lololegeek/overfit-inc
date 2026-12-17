@@ -2,7 +2,7 @@
 
 Document de passation : il permet à un agent (ou un humain) qui reprend le projet sur une autre machine de continuer sans rien re-découvrir. À mettre à jour à chaque fin de session de travail.
 
-Dernière mise à jour : 17/12/2026, après le commit `6ab31f7` (journée de mises à jour v0.92.4 → v0.142.0 : volume, sauvegarde du monde, saga saisons 2 à 7, paliers corrigés, bilan de fin de partie, offres de rachat et fin « Vendu ! », défis de la semaine, événements d'équipe, mégaprojets Folies, 39 trophées, concurrent Roucoule AI, 38 événements, 13 Folies, nouveaux traits d'employé, réseau Pioupiou avec posts du joueur, nouveaux clients, moral de l'équipe, build web allégé). Les releases sont sur la page Releases du dépôt, avec un APK Android à chaque version.
+Dernière mise à jour : 17/12/2026, après le commit `bdf0249` (journée de mises à jour v0.92.4 → v0.144.0 : volume, sauvegarde du monde, saga saisons 2 à 8, paliers corrigés, bilan de fin de partie, offres de rachat et fin « Vendu ! », défis de la semaine, événements d'équipe, mégaprojets Folies, 40 trophées, concurrent Roucoule AI, 44 événements, 13 Folies, nouveaux traits d'employé, réseau Pioupiou avec posts du joueur, nouveaux clients, moral de l'équipe, build web allégé). Les releases sont sur la page Releases du dépôt, avec un APK Android à chaque version.
 
 ## 1. Le jeu en bref
 
@@ -299,7 +299,7 @@ Piège : un script lancé avec `-s` n'a pas les autoloads (`EventBus`). Pour tes
 - Textures 3D en 512 px pour le web et Android depuis la v0.97.1 : `.pck` de 44 Mo, 40 Mo transférés.
 - Vérifié dans Firefox (rendu logiciel) jusqu'au bureau du PC dans le garage. FPS pas encore mesurés sur une vraie carte graphique.
 
-### Journée du 17/12/2026 (v0.92.4 → v0.142.0)
+### Journée du 17/12/2026 (v0.92.4 → v0.144.0)
 
 - v0.93.0 : volume des sons réglable (`AudioVolume`, panneau « Graphismes et son » du menu pause, sauvé avec les réglages).
 - v0.94.0 : la sauvegarde garde la zone et la position du joueur, la voiture et ses bosses (`WorldState`, clé optionnelle : les vieilles sauvegardes se chargent).
@@ -357,6 +357,8 @@ Piège : un script lancé avec `-s` n'a pas les autoloads (`EventBus`). Pour tes
 - v0.140.0 : 5 événements d'équipe liés aux nouveaux traits (retour arrière du code « aux vibes », prompt en alexandrins viral, scandale de benchmark, pigeon coursier, stand-up d'agents dès 3 personnes).
 - v0.141.0 : comptes Pioupiou « Agent Autonome n°7 » et « Boulangerie 2.0 », 8 posts de plus (44 au total).
 - v0.142.0 : 5 trophées de longue haleine (39 au total) : 20 défis, 50 posts, 200 contrats, 100 pannes, deux ans de jeu.
+- v0.143.0 : 6 événements (44 au total) : contrat rédigé par l'IA, chasseur de bugs, vente de vieux logs, fuite du benchmark de Mega, keynote de Pomme, test par un influenceur.
+- v0.144.0 : saison 8 de la saga, 11 mails (81 chapitres) : lancement précipité (correctif en alexandrins) ou patient (RouBench), centrale à pédales, syndicat des agents IA et sa fête, mémoires ou food truck viral de Jean-Michel, pub dans les réponses, lunettes Roucou-Vision, retraite du pigeon. Trophée « Huit saisons, un pot de départ » (56 mails, 40 trophées).
 - Chargement web : les textures sont déjà en WebP 512 px et les .glb ne sont pas exportés (textures extraites) ; pas de gain simple restant hors du moteur lui-même (`index.wasm`).
 - Joué en ligne dans Firefox (rendu logiciel) : écran titre, nouvelle partie, garage, marche jusqu'au PC et bureau Overfit OS avec toutes les icônes ; Pioupiou, Folies et Objectifs (trophées) ouverts et lisibles en v0.99.1 ; en v0.105.0, posts de bienvenue au jour 1, boutons « Publier aujourd'hui » (excuses grisées sans panne), publication d'un post et hype qui monte, vérifiés à l'écran ; en v0.113.0, embauche, carte de moral (70/100, +4 % de rendement) et fête d'équipe (85/100, bouton grisé ensuite) vérifiées à l'écran ; en v0.118.4, la Banque montre « dès 5 000 € gagnés (vous en êtes à 1 500 €) » ; en v0.125.0, démarrage, PC et Mail vérifiés. En rendu logiciel, le temps de jeu avance très lentement (2 h 30 de jeu en 5 minutes réelles à x3, au lieu d'un jour et demi) : impossible d'atteindre le jour 3 pour voir le défi de la semaine à l'écran.
 
@@ -373,7 +375,7 @@ Rien en cours. Points à vérifier en jouant :
 1. Essayer le jeu pour de vrai (section 5) et corriger ce qui gêne, surtout sur téléphone.
 2. Équilibrer l'API et les abonnements en jouant (aujourd'hui : quelques euros par jour au Garage, 30 à 80 € par jour au palier Startup sur la RX 6600, qui sature vite en VRAM). Économie : depuis la v0.118.4, le bot d'équilibrage entre en Bourse vers le jour 110 et gagne au jour 180 ; il plafonne à 10 serveurs, un vrai joueur ira plus vite. Les Folies (v0.97.0) donnent de quoi dépenser ; reste à vérifier en jouant si les levées sont trop généreuses.
 3. Monde : façades en kit pour l'entrepôt et le data center (kit Poly Haven « modular_factory_facade » déjà téléchargé), réduire encore les appels de dessin de la rue en enfilade (regrouper en rangées les décors identiques).
-4. Contenu : saison 8 de la saga (le finale l'annonce « en cours d'entraînement »), vérifier à l'écran l'écran « Vendu ! » et la carte du défi de la semaine (testés seulement par GUT).
+4. Contenu : saison 9 de la saga (le finale de la saison 8 l'annonce « en consultant »), vérifier à l'écran l'écran « Vendu ! » et la carte du défi de la semaine (testés seulement par GUT).
 5. Mesurer les FPS sur un vrai téléphone (l'outil `tools/street_fps.tscn` existe, les chiffres RX 6600 sont en section 4).
 6. Dette connue :
    - le zip Windows pèse environ 108 Mo (textures complètes) ; l'APK et le build web sont plus légers depuis la v0.97.1 ;
