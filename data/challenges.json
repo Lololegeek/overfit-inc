@@ -123,6 +123,61 @@
         "min_tier": 2,
         "reward_eur": 120,
         "reward_hype": 4
+      },
+      {
+        "id": "compute_shopping",
+        "title": "Course au calcul",
+        "text": "Louez une machine de plus cette semaine. Le cloud est juste l'ordinateur de quelqu'un d'autre, et ce quelqu'un a besoin d'argent.",
+        "condition": {"type": "rentals", "value": 1},
+        "reward_eur": 50,
+        "reward_hype": 1
+      },
+      {
+        "id": "big_week",
+        "title": "Semaine à six chiffres (presque)",
+        "text": "Faites grimper la trésorerie bien plus que d'habitude. La compta a acheté des confettis, elle veut s'en servir.",
+        "condition": {"type": "cash_eur", "value": 600},
+        "scale_value": true,
+        "min_tier": 1,
+        "reward_eur": 150,
+        "reward_hype": 2
+      },
+      {
+        "id": "sales_rush",
+        "title": "Rush commercial",
+        "text": "Signez 6 contrats cette semaine. Le pigeon a déjà réservé la salle de réunion, c'est-à-dire le rebord de la fenêtre.",
+        "condition": {"type": "contracts_signed", "value": 6},
+        "min_tier": 2,
+        "reward_eur": 250,
+        "reward_hype": 3
+      },
+      {
+        "id": "delivery_marathon",
+        "title": "Marathon de livraison",
+        "text": "Terminez 5 contrats cette semaine. Les GPU sont d'accord. Le ventilateur du serveur 3 a demandé un avocat.",
+        "condition": {"type": "contracts_completed", "value": 5},
+        "min_tier": 2,
+        "reward_eur": 300,
+        "reward_hype": 3
+      },
+      {
+        "id": "hype_storm",
+        "title": "Tempête de hype",
+        "text": "Gagnez 15 points de hype cette semaine. Groquette le fait en un tweet. Vous, vous avez du talent.",
+        "condition": {"type": "hype", "value": 15},
+        "min_tier": 2,
+        "reward_eur": 200,
+        "reward_hype": 2
+      },
+      {
+        "id": "almost_stable",
+        "title": "Presque stable",
+        "text": "Une panne au maximum cette semaine. Alibubba appelle ça « une disponibilité de cinq neufs », en comptant les neufs à l'envers.",
+        "condition": {"type": "outages", "value": 1},
+        "mode": "cap",
+        "min_tier": 2,
+        "reward_eur": 250,
+        "reward_hype": 3
       }
     ]
   }

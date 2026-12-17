@@ -108,3 +108,17 @@ func test_late_challenges_wait_for_the_right_tier() -> void:
 	_company.feed.published += 3
 	_end(11)
 	assert_eq(_company.challenges.last_win_day, 11)
+
+
+func test_almost_stable_forgives_a_single_outage() -> void:
+	_company.tier.index = 2
+	_force(&"almost_stable", 10)
+	_company.stats.outages += 1
+	_end(16)
+	assert_eq(_company.challenges.completed, 1, "Une panne, c'est encore « presque stable ».")
+	_force(&"almost_stable", 17)
+	_company.stats.outages += 2
+	_end(23)
+	assert_eq(_company.challenges.failed, 1, "Deux pannes, c'est trop.")
+	for id: StringName in [&"compute_shopping", &"big_week", &"sales_rush", &"delivery_marathon", &"hype_storm"]:
+		assert_not_null(_data.challenges.find(id), String(id))
