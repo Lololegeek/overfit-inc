@@ -157,6 +157,12 @@
         {"account": "jean_michel", "text": "Je viens de relire mon dernier mail à {company}. Je pleure. C'est beau. C'est moi qui l'ai écrit."},
         {"account": "jean_michel", "text": "Le pigeon a relu mon mail avant l'envoi. Il n'a rien corrigé. Il a mangé le coin de la feuille."}
       ],
+      "challenge": [
+        {"account": "jean_michel", "text": "Défi de la semaine réussi chez {company}, mon client n°1 ! Je leur envoie un mug de félicitations. Le pigeon a signé la carte."},
+        {"account": "dev", "text": "{company} a réussi son défi de la semaine. Moi, mon défi, c'était de fermer 3 onglets. Raté. J'en ai 214."},
+        {"account": "gazette", "text": "{company} enchaîne les défis hebdomadaires. Nos analystes parlent de « productivité suspecte »."},
+        {"account": "kevin", "text": "Bravo {company} pour le défi ! Si vous avez une prime, j'ai une carte graphique à vendre. Elle a un seul ventilateur sur trois. C'est le meilleur des trois."}
+      ],
       "buyout": [
         {"account": "gazette", "text": "EXCLUSIF : un géant de l'IA voudrait racheter {company}. Nos sources : un post-it trouvé dans la poubelle du garage."},
         {"account": "closedmind", "text": "Nous ne commentons pas les rumeurs de rachat de {company}. Nous commentons seulement nos propres rumeurs, que nous lançons nous-mêmes."},

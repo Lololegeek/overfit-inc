@@ -15,6 +15,8 @@ var start_value: float = 0.0
 var target: float = 0.0
 var done: bool = false
 var completed: int = 0
+## Dernier jour où un défi a été réussi (pour Pioupiou).
+var last_win_day: int = -1
 var failed: int = 0
 
 
@@ -62,10 +64,10 @@ func end_day(catalog: ChallengeCatalog, company: Company, day: int, tick: int, r
 	if def != null and day >= start_day:
 		var value: float = progress(def, company)
 		if def.mode == ChallengeDef.GAIN and not done and value >= target:
-			_win(def, company, tick, report)
+			_win(def, company, day, tick, report)
 		if day >= last_day():
 			if def.mode == ChallengeDef.CAP and value <= target:
-				_win(def, company, tick, report)
+				_win(def, company, day, tick, report)
 			elif not done:
 				failed += 1
 				report.lines.append("Défi de la semaine raté : %s. Un nouveau défi arrive demain." % def.title)
@@ -91,8 +93,9 @@ func _start(catalog: ChallengeCatalog, company: Company, day: int, previous: Str
 	return def
 
 
-func _win(def: ChallengeDef, company: Company, tick: int, report: DayReport) -> void:
+func _win(def: ChallengeDef, company: Company, day: int, tick: int, report: DayReport) -> void:
 	done = true
+	last_win_day = day
 	completed += 1
 	var reward: int = reward_cents(def, company)
 	if reward > 0:
@@ -103,7 +106,7 @@ func _win(def: ChallengeDef, company: Company, tick: int, report: DayReport) -> 
 
 func to_dict() -> Dictionary:
 	return {"rng": rng.to_dict(), "current": String(current), "start_day": start_day, "start_value": start_value,
-			"target": target, "done": done, "completed": completed, "failed": failed}
+			"target": target, "done": done, "completed": completed, "failed": failed, "last_win_day": last_win_day}
 
 
 func load_dict(data: Dictionary) -> void:
@@ -116,3 +119,4 @@ func load_dict(data: Dictionary) -> void:
 	done = SaveRead.bool_of(data, "done")
 	completed = SaveRead.int_of(data, "completed")
 	failed = SaveRead.int_of(data, "failed")
+	last_win_day = SaveRead.int_of(data, "last_win_day", -1)

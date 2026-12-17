@@ -117,6 +117,8 @@ func _triggers(company: Company, report: DayReport, day: int) -> Array[StringNam
 		result.append(&"saga")
 	if company.acquisitions.last_offer_day == day:
 		result.append(&"buyout")
+	if company.challenges.last_win_day == day:
+		result.append(&"challenge")
 	var owned: int = company.megaprojects.owned.size()
 	if owned > _megaprojects_seen:
 		result.append(&"megaproject")

@@ -98,3 +98,13 @@ func test_challenges_count_for_a_trophy_and_survive_a_save() -> void:
 	assert_eq(restored.challenges.current, &"deliver")
 	assert_eq(restored.challenges.completed, 5)
 	assert_true(restored.challenges.done)
+
+
+func test_late_challenges_wait_for_the_right_tier() -> void:
+	for def: ChallengeDef in _data.challenges.available(0, &""):
+		assert_lte(def.min_tier, 0)
+	assert_gt(_data.challenges.available(3, &"").size(), _data.challenges.available(0, &"").size(), "Plus de défis en fin de partie.")
+	_force(&"influence", 10)
+	_company.feed.published += 3
+	_end(11)
+	assert_eq(_company.challenges.last_win_day, 11)

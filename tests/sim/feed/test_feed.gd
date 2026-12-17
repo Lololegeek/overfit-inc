@@ -216,3 +216,9 @@ func test_a_buyout_offer_starts_rumours_on_pioupiou() -> void:
 	_company.feed.posts.clear()
 	_company.feed.end_day(_data.feed, _company, DayReport.new(), 10)
 	assert_false(_has_reaction_from(_data.feed.reaction_lines(&"buyout")))
+
+
+func test_a_won_challenge_gets_a_cheer_on_pioupiou() -> void:
+	_company.challenges.last_win_day = 12
+	_company.feed.end_day(_data.feed, _company, DayReport.new(), 12)
+	assert_true(_has_reaction_from(_data.feed.reaction_lines(&"challenge")), "Un défi réussi, ça se fête sur Pioupiou.")

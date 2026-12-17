@@ -89,6 +89,33 @@
         "reward_hype": 2
       },
       {
+        "id": "recruit",
+        "title": "Recrutement éclair",
+        "text": "Embauchez quelqu'un cette semaine. Le baby-foot ne va pas s'occuper des clients tout seul.",
+        "condition": {"type": "staff_hired", "value": 1},
+        "min_tier": 1,
+        "reward_eur": 60,
+        "reward_hype": 2
+      },
+      {
+        "id": "folly",
+        "title": "Folie de la semaine",
+        "text": "Achetez une Folie cette semaine. Personne n'a besoin d'une statue du fondateur. C'est justement le principe.",
+        "condition": {"type": "megaprojects", "value": 1},
+        "min_tier": 3,
+        "reward_eur": 150,
+        "reward_hype": 6
+      },
+      {
+        "id": "new_site",
+        "title": "Nouveau QG",
+        "text": "Achetez un nouveau lieu cette semaine. Plus de mètres carrés, plus de câbles par terre.",
+        "condition": {"type": "sites", "value": 1},
+        "min_tier": 3,
+        "reward_eur": 120,
+        "reward_hype": 3
+      },
+      {
         "id": "train",
         "title": "Un modèle maison",
         "text": "Sortez un modèle de votre labo cette semaine. Même petit. Même s'il ne sait compter que jusqu'à deux.",
