@@ -1,0 +1,65 @@
+name: Pipeline d'assets
+
+# Lancé à la main : exécute un script de tools/assets/ (Python, ou Blender en
+# arrière-plan) là où Poly Haven et Blender sont joignables, et range ce qu'il
+# produit (art/_out/) en artefact. Les fichiers retenus sont ensuite versionnés
+# à la main, avec leur ligne dans docs/CREDITS.md.
+on:
+  workflow_dispatch:
+    inputs:
+      script:
+        description: Script à lancer (chemin dans le dépôt)
+        required: true
+      blender:
+        description: Lancer le script dans Blender ("true") ou en Python ("false")
+        required: false
+        default: "false"
+      args:
+        description: Arguments passés au script
+        required: false
+        default: ""
+
+env:
+  BLENDER_VERSION: "4.5.3"
+
+jobs:
+  run:
+    name: Script d'assets
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Cache de Blender
+        if: inputs.blender == 'true'
+        id: cache-blender
+        uses: actions/cache@v6
+        with:
+          path: ~/blender
+          key: blender-${{ env.BLENDER_VERSION }}
+
+      - name: Installer Blender
+        if: inputs.blender == 'true' && steps.cache-blender.outputs.cache-hit != 'true'
+        run: |
+          major="${BLENDER_VERSION%.*}"
+          curl -fsSL -o /tmp/blender.tar.xz \
+            "https://download.blender.org/release/Blender${major}/blender-${BLENDER_VERSION}-linux-x64.tar.xz"
+          mkdir -p ~/blender
+          tar -xf /tmp/blender.tar.xz -C ~/blender --strip-components=1
+
+      - name: Lancer le script
+        env:
+          SCRIPT: ${{ inputs.script }}
+          ARGS: ${{ inputs.args }}
+          USE_BLENDER: ${{ inputs.blender }}
+        run: |
+          mkdir -p art/_out
+          if [[ "$USE_BLENDER" == "true" ]]; then
+            ~/blender/blender --background --factory-startup --python "$SCRIPT" -- $ARGS
+          else
+            python3 "$SCRIPT" $ARGS
+          fi
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: assets-out
+          path: art/_out/
