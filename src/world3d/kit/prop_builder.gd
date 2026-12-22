@@ -31,7 +31,7 @@ static func _add_model(root: Node3D, prop: PropDef, paint: Color) -> void:
 		mesh_instance.transform = piece.transform
 		for surface: int in piece.paint_surfaces:
 			mesh_instance.set_surface_override_material(surface,
-					ModelCache.painted(piece.mesh.surface_get_material(surface), paint))
+					ModelCache.painted(piece.mesh.surface_get_material(surface), paint, prop.gloss))
 		_set_culling(mesh_instance, prop, piece.mesh.get_aabb().size.length() < 0.4)
 		root.add_child(mesh_instance)
 
@@ -101,7 +101,7 @@ static func _add_model_row(root: Node3D, prop: PropDef, paint: Color, placements
 		# Une MultiMesh n'a pas de matériau par surface : la teinte ne vaut que
 		# pour un modèle à une seule surface peinte.
 		if piece.paint_surfaces.size() == 1 and piece.mesh.get_surface_count() == 1:
-			instance.material_override = ModelCache.painted(piece.mesh.surface_get_material(0), paint)
+			instance.material_override = ModelCache.painted(piece.mesh.surface_get_material(0), paint, prop.gloss)
 		_set_culling(instance, prop, piece.mesh.get_aabb().size.length() < 0.4)
 		root.add_child(instance)
 

@@ -7,6 +7,8 @@ extends RefCounted
 ## (carrosserie d'une voiture, store d'une boutique...).
 
 const PAINT_PREFIX: String = "Paint"
+const GLOSS_METALLIC: float = 0.35
+const GLOSS_ROUGHNESS: float = 0.24
 
 
 ## Un morceau d'un modèle : un maillage, sa place, et ses surfaces à teinter.
@@ -67,14 +69,21 @@ static func bounds(path: String) -> AABB:
 
 
 ## Matériau « peint » d'une surface, teinté et partagé entre les copies de même couleur.
-static func painted(material: Material, tint: Color) -> Material:
-	var key: String = "%d:%s" % [material.get_instance_id(), tint.to_html()]
+static func painted(material: Material, tint: Color, gloss: bool = false) -> Material:
+	var key: String = "%d:%s:%s" % [material.get_instance_id(), tint.to_html(), gloss]
 	if _painted.has(key):
 		return _painted[key]
 	var copy: Material = material.duplicate()
 	var standard: BaseMaterial3D = copy as BaseMaterial3D
 	if standard != null:
 		standard.albedo_color = tint
+		if gloss:
+			# Carrosserie : peinture un peu métallisée sous un vernis net.
+			standard.metallic = GLOSS_METALLIC
+			standard.roughness = GLOSS_ROUGHNESS
+			standard.clearcoat_enabled = true
+			standard.clearcoat = 1.0
+			standard.clearcoat_roughness = 0.06
 	_painted[key] = copy
 	return copy
 

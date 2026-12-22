@@ -2427,13 +2427,15 @@
         "solid": true,
         "model": "res://assets/models/street/parked_car.glb",
         "paint": "#e63946",
+        "gloss": true,
         "cull": 120
       },
       {
         "id": "car_body",
         "solid": false,
         "model": "res://assets/models/street/car_body.glb",
-        "paint": "#6d28d9"
+        "paint": "#6d28d9",
+        "gloss": true
       },
       {
         "id": "wheel",

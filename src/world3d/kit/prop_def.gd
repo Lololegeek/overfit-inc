@@ -11,6 +11,8 @@ var solid: bool = true
 var paint_color: Color = Color.WHITE
 ## Distance au-delà de laquelle l'objet n'est plus dessiné (0 : toujours).
 var cull_distance: float = 0.0
+## Peinture brillante (carrosserie vernie) pour les surfaces « Paint » du modèle.
+var gloss: bool = false
 var parts: Array[PropPart] = []
 ## Modèle glb du décor (vide : le décor est fait de ses pièces simples).
 ## Les pièces restent la boîte de collision et la solution de secours si le
@@ -33,6 +35,7 @@ static func from_dict(data: Dictionary, context: String, reader: DataReader) -> 
 	prop.solid = reader.read_optional_bool(data, "solid", part_context, true)
 	prop.paint_color = KitReader.color(data, "paint", part_context, reader, Color.WHITE)
 	prop.cull_distance = reader.read_optional_float(data, "cull", part_context, 0.0, 0.0, 10_000.0)
+	prop.gloss = reader.read_optional_bool(data, "gloss", part_context, false)
 	prop.model_path = reader.read_optional_string(data, "model", part_context)
 	if not prop.model_path.is_empty() and not ModelCache.exists(prop.model_path):
 		reader.add_error(part_context, "modèle introuvable « %s »" % prop.model_path)
