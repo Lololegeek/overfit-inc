@@ -135,7 +135,7 @@ Chaque asset tiers utilisé dans le jeu est listé ici avec sa source et sa lice
 | Interior Tiles | Carrelage du kebab et du pressing | [Poly Haven](https://polyhaven.com/a/interior_tiles) | Charlotte Baglioni | CC0 |
 | Decrepit Wallpaper | Papier peint des faux avis | [Poly Haven](https://polyhaven.com/a/decrepit_wallpaper) | Rob Tuytel | CC0 |
 | Dirty Concrete | Sols du revendeur de GPU et du relais colis | [Poly Haven](https://polyhaven.com/a/dirty_concrete) | Rob Tuytel | CC0 |
-| Sparse Grass | Herbe de la rue (`assets/textures/surfaces/sparse_grass/`) | [Poly Haven](https://polyhaven.com/a/sparse_grass) | Amal Kumar | CC0 |
+| Sparse Grass | Herbe de la rue (`assets/textures/surfaces/sparse_grass/`, teinte ramenée au vert de pelouse) | [Poly Haven](https://polyhaven.com/a/sparse_grass) | Amal Kumar | CC0 |
 | Gravel Floor 02 | Allées du square (`assets/textures/surfaces/gravel_floor_02/`) | [Poly Haven](https://polyhaven.com/a/gravel_floor_02) | Jenelle van Heerden, Dimitrios Savva | CC0 |
 | Precast Stone Paving | Place du square (`assets/textures/surfaces/precast_stone_paving/`) | [Poly Haven](https://polyhaven.com/a/precast_stone_paving) | Dimitrios Savva | CC0 |
 
