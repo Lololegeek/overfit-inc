@@ -1485,13 +1485,13 @@
       },
       {
         "text": "ClosedMind GPT-9\nMaintenant 3 % d'hallucinations en moins\n(et 40 % d'aplomb en plus)",
-        "pos": [-6, 6.1, -23.8],
+        "pos": [-6, 4.45, -23.78],
         "size": 58,
         "color": "#ffffff"
       },
       {
         "text": "DeepSick Labs\nNotre modèle est open source.\nLes poids sont dans un carton, quelque part.",
-        "pos": [22, 9.6, 12.8],
+        "pos": [22, 7.95, 12.78],
         "size": 58,
         "rot": 180,
         "color": "#ffffff"

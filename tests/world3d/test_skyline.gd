@@ -33,7 +33,7 @@ func test_box_batch_merges_boxes_into_one_mesh() -> void:
 
 func test_skyline_closes_both_ends_of_the_street() -> void:
 	var rows: Array[SkylineBuilder.Row] = SkylineBuilder.plan_rows(Rect2(-90, -25, 180, 54), Vector2(260, 150), 10.0)
-	assert_eq(rows.size(), 6, "Deux rangées le long de la rue, deux de chaque côté des deux bouts.")
+	assert_eq(rows.size(), 8, "Deux rangées le long de la rue, deux de part et d'autre de chaque bout, une qui ferme chaque bout.")
 
 
 func test_street_skyline_is_batched() -> void:
@@ -43,3 +43,15 @@ func test_street_skyline_is_batched() -> void:
 	assert_lt(skyline.get_child_count(), 16, "Quelques maillages pour tout le fond de la rue.")
 	var panes: MultiMeshInstance3D = skyline.get_node("Panes") as MultiMeshInstance3D
 	assert_gt(panes.multimesh.instance_count, 300, "Des centaines de fenêtres.")
+
+
+func test_fence_runs_skip_tiny_pieces() -> void:
+	var fence: FenceBatch = FenceBatch.new()
+	fence.add_run(Vector3.ZERO, Vector3(10, 0, 0))
+	fence.add_run(Vector3.ZERO, Vector3(0.2, 0, 0))
+	assert_eq(fence.run_count(), 1)
+	var parent: Node3D = Node3D.new()
+	add_child_autofree(parent)
+	var built: Node3D = fence.build(parent)
+	assert_not_null(built.get_node("Railings"), "Grille en fer.")
+	assert_not_null(built.get_node("Pillars"), "Piliers de pierre.")

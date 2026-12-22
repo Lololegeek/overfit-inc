@@ -113,25 +113,22 @@ static func _bounds(root: Node3D, street: StreetDef, props: PropCatalog) -> void
 		shape.shape = box
 		shape.position = piece.get_center()
 		walls.add_child(shape)
-	# Haies basses le long des limites : on voit pourquoi on ne passe pas.
-	for z: float in [rect.position.y - 0.5, rect.end.y + 0.5]:
-		SceneKit.block(root, Vector3(rect.size.x + 2.0, 1.1, 0.8), Vector3(rect.get_center().x, 0.55, z),
-				Color(0.18, 0.4, 0.2), false)
-	# Aux deux bouts, la rue continue : des haies sur les côtés et des
-	# blocs de chantier en travers de la chaussée et des trottoirs.
+	# Murets de pierre surmontés d'une grille le long des limites : on voit
+	# pourquoi on ne passe pas, comme au bord d'un square. Aux deux bouts, la
+	# rue continue derrière des blocs de chantier en travers de la chaussée.
 	var corridor: float = street.road_width * 0.5 + street.sidewalk_width
+	var fence: FenceBatch = FenceBatch.new()
+	for z: float in [rect.position.y - 0.5, rect.end.y + 0.5]:
+		fence.add_run(Vector3(rect.position.x - 1.0, 0, z), Vector3(rect.end.x + 1.0, 0, z))
 	var barriers: Array[Transform3D] = []
 	for x: float in [rect.position.x - 0.5, rect.end.x + 0.5]:
-		var low: float = -corridor - rect.position.y
-		SceneKit.block(root, Vector3(0.8, 1.1, low), Vector3(x, 0.55, rect.position.y + low * 0.5),
-				Color(0.18, 0.4, 0.2), false)
-		var high: float = rect.end.y - corridor
-		SceneKit.block(root, Vector3(0.8, 1.1, high), Vector3(x, 0.55, corridor + high * 0.5),
-				Color(0.18, 0.4, 0.2), false)
+		fence.add_run(Vector3(x, 0, rect.position.y - 0.5), Vector3(x, 0, -corridor))
+		fence.add_run(Vector3(x, 0, corridor), Vector3(x, 0, rect.end.y + 0.5))
 		var z: float = -corridor + 1.0
 		while z < corridor:
 			barriers.append(Transform3D(Basis(Vector3.UP, PI * 0.5), Vector3(x, 0.0, z)))
 			z += 2.1
+	fence.build(root)
 	var barrier: PropDef = props.find(BARRIER) if props != null else null
 	if barrier != null:
 		root.add_child(PropBuilder.build_row(barrier, Color(0, 0, 0, 0), barriers, false))

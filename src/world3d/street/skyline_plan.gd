@@ -61,13 +61,13 @@ static func row(from_x: float, to_x: float, seed_value: int) -> Array[Building]:
 	var x: float = from_x
 	while x < to_x:
 		var building: Building = Building.new()
-		building.is_tower = rng.randf() < 0.08
+		building.is_tower = rng.randf() < 0.05
 		building.width = rng.randf_range(16.0, 24.0) if building.is_tower else rng.randf_range(8.5, 16.0)
 		building.x = x + building.width * 0.5
 		building.floors = rng.randi_range(9, 13) if building.is_tower else rng.randi_range(3, 6)
 		var facade: Array = FACADES[rng.randi() % FACADES.size()]
-		building.surface = &"concrete" if building.is_tower else facade[0]
-		building.tint = Color(0.82, 0.84, 0.86) if building.is_tower else (facade[1] as Color)
+		building.surface = &"facade_tiles" if building.is_tower else facade[0]
+		building.tint = Color(0.92, 0.93, 0.95) if building.is_tower else (facade[1] as Color)
 		building.shutters = SHUTTERS[rng.randi() % SHUTTERS.size()]
 		building.shop = SHOPS[rng.randi() % SHOPS.size()]
 		building.has_shutters = not building.is_tower and rng.randf() < 0.55

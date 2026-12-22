@@ -9,6 +9,8 @@ extends RefCounted
 const DISTANCE: float = 22.0
 ## Les bouts de la rue sont fermés par des immeubles en travers, au bord du sol.
 const END_INSET: float = 2.0
+## Les immeubles qui ferment la vue, derrière la chaussée qui continue.
+const CLOSER_DISTANCE: float = 26.0
 const FRAME_COLOR: Color = Color(0.92, 0.9, 0.85)
 
 
@@ -78,6 +80,14 @@ static func plan_rows(bounds: Rect2, ground_size: Vector2, road_width: float) ->
 			var hi: float = far if half == 0 else -near
 			row.buildings = SkylinePlan.row(minf(lo * flip, hi * flip), maxf(lo * flip, hi * flip), 0x0E1D + end * 2 + half)
 			rows.append(row)
+		# Plus loin, en travers de la chaussée qui continue : la rue tourne et
+		# on ne voit plus le vide au bout.
+		var closer: Row = Row.new()
+		var back: float = x - CLOSER_DISTANCE if end == 0 else x + CLOSER_DISTANCE
+		closer.placement = Transform3D(basis, Vector3(back, 0.0, 0.0))
+		var span: float = road_width * 0.5 + 16.0
+		closer.buildings = SkylinePlan.row(-span, span, 0x0C10 + end)
+		rows.append(closer)
 	return rows
 
 
