@@ -57,6 +57,19 @@ Chaque asset tiers utilisé dans le jeu est listé ici avec sa source et sa lice
 | Wooden Crate 02 | `assets/models/street/squat/` (Caisses en bois) | [Poly Haven](https://polyhaven.com/a/wooden_crate_02) | James Ray Cock, Jurita Burger | CC0 |
 | Plastic Bottle Gallon | `assets/models/street/squat/` (Bidons d'eau) | [Poly Haven](https://polyhaven.com/a/plastic_bottle_gallon) | Rahul Chaudhary | CC0 |
 | Can Rusted | `assets/models/street/squat/` (Canettes rouillées) | [Poly Haven](https://polyhaven.com/a/can_rusted) | Rahul Chaudhary | CC0 |
+| Metal Tool Chest | `assets/models/decor/metal_tool_chest.glb` | [Poly Haven](https://polyhaven.com/a/metal_tool_chest) | Yann Kervran, John Hutcheson | CC0 |
+| Ladder Sectioned 01 | `assets/models/decor/ladder.glb` | [Poly Haven](https://polyhaven.com/a/ladder_sectioned_01) | MP | CC0 |
+| Cardboard Box 01 | `assets/models/decor/cardboard_box.glb` | [Poly Haven](https://polyhaven.com/a/cardboard_box_01) | Rahul Chaudhary | CC0 |
+| Rubber Duck Toy | `assets/models/decor/rubber_duck.glb` | [Poly Haven](https://polyhaven.com/a/rubber_duck_toy) | Plat251 | CC0 |
+| Retro Multimeter | `assets/models/decor/multimeter.glb` | [Poly Haven](https://polyhaven.com/a/retro_multimeter) | elli moeller | CC0 |
+| Lubricant Spray | `assets/models/decor/lubricant_spray.glb` | [Poly Haven](https://polyhaven.com/a/lubricant_spray) | James Ray Cock | CC0 |
+| Industrial Plastic Container | `assets/models/decor/plastic_container.glb` | [Poly Haven](https://polyhaven.com/a/industrial_pastic_container) | Galo Benivegna | CC0 |
+| Fire Alarm | `assets/models/decor/fire_alarm.glb` | [Poly Haven](https://polyhaven.com/a/fire_alarm) | Slinc | CC0 |
+| Wooden Stool 01 | `assets/models/furniture/wooden_stool.glb` | [Poly Haven](https://polyhaven.com/a/wooden_stool_01) | Kuutti Siitonen | CC0 |
+| Small Oil Can 01 | `assets/models/decor/oil_can.glb` | [Poly Haven](https://polyhaven.com/a/small_oil_can_01) | Raven van de Werken | CC0 |
+| Standing Chalkboard 01 | `assets/models/decor/chalkboard.glb` | [Poly Haven](https://polyhaven.com/a/standing_chalkboard_01) | ParzivalCG | CC0 |
+| Television 01 | `assets/models/decor/old_tv.glb` | [Poly Haven](https://polyhaven.com/a/Television_01) | Gabriel Radić | CC0 |
+| Spray Paint Bottles | `assets/models/decor/spray_paint.glb` | [Poly Haven](https://polyhaven.com/a/spray_paint_bottles) | James Ray Cock | CC0 |
 | Utility Box 01, 02 | `assets/models/street/utility_box_a.glb`, `utility_box_b.glb` | [Poly Haven](https://polyhaven.com/a/utility_box_01) | James Ray Cock | CC0 |
 | Water Manhole Cover | `assets/models/street/manhole.glb` | [Poly Haven](https://polyhaven.com/a/water_manhole_cover) | Raunox | CC0 |
 | Security Light | `assets/models/street/security_light.glb` | [Poly Haven](https://polyhaven.com/a/security_light) | Maximilian Schuster | CC0 |

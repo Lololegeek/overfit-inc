@@ -22,6 +22,19 @@
 [ext_resource type="Texture2D" path="res://assets/textures/screens/screen_terminal.png" id="screen_terminal"]
 [ext_resource type="Script" path="res://src/world3d/interaction/interactable.gd" id="interactable"]
 [ext_resource type="Script" path="res://src/world3d/lighting/daylight_cycle.gd" id="daylight"]
+[ext_resource type="PackedScene" path="res://assets/models/decor/metal_tool_chest.glb" id="decor_tool_chest"]
+[ext_resource type="PackedScene" path="res://assets/models/decor/multimeter.glb" id="decor_multimeter"]
+[ext_resource type="PackedScene" path="res://assets/models/decor/lubricant_spray.glb" id="decor_lube"]
+[ext_resource type="PackedScene" path="res://assets/models/decor/rubber_duck.glb" id="decor_duck"]
+[ext_resource type="PackedScene" path="res://assets/models/decor/cardboard_box.glb" id="decor_box"]
+[ext_resource type="PackedScene" path="res://assets/models/decor/old_tv.glb" id="decor_tv"]
+[ext_resource type="PackedScene" path="res://assets/models/decor/ladder.glb" id="decor_ladder"]
+[ext_resource type="PackedScene" path="res://assets/models/decor/plastic_container.glb" id="decor_container"]
+[ext_resource type="PackedScene" path="res://assets/models/furniture/wooden_stool.glb" id="decor_stool"]
+[ext_resource type="PackedScene" path="res://assets/models/decor/fire_alarm.glb" id="decor_alarm"]
+[ext_resource type="PackedScene" path="res://assets/models/decor/oil_can.glb" id="decor_oil"]
+[ext_resource type="PackedScene" path="res://assets/models/decor/spray_paint.glb" id="decor_spray"]
+[ext_resource type="PackedScene" path="res://assets/models/decor/chalkboard.glb" id="decor_board"]
 
 [sub_resource type="BoxShape3D" id="box_floor"]
 size = Vector3(6.4, 0.1, 7.4)
@@ -67,6 +80,21 @@ size = Vector3(0.9, 2.06, 0.1)
 
 [sub_resource type="BoxShape3D" id="box_a_power"]
 size = Vector3(0.45, 0.55, 0.12)
+
+[sub_resource type="BoxShape3D" id="box_tool_chest"]
+size = Vector3(0.42, 0.66, 0.74)
+
+[sub_resource type="BoxShape3D" id="box_boxes"]
+size = Vector3(0.42, 1.14, 0.52)
+
+[sub_resource type="BoxShape3D" id="box_board"]
+size = Vector3(0.95, 1.5, 0.6)
+
+[sub_resource type="BoxShape3D" id="box_ladder"]
+size = Vector3(0.7, 2.1, 0.2)
+
+[sub_resource type="BoxShape3D" id="box_container"]
+size = Vector3(0.4, 0.42, 0.66)
 
 [node name="Garage" type="Node3D"]
 
@@ -143,6 +171,61 @@ position = Vector3(2.55, 1.45, -3.45)
 [node name="WallClock" parent="Furniture" instance=ExtResource("clock")]
 position = Vector3(2.98, 2.15, 0.9)
 rotation = Vector3(0, 1.5708, 0)
+
+[node name="Clutter" type="Node3D" parent="Furniture"]
+
+[node name="ToolChest" parent="Furniture/Clutter" instance=ExtResource("decor_tool_chest")]
+position = Vector3(2.78, 0, 0.5)
+rotation = Vector3(0, -1.5708, 0)
+
+[node name="Multimeter" parent="Furniture/Clutter" instance=ExtResource("decor_multimeter")]
+position = Vector3(2.8, 0.66, 0.36)
+rotation = Vector3(0, -1.9, 0)
+
+[node name="Lubricant" parent="Furniture/Clutter" instance=ExtResource("decor_lube")]
+position = Vector3(2.85, 0.66, 0.7)
+
+[node name="SprayPaint" parent="Furniture/Clutter" instance=ExtResource("decor_spray")]
+position = Vector3(2.72, 0.66, 0.6)
+rotation = Vector3(0, -1.2, 0)
+
+[node name="DebugDuck" parent="Furniture/Clutter" instance=ExtResource("decor_duck")]
+position = Vector3(0.82, 0.79, -2.72)
+rotation = Vector3(0, 0.35, 0)
+
+[node name="BoxLow" parent="Furniture/Clutter" instance=ExtResource("decor_box")]
+position = Vector3(-1.75, 0, -3.28)
+
+[node name="BoxHigh" parent="Furniture/Clutter" instance=ExtResource("decor_box")]
+position = Vector3(-1.74, 0.34, -3.27)
+rotation = Vector3(0, 0.15, 0)
+
+[node name="OldTv" parent="Furniture/Clutter" instance=ExtResource("decor_tv")]
+position = Vector3(-1.75, 0.68, -3.28)
+rotation = Vector3(0, 0.1, 0)
+
+[node name="Chalkboard" parent="Furniture/Clutter" instance=ExtResource("decor_board")]
+position = Vector3(-0.85, 0, -3.1)
+
+[node name="Ladder" parent="Furniture/Clutter" instance=ExtResource("decor_ladder")]
+position = Vector3(0.2, 0, 3.42)
+rotation = Vector3(0, 3.14159, 0)
+
+[node name="Container" parent="Furniture/Clutter" instance=ExtResource("decor_container")]
+position = Vector3(0.95, 0, 3.22)
+rotation = Vector3(0, 3.14159, 0)
+
+[node name="Stool" parent="Furniture/Clutter" instance=ExtResource("decor_stool")]
+position = Vector3(1.75, 0, 1.55)
+rotation = Vector3(0, 0.4, 0)
+
+[node name="OilCan" parent="Furniture/Clutter" instance=ExtResource("decor_oil")]
+position = Vector3(2.5, 0.96, 1.95)
+rotation = Vector3(0, 1.2, 0)
+
+[node name="FireAlarm" parent="Furniture/Clutter" instance=ExtResource("decor_alarm")]
+position = Vector3(1.05, 2.3, 3.49)
+rotation = Vector3(0, 3.14159, 0)
 
 [node name="Fixtures" type="Node3D" parent="."]
 
@@ -237,6 +320,26 @@ shape = SubResource("box_shelves")
 [node name="ToolCart" type="CollisionShape3D" parent="Collision"]
 position = Vector3(2.55, 0.48, 1.6)
 shape = SubResource("box_cart")
+
+[node name="ToolChest" type="CollisionShape3D" parent="Collision"]
+position = Vector3(2.78, 0.33, 0.5)
+shape = SubResource("box_tool_chest")
+
+[node name="Boxes" type="CollisionShape3D" parent="Collision"]
+position = Vector3(-1.75, 0.57, -3.28)
+shape = SubResource("box_boxes")
+
+[node name="Chalkboard" type="CollisionShape3D" parent="Collision"]
+position = Vector3(-0.85, 0.75, -3.1)
+shape = SubResource("box_board")
+
+[node name="Ladder" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0.2, 1.05, 3.42)
+shape = SubResource("box_ladder")
+
+[node name="Container" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0.95, 0.21, 3.22)
+shape = SubResource("box_container")
 
 [node name="Interactables" type="Node3D" parent="."]
 
