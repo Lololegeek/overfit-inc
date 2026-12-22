@@ -2286,7 +2286,7 @@
       {
         "id": "tree",
         "solid": true,
-        "model": "res://assets/models/street/tree.glb",
+        "model": "res://assets/models/street/tree_leafy.glb",
         "parts": [
           {
             "shape": "cylinder",

@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://dux8xyoarusvg"
-path="res://.godot/imported/tree.glb-218681e7869e9323428636be063152db.scn"
+uid="uid://un0fms8ixdj7j"
+path="res://.godot/imported/tree_leafy.glb-60d20fa6f5241fa047f9e1b15282817b.scn"
 
 [deps]
 
-source_file="res://assets/models/street/tree.glb"
-dest_files=["res://.godot/imported/tree.glb-218681e7869e9323428636be063152db.scn"]
+source_file="res://assets/models/street/tree_leafy.glb"
+dest_files=["res://.godot/imported/tree_leafy.glb-60d20fa6f5241fa047f9e1b15282817b.scn"]
 
 [params]
 

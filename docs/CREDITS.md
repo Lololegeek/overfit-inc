@@ -88,7 +88,7 @@ Chaque asset tiers utilisé dans le jeu est listé ici avec sa source et sa lice
 | Mounted Fluorescent Lights | `assets/models/lighting/mounted_fluorescent_lights.glb` | [Poly Haven](https://polyhaven.com/a/mounted_fluorescent_lights) | Ulan Cabanilla | CC0 |
 | Potted Plant 04 | `assets/models/decor/potted_plant_04.glb` | [Poly Haven](https://polyhaven.com/a/potted_plant_04) | James Ray Cock | CC0 |
 | Power Box 01 | `assets/models/decor/power_box_01.glb` | [Poly Haven](https://polyhaven.com/a/power_box_01) | Rico Cilliers, Yann Kervran | CC0 |
-| Tree Small 02 | `assets/models/street/tree.glb` | [Poly Haven](https://polyhaven.com/a/tree_small_02) | Rico Cilliers | CC0 |
+| Island Tree 02 | `assets/models/street/tree_leafy.glb` (allégé à 70 000 triangles) | [Poly Haven](https://polyhaven.com/a/island_tree_02) | Rob Tuytel, Rico Cilliers | CC0 |
 | Modular Urban Apartments Facade | `assets/models/street/facade/fk_*.glb` | [Poly Haven](https://polyhaven.com/a/modular_urban_apartments_facade) | James Ray Cock | CC0 |
 | Wooden Display Shelves 01 | `assets/models/street/shop/display_shelves.glb` | [Poly Haven](https://polyhaven.com/a/wooden_display_shelves_01) | James Ray Cock | CC0 |
 | Steel Frame Shelves 01 | `assets/models/street/shop/steel_shelves.glb` | [Poly Haven](https://polyhaven.com/a/steel_frame_shelves_01) | James Ray Cock | CC0 |

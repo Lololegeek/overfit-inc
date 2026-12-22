@@ -2,19 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c5uxw7g6ymg8f"
-path="res://.godot/imported/tree_tree_small_02_branch_rough_1k.jpg-a8f024629bc7d322b2449ef08cb1c73e.ctex"
+uid="uid://2356tbgcwnmub"
+path="res://.godot/imported/tree_leafy_island_tree_02_branches_diff.jpg-a9209c550b9f9376efd64d8bce54e1cf.ctex"
 metadata={
 "vram_texture": false
-}
-generator_parameters={
-"md5": "9b18f6abbab5a50cdff1e75b5d159dc9"
 }
 
 [deps]
 
-source_file="res://assets/models/street/tree_tree_small_02_branch_rough_1k.jpg"
-dest_files=["res://.godot/imported/tree_tree_small_02_branch_rough_1k.jpg-a8f024629bc7d322b2449ef08cb1c73e.ctex"]
+source_file="res://assets/models/street/tree_leafy_island_tree_02_branches_diff.jpg"
+dest_files=["res://.godot/imported/tree_leafy_island_tree_02_branches_diff.jpg-a9209c550b9f9376efd64d8bce54e1cf.ctex"]
 
 [params]
 
