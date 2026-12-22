@@ -1,0 +1,2 @@
+model	island_tree_02	models/../raw/street/tree_leafy.glb	45087 Ko	Island Tree 02	Rob Tuytel, Rico Cilliers	1762064
+lighten	island_tree_02	street/tree_leafy	1072212 -> 70000 triangles	10644 Ko
