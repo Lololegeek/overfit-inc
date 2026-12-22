@@ -46,6 +46,51 @@ func _ready() -> void:
 	add_child(_main)
 
 
+var _drove: bool = false
+
+
+## Conduite au clavier simulé, par le vrai chemin des commandes : ligne droite,
+## virage serré, freinage, avec des mesures dans le journal et une capture de
+## chaque phase depuis la caméra de poursuite.
+func _drive_sequence() -> void:
+	_busy = true
+	var world: WorldController = _main.get_node("World") as WorldController
+	world.fades = false
+	var player: FirstPersonPlayer = _main.get_node("Player")
+	var car: OverfitCar = world.car()
+	player.teleport(car.exit_point(), car.global_rotation.y)
+	for frame: int in 5:
+		await get_tree().physics_frame
+	world.start_driving()
+	var phases: Array = [
+		["conduite_ligne_droite", [InputActions.MOVE_FORWARD], 150],
+		["conduite_virage", [InputActions.MOVE_FORWARD, InputActions.MOVE_RIGHT], 50],
+		["conduite_freinage", [InputActions.MOVE_BACK], 25],
+		["conduite_demi_tour", [InputActions.MOVE_FORWARD, InputActions.MOVE_LEFT], 90],
+	]
+	for phase: Array in phases:
+		for action: StringName in phase[1]:
+			Input.action_press(action)
+		for frame: int in int(phase[2]):
+			await get_tree().physics_frame
+			if frame % 10 == 0:
+				print("Conduite %s : %d km/h, lacet %.2f rad/s, dérive %.2f m/s, roues %.2f rad" % [phase[0],
+						car.kmh(), car.physics.yaw_rate, car.physics.lateral, car.physics.steer_angle])
+		await _shot(String(phase[0]) + "_14h")
+		for action: StringName in phase[1]:
+			Input.action_release(action)
+	world.stop_driving()
+	_busy = false
+	_next_view()
+
+
+func _shot(file_name: String) -> void:
+	await RenderingServer.frame_post_draw
+	var image: Image = get_viewport().get_texture().get_image()
+	image.save_jpg(_out.path_join(file_name + ".jpg"), 0.88)
+	print("Capture : %s (%d ms)" % [file_name, Time.get_ticks_msec()])
+
+
 func _process(_delta: float) -> void:
 	_frame += 1
 	if _busy:
@@ -102,6 +147,10 @@ func _shoot_then(file_name: String, next: Callable) -> void:
 
 func _next_view() -> void:
 	_view += 1
+	if _view >= VIEWS.size() and _hour_index == 0 and not _drove:
+		_drove = true
+		_drive_sequence()
+		return
 	if _view >= VIEWS.size():
 		_hour_index += 1
 		if _hour_index >= HOURS.size():
