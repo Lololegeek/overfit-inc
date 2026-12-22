@@ -42,6 +42,8 @@ static func build(parent: Node3D, bounds: Rect2, ground_size: Vector2, road_widt
 		for building: SkylinePlan.Building in row.buildings:
 			_body(bodies, details, row.placement, building)
 			_details(details, row.placement, building, rng)
+			if not building.is_tower:
+				ShopfrontKit.add(details, panes, row.placement, building, rng)
 			for window: Vector3 in SkylinePlan.windows(building):
 				_window(frames, panes, details, row.placement, building, window, rng)
 	for kind: StringName in bodies:
@@ -172,9 +174,6 @@ static func _details(details: Array[Array], placement: Transform3D, building: Sk
 		_box(details, placement, Vector3(x, height + 0.4, -SkylinePlan.DEPTH * 0.5), Vector3(width + 0.4, 0.8, SkylinePlan.DEPTH + 0.4), Color(0.5, 0.52, 0.55))
 		_box(details, placement, Vector3(x + width * 0.2, height + 2.0, -6.0), Vector3(4.0, 2.4, 3.0), Color(0.6, 0.6, 0.6))
 		return
-	# Devanture sombre au rez-de-chaussée, avec son bandeau d'enseigne.
-	_box(details, placement, Vector3(x, 1.55, 0.32), Vector3(width - 1.4, 2.7, 0.06), building.shop)
-	_box(details, placement, Vector3(x, 3.25, 0.36), Vector3(width - 1.0, 0.5, 0.12), building.shop.lightened(0.15))
 	for level: int in building.floors:
 		var y: float = SkylinePlan.GROUND_FLOOR + level * SkylinePlan.FLOOR
 		_box(details, placement, Vector3(x, y, 0.06), Vector3(width, 0.16, 0.14), building.tint.darkened(0.12))
