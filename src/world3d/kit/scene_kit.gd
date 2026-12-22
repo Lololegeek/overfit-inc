@@ -41,6 +41,9 @@ static func sign_label(sign_def: SignDef) -> Label3D:
 	label.modulate = sign_def.color
 	label.outline_size = maxi(4, roundi(sign_def.font_size * 0.1))
 	label.outline_modulate = Color(0, 0, 0, 0.85)
+	if sign_def.has_panel():
+		# Lettrage peint sur la plaque : pas de contour.
+		label.outline_size = 0
 	label.position = sign_def.position
 	label.rotation_degrees.y = sign_def.rotation_y
 	label.width = 2400.0
@@ -50,6 +53,8 @@ static func sign_label(sign_def: SignDef) -> Label3D:
 
 static func add_signs(parent: Node3D, signs: Array[SignDef]) -> void:
 	for sign_def: SignDef in signs:
+		if sign_def.has_panel():
+			parent.add_child(SignBoard.build(sign_def), true)
 		parent.add_child(sign_label(sign_def), true)
 
 

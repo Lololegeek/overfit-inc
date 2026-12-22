@@ -1511,9 +1511,11 @@
       },
       {
         "text": "TRAVAUX · FIBRE POUR L'IA\nFin prévue : en 2031 (estimation IA)",
-        "pos": [37, 1.7, -2.3],
-        "size": 40,
-        "color": "#ffd60a"
+        "pos": [37, 1.35, -2.3],
+        "size": 26,
+        "color": "#17181c",
+        "panel": [2.5, 0.62],
+        "panel_color": "#f2c200"
       },
       {
         "text": "2 %",
