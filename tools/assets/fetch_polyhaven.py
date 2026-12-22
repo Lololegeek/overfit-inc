@@ -2,6 +2,8 @@
 
 Modèles : le glTF est empaqueté en un seul .glb (géométrie et textures dedans).
 Textures : couleur, normale (OpenGL), rugosité et AO en JPEG.
+HDRI : le ciel est ramené en image JPEG (exposition automatique, tonemapping doux),
+bien plus légère qu'un .hdr pour le build web ; le soleil, lui, reste une lumière du jeu.
 Usage :
     python tools/assets/fetch_polyhaven.py model:street_lamp_02:1k:street/lamp_post_b \
         texture:asphalt_04:2k
@@ -97,11 +99,40 @@ def fetch_texture(asset_id: str, resolution: str) -> None:
     note(f"texture\t{asset_id}\t{resolution}\t\t{info.get('name')}\t{', '.join(info.get('authors', {}))}\t")
 
 
+def fetch_hdri(asset_id: str, resolution: str, destination: str, key: float = 0.55) -> None:
+    import cv2  # opencv-python-headless, installé par le workflow
+    import numpy as np
+
+    files = fetch_json(f"{API}/files/{asset_id}")
+    entry = files["hdri"][resolution]["hdr"]
+    source = OUT / "_tmp" / f"{asset_id}.hdr"
+    source.parent.mkdir(parents=True, exist_ok=True)
+    source.write_bytes(fetch(entry["url"]))
+    image = cv2.imread(str(source), cv2.IMREAD_ANYDEPTH | cv2.IMREAD_COLOR).astype(np.float32)
+    height = image.shape[0]
+    sky = image[: height // 2]
+    luminance = sky @ np.array([0.0722, 0.7152, 0.2126], dtype=np.float32)
+    exposure = key / max(float(np.percentile(luminance, 50)), 1e-4)
+    mapped = image * exposure
+    mapped = mapped * (1.0 + mapped / 9.0) / (1.0 + mapped)
+    srgb = np.clip(mapped, 0.0, 1.0) ** (1.0 / 2.2)
+    target = OUT / "sky" / f"{destination}.jpg"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    cv2.imwrite(str(target), (srgb * 255.0 + 0.5).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 90])
+    source.unlink()
+    info = fetch_json(f"{API}/info/{asset_id}")
+    note(f"hdri\t{asset_id}\t{target.relative_to(OUT)}\t{target.stat().st_size // 1024} Ko"
+         f"\t{info.get('name')}\t{', '.join(info.get('authors', {}))}\t")
+
+
 def main(args: list[str]) -> int:
     for spec in args:
         parts = spec.split(":")
         if parts[0] == "model":
             fetch_model(parts[1], parts[2] if len(parts) > 2 else "1k", parts[3] if len(parts) > 3 else parts[1])
+        elif parts[0] == "hdri":
+            fetch_hdri(parts[1], parts[2] if len(parts) > 2 else "2k", parts[3] if len(parts) > 3 else parts[1],
+                       float(parts[4]) if len(parts) > 4 else 0.55)
         elif parts[0] == "texture":
             fetch_texture(parts[1], parts[2] if len(parts) > 2 else "1k")
         else:

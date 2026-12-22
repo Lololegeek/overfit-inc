@@ -49,6 +49,10 @@ jobs:
           mkdir -p ~/blender
           tar -xf /tmp/blender.tar.xz -C ~/blender --strip-components=1
 
+      - name: Bibliothèques Python
+        if: inputs.blender != 'true'
+        run: python3 -m pip install --quiet numpy opencv-python-headless
+
       - name: Lancer le script
         env:
           SCRIPT: ${{ inputs.script }}
