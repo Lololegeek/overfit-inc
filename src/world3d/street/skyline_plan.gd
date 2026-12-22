@@ -89,3 +89,40 @@ static func windows(building: Building) -> Array[Vector3]:
 			var offset: float = (float(column) - float(columns - 1) * 0.5) * WINDOW_STEP
 			result.append(Vector3(building.x + offset, y, 0.0))
 	return result
+
+
+## Trous entre les bâtiments d'un côté de la rue (x de début et de fin), à
+## combler pour que la rue soit bordée d'immeubles mitoyens. Les trous trop
+## étroits ou trop larges (le square) restent ouverts.
+static func gaps(spans: Array[Vector2], min_gap: float = 2.5, max_gap: float = 12.0) -> Array[Vector2]:
+	var sorted: Array[Vector2] = spans.duplicate()
+	sorted.sort_custom(func(a: Vector2, b: Vector2) -> bool: return a.x < b.x)
+	var result: Array[Vector2] = []
+	for index: int in range(1, sorted.size()):
+		var from: float = sorted[index - 1].y
+		var to: float = sorted[index].x
+		if to - from >= min_gap and to - from <= max_gap:
+			result.append(Vector2(from + 0.1, to - 0.1))
+	return result
+
+
+## Immeubles bas qui remplissent exactement des trous de la rue.
+static func infill(holes: Array[Vector2], seed_value: int) -> Array[Building]:
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	rng.seed = seed_value
+	var buildings: Array[Building] = []
+	for hole: Vector2 in holes:
+		var building: Building = Building.new()
+		building.width = hole.y - hole.x
+		building.x = (hole.x + hole.y) * 0.5
+		building.floors = rng.randi_range(1, 3)
+		var facade: Array = FACADES[rng.randi() % FACADES.size()]
+		building.surface = facade[0]
+		building.tint = facade[1]
+		building.shutters = SHUTTERS[rng.randi() % SHUTTERS.size()]
+		building.shop = SHOPS[rng.randi() % SHOPS.size()]
+		building.has_shutters = rng.randf() < 0.6
+		building.has_balconies = false
+		building.has_mansard = rng.randf() < 0.4
+		buildings.append(building)
+	return buildings

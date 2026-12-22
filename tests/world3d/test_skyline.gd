@@ -55,3 +55,9 @@ func test_fence_runs_skip_tiny_pieces() -> void:
 	var built: Node3D = fence.build(parent)
 	assert_not_null(built.get_node("Railings"), "Grille en fer.")
 	assert_not_null(built.get_node("Pillars"), "Piliers de pierre.")
+
+
+func test_gaps_between_street_buildings_are_filled_but_not_the_square() -> void:
+	var spans: Array[Vector2] = [Vector2(-65, -55), Vector2(-49, -41), Vector2(-38, -30), Vector2(14, 22)]
+	var holes: Array[Vector2] = SkylinePlan.gaps(spans)
+	assert_eq(holes.size(), 2, "Les trous de 6 m et de 3 m se comblent, le square de 44 m reste ouvert.")

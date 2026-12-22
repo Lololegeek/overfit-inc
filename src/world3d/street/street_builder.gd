@@ -23,7 +23,7 @@ static func build(street: StreetDef, props: PropCatalog, people: PeopleCatalog =
 	root.name = "Street"
 	_ground(root, street)
 	_bounds(root, street, props)
-	SkylineBuilder.build(root, street.bounds, street.ground_size, street.road_width)
+	SkylineBuilder.build(root, street.bounds, street.ground_size, street.road_width, street.buildings)
 	var buildings: Node3D = Node3D.new()
 	buildings.name = "Buildings"
 	root.add_child(buildings)

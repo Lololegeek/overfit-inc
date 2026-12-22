@@ -11,6 +11,8 @@ const DISTANCE: float = 22.0
 const END_INSET: float = 2.0
 ## Les immeubles qui ferment la vue, derrière la chaussée qui continue.
 const CLOSER_DISTANCE: float = 26.0
+## Recul des immeubles mitoyens derrière la façade de leurs voisins.
+const INFILL_SETBACK: float = 0.15
 const FRAME_COLOR: Color = Color(0.92, 0.9, 0.85)
 
 
@@ -18,13 +20,18 @@ const FRAME_COLOR: Color = Color(0.92, 0.9, 0.85)
 class Row:
 	var placement: Transform3D
 	var buildings: Array[SkylinePlan.Building]
+	## Immeubles mitoyens de la rue (solides), pas ceux du fond.
+	var is_infill: bool = false
 
 
-static func build(parent: Node3D, bounds: Rect2, ground_size: Vector2, road_width: float) -> Node3D:
+static func build(parent: Node3D, bounds: Rect2, ground_size: Vector2, road_width: float,
+		street_buildings: Array[BuildingDef] = []) -> Node3D:
 	var skyline: Node3D = Node3D.new()
 	skyline.name = "Skyline"
 	parent.add_child(skyline)
 	var rows: Array[Row] = plan_rows(bounds, ground_size, road_width)
+	rows.append_array(infill_rows(street_buildings))
+	_infill_collisions(skyline, rows)
 	var bodies: Dictionary[StringName, BoxBatch] = {}
 	var details: Array[Array] = []
 	var frames: Array[Transform3D] = []
@@ -47,6 +54,56 @@ static func build(parent: Node3D, bounds: Rect2, ground_size: Vector2, road_widt
 	skyline.add_child(_frame_multimesh(frames))
 	skyline.add_child(_pane_multimesh(panes))
 	return skyline
+
+
+## Immeubles mitoyens dans les trous entre les bâtiments de la rue, façade
+## alignée sur celle de leurs voisins.
+static func infill_rows(street_buildings: Array[BuildingDef]) -> Array[Row]:
+	var rows: Array[Row] = []
+	for side: int in 2:
+		var spans: Array[Vector2] = []
+		var front: float = INF
+		for building: BuildingDef in street_buildings:
+			var north: bool = building.position.z < 0.0
+			if north != (side == 0):
+				continue
+			spans.append(Vector2(building.position.x - building.size.x * 0.5, building.position.x + building.size.x * 0.5))
+			var face: float = absf(building.position.z) - building.size.z * 0.5
+			front = minf(front, face)
+		if spans.size() < 2:
+			continue
+		var row: Row = Row.new()
+		row.is_infill = true
+		var holes: Array[Vector2] = SkylinePlan.gaps(spans)
+		if side == 0:
+			row.placement = Transform3D(Basis.IDENTITY, Vector3(0, 0, -front - INFILL_SETBACK))
+		else:
+			row.placement = Transform3D(Basis(Vector3.UP, PI), Vector3(0, 0, front + INFILL_SETBACK))
+			var mirrored: Array[Vector2] = []
+			for hole: Vector2 in holes:
+				mirrored.append(Vector2(-hole.y, -hole.x))
+			holes = mirrored
+		row.buildings = SkylinePlan.infill(holes, 0x1F11 + side)
+		rows.append(row)
+	return rows
+
+
+## Les immeubles mitoyens sont au bord du trottoir : on ne doit pas les traverser.
+static func _infill_collisions(parent: Node3D, rows: Array[Row]) -> void:
+	var body: StaticBody3D = StaticBody3D.new()
+	body.name = "InfillCollision"
+	for row: Row in rows:
+		if not row.is_infill:
+			continue
+		for building: SkylinePlan.Building in row.buildings:
+			var shape: CollisionShape3D = CollisionShape3D.new()
+			var box: BoxShape3D = BoxShape3D.new()
+			box.size = Vector3(building.width, building.height(), SkylinePlan.DEPTH)
+			shape.shape = box
+			shape.transform = row.placement * Transform3D(Basis.IDENTITY,
+					Vector3(building.x, building.height() * 0.5, -SkylinePlan.DEPTH * 0.5))
+			body.add_child(shape)
+	parent.add_child(body)
 
 
 ## Les rangées : une derrière chaque trottoir, et une en travers de chaque bout
