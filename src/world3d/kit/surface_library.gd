@@ -69,6 +69,19 @@ static func material(kind: StringName, tint: Color = Color.WHITE) -> StandardMat
 	return mat
 
 
+## Matériau d'une sorte de surface teinté par la couleur des sommets : une
+## seule surface pour des blocs de teintes différentes (voir BoxBatch).
+static func vertex_tinted(kind: StringName) -> StandardMaterial3D:
+	var key: String = "%s:vertex" % kind
+	if _materials.has(key):
+		return _materials[key]
+	var mat: StandardMaterial3D = material(kind).duplicate() as StandardMaterial3D
+	mat.vertex_color_use_as_albedo = true
+	mat.vertex_color_is_srgb = true
+	_materials[key] = mat
+	return mat
+
+
 static func _load(texture_id: String, map: String) -> Texture2D:
 	var path: String = ROOT % [texture_id, map]
 	if not ResourceLoader.exists(path):

@@ -117,6 +117,7 @@ func _refresh(hour: float) -> void:
 	_sky_material.ground_horizon_color = horizon.darkened(0.4)
 	# Le ciel en photo s'il est là ; sinon, le jour, ciel physique éclairé par
 	# le soleil et, la nuit, le dégradé sombre.
+	NightGlass.set_night(1.0 - day)
 	if _photo != null:
 		_photo.apply(light)
 		_sky.sky_material = _photo.material

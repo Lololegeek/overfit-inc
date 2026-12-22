@@ -57,3 +57,10 @@ textures/vram_compression/import_etc2_astc=true
 [gui]
 
 theme/custom_font="res://assets/fonts/Inter-Medium.otf"
+
+[shader_globals]
+
+night_light={
+"type": "float",
+"value": 0.0
+}

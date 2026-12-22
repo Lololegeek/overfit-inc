@@ -1,0 +1,45 @@
+extends GutTest
+
+
+func test_rows_are_continuous_town_buildings() -> void:
+	var row: Array[SkylinePlan.Building] = SkylinePlan.row(-100.0, 100.0, 7)
+	assert_gt(row.size(), 8, "Une rangée de vraie ville, pas trois blocs.")
+	for building: SkylinePlan.Building in row:
+		assert_between(building.floors, 3, 13)
+		assert_gt(building.window_columns(), 0)
+	assert_lte(row[0].x - row[0].width * 0.5, -99.9, "La rangée commence au bord.")
+	assert_gte(row[-1].x + row[-1].width * 0.5, 100.0, "Et va jusqu'au bout.")
+
+
+func test_every_floor_has_its_windows() -> void:
+	var building: SkylinePlan.Building = SkylinePlan.row(0.0, 12.0, 3)[0]
+	var windows: Array[Vector3] = SkylinePlan.windows(building)
+	assert_eq(windows.size(), building.floors * building.window_columns())
+	for window: Vector3 in windows:
+		assert_gt(window.y, SkylinePlan.GROUND_FLOOR, "Pas de fenêtre d'étage au rez-de-chaussée.")
+
+
+func test_box_batch_merges_boxes_into_one_mesh() -> void:
+	var batch: BoxBatch = BoxBatch.new()
+	batch.add(Transform3D.IDENTITY, Vector3(2, 3, 4), Color.RED)
+	batch.add(Transform3D(Basis.IDENTITY, Vector3(10, 0, 0)), Vector3.ONE, Color.BLUE)
+	assert_eq(batch.box_count(), 2)
+	var mesh: ArrayMesh = batch.commit()
+	assert_eq(mesh.get_surface_count(), 1, "Un seul appel de dessin.")
+	var box: AABB = mesh.get_aabb()
+	assert_almost_eq(box.size.x, 11.5, 0.001)
+	assert_almost_eq(box.size.y, 3.0, 0.001)
+
+
+func test_skyline_closes_both_ends_of_the_street() -> void:
+	var rows: Array[SkylineBuilder.Row] = SkylineBuilder.plan_rows(Rect2(-90, -25, 180, 54), Vector2(260, 150), 10.0)
+	assert_eq(rows.size(), 6, "Deux rangées le long de la rue, deux de chaque côté des deux bouts.")
+
+
+func test_street_skyline_is_batched() -> void:
+	var parent: Node3D = Node3D.new()
+	add_child_autofree(parent)
+	var skyline: Node3D = SkylineBuilder.build(parent, Rect2(-90, -25, 180, 54), Vector2(260, 150), 10.0)
+	assert_lt(skyline.get_child_count(), 16, "Quelques maillages pour tout le fond de la rue.")
+	var panes: MultiMeshInstance3D = skyline.get_node("Panes") as MultiMeshInstance3D
+	assert_gt(panes.multimesh.instance_count, 300, "Des centaines de fenêtres.")

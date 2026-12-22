@@ -9,20 +9,17 @@ const CURB_TINT: Color = Color(0.92, 0.92, 0.9)
 const LINE_COLOR: Color = Color(0.95, 0.9, 0.7)
 const DASH_LENGTH: float = 3.0
 const DASH_GAP: float = 4.0
-const SKYLINE_COLOR: Color = Color(0.32, 0.34, 0.42)
-const SKYLINE_DEPTH: float = 14.0
-const SKYLINE_WINDOW: StringName = &"window_far"
+const BARRIER: StringName = &"barrier"
 ## Volume de la rumeur de la ville, partout dans la rue.
 const AMBIENCE_DB: float = -16.0
-const SKYLINE_SURFACES: Array[StringName] = [&"concrete", &"facade_tiles", &"red_brick", &"plaster"]
 
 
 static func build(street: StreetDef, props: PropCatalog, people: PeopleCatalog = null) -> Node3D:
 	var root: Node3D = Node3D.new()
 	root.name = "Street"
 	_ground(root, street)
-	_bounds(root, street)
-	_skyline(root, street, props)
+	_bounds(root, street, props)
+	SkylineBuilder.build(root, street.bounds, street.ground_size, street.road_width)
 	var buildings: Node3D = Node3D.new()
 	buildings.name = "Buildings"
 	root.add_child(buildings)
@@ -62,22 +59,29 @@ static func _ground(root: Node3D, street: StreetDef) -> void:
 	root.add_child(ground)
 	SceneKit.surface_block(ground, Vector3(street.ground_size.x, 0.2, street.ground_size.y), Vector3(0, -0.1, 0),
 			&"grass", Color.WHITE.lerp(street.ground_color, 0.25))
-	SceneKit.surface_block(ground, Vector3(street.road_length, 0.02, street.road_width), Vector3(0, 0.01, 0),
+	# La chaussée continue jusqu'aux immeubles qui ferment les deux bouts.
+	var length: float = visual_road_length(street)
+	SceneKit.surface_block(ground, Vector3(length, 0.02, street.road_width), Vector3(0, 0.01, 0),
 			&"asphalt", Color.WHITE, false)
 	var walk_z: float = (street.road_width + street.sidewalk_width) * 0.5
 	for side: float in [-1.0, 1.0]:
-		SceneKit.surface_block(ground, Vector3(street.road_length, 0.05, street.sidewalk_width - CURB_WIDTH),
+		SceneKit.surface_block(ground, Vector3(length, 0.05, street.sidewalk_width - CURB_WIDTH),
 				Vector3(0, 0.025, side * (walk_z + CURB_WIDTH * 0.5)), &"pavement")
-		SceneKit.surface_block(ground, Vector3(street.road_length, 0.07, CURB_WIDTH),
+		SceneKit.surface_block(ground, Vector3(length, 0.07, CURB_WIDTH),
 				Vector3(0, 0.035, side * (street.road_width * 0.5 + CURB_WIDTH * 0.5)), &"concrete", CURB_TINT)
-	var x: float = -street.road_length * 0.5 + DASH_GAP
-	while x < street.road_length * 0.5 - DASH_LENGTH:
+	var x: float = -length * 0.5 + DASH_GAP
+	while x < length * 0.5 - DASH_LENGTH:
 		SceneKit.block(ground, Vector3(DASH_LENGTH, 0.025, 0.18), Vector3(x + DASH_LENGTH * 0.5, 0.02, 0),
 				LINE_COLOR, false, 0.2)
 		x += DASH_LENGTH + DASH_GAP
 
 
-static func _bounds(root: Node3D, street: StreetDef) -> void:
+## Longueur dessinée de la chaussée : jusqu'au trottoir des immeubles du bout.
+static func visual_road_length(street: StreetDef) -> float:
+	return street.ground_size.x - 2.0 * (SkylineBuilder.END_INSET + street.sidewalk_width)
+
+
+static func _bounds(root: Node3D, street: StreetDef, props: PropCatalog) -> void:
 	var walls: StaticBody3D = StaticBody3D.new()
 	walls.name = "Bounds"
 	root.add_child(walls)
@@ -100,39 +104,21 @@ static func _bounds(root: Node3D, street: StreetDef) -> void:
 	for z: float in [rect.position.y - 0.5, rect.end.y + 0.5]:
 		SceneKit.block(root, Vector3(rect.size.x + 2.0, 1.1, 0.8), Vector3(rect.get_center().x, 0.55, z),
 				Color(0.18, 0.4, 0.2), false)
+	# Aux deux bouts, la rue continue : des haies sur les côtés et des
+	# blocs de chantier en travers de la chaussée et des trottoirs.
+	var corridor: float = street.road_width * 0.5 + street.sidewalk_width
+	var barriers: Array[Transform3D] = []
 	for x: float in [rect.position.x - 0.5, rect.end.x + 0.5]:
-		SceneKit.block(root, Vector3(0.8, 1.1, rect.size.y + 2.0), Vector3(x, 0.55, rect.get_center().y),
+		var low: float = -corridor - rect.position.y
+		SceneKit.block(root, Vector3(0.8, 1.1, low), Vector3(x, 0.55, rect.position.y + low * 0.5),
 				Color(0.18, 0.4, 0.2), false)
-
-
-static func _skyline(root: Node3D, street: StreetDef, props: PropCatalog) -> void:
-	var skyline: Node3D = Node3D.new()
-	skyline.name = "Skyline"
-	root.add_child(skyline)
-	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
-	rng.seed = 0x0F17
-	var rect: Rect2 = street.bounds
-	var windows: Array[Transform3D] = []
-	for z: float in [rect.position.y - 22.0, rect.end.y + 22.0]:
-		# Les immeubles du fond regardent la rue.
-		var facing: float = 1.0 if z < 0.0 else -1.0
-		var basis: Basis = Basis.IDENTITY if facing > 0.0 else Basis(Vector3.UP, PI)
-		var x: float = rect.position.x - 20.0
-		while x < rect.end.x + 20.0:
-			var width: float = rng.randf_range(10.0, 22.0)
-			var height: float = rng.randf_range(12.0, 45.0)
-			var tone: Color = SKYLINE_COLOR.lightened(rng.randf_range(-0.12, 0.12))
-			SceneKit.surface_block(skyline, Vector3(width, height, SKYLINE_DEPTH), Vector3(x + width * 0.5, height * 0.5, z),
-					SKYLINE_SURFACES[rng.randi() % SKYLINE_SURFACES.size()], tone.lightened(0.45), false)
-			var front: float = z + facing * SKYLINE_DEPTH * 0.5
-			var columns: int = floori((width - 1.5) / FacadeLayout.WINDOW_STEP)
-			var y: float = FacadeLayout.WINDOW_SILL
-			while y + FacadeLayout.WINDOW_SIZE.y < height - 0.6:
-				for column: int in columns:
-					var offset: float = (float(column) - float(columns - 1) * 0.5) * FacadeLayout.WINDOW_STEP
-					windows.append(Transform3D(basis, Vector3(x + width * 0.5 + offset, y, front)))
-				y += FacadeLayout.FLOOR_HEIGHT
-			x += width + rng.randf_range(2.0, 8.0)
-	var window_prop: PropDef = props.find(SKYLINE_WINDOW)
-	if window_prop != null and not windows.is_empty():
-		skyline.add_child(PropBuilder.build_row(window_prop, Color(0, 0, 0, 0), windows, false))
+		var high: float = rect.end.y - corridor
+		SceneKit.block(root, Vector3(0.8, 1.1, high), Vector3(x, 0.55, corridor + high * 0.5),
+				Color(0.18, 0.4, 0.2), false)
+		var z: float = -corridor + 1.0
+		while z < corridor:
+			barriers.append(Transform3D(Basis(Vector3.UP, PI * 0.5), Vector3(x, 0.0, z)))
+			z += 2.1
+	var barrier: PropDef = props.find(BARRIER) if props != null else null
+	if barrier != null:
+		root.add_child(PropBuilder.build_row(barrier, Color(0, 0, 0, 0), barriers, false))
