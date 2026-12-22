@@ -155,6 +155,7 @@ func _next_view() -> void:
 		_hour_index += 1
 		if _hour_index >= HOURS.size():
 			print("GPU : %s · %s" % [RenderingServer.get_video_adapter_name(), RenderingServer.get_current_rendering_method()])
+			_busy = true
 			get_tree().quit()
 			return
 		(_main.get_node("GameTime") as GameTime).skip_to(HOURS[_hour_index])
