@@ -364,6 +364,20 @@ Piège : un script lancé avec `-s` n'a pas les autoloads (`EventBus`). Pour tes
 - Chargement web : les textures sont déjà en WebP 512 px et les .glb ne sont pas exportés (textures extraites) ; pas de gain simple restant hors du moteur lui-même (`index.wasm`).
 - Joué en ligne dans Firefox (rendu logiciel) : écran titre, nouvelle partie, garage, marche jusqu'au PC et bureau Overfit OS avec toutes les icônes ; Pioupiou, Folies et Objectifs (trophées) ouverts et lisibles en v0.99.1 ; en v0.105.0, posts de bienvenue au jour 1, boutons « Publier aujourd'hui » (excuses grisées sans panne), publication d'un post et hype qui monte, vérifiés à l'écran ; en v0.113.0, embauche, carte de moral (70/100, +4 % de rendement) et fête d'équipe (85/100, bouton grisé ensuite) vérifiées à l'écran ; en v0.118.4, la Banque montre « dès 5 000 € gagnés (vous en êtes à 1 500 €) » ; en v0.125.0, démarrage, PC et Mail vérifiés. En rendu logiciel, le temps de jeu avance très lentement (2 h 30 de jeu en 5 minutes réelles à x3, au lieu d'un jour et demi) : impossible d'atteindre le jour 3 pour voir le défi de la semaine à l'écran.
 
+### Journée du 22/12/2026 : rue, garage et conduite (v0.145 → v0.164)
+
+- Ciel photo (jour, crépuscule, nuit) qui suit l'heure, immeubles du fond en rangées de ville française (`SkylinePlan`, `SkylineBuilder`, 8 rangées, fenêtres qui s'allument la nuit par `NightGlass`), immeubles mitoyens dans les trous de la rue, cheminées posées sur les toits.
+- Devantures au rez-de-chaussée (`ShopfrontKit`) : piliers, enseigne, vitrine qui s'allume la nuit, porte vitrée, store rayé ou rideau métallique.
+- Sols : place pavée, allées de gravier, pelouse verte (`sparse_grass` recoloré), muret et grille autour de la rue, halos des lampadaires la nuit (`StreetLighting`), plaques d'égout, armoires électriques, jardinières, voiture bâchée.
+- Arbres feuillus : `island_tree_02` de Poly Haven allégé à 70 000 triangles par `tools/assets/decimate_polyhaven.py` (Blender en CI).
+- Voitures arrondies (`art/blender/car_v2.py`, caisse lissée, passages de roues, vitrage, optiques).
+- Panneaux sur plaque et poteaux (`SignDef.panel`, `SignBoard`) ; paroles des passants dans une bulle sombre, cachée derrière les murs et au-delà de 16 m (`SpeechBubble`).
+- Garage encombré de startup : établi, servante, échelle, cartons, tableau noir « TODO », affiches, câbles, panneau « NE PAS DÉBRANCHER ».
+- Conduite refaite (`CarPhysics`, modèle bicyclette) : pneus qui adhèrent selon leur dérive jusqu'à une limite (l'arrière plus que l'avant, donc pas de tête-à-queue), volant progressif et braquage limité à 0,95 g à haute vitesse, au pas la voiture tourne autour de son essieu arrière (rayon d'environ 4 m), freins à 10,5 m/s², frein moteur, glissade le long des murs au lieu de rebondir. La caisse penche dans les virages et au freinage, la caméra suit avec un temps de retard, l'angle de vue s'ouvre avec la vitesse, et au tactile accélérateur et volant sont deux axes séparés.
+- Outils : `tools/street_shots.tscn` (captures jour et nuit, rue et garage, plus une conduite filmée avec mesures dans le journal), workflows `captures.yml` et `assets.yml` qui publient sur des branches `ci-out/*`.
+- Poids v0.164.3 : web 59 Mo, Android 79 Mo, Windows 122 Mo (v0.145.1 : 47, 67 et 102 Mo).
+- Reste visible : la camionnette du kebab est encore un bloc, le tableau noir est petit vu de loin.
+
 ## 5. Tâche en cours
 
 Rien en cours. Points à vérifier en jouant :
