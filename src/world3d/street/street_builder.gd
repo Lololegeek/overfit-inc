@@ -33,6 +33,9 @@ static func build(street: StreetDef, props: PropCatalog, people: PeopleCatalog =
 	decor.name = "Decor"
 	root.add_child(decor)
 	SceneKit.place_all(decor, PigeonFlock.without_pigeons(street.placements), props)
+	# Halos et lumières des lampadaires la nuit (vraies lumières avec le rendu avancé).
+	root.add_child(StreetLighting.create(street.placements,
+			RenderingServer.get_current_rendering_method() != "gl_compatibility"))
 	var flock: PigeonFlock = PigeonFlock.new()
 	flock.setup(PigeonFlock.take_pigeons(street.placements), props)
 	root.add_child(flock)

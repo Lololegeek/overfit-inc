@@ -19,6 +19,8 @@ const LAMPS: Array[Color] = [
 const LIT_SHARE: float = 0.38
 
 static var _material: ShaderMaterial = null
+## Nuit en cours (0 le jour, 1 la nuit), pour ce qui doit s'allumer avec elle.
+static var amount: float = 0.0
 
 
 static func material() -> ShaderMaterial:
@@ -41,5 +43,6 @@ static func is_model_glass(material: Material) -> bool:
 
 
 ## Règle la nuit pour toutes les vitres (0 le jour, 1 la nuit).
-static func set_night(amount: float) -> void:
-	RenderingServer.global_shader_parameter_set(GLOBAL, clampf(amount, 0.0, 1.0))
+static func set_night(value: float) -> void:
+	amount = clampf(value, 0.0, 1.0)
+	RenderingServer.global_shader_parameter_set(GLOBAL, amount)
