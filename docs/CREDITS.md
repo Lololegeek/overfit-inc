@@ -119,6 +119,16 @@ Chaque asset tiers utilisé dans le jeu est listé ici avec sa source et sa lice
 | Decrepit Wallpaper | Papier peint des faux avis | [Poly Haven](https://polyhaven.com/a/decrepit_wallpaper) | Rob Tuytel | CC0 |
 | Dirty Concrete | Sols du revendeur de GPU et du relais colis | [Poly Haven](https://polyhaven.com/a/dirty_concrete) | Rob Tuytel | CC0 |
 
+## Ciels
+
+Panoramas HDRI ramenés en JPEG par `tools/assets/fetch_polyhaven.py` (`assets/textures/sky/`).
+
+| Asset | Fichier | Source | Auteur | Licence |
+|---|---|---|---|---|
+| Kloofendal 48d Partly Cloudy (Pure Sky) | `sky_day.jpg` | [Poly Haven](https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky) | Greg Zaal, Jarod Guest | CC0 |
+| Belfast Sunset (Pure Sky) | `sky_dusk.jpg` | [Poly Haven](https://polyhaven.com/a/belfast_sunset_puresky) | Greg Zaal, Dimitrios Savva, Jarod Guest | CC0 |
+| Kloppenheim 02 (Pure Sky) | `sky_night.jpg` | [Poly Haven](https://polyhaven.com/a/kloppenheim_02_puresky) | Greg Zaal, Jarod Guest | CC0 |
+
 ## Modèles du projet
 
 Modélisés pour Overfit Inc. dans `art/blender/garage.blend` : baie 42U et ses équipements, PC tour, écran 27", clavier et souris, chaise de bureau, lit sur palettes, coque du garage. Les images d'écran sont générées par script.

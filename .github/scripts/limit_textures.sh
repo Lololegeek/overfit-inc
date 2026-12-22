@@ -14,3 +14,10 @@ while IFS= read -r -d '' file; do
   count=$((count + 1))
 done < <(find assets/models assets/textures/surfaces \( -name '*.jpg.import' -o -name '*.png.import' \) -print0)
 echo "Textures plafonnées à ${limit} px : ${count}"
+# Les ciels en photo (panoramas 4096 px) passent à quatre fois la limite.
+sky_limit=$((limit * 4))
+for file in assets/textures/sky/*.jpg.import; do
+  [[ -f "$file" ]] || continue
+  sed -i -E "s|^process/size_limit=.*|process/size_limit=${sky_limit}|" "$file"
+done
+echo "Ciels plafonnés à ${sky_limit} px"

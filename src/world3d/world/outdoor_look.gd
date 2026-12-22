@@ -27,6 +27,8 @@ var _environment: Environment
 var _sky_material: ProceduralSkyMaterial = ProceduralSkyMaterial.new()
 var _day_sky: PhysicalSkyMaterial = PhysicalSkyMaterial.new()
 var _sky: Sky = Sky.new()
+## Ciel en photo (null si ses panoramas manquent : le ciel calculé reste).
+var _photo: PhotoSky = null
 var _indoor_background: Environment.BGMode = Environment.BG_COLOR
 var _indoor_ambient: Color = Color.WHITE
 var _indoor_ambient_energy: float = 0.35
@@ -58,6 +60,7 @@ static func create(environment: Environment) -> OutdoorLook:
 	look._day_sky.sun_disk_scale = 1.2
 	look._day_sky.use_debanding = true
 	look.sun.visible = false
+	look._photo = PhotoSky.create(GROUND)
 	return look
 
 
@@ -112,8 +115,13 @@ func _refresh(hour: float) -> void:
 	_sky_material.sky_top_color = NIGHT_TOP.lerp(DAY_TOP, day)
 	_sky_material.sky_horizon_color = horizon
 	_sky_material.ground_horizon_color = horizon.darkened(0.4)
-	# Le jour, ciel physique éclairé par le soleil ; la nuit, le dégradé sombre.
-	_sky.sky_material = _day_sky if light > 0.0 else _sky_material
+	# Le ciel en photo s'il est là ; sinon, le jour, ciel physique éclairé par
+	# le soleil et, la nuit, le dégradé sombre.
+	if _photo != null:
+		_photo.apply(light)
+		_sky.sky_material = _photo.material
+	else:
+		_sky.sky_material = _day_sky if light > 0.0 else _sky_material
 	_environment.ambient_light_color = NIGHT_AMBIENT.lerp(DAY_AMBIENT, day)
 	_environment.ambient_light_sky_contribution = lerpf(0.0, 1.0, day)
 	_environment.ambient_light_energy = lerpf(0.45, 1.0, day)
