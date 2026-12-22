@@ -210,7 +210,7 @@ def car(length: float, axle: float, with_wheels: bool) -> list:
         mod.solver = "EXACT"
         apply_all(body)
         bpy.data.objects.remove(cutter)
-        objs.append(cylinder("ArchLiner", 0.385, 1.62, (0.0, y, 0.36), m["rubber"]))
+        objs.append(liner(m, y))
     objs.append(body)
     # Vitrage : pare-brise incliné, pavillon, lunette arrière.
     belt = 0.98
@@ -227,21 +227,20 @@ def car(length: float, axle: float, with_wheels: bool) -> list:
     objs.append(glass)
     # Pavillon peint posé sur le vitrage.
     roof = [
-        (-0.36 * k, 0.6, 0.035, belt + 0.455, 4.0),
-        (-0.2 * k, 0.68, 0.04, belt + 0.465, 4.0),
-        (0.75 * k, 0.68, 0.04, belt + 0.465, 4.0),
-        (1.05 * k, 0.62, 0.035, belt + 0.44, 4.0),
+        (-0.3 * k, 0.6, 0.03, belt + 0.45, 4.0),
+        (-0.18 * k, 0.69, 0.035, belt + 0.455, 4.0),
+        (0.55 * k, 0.69, 0.035, belt + 0.455, 4.0),
+        (0.9 * k, 0.64, 0.03, belt + 0.42, 4.0),
     ]
     top = loft("CarRoof", roof, m["paint"], ring=20)
     smooth(top, 1)
     objs.append(top)
     # Montants peints (A, B, C) de chaque côté.
     for side in (-1.0, 1.0):
-        objs.append(box("PillarA", (0.06, 0.07, 0.56), (side * 0.71, -0.66 * k, belt + 0.22), m["paint"], 0.02, rot=(-48.0, 0.0, side * -4.0)))
-        objs.append(box("PillarB", (0.06, 0.1, 0.46), (side * 0.735, 0.2 * k, belt + 0.22), m["paint"], 0.02))
-        objs.append(box("PillarC", (0.06, 0.22, 0.48), (side * 0.72, 1.33 * k, belt + 0.2), m["paint"], 0.02, rot=(38.0, 0.0, 0.0)))
-        # Rétroviseur, poignées.
-        objs.append(sphere("Mirror", (0.07, 0.11, 0.06), (side * 0.95, -0.95 * k, belt + 0.04), m["paint"]))
+        objs.append(box("PillarB", (0.05, 0.09, 0.42), (side * 0.73, 0.2 * k, belt + 0.22), m["paint"], 0.02))
+        # Rétroviseur sur son pied, poignées.
+        objs.append(box("MirrorArm", (0.12, 0.05, 0.04), (side * 0.8, -0.86 * k, belt + 0.06), m["black"], 0.01))
+        objs.append(sphere("Mirror", (0.06, 0.1, 0.06), (side * 0.88, -0.86 * k, belt + 0.08), m["paint"]))
         objs.append(box("Handle", (0.02, 0.16, 0.025), (side * 0.9, -0.1 * k, belt - 0.06), m["chrome"], 0.008))
         objs.append(box("Handle", (0.02, 0.16, 0.025), (side * 0.9, 0.82 * k, belt - 0.06), m["chrome"], 0.008))
         # Optiques.
@@ -258,6 +257,19 @@ def car(length: float, axle: float, with_wheels: bool) -> list:
             for y in (-axle, axle):
                 objs += wheel(m, (x, y, 0.33))
     return objs
+
+
+def liner(m: dict, y: float) -> bpy.types.Object:
+    """Doublure noire du passage de roue : seulement la moitié haute."""
+    arch = cylinder("ArchLiner", 0.385, 1.62, (0.0, y, 0.36), m["rubber"])
+    keep = box("ArchKeep", (2.0, 1.0, 0.5), (0.0, y, 0.6), m["rubber"])
+    mod = arch.modifiers.new("Half", "BOOLEAN")
+    mod.operation = "INTERSECT"
+    mod.object = keep
+    mod.solver = "EXACT"
+    apply_all(arch)
+    bpy.data.objects.remove(keep)
+    return arch
 
 
 def wheel(m: dict, loc) -> list:
