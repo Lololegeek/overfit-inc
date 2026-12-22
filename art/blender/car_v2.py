@@ -281,33 +281,12 @@ def export(objs: list, name: str) -> None:
     print(f"export {name}")
 
 
-def preview(name: str) -> None:
-    """Rendu Workbench de contrôle (trois quarts avant), sans GPU."""
-    scene = bpy.context.scene
-    scene.render.engine = "BLENDER_WORKBENCH"
-    scene.display.shading.color_type = "MATERIAL"
-    scene.display.shading.light = "STUDIO"
-    scene.render.resolution_x = 900
-    scene.render.resolution_y = 560
-    cam_data = bpy.data.cameras.new("Cam")
-    cam = link(bpy.data.objects.new("Cam", cam_data))
-    cam.location = (4.6, -5.2, 2.3)
-    direction = Vector((0.0, 0.0, 0.7)) - cam.location
-    cam.rotation_euler = direction.to_track_quat("-Z", "Y").to_euler()
-    scene.camera = cam
-    out = OUT.parent.parent / "preview"
-    out.mkdir(parents=True, exist_ok=True)
-    scene.render.filepath = str(out / f"{name}.png")
-    bpy.ops.render.render(write_still=True)
-
-
 def main() -> None:
     reset()
     export(car(3.7, 1.2, False), "car_body")
     reset()
     _materials.clear()
     export(car(4.1, 1.3, True), "parked_car")
-    preview("parked_car")
 
 
 main()
