@@ -35,6 +35,8 @@
 [ext_resource type="PackedScene" path="res://assets/models/decor/oil_can.glb" id="decor_oil"]
 [ext_resource type="PackedScene" path="res://assets/models/decor/spray_paint.glb" id="decor_spray"]
 [ext_resource type="PackedScene" path="res://assets/models/decor/chalkboard.glb" id="decor_board"]
+[ext_resource type="FontFile" path="res://assets/fonts/InterDisplay-Black.otf" id="poster_font"]
+[ext_resource type="FontFile" path="res://assets/fonts/Inter-Medium.otf" id="chalk_font"]
 
 [sub_resource type="BoxShape3D" id="box_floor"]
 size = Vector3(6.4, 0.1, 7.4)
@@ -95,6 +97,31 @@ size = Vector3(0.7, 2.1, 0.2)
 
 [sub_resource type="BoxShape3D" id="box_container"]
 size = Vector3(0.4, 0.42, 0.66)
+
+[sub_resource type="BoxMesh" id="mesh_poster"]
+size = Vector3(0.9, 1.2, 0.01)
+
+[sub_resource type="BoxMesh" id="mesh_sign"]
+size = Vector3(0.6, 0.4, 0.01)
+
+[sub_resource type="BoxMesh" id="mesh_cable"]
+size = Vector3(1.0, 0.018, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="mat_poster_violet"]
+albedo_color = Color(0.25, 0.12, 0.5, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="mat_poster_night"]
+albedo_color = Color(0.06, 0.09, 0.18, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="mat_sign_yellow"]
+albedo_color = Color(0.98, 0.8, 0.1, 1)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="mat_cable"]
+albedo_color = Color(0.03, 0.03, 0.035, 1)
+roughness = 0.5
 
 [node name="Garage" type="Node3D"]
 
@@ -226,6 +253,95 @@ rotation = Vector3(0, 1.2, 0)
 [node name="FireAlarm" parent="Furniture/Clutter" instance=ExtResource("decor_alarm")]
 position = Vector3(1.05, 2.3, 3.49)
 rotation = Vector3(0, 3.14159, 0)
+
+[node name="Wall" type="Node3D" parent="Furniture"]
+
+[node name="ChalkTodo" type="Label3D" parent="Furniture/Wall"]
+transform = Transform3D(1, 0, 0, 0, 0.9703, -0.2419, 0, 0.2419, 0.9703, -0.85, 0.98, -2.87)
+pixel_size = 0.0015
+modulate = Color(0.93, 0.93, 0.88, 0.92)
+outline_size = 0
+font = ExtResource("chalk_font")
+font_size = 30
+text = "TODO
+1. Signer un client
+2. Payer le loyer de Mamie
+3. Rendre la RX 6600 à Kévin
+4. AGI (vendredi)"
+horizontal_alignment = 0
+width = 440.0
+autowrap_mode = 3
+
+[node name="PosterOverfit" type="MeshInstance3D" parent="Furniture/Wall"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -2.99, 1.75, 2.45)
+mesh = SubResource("mesh_poster")
+surface_material_override/0 = SubResource("mat_poster_violet")
+
+[node name="PosterOverfitText" type="Label3D" parent="Furniture/Wall"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -2.98, 1.75, 2.45)
+pixel_size = 0.002
+modulate = Color(1, 1, 1, 1)
+outline_size = 0
+font = ExtResource("poster_font")
+font_size = 54
+text = "OVERFIT INC.
+
+On ne surapprend
+jamais assez."
+width = 400.0
+autowrap_mode = 3
+
+[node name="PosterAgi" type="MeshInstance3D" parent="Furniture/Wall"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 2.99, 1.85, 1.7)
+mesh = SubResource("mesh_poster")
+surface_material_override/0 = SubResource("mat_poster_night")
+
+[node name="PosterAgiText" type="Label3D" parent="Furniture/Wall"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 2.98, 1.85, 1.7)
+pixel_size = 0.002
+modulate = Color(0.55, 0.85, 1, 1)
+outline_size = 0
+font = ExtResource("poster_font")
+font_size = 50
+text = "OBJECTIF
+AGI
+
+(d'ici vendredi,
+si le Wi-Fi tient)"
+width = 400.0
+autowrap_mode = 3
+
+[node name="SignServer" type="MeshInstance3D" parent="Furniture/Wall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.75, 1.95, -3.49)
+mesh = SubResource("mesh_sign")
+surface_material_override/0 = SubResource("mat_sign_yellow")
+
+[node name="SignServerText" type="Label3D" parent="Furniture/Wall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.75, 1.95, -3.48)
+pixel_size = 0.0016
+modulate = Color(0.08, 0.08, 0.08, 1)
+outline_size = 0
+font = ExtResource("poster_font")
+font_size = 40
+text = "NE PAS DÉBRANCHER
+(c'est le serveur)"
+width = 360.0
+autowrap_mode = 3
+
+[node name="CableRackDesk" type="MeshInstance3D" parent="Furniture/Wall"]
+transform = Transform3D(2.6, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0.012, -3.42)
+mesh = SubResource("mesh_cable")
+surface_material_override/0 = SubResource("mat_cable")
+
+[node name="CablePower" type="MeshInstance3D" parent="Furniture/Wall"]
+transform = Transform3D(1.15, 0, 0, 0, 1, 0, 0, 0, 1, 2.05, 0.012, -3.45)
+mesh = SubResource("mesh_cable")
+surface_material_override/0 = SubResource("mat_cable")
+
+[node name="CableDrop" type="MeshInstance3D" parent="Furniture/Wall"]
+transform = Transform3D(0, -1.4, 0, 1, 0, 0, 0, 0, 1, 2.6, 0.72, -3.47)
+mesh = SubResource("mesh_cable")
+surface_material_override/0 = SubResource("mat_cable")
 
 [node name="Fixtures" type="Node3D" parent="."]
 
