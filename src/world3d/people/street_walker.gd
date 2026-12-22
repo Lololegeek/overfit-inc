@@ -38,7 +38,7 @@ var _timer: float = 0.0
 var _cooldown: float = 0.0
 var _body: Node3D
 var _player: AnimationPlayer
-var _label: Label3D
+var _label: SpeechBubble
 var _gait: StringName = &"Walk"
 
 
@@ -93,7 +93,7 @@ func advance(delta: float, player: Vector3) -> void:
 		Stage.CHAT:
 			_face(Vector2(player.x - position.x, player.z - position.z), delta)
 			if _timer <= 0.0:
-				_label.text = ""
+				_label.say("")
 				_resume()
 
 
@@ -112,11 +112,11 @@ func _walk(delta: float) -> void:
 ## Le livreur ne s'arrête jamais : il crie en doublant le joueur.
 func _rush(delta: float, player: Vector3) -> void:
 	if _timer <= 0.0 and not _label.text.is_empty():
-		_label.text = ""
+		_label.say("")
 	if _in_the_way(player) or (_cooldown <= 0.0 and _near(player, BUMP_DISTANCE * 2.0)):
 		_cooldown = CHAT_COOLDOWN * 0.5
 		_timer = SHOUT_TIME
-		_label.text = _lines[_rng.randi() % _lines.size()]
+		_label.say(_lines[_rng.randi() % _lines.size()])
 	_walk(delta)
 
 
@@ -135,7 +135,7 @@ func _chat(player: Vector3) -> void:
 	stage = Stage.CHAT
 	_timer = CHAT_TIME
 	_cooldown = CHAT_COOLDOWN
-	_label.text = _lines[_rng.randi() % _lines.size()]
+	_label.say(_lines[_rng.randi() % _lines.size()])
 	_animate(&"Idle_Talking")
 	rotation.y = atan2(player.x - position.x, player.z - position.z)
 

@@ -26,7 +26,7 @@ var _velocity: Vector3 = Vector3.ZERO
 var _timer: float = 0.0
 var _body: Node3D
 var _player: AnimationPlayer
-var _label: Label3D
+var _label: SpeechBubble
 var _line: String
 
 
@@ -59,7 +59,7 @@ func advance(delta: float) -> void:
 		Stage.LEAP:
 			if _timer >= LEAP_TIME:
 				_velocity = _launch_velocity()
-				_label.text = ""
+				_label.say("")
 				SoundLibrary.play_at(self, &"scream", Vector3(0, 1.6, 0), -2.0, 60.0)
 				_enter(Stage.FALL, &"Jump")
 		Stage.FALL:
@@ -75,7 +75,7 @@ func advance(delta: float) -> void:
 				_enter(Stage.LIE, &"Death01")
 		Stage.LIE:
 			if _timer >= LIE_TIME:
-				_label.text = _line
+				_label.say(_line)
 				_enter(Stage.GET_UP, &"")
 				_play_backwards(&"Death01")
 		Stage.GET_UP:
