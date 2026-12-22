@@ -18,6 +18,12 @@ const VIEWS: Array = [
 	["tour", Vector3(62, 1.7, -4.0), 0.0, 10.0],
 ]
 const HOURS: Array[int] = [14, 22]
+## Vues du garage (repère du garage, avant de sortir), à la première heure.
+const GARAGE_VIEWS: Array = [
+	["garage_vers_porte", Vector3(1.5, 1.7, -1.9), 180.0, -8.0],
+	["garage_vers_lit", Vector3(2.4, 1.7, -2.6), 150.0, -12.0],
+	["garage_vers_bureau", Vector3(-2.3, 1.7, 3.0), -36.0, -10.0],
+]
 
 var _main: Node
 var _frame: int = 0
@@ -26,6 +32,7 @@ var _hour_index: int = 0
 var _view: int = -1
 var _wait: int = 0
 var _busy: bool = false
+var _garage_view: int = -1
 
 
 func _ready() -> void:
@@ -49,7 +56,13 @@ func _process(_delta: float) -> void:
 	if _frame < WARMUP_FRAMES:
 		return
 	if _frame == WARMUP_FRAMES:
-		_shoot_then("garage_dedans_%02dh" % HOURS[0], _open_door)
+		_shoot_then("garage_dedans_%02dh" % HOURS[0], _next_garage_view)
+		return
+	if _garage_view >= 0 and _garage_view < GARAGE_VIEWS.size():
+		_wait += 1
+		if _wait < SETTLE_FRAMES:
+			return
+		_shoot_then("%s_%02dh" % [GARAGE_VIEWS[_garage_view][0], HOURS[0]], _next_garage_view)
 		return
 	if _view < 0:
 		_next_view()
@@ -58,6 +71,18 @@ func _process(_delta: float) -> void:
 	if _wait < SETTLE_FRAMES:
 		return
 	_shoot_then("%s_%02dh" % [VIEWS[_view][0], HOURS[_hour_index]], _next_view)
+
+
+func _next_garage_view() -> void:
+	_garage_view += 1
+	if _garage_view >= GARAGE_VIEWS.size():
+		_open_door()
+		return
+	var view: Array = GARAGE_VIEWS[_garage_view]
+	var player: FirstPersonPlayer = _main.get_node("Player")
+	player.teleport((view[1] as Vector3) - Vector3(0, 1.7, 0), deg_to_rad(view[2]))
+	(player.get_node("Head") as Node3D).rotation.x = deg_to_rad(view[3])
+	_wait = 0
 
 
 func _open_door() -> void:
