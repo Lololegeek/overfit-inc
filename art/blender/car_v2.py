@@ -227,17 +227,17 @@ def car(length: float, axle: float, with_wheels: bool) -> list:
     objs.append(glass)
     # Pavillon peint posé sur le vitrage.
     roof = [
-        (-0.3 * k, 0.6, 0.03, belt + 0.45, 4.0),
-        (-0.18 * k, 0.69, 0.035, belt + 0.455, 4.0),
-        (0.55 * k, 0.69, 0.035, belt + 0.455, 4.0),
-        (0.9 * k, 0.64, 0.03, belt + 0.42, 4.0),
+        (-0.3 * k, 0.56, 0.03, belt + 0.45, 4.0),
+        (-0.18 * k, 0.63, 0.035, belt + 0.455, 4.0),
+        (0.55 * k, 0.63, 0.035, belt + 0.455, 4.0),
+        (0.9 * k, 0.58, 0.03, belt + 0.42, 4.0),
     ]
     top = loft("CarRoof", roof, m["paint"], ring=20)
     smooth(top, 1)
     objs.append(top)
     # Montants peints (A, B, C) de chaque côté.
     for side in (-1.0, 1.0):
-        objs.append(box("PillarB", (0.05, 0.09, 0.42), (side * 0.73, 0.2 * k, belt + 0.22), m["paint"], 0.02))
+        objs.append(box("PillarB", (0.05, 0.09, 0.42), (side * 0.665, 0.2 * k, belt + 0.21), m["paint"], 0.02))
         # Rétroviseur sur son pied, poignées.
         objs.append(box("MirrorArm", (0.12, 0.05, 0.04), (side * 0.8, -0.86 * k, belt + 0.06), m["black"], 0.01))
         objs.append(sphere("Mirror", (0.06, 0.1, 0.06), (side * 0.88, -0.86 * k, belt + 0.08), m["paint"]))
