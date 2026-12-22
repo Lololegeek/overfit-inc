@@ -2,9 +2,9 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dx6jt2au0pt5h"
-path.s3tc="res://.godot/imported/roughness.jpg-119f48b058147e376592a6bb14cb2c81.s3tc.ctex"
-path.etc2="res://.godot/imported/roughness.jpg-119f48b058147e376592a6bb14cb2c81.etc2.ctex"
+uid="uid://aequk77ojbvp7"
+path.s3tc="res://.godot/imported/roughness.jpg-295f9f7f2bb76fb0db07cf1004d8dfcc.s3tc.ctex"
+path.etc2="res://.godot/imported/roughness.jpg-295f9f7f2bb76fb0db07cf1004d8dfcc.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -12,8 +12,8 @@ metadata={
 
 [deps]
 
-source_file="res://assets/textures/surfaces/leafy_grass/roughness.jpg"
-dest_files=["res://.godot/imported/roughness.jpg-119f48b058147e376592a6bb14cb2c81.s3tc.ctex", "res://.godot/imported/roughness.jpg-119f48b058147e376592a6bb14cb2c81.etc2.ctex"]
+source_file="res://assets/textures/surfaces/gravel_floor_02/roughness.jpg"
+dest_files=["res://.godot/imported/roughness.jpg-295f9f7f2bb76fb0db07cf1004d8dfcc.s3tc.ctex", "res://.godot/imported/roughness.jpg-295f9f7f2bb76fb0db07cf1004d8dfcc.etc2.ctex"]
 
 [params]
 

@@ -24,6 +24,16 @@ var signs: Array[SignDef] = []
 var talks: Array[TalkDef] = []
 ## Passants posés dans la rue.
 var people: Array[PersonDef] = []
+## Sols posés sur l'herbe (place pavée, allées de gravier) : sorte de surface
+## (SurfaceLibrary) et rectangle (x, z) occupé. Dans les données : centre
+## [x, 0, z] et taille [largeur, 0, profondeur].
+var areas: Array[Area] = []
+
+
+## Un sol posé sur l'herbe.
+class Area:
+	var surface: StringName
+	var rect: Rect2
 
 
 static func load_file(reader: DataReader, props: PropCatalog, path: String = DEFAULT_PATH) -> StreetDef:
@@ -63,6 +73,15 @@ static func from_dict(data: Dictionary, context: String, reader: DataReader, pro
 	for record: Dictionary in reader.read_records(data, "talks", context):
 		street.talks.append(TalkDef.from_dict(record, "%s.talks" % context, reader))
 	street.people = PersonDef.read_list(data, context, reader)
+	for record: Dictionary in reader.read_records(data, "areas", context):
+		var area: Area = Area.new()
+		area.surface = StringName(reader.read_string(record, "surface", "%s.areas" % context))
+		if not SurfaceLibrary.has(area.surface):
+			reader.add_error("%s.areas" % context, "surface inconnue « %s »" % area.surface)
+		var center: Vector3 = KitReader.vec3(record, "pos", "%s.areas" % context, reader)
+		var size: Vector3 = KitReader.vec3(record, "size", "%s.areas" % context, reader, Vector3.ONE)
+		area.rect = Rect2(Vector2(center.x - size.x * 0.5, center.z - size.z * 0.5), Vector2(size.x, size.z))
+		street.areas.append(area)
 	return street
 
 

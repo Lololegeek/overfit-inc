@@ -13,7 +13,9 @@ const ROOT: String = "res://assets/textures/surfaces/%s/%s.jpg"
 const SURFACES: Dictionary[StringName, Dictionary] = {
 	&"asphalt": {"texture": "asphalt_02", "tile": 5.0},
 	&"pavement": {"texture": "concrete_pavement", "tile": 2.5},
-	&"grass": {"texture": "leafy_grass", "tile": 3.0},
+	&"grass": {"texture": "sparse_grass", "tile": 4.0},
+	&"gravel": {"texture": "gravel_floor_02", "tile": 3.0},
+	&"plaza": {"texture": "precast_stone_paving", "tile": 2.6},
 	&"red_brick": {"texture": "red_brick_03", "tile": 2.2},
 	&"painted_brick": {"texture": "painted_brick", "tile": 2.4},
 	&"white_brick": {"texture": "white_bricks", "tile": 2.2},

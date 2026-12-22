@@ -6,6 +6,8 @@ extends RefCounted
 
 const CURB_WIDTH: float = 0.3
 const CURB_TINT: Color = Color(0.92, 0.92, 0.9)
+## Un enrobé un peu plus sombre que la photo : les marquages ressortent.
+const ASPHALT_TINT: Color = Color(0.74, 0.74, 0.76)
 const LINE_COLOR: Color = Color(0.95, 0.9, 0.7)
 const DASH_LENGTH: float = 3.0
 const DASH_GAP: float = 4.0
@@ -59,10 +61,15 @@ static func _ground(root: Node3D, street: StreetDef) -> void:
 	root.add_child(ground)
 	SceneKit.surface_block(ground, Vector3(street.ground_size.x, 0.2, street.ground_size.y), Vector3(0, -0.1, 0),
 			&"grass", Color.WHITE.lerp(street.ground_color, 0.25))
+	# Place pavée et allées, à peine au-dessus de l'herbe.
+	for area: StreetDef.Area in street.areas:
+		var center: Vector2 = area.rect.get_center()
+		SceneKit.surface_block(ground, Vector3(area.rect.size.x, 0.04, area.rect.size.y),
+				Vector3(center.x, 0.02, center.y), area.surface, Color.WHITE, false)
 	# La chaussée continue jusqu'aux immeubles qui ferment les deux bouts.
 	var length: float = visual_road_length(street)
 	SceneKit.surface_block(ground, Vector3(length, 0.02, street.road_width), Vector3(0, 0.01, 0),
-			&"asphalt", Color.WHITE, false)
+			&"asphalt", ASPHALT_TINT, false)
 	var walk_z: float = (street.road_width + street.sidewalk_width) * 0.5
 	for side: float in [-1.0, 1.0]:
 		SceneKit.surface_block(ground, Vector3(length, 0.05, street.sidewalk_width - CURB_WIDTH),

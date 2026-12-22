@@ -12,6 +12,12 @@
       "rot": 90,
       "color": "#6d28d9"
     },
+    "areas": [
+      {"surface": "plaza", "pos": [-4.0, 0, -15.6], "size": [24.0, 0, 12.6]},
+      {"surface": "gravel", "pos": [-21.0, 0, -15.0], "size": [10.0, 0, 3.0]},
+      {"surface": "gravel", "pos": [10.5, 0, -15.6], "size": [5.0, 0, 3.0]},
+      {"surface": "gravel", "pos": [-4.0, 0, -9.6], "size": [3.0, 0, 1.4]}
+    ],
     "buildings": [
       {
         "id": "garage",

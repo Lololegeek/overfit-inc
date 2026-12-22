@@ -99,7 +99,6 @@ Chaque asset tiers utilisé dans le jeu est listé ici avec sa source et sa lice
 | Painted Plaster Wall | Murs et plafonds du garage et des boutiques | [Poly Haven](https://polyhaven.com/a/painted_plaster_wall) | Amal Kumar | CC0 |
 | Asphalt 02 | Chaussée de la rue | [Poly Haven](https://polyhaven.com/a/asphalt_02) | Rob Tuytel | CC0 |
 | Concrete Pavement | Trottoirs | [Poly Haven](https://polyhaven.com/a/concrete_pavement) | Charlotte Baglioni | CC0 |
-| Leafy Grass | Pelouses et parc | [Poly Haven](https://polyhaven.com/a/leafy_grass) | Charlotte Baglioni | CC0 |
 | Red Brick 03 | Façades en brique rouge | [Poly Haven](https://polyhaven.com/a/red_brick_03) | Rob Tuytel | CC0 |
 | White Plaster 02 | Façades enduites | [Poly Haven](https://polyhaven.com/a/white_plaster_02) | Rob Tuytel | CC0 |
 | Painted Brick | Façades en brique peinte | [Poly Haven](https://polyhaven.com/a/painted_brick) | Amal Kumar | CC0 |
@@ -118,6 +117,9 @@ Chaque asset tiers utilisé dans le jeu est listé ici avec sa source et sa lice
 | Interior Tiles | Carrelage du kebab et du pressing | [Poly Haven](https://polyhaven.com/a/interior_tiles) | Charlotte Baglioni | CC0 |
 | Decrepit Wallpaper | Papier peint des faux avis | [Poly Haven](https://polyhaven.com/a/decrepit_wallpaper) | Rob Tuytel | CC0 |
 | Dirty Concrete | Sols du revendeur de GPU et du relais colis | [Poly Haven](https://polyhaven.com/a/dirty_concrete) | Rob Tuytel | CC0 |
+| Sparse Grass | Herbe de la rue (`assets/textures/surfaces/sparse_grass/`) | [Poly Haven](https://polyhaven.com/a/sparse_grass) | Amal Kumar | CC0 |
+| Gravel Floor 02 | Allées du square (`assets/textures/surfaces/gravel_floor_02/`) | [Poly Haven](https://polyhaven.com/a/gravel_floor_02) | Jenelle van Heerden, Dimitrios Savva | CC0 |
+| Precast Stone Paving | Place du square (`assets/textures/surfaces/precast_stone_paving/`) | [Poly Haven](https://polyhaven.com/a/precast_stone_paving) | Dimitrios Savva | CC0 |
 
 ## Ciels
 
