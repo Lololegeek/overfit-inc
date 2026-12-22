@@ -4,8 +4,8 @@ extends Node
 ## d'assets. Enregistre des PNG dans le dossier donné (user://shots sinon).
 ## Usage : godot --path . --resolution 1600x900 tools/street_shots.tscn -- [high] [dossier]
 
-const WARMUP_FRAMES: int = 150
-const SETTLE_FRAMES: int = 45
+const WARMUP_FRAMES: int = 40
+const SETTLE_FRAMES: int = 10
 ## Nom, position (repère de la rue), cap et tangage en degrés.
 const VIEWS: Array = [
 	["rue_garage", Vector3(-8, 1.7, 7.0), -90.0, -3.0],
@@ -70,7 +70,7 @@ func _shoot_then(file_name: String, next: Callable) -> void:
 	await RenderingServer.frame_post_draw
 	var image: Image = get_viewport().get_texture().get_image()
 	image.save_png(_out.path_join(file_name + ".png"))
-	print("Capture : %s" % file_name)
+	print("Capture : %s (%d ms)" % [file_name, Time.get_ticks_msec()])
 	_busy = false
 	next.call()
 

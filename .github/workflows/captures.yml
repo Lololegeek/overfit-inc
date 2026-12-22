@@ -37,18 +37,19 @@ jobs:
       - name: Captures PC (Forward+, préréglage haut)
         run: |
           mkdir -p shots/pc
-          timeout 900 xvfb-run -a -s "-screen 0 1600x900x24" \
-            godot --path . --resolution 1600x900 --rendering-driver vulkan \
-            tools/street_shots.tscn -- high "$PWD/shots/pc" 2>&1 | grep -v "^\s*at:" | tail -40
+          timeout 1500 xvfb-run -a -s "-screen 0 1280x720x24" \
+            godot --path . --resolution 1280x720 --rendering-driver vulkan \
+            tools/street_shots.tscn -- high "$PWD/shots/pc" 2>&1 | grep -v "^\s*at:" | tail -40 || true
 
       - name: Captures téléphone et web (Compatibility, moyen)
         run: |
           mkdir -p shots/mobile
-          timeout 900 xvfb-run -a -s "-screen 0 1280x720x24" \
+          timeout 1500 xvfb-run -a -s "-screen 0 1280x720x24" \
             godot --path . --resolution 1280x720 --rendering-method gl_compatibility \
-            tools/street_shots.tscn -- medium "$PWD/shots/mobile" 2>&1 | grep -v "^\s*at:" | tail -40
+            tools/street_shots.tscn -- medium "$PWD/shots/mobile" 2>&1 | grep -v "^\s*at:" | tail -40 || true
 
       - uses: actions/upload-artifact@v5
+        if: always()
         with:
           name: ${{ inputs.label }}
           path: shots/
