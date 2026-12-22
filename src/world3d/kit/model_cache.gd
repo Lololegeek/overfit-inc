@@ -8,6 +8,8 @@ extends RefCounted
 
 const PAINT_PREFIX: String = "Paint"
 const GLOSS_METALLIC: float = 0.35
+const POSTER_MATERIAL: String = "StreetPoster"
+const POSTER_COLOR: Color = Color(0.07, 0.09, 0.2)
 const GLOSS_ROUGHNESS: float = 0.24
 
 
@@ -50,6 +52,9 @@ static func pieces(path: String) -> Array:
 				# Vitres de fenêtres : reflet du ciel le jour, allumées la nuit.
 				if NightGlass.is_model_glass(material):
 					instance.mesh.surface_set_material(surface, NightGlass.material())
+				# Affiches publicitaires : un fond sombre, pour que leur texte se lise.
+				elif material != null and material.resource_name == POSTER_MATERIAL:
+					instance.mesh.surface_set_material(surface, _poster_material())
 				if material != null and material.resource_name.begins_with(PAINT_PREFIX):
 					piece.paint_surfaces.append(surface)
 			result.append(piece)
@@ -86,6 +91,16 @@ static func painted(material: Material, tint: Color, gloss: bool = false) -> Mat
 			standard.clearcoat_roughness = 0.06
 	_painted[key] = copy
 	return copy
+
+
+static func _poster_material() -> StandardMaterial3D:
+	var mat: StandardMaterial3D = StandardMaterial3D.new()
+	mat.albedo_color = POSTER_COLOR
+	mat.roughness = 0.6
+	mat.emission_enabled = true
+	mat.emission = POSTER_COLOR
+	mat.emission_energy_multiplier = 0.6
+	return mat
 
 
 static func _relative_transform(node: Node3D, root: Node) -> Transform3D:

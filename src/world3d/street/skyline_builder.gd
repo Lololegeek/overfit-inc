@@ -191,7 +191,10 @@ static func _details(details: Array[Array], placement: Transform3D, building: Sk
 	var chimneys: int = rng.randi_range(1, 3)
 	for index: int in chimneys:
 		var cx: float = x + rng.randf_range(-width * 0.4, width * 0.4)
-		_box(details, placement, Vector3(cx, height + 2.6, -rng.randf_range(4.0, 10.0)), Vector3(0.7, 1.8, 0.9), Color(0.62, 0.38, 0.3))
+		# Posées sur le toit (ou dépassant de la mansarde), jamais en l'air.
+		var base: float = height + (1.2 if building.has_mansard else 0.0)
+		var tall: float = rng.randf_range(1.2, 2.0)
+		_box(details, placement, Vector3(cx, base + tall * 0.5, -rng.randf_range(4.0, 10.0)), Vector3(0.7, tall, 0.9), Color(0.62, 0.38, 0.3))
 
 
 static func _window(frames: Array[Transform3D], panes: Array[Array], details: Array[Array], placement: Transform3D,
