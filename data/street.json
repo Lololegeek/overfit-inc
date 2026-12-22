@@ -1376,20 +1376,66 @@
         "tint": "#2a9d8f"
       },
       {
-        "prop": "parked_car",
+        "prop": "covered_car",
         "pos": [54, 0, -3.4],
-        "rot": 90,
-        "tint": "#ffbe0b"
+        "rot": 90
       },
       {
-        "prop": "parked_car",
+        "prop": "covered_car",
         "pos": [74, 0, 3.4],
-        "rot": -90,
-        "tint": "#adb5bd"
+        "rot": -88
       },
       {
         "prop": "barrier",
         "pos": [36, 0, -2.2]
+      },
+      {
+        "prop": "manhole",
+        "pos": [-86, 0.02, -2.4],
+        "repeat": [8, 24, 0]
+      },
+      {
+        "prop": "manhole",
+        "pos": [-66, 0.02, 2.4],
+        "rot": 40,
+        "repeat": [6, 26, 0]
+      },
+      {
+        "prop": "utility_box",
+        "pos": [-52.5, 0, -8.6]
+      },
+      {
+        "prop": "utility_box_wide",
+        "pos": [24.0, 0, -8.6]
+      },
+      {
+        "prop": "utility_box",
+        "pos": [-10.0, 0, 8.7],
+        "rot": 180
+      },
+      {
+        "prop": "utility_box_wide",
+        "pos": [61.0, 0, 8.7],
+        "rot": 180
+      },
+      {
+        "prop": "security_light",
+        "pos": [-56.0, 4.2, -8.95]
+      },
+      {
+        "prop": "security_light",
+        "pos": [-64.0, 4.2, -8.95]
+      },
+      {
+        "prop": "planter_box",
+        "pos": [-37.2, 0, -8.75],
+        "repeat": [3, 1.1, 0]
+      },
+      {
+        "prop": "planter_box",
+        "pos": [-30.6, 0, 8.75],
+        "rot": 180,
+        "repeat": [3, 1.1, 0]
       },
       {
         "prop": "barrier",

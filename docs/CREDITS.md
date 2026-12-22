@@ -57,6 +57,11 @@ Chaque asset tiers utilisé dans le jeu est listé ici avec sa source et sa lice
 | Wooden Crate 02 | `assets/models/street/squat/` (Caisses en bois) | [Poly Haven](https://polyhaven.com/a/wooden_crate_02) | James Ray Cock, Jurita Burger | CC0 |
 | Plastic Bottle Gallon | `assets/models/street/squat/` (Bidons d'eau) | [Poly Haven](https://polyhaven.com/a/plastic_bottle_gallon) | Rahul Chaudhary | CC0 |
 | Can Rusted | `assets/models/street/squat/` (Canettes rouillées) | [Poly Haven](https://polyhaven.com/a/can_rusted) | Rahul Chaudhary | CC0 |
+| Utility Box 01, 02 | `assets/models/street/utility_box_a.glb`, `utility_box_b.glb` | [Poly Haven](https://polyhaven.com/a/utility_box_01) | James Ray Cock | CC0 |
+| Water Manhole Cover | `assets/models/street/manhole.glb` | [Poly Haven](https://polyhaven.com/a/water_manhole_cover) | Raunox | CC0 |
+| Security Light | `assets/models/street/security_light.glb` | [Poly Haven](https://polyhaven.com/a/security_light) | Maximilian Schuster | CC0 |
+| Covered Car | `assets/models/street/covered_car.glb` | [Poly Haven](https://polyhaven.com/a/covered_car) | MP | CC0 |
+| Planter Box 01 | `assets/models/street/planter_box.glb` | [Poly Haven](https://polyhaven.com/a/planter_box_01) | James Ray Cock | CC0 |
 | Shelf 01 | `assets/models/street/shelf.glb` | [Poly Haven](https://polyhaven.com/a/Shelf_01) | Gabriel Radić | CC0 |
 | Cardboard Box 01 | `assets/models/street/cardboard_box.glb` | [Poly Haven](https://polyhaven.com/a/cardboard_box_01) | Rahul Chaudhary | CC0 |
 | Rubber Duck Toy | `assets/models/street/duck.glb` | [Poly Haven](https://polyhaven.com/a/rubber_duck_toy) | Plat251 | CC0 |

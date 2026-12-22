@@ -2537,6 +2537,42 @@
         "cull": 20
       },
       {
+        "id": "utility_box",
+        "solid": true,
+        "model": "res://assets/models/street/utility_box_a.glb",
+        "cull": 60
+      },
+      {
+        "id": "utility_box_wide",
+        "solid": true,
+        "model": "res://assets/models/street/utility_box_b.glb",
+        "cull": 60
+      },
+      {
+        "id": "manhole",
+        "solid": false,
+        "model": "res://assets/models/street/manhole.glb",
+        "cull": 45
+      },
+      {
+        "id": "security_light",
+        "solid": false,
+        "model": "res://assets/models/street/security_light.glb",
+        "cull": 50
+      },
+      {
+        "id": "covered_car",
+        "solid": true,
+        "model": "res://assets/models/street/covered_car.glb",
+        "cull": 120
+      },
+      {
+        "id": "planter_box",
+        "solid": false,
+        "model": "res://assets/models/street/planter_box.glb",
+        "cull": 40
+      },
+      {
         "id": "shelf",
         "solid": true,
         "model": "res://assets/models/street/shelf.glb",

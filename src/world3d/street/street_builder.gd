@@ -11,6 +11,8 @@ const ASPHALT_TINT: Color = Color(0.74, 0.74, 0.76)
 const LINE_COLOR: Color = Color(0.95, 0.9, 0.7)
 const DASH_LENGTH: float = 3.0
 const DASH_GAP: float = 4.0
+const EDGE_LINE_WIDTH: float = 0.12
+const EDGE_LINE_INSET: float = 0.45
 const BARRIER: StringName = &"barrier"
 ## Volume de la rumeur de la ville, partout dans la rue.
 const AMBIENCE_DB: float = -16.0
@@ -76,6 +78,10 @@ static func _ground(root: Node3D, street: StreetDef) -> void:
 				Vector3(0, 0.025, side * (walk_z + CURB_WIDTH * 0.5)), &"pavement")
 		SceneKit.surface_block(ground, Vector3(length, 0.07, CURB_WIDTH),
 				Vector3(0, 0.035, side * (street.road_width * 0.5 + CURB_WIDTH * 0.5)), &"concrete", CURB_TINT)
+	# Lignes de rive continues, à quelques dizaines de centimètres des bordures.
+	for side: float in [-1.0, 1.0]:
+		SceneKit.block(ground, Vector3(length, 0.022, EDGE_LINE_WIDTH),
+				Vector3(0, 0.018, side * (street.road_width * 0.5 - EDGE_LINE_INSET)), LINE_COLOR, false, 0.0)
 	var x: float = -length * 0.5 + DASH_GAP
 	while x < length * 0.5 - DASH_LENGTH:
 		SceneKit.block(ground, Vector3(DASH_LENGTH, 0.025, 0.18), Vector3(x + DASH_LENGTH * 0.5, 0.02, 0),
