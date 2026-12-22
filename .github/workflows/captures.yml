@@ -10,6 +10,10 @@ on:
         description: Nom de la série de captures
         required: false
         default: "captures"
+      targets:
+        description: Rendus à faire (pc, mobile ou les deux)
+        required: false
+        default: "pc,mobile"
 
 permissions:
   contents: write
@@ -38,6 +42,7 @@ jobs:
         run: godot --headless --path . --import
 
       - name: Captures PC (Forward+, préréglage haut)
+        if: contains(inputs.targets, 'pc')
         run: |
           mkdir -p shots/pc
           timeout 1500 xvfb-run -a -s "-screen 0 1280x720x24" \
@@ -45,6 +50,7 @@ jobs:
             tools/street_shots.tscn -- high "$PWD/shots/pc" 2>&1 | grep -v "^\s*at:" | tail -40 || true
 
       - name: Captures téléphone et web (Compatibility, moyen)
+        if: contains(inputs.targets, 'mobile')
         run: |
           mkdir -p shots/mobile
           timeout 1500 xvfb-run -a -s "-screen 0 1280x720x24" \

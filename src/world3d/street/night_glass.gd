@@ -1,10 +1,14 @@
 class_name NightGlass
 extends RefCounted
 ## Matériau des vitres d'immeubles (night_glass.gdshader) : reflet du ciel le
-## jour, fenêtres allumées la nuit. La nuit est réglée pour toute la scène par
-## le paramètre global `night_light` (0 le jour, 1 la nuit).
+## jour, fenêtres allumées la nuit (tirées au sort par le shader d'après leur
+## place). La nuit est réglée pour toute la scène par le paramètre global
+## `night_light` (0 le jour, 1 la nuit). Sert aussi aux vitres des fenêtres
+## des modèles (matériaux dont le nom figure dans MODEL_GLASS).
 
 const SHADER: Shader = preload("res://src/world3d/street/night_glass.gdshader")
+## Matériaux de vitre des modèles glb remplacés par ces vitres.
+const MODEL_GLASS: Array[String] = ["FacadeWindowGlass", "FacadeWindowPane"]
 const GLOBAL: StringName = &"night_light"
 ## Teintes des lampes derrière les fenêtres (chaudes, quelques télés bleues).
 const LAMPS: Array[Color] = [
@@ -29,6 +33,11 @@ static func pane_color(rng: RandomNumberGenerator) -> Color:
 	var lamp: Color = LAMPS[rng.randi() % LAMPS.size()]
 	lamp.a = 1.0 if rng.randf() < LIT_SHARE else 0.0
 	return lamp
+
+
+## Vrai si ce matériau de modèle est une vitre de fenêtre d'immeuble.
+static func is_model_glass(material: Material) -> bool:
+	return material != null and MODEL_GLASS.has(material.resource_name)
 
 
 ## Règle la nuit pour toutes les vitres (0 le jour, 1 la nuit).

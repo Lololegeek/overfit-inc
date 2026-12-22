@@ -45,6 +45,9 @@ static func pieces(path: String) -> Array:
 			for surface: int in instance.mesh.get_surface_count():
 				var material: Material = instance.mesh.surface_get_material(surface)
 				_prepare_cutout(material)
+				# Vitres de fenêtres : reflet du ciel le jour, allumées la nuit.
+				if NightGlass.is_model_glass(material):
+					instance.mesh.surface_set_material(surface, NightGlass.material())
 				if material != null and material.resource_name.begins_with(PAINT_PREFIX):
 					piece.paint_surfaces.append(surface)
 			result.append(piece)
