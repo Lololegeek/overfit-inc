@@ -69,7 +69,7 @@ func _shoot_then(file_name: String, next: Callable) -> void:
 	_busy = true
 	await RenderingServer.frame_post_draw
 	var image: Image = get_viewport().get_texture().get_image()
-	image.save_png(_out.path_join(file_name + ".png"))
+	image.save_jpg(_out.path_join(file_name + ".jpg"), 0.88)
 	print("Capture : %s (%d ms)" % [file_name, Time.get_ticks_msec()])
 	_busy = false
 	next.call()

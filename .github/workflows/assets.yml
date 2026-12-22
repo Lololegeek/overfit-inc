@@ -19,6 +19,9 @@ on:
         required: false
         default: ""
 
+permissions:
+  contents: write
+
 env:
   BLENDER_VERSION: "4.5.3"
 
@@ -59,7 +62,8 @@ jobs:
             python3 "$SCRIPT" $ARGS
           fi
 
-      - uses: actions/upload-artifact@v5
-        with:
-          name: assets-out
-          path: art/_out/
+      - name: Publier sur une branche ci-out
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash .github/scripts/push_ci_out.sh "assets" "art/_out"

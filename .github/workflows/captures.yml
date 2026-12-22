@@ -11,6 +11,9 @@ on:
         required: false
         default: "captures"
 
+permissions:
+  contents: write
+
 env:
   GODOT_RELEASE: "4.8-stable"
 
@@ -48,8 +51,8 @@ jobs:
             godot --path . --resolution 1280x720 --rendering-method gl_compatibility \
             tools/street_shots.tscn -- medium "$PWD/shots/mobile" 2>&1 | grep -v "^\s*at:" | tail -40 || true
 
-      - uses: actions/upload-artifact@v5
+      - name: Publier sur une branche ci-out
         if: always()
-        with:
-          name: ${{ inputs.label }}
-          path: shots/
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash .github/scripts/push_ci_out.sh "captures-${{ inputs.label }}" "shots"
