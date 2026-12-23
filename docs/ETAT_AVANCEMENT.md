@@ -44,7 +44,7 @@ Décisions de design complètes, jalons et arborescence : `docs/PLAN_MVP.md`. Fo
    godot --headless --path . -s addons/gut/gut_cmdln.gd
    ```
 
-   Résultat attendu : **plus de 600 tests, tous verts** (638 le 24/12), et aucune ligne `SCRIPT ERROR`. GUT 9.7.1 est inclus dans `addons/gut`. Pendant `--import`, une erreur « No loader found for resource Inter-Medium.otf » peut apparaître : elle est sans gravité (la police n'est pas encore importée à ce moment-là).
+   Résultat attendu : **plus de 600 tests, tous verts** (644 le 24/12), et aucune ligne `SCRIPT ERROR`. GUT 9.7.1 est inclus dans `addons/gut`. Pendant `--import`, une erreur « No loader found for resource Inter-Medium.otf » peut apparaître : elle est sans gravité (la police n'est pas encore importée à ce moment-là).
 4. Lancer le jeu : `godot --path .`. La scène principale est `src/game/boot.tscn` (écran titre), qui charge ensuite `src/game/main.tscn`.
 5. Équilibrage des contrats en console :
 
@@ -402,7 +402,8 @@ Piège : un script lancé avec `-s` n'a pas les autoloads (`EventBus`). Pour tes
 - **Notifications refaites** (`HudToastCard`) : médaillon selon le sujet (bilan → Banque, panne → « ! » rouge, trophée, objectif, robot, agent…), titre court, barre de temps ; même style pour la notification du PC (`OsNotifier`).
 - **Écrans de fin refaits** : confettis (`EndingConfetti`) et trophée doré pour la victoire, billet pour « Vendu ! », logo éteint pour la faillite, courbe de trésorerie de la partie (`EndingChart`). Sur téléphone, le bilan défile et les boutons restent visibles (`EndingFrame`, trouvé en capture : les boutons étaient coupés).
 - **Comptoir des boutiques de rue refait** (`StreetShopPanel`) : bandeau aux couleurs de la boutique, vendeur et bulle, articles en fiches numérotées, ticket de caisse.
-- **Garage** : vitrine RoboFab sur l'établi vert (`RobotShowcase`, un modèle réduit par gamme, deux au plus) et écran de bord au mur du fond (`MachineBoard` : agents, abonnés, gadgets vendus, robots au travail, recettes de la veille), qui apparaissent avec la première activité.
+- **Garage vivant** : vitrine RoboFab sur l'établi vert (`RobotShowcase`, un modèle réduit par gamme, deux au plus, plaque devant chaque socle), écran de bord au mur du fond (`MachineBoard` : agents, abonnés, gadgets vendus, robots au travail, recettes de la veille), robots qui font leur ronde (`GarageRobots`/`GarageRobot`, aspirateur, chien ou humanoïde au sol, drone sous le plafond, deux au plus ; animation partagée avec la rue dans `RobotMotion`) et vieille télé qui montre le visage de l'assistant en ligne (`AssistantTv`, `SubViewport` rendu une fois). Tout apparaît avec la première activité.
+- **Astuces de Kévin** (`FeatureTips`, `CompanyStats.tips_sent`) : un mail au palier Startup pour AgentOps et Persona, un au palier Scale-up pour RoboFab et Bidule, une seule fois, pas si le joueur s'en sert déjà (une vieille sauvegarde les reçoit le lendemain du chargement).
 - **Défi de la semaine** : carte refaite (médaillon selon le sujet, jauge, frise des 7 jours, `WeekStrip`) ; 6 défis robots/agents/assistants/gadgets avec un prérequis (`requires` dans `data/challenges.json`) pour n'être tirés que si le joueur a déjà l'activité.
 - **Contenu** : 7 événements robots/agents/assistants/gadgets (`requires` dans `data/events.json`), réactions Pioupiou au premier robot et au premier agent (`robot_launch`, `agent_launch`, pas de réannonce pour une vieille sauvegarde), **saison 9 de la saga** (le pigeon consultant, 9 mails dont une branche, trophée « Neuf saisons » à 64 mails, 54 trophées).
 - Outils locaux de la nuit (ignorés par git) : `_playthrough` (partie complète jouée par un bot), `_ending_shot` (notifs, boutique, fins, défi), `_showcase_shot`, `_old_save_play`, `_topdown`.
