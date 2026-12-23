@@ -28,14 +28,14 @@ func _init() -> void:
 	name = "StatusCard"
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_theme_stylebox_override("panel", UiKit.glass(16, 14))
-	custom_minimum_size = Vector2(250, 0)
+	custom_minimum_size = Vector2(310, 0)
 	var rows: VBoxContainer = VBoxContainer.new()
 	rows.add_theme_constant_override("separation", 6)
 	add_child(rows)
 	var top: HBoxContainer = HBoxContainer.new()
 	top.add_theme_constant_override("separation", 10)
 	rows.add_child(top)
-	clock_label = UiKit.label("08:00", 32, UiKit.TEXT, UiKit.FONT_BLACK)
+	clock_label = UiKit.label("08:00", 42, UiKit.TEXT, UiKit.FONT_BLACK)
 	clock_label.name = "ClockLabel"
 	top.add_child(clock_label)
 	var side: VBoxContainer = VBoxContainer.new()
@@ -43,7 +43,7 @@ func _init() -> void:
 	side.alignment = BoxContainer.ALIGNMENT_CENTER
 	side.add_theme_constant_override("separation", 2)
 	top.add_child(side)
-	day_label = UiKit.label("Jour 1", 14, UiKit.TEXT_MUTED, UiKit.FONT_BOLD)
+	day_label = UiKit.label("Jour 1", 17, UiKit.TEXT_MUTED, UiKit.FONT_BOLD)
 	day_label.name = "DayLabel"
 	day_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	side.add_child(day_label)
@@ -52,13 +52,13 @@ func _init() -> void:
 	chips.add_theme_constant_override("separation", 6)
 	side.add_child(chips)
 	for speed: TimeScale.Speed in SPEEDS:
-		var chip: Label = UiKit.label(SPEED_GLYPHS[speed], 11, UiKit.TEXT_FAINT, UiKit.FONT_BOLD)
+		var chip: Label = UiKit.label(SPEED_GLYPHS[speed], 15, UiKit.TEXT_FAINT, UiKit.FONT_BOLD)
 		chips.add_child(chip)
 		_speed_chips[speed] = chip
 	_day_bar = UiKit.progress_bar(4, UiKit.CYAN)
 	_day_bar.name = "DayBar"
 	rows.add_child(_day_bar)
-	cash_label = UiKit.label("0 €", 22, UiKit.MINT, UiKit.FONT_BOLD)
+	cash_label = UiKit.label("0 €", 28, UiKit.MINT, UiKit.FONT_BOLD)
 	cash_label.name = "CashLabel"
 	cash_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	rows.add_child(cash_label)

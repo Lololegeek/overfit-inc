@@ -24,8 +24,8 @@ func _init() -> void:
 	for entry: Array in KEYS:
 		var pair: HBoxContainer = HBoxContainer.new()
 		pair.add_theme_constant_override("separation", 6)
-		pair.add_child(UiKit.keycap(str(entry[0]), 12))
-		var text: Label = UiKit.label(str(entry[1]), 13, UiKit.TEXT_MUTED)
+		pair.add_child(UiKit.keycap(str(entry[0]), 14))
+		var text: Label = UiKit.label(str(entry[1]), 15, UiKit.TEXT_MUTED)
 		text.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.6))
 		pair.add_child(text)
 		add_child(pair)

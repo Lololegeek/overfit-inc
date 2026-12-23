@@ -17,7 +17,7 @@ func _init() -> void:
 	name = "CompanyCard"
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_theme_stylebox_override("panel", UiKit.glass(16, 14))
-	custom_minimum_size = Vector2(300, 0)
+	custom_minimum_size = Vector2(370, 0)
 	var rows: VBoxContainer = VBoxContainer.new()
 	rows.add_theme_constant_override("separation", 8)
 	add_child(rows)
@@ -28,33 +28,33 @@ func _init() -> void:
 	emblem.texture = UiKit.LOGO_EMBLEM
 	emblem.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	emblem.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	emblem.custom_minimum_size = Vector2(38, 38)
+	emblem.custom_minimum_size = Vector2(50, 50)
 	emblem.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	head.add_child(emblem)
 	var names: VBoxContainer = VBoxContainer.new()
 	names.add_theme_constant_override("separation", 2)
 	names.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(names)
-	names.add_child(UiKit.label("Overfit Inc.", 17, UiKit.TEXT, UiKit.FONT_BLACK))
+	names.add_child(UiKit.label("Overfit Inc.", 22, UiKit.TEXT, UiKit.FONT_BLACK))
 	var pills: HBoxContainer = HBoxContainer.new()
 	pills.add_theme_constant_override("separation", 6)
 	names.add_child(pills)
-	_tier_pill = UiKit.pill("Garage", UiKit.VIOLET, 11)
+	_tier_pill = UiKit.pill("Garage", UiKit.VIOLET, 13)
 	_tier_pill.name = "TierPill"
 	pills.add_child(_tier_pill)
-	_mail_pill = UiKit.pill("", UiKit.PINK, 11)
+	_mail_pill = UiKit.pill("", UiKit.PINK, 13)
 	_mail_pill.name = "MailPill"
 	_mail_pill.visible = false
 	pills.add_child(_mail_pill)
 	var reputation_row: HBoxContainer = HBoxContainer.new()
 	reputation_row.add_theme_constant_override("separation", 8)
 	rows.add_child(reputation_row)
-	reputation_row.add_child(UiKit.label("Réputation", 12, UiKit.TEXT_MUTED, UiKit.FONT_BOLD))
+	reputation_row.add_child(UiKit.label("Réputation", 15, UiKit.TEXT_MUTED, UiKit.FONT_BOLD))
 	_reputation_bar = UiKit.progress_bar(6, UiKit.GOLD)
 	_reputation_bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_reputation_bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	reputation_row.add_child(_reputation_bar)
-	_reputation_label = UiKit.label("0", 12, UiKit.GOLD, UiKit.FONT_BOLD)
+	_reputation_label = UiKit.label("0", 15, UiKit.GOLD, UiKit.FONT_BOLD)
 	_reputation_label.name = "ReputationLabel"
 	_reputation_label.custom_minimum_size = Vector2(28, 0)
 	_reputation_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -63,20 +63,20 @@ func _init() -> void:
 	_goal_box.name = "Goal"
 	_goal_box.add_theme_constant_override("separation", 2)
 	rows.add_child(_goal_box)
-	_goal_box.add_child(UiKit.label("OBJECTIF", 10, UiKit.CYAN, UiKit.FONT_BOLD))
-	_goal_title = UiKit.label("", 14, UiKit.TEXT, UiKit.FONT_BOLD)
+	_goal_box.add_child(UiKit.label("OBJECTIF", 12, UiKit.CYAN, UiKit.FONT_BOLD))
+	_goal_title = UiKit.label("", 18, UiKit.TEXT, UiKit.FONT_BOLD)
 	_goal_title.name = "GoalTitle"
 	_goal_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_goal_title.custom_minimum_size = Vector2(270, 0)
+	_goal_title.custom_minimum_size = Vector2(340, 0)
 	_goal_box.add_child(_goal_title)
-	_goal_progress = UiKit.label("", 12, UiKit.TEXT_MUTED)
+	_goal_progress = UiKit.label("", 15, UiKit.TEXT_MUTED)
 	_goal_progress.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_goal_progress.custom_minimum_size = Vector2(270, 0)
+	_goal_progress.custom_minimum_size = Vector2(340, 0)
 	_goal_box.add_child(_goal_progress)
-	_challenge = UiKit.label("", 12, UiKit.GOLD, UiKit.FONT_BOLD)
+	_challenge = UiKit.label("", 15, UiKit.GOLD, UiKit.FONT_BOLD)
 	_challenge.name = "ChallengeLine"
 	_challenge.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_challenge.custom_minimum_size = Vector2(270, 0)
+	_challenge.custom_minimum_size = Vector2(340, 0)
 	_challenge.visible = false
 	rows.add_child(_challenge)
 

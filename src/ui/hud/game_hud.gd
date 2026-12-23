@@ -27,6 +27,10 @@ var _build_label: Label
 var _fade: ColorRect
 
 
+## Haut de la carte de l'heure au tactile, sous la rangée de boutons du coin.
+const TOUCH_TOP: float = 140.0
+
+
 func _ready() -> void:
 	_company_card = HudCompanyCard.new()
 	_company_card.position = Vector2(MARGIN, MARGIN)
@@ -35,7 +39,9 @@ func _ready() -> void:
 	_status_card.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
 	_status_card.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	_status_card.offset_right = -MARGIN
-	_status_card.offset_top = MARGIN
+	# Au tactile, les boutons pause, vitesse et menu occupent le coin : la
+	# carte de l'heure passe dessous.
+	_status_card.offset_top = TOUCH_TOP if TouchInput.is_enabled() else MARGIN
 	add_child(_status_card)
 	_build_crosshair()
 	_build_prompt()

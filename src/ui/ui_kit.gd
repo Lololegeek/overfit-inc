@@ -31,9 +31,13 @@ static func glass(radius: int = 14, padding: int = 14, fill: Color = GLASS, edge
 	box.set_border_width_all(1)
 	box.set_corner_radius_all(radius)
 	box.set_content_margin_all(padding)
-	box.shadow_color = Color(0, 0, 0, 0.35)
-	box.shadow_size = 12
-	box.shadow_offset = Vector2(0, 4)
+	box.shadow_color = Color(0.1, 0.04, 0.3, 0.45)
+	box.shadow_size = 16
+	box.shadow_offset = Vector2(0, 5)
+	if edge == GLASS_EDGE:
+		# Liseré du haut un peu lumineux, aux couleurs du logo.
+		box.border_color = Color(0.6, 0.55, 1.0, 0.22)
+		box.border_width_top = 2
 	box.anti_aliasing = true
 	return box
 
