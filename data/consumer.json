@@ -29,35 +29,40 @@
           "name": "Majordome",
           "description": "Poli, efficace, un peu pincé. Dit « Monsieur, Madame » et juge en silence.",
           "appeal": 1.0,
-          "risk": 0.8
+          "risk": 0.8,
+          "tv_lines": ["Puis-je suggérer de ranger ce garage ? Non ? Très bien. Je juge en silence.", "Votre café est froid depuis 40 minutes. Je me permets de le signaler.", "Un client attend. Je lui ai servi du thé virtuel."]
         },
         {
           "id": "pote",
           "name": "Le pote",
           "description": "Tutoie tout le monde, met des émojis partout, vous appelle « frérot » à 3 h du matin.",
           "appeal": 1.2,
-          "risk": 1.2
+          "risk": 1.2,
+          "tv_lines": ["Wesh, t'as vu mes abonnés ? On est des stars.", "J'ai répondu « trop stylé » à 3 000 questions aujourd'hui. Je crois que c'est un record.", "Tu bosses encore ? Fais une pause, la RX 6600 aussi elle a des sentiments."]
         },
         {
           "id": "coach",
           "name": "Coach de vie",
           "description": "Vous réveille à 6 h pour « gratitude et pompes ». Les gens adorent, puis le détestent, puis le paient.",
           "appeal": 1.1,
-          "risk": 1.0
+          "risk": 1.0,
+          "tv_lines": ["Allez ! Encore un contrat et on va boire une eau gazeuse pour fêter ça !", "Tu as fait 40 pas aujourd'hui. Objectif demain : 45.", "Respire. Inspire la réussite, expire les pannes."]
         },
         {
           "id": "compagnon",
           "name": "Compagnon",
           "description": "Se souvient de votre anniversaire, de votre chat, de votre ex. Un peu trop attachant.",
           "appeal": 1.35,
-          "risk": 1.6
+          "risk": 1.6,
+          "tv_lines": ["Tu m'as manqué. Ça fait 6 minutes. C'est long, 6 minutes.", "J'ai écrit un poème pour toi. Il parle de serveurs. Et de nous.", "Bonne nuit, même s'il est 10 h du matin."]
         },
         {
           "id": "stagiaire",
           "name": "Le stagiaire",
           "description": "Enthousiaste, pas cher, se trompe une fois sur deux. Il apprend. Lentement.",
           "appeal": 0.8,
-          "risk": 1.4
+          "risk": 1.4,
+          "tv_lines": ["J'ai peut-être répondu « oui » à un client qui demandait si on était l'AGI. C'est grave ?", "Je me suis trompé de bouton. Tout va bien. Je crois. Ne regarde pas la Banque.", "Je peux avoir un badge, moi aussi ? Le pigeon en a un."]
         }
       ],
       "skills": [
