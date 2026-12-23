@@ -24,12 +24,14 @@ func _init() -> void:
 func sync(company: Company) -> void:
 	var settings: RobotSettings = company.data.robots
 	var picked: Array[RobotChassis] = []
+	var names: PackedStringArray = []
 	var parts: PackedStringArray = []
 	for line: RobotLine in company.robots.lines:
 		var chassis: RobotChassis = settings.find_chassis(line.chassis_id)
 		if chassis == null or line.units <= 0 or not ROAMING.has(chassis.look) or picked.size() >= MAX_VISIBLE:
 			continue
 		picked.append(chassis)
+		names.append(line.name)
 		parts.append("%d:%s" % [line.id, chassis.id])
 	var signature: String = "|".join(parts)
 	if signature == _signature:
@@ -42,7 +44,7 @@ func sync(company: Company) -> void:
 	for i: int in picked.size():
 		var robot: GarageRobot = GarageRobot.new()
 		# Le deuxième robot part du coin opposé de la boucle.
-		robot.setup(picked[i], LOOP, i * 2, SPEEDS.get(picked[i].look, 0.4))
+		robot.setup(picked[i], LOOP, i * 2, SPEEDS.get(picked[i].look, 0.4), names[i], settings.chatter)
 		add_child(robot, true)
 		_robots.append(robot)
 
@@ -54,5 +56,7 @@ func robots() -> Array[GarageRobot]:
 func _process(delta: float) -> void:
 	if not is_visible_in_tree():
 		return
+	var camera: Camera3D = get_viewport().get_camera_3d()
+	var viewer: Vector3 = to_local(camera.global_position) if camera != null else Vector3(INF, 0, INF)
 	for robot: GarageRobot in _robots:
-		robot.advance(delta)
+		robot.advance(delta, viewer)

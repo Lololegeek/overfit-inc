@@ -44,3 +44,15 @@ func test_a_robot_moves_along_its_round() -> void:
 	drone.setup(_data.robots.find_chassis(&"drone"), GarageRobots.LOOP, 0, 0.9)
 	drone.advance(0.5)
 	assert_almost_eq(drone.position.y, GarageRobot.DRONE_ALTITUDE, 0.2, "Le drone vole sous le plafond.")
+
+
+func test_a_robot_stops_to_talk_when_the_player_is_close() -> void:
+	var robot: GarageRobot = autofree(GarageRobot.new())
+	robot.setup(_data.robots.find_chassis(&"chien"), GarageRobots.LOOP, 0, 0.5, "Médor", _data.robots.chatter)
+	robot.advance(0.1, robot.position + Vector3(5, 0, 0))
+	assert_eq(robot.spoken(), "", "Silence de loin.")
+	var before: Vector3 = robot.position
+	robot.advance(0.1, robot.position + Vector3(0.5, 0, 0))
+	assert_string_starts_with(robot.spoken(), "« Médor » : ")
+	robot.advance(0.5, robot.position + Vector3(0.5, 0, 0))
+	assert_eq(robot.position, before, "Il s'arrête pour parler.")

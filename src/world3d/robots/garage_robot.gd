@@ -8,6 +8,10 @@ const TURN_SPEED: float = 4.0
 const DRONE_ALTITUDE: float = 1.85
 const DRONE_CENTER: Vector3 = Vector3(0.0, DRONE_ALTITUDE, -0.7)
 const DRONE_RADIUS: float = 1.2
+## Le robot dit une phrase quand le joueur passe près de lui (et s'arrête).
+const TALK_DISTANCE: float = 1.6
+const TALK_TIME: float = 4.0
+const TALK_COOLDOWN: float = 16.0
 
 var look: StringName = &"wheels"
 var _loop: PackedVector3Array
@@ -15,15 +19,25 @@ var _target: int = 1
 var _speed: float = 0.5
 var _clock: float = 0.0
 var _body: Node3D
+var _bubble: SpeechBubble
+var _lines: PackedStringArray = []
+var _line_name: String = ""
+var _talk_timer: float = 0.0
+var _cooldown: float = 0.0
 
 
-func setup(chassis: RobotChassis, loop: PackedVector3Array, start: int, speed: float) -> void:
+func setup(chassis: RobotChassis, loop: PackedVector3Array, start: int, speed: float,
+		line_name: String = "", lines: PackedStringArray = []) -> void:
 	name = "GarageRobot"
+	_line_name = line_name
+	_lines = lines
 	look = chassis.look
 	_loop = loop
 	_speed = speed
 	_body = RobotModel.build(look, chassis.color)
 	add_child(_body)
+	_bubble = SpeechLabel.make(RobotModel.height(look) + 0.15)
+	add_child(_bubble)
 	if look == &"drone":
 		_clock = float(start)
 		position = _drone_spot()
@@ -32,8 +46,11 @@ func setup(chassis: RobotChassis, loop: PackedVector3Array, start: int, speed: f
 		_target = (start + 1) % loop.size()
 
 
-func advance(delta: float) -> void:
+func advance(delta: float, viewer: Vector3 = Vector3(INF, 0, INF)) -> void:
 	_clock += delta
+	if _talk(delta, viewer):
+		RobotMotion.animate(_body, look, _clock, _speed * 1.4, true)
+		return
 	if look == &"drone":
 		var next: Vector3 = _drone_spot()
 		_face(Vector2(next.x - position.x, next.z - position.z), delta)
@@ -48,6 +65,27 @@ func advance(delta: float) -> void:
 			position += to_goal.normalized() * minf(_speed * delta, to_goal.length())
 			_face(Vector2(to_goal.x, to_goal.z), delta)
 	RobotMotion.animate(_body, look, _clock, _speed * 1.4)
+
+
+## Vrai tant que le robot parle (il s'arrête pour ça, sauf le drone).
+func _talk(delta: float, viewer: Vector3) -> bool:
+	_cooldown = maxf(0.0, _cooldown - delta)
+	if _talk_timer > 0.0:
+		_talk_timer -= delta
+		if _talk_timer <= 0.0:
+			_bubble.say("")
+		return look != &"drone" and _talk_timer > 0.0
+	var reach: float = TALK_DISTANCE + (1.2 if look == &"drone" else 0.0)
+	if _cooldown <= 0.0 and not _lines.is_empty() and Vector2(viewer.x - position.x, viewer.z - position.z).length() < reach:
+		_cooldown = TALK_COOLDOWN
+		_talk_timer = TALK_TIME
+		_bubble.say("« %s » : %s" % [_line_name, _lines[randi() % _lines.size()]])
+		return look != &"drone"
+	return false
+
+
+func spoken() -> String:
+	return _bubble.text if _bubble != null else ""
 
 
 func _drone_spot() -> Vector3:
