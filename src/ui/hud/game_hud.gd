@@ -49,8 +49,8 @@ func _ready() -> void:
 	_toasts.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
 	_toasts.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	_toasts.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	_toasts.offset_left = -360
-	_toasts.offset_right = 360
+	_toasts.offset_left = -400
+	_toasts.offset_right = 400
 	_toasts.offset_bottom = -96
 	add_child(_toasts)
 	_hint = HudControlsHint.new()

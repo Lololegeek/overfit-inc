@@ -7,6 +7,8 @@ const SECONDS: float = 4.5
 const WIDTH: float = 420.0
 
 var _label: Label
+var _title: Label
+var _badge_slot: CenterContainer
 var _tween: Tween
 
 
@@ -19,15 +21,36 @@ func _init() -> void:
 	box.shadow_color = Color(0, 0, 0, 0.4)
 	box.shadow_size = 12
 	add_theme_stylebox_override("panel", box)
+	var line: HBoxContainer = OsStyle.row(12)
+	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(line)
+	_badge_slot = CenterContainer.new()
+	_badge_slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	line.add_child(_badge_slot)
+	var texts: VBoxContainer = OsStyle.column(2)
+	texts.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	texts.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	line.add_child(texts)
+	_title = OsStyle.label("", OsStyle.SIZE_SMALL, OsStyle.ACCENT)
+	_title.add_theme_font_override("font", UiKit.FONT_BOLD)
+	texts.add_child(_title)
 	_label = OsStyle.label("", OsStyle.SIZE_SMALL, OsStyle.TEXT, true)
 	_label.name = "Text"
-	add_child(_label)
+	texts.add_child(_label)
 
 
 func notify(text: String, is_error: bool = false) -> void:
 	_label.text = text
-	_label.add_theme_color_override("font_color", OsStyle.DANGER if is_error else OsStyle.TEXT)
-	add_theme_stylebox_override("panel", _style(is_error))
+	_label.add_theme_color_override("font_color", OsStyle.DANGER.lightened(0.2) if is_error else OsStyle.TEXT)
+	# Même famille de messages que les notifications du HUD : médaillon et titre.
+	var kind: Array = HudToastCard.kind_of(text)
+	var color: Color = OsStyle.DANGER if is_error else (kind[3] as Color)
+	OsStyle.clear(_badge_slot)
+	_badge_slot.add_child(OsGlyphBadge.create(kind[1], color, 40, true, "!" if is_error else str(kind[2])))
+	var parts: PackedStringArray = HudToastCard.split(text)
+	_title.text = parts[0] if not parts[0].is_empty() else ("Oups" if is_error else "Overfit OS")
+	_title.add_theme_color_override("font_color", color.lightened(0.3))
+	add_theme_stylebox_override("panel", _style(is_error, color))
 	if _tween != null and _tween.is_valid():
 		_tween.kill()
 	modulate.a = 1.0
@@ -47,8 +70,10 @@ func clear() -> void:
 	_label.text = ""
 
 
-func _style(is_error: bool) -> StyleBoxFlat:
-	var box: StyleBoxFlat = OsStyle.panel(OsStyle.WINDOW_FILL, Color(OsStyle.DANGER, 0.6) if is_error else Color(OsStyle.SUCCESS, 0.45), 14)
-	box.shadow_color = Color(0, 0, 0, 0.4)
-	box.shadow_size = 12
+func _style(is_error: bool, color: Color) -> StyleBoxFlat:
+	var box: StyleBoxFlat = OsStyle.panel(OsStyle.WINDOW_FILL, Color(OsStyle.DANGER, 0.6) if is_error else Color(color, 0.5), 14)
+	box.set_corner_radius_all(16)
+	box.border_width_left = 4
+	box.shadow_color = Color(color, 0.25)
+	box.shadow_size = 14
 	return box
