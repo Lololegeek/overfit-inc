@@ -952,14 +952,14 @@
           },
           {
             "text": "NO GPU\nNO PEACE",
-            "pos": [3.65, 1.7, 5.03],
-            "size": 64,
+            "pos": [4.25, 1.7, 5.03],
+            "size": 58,
             "color": "#9dff3a"
           },
           {
             "text": "STEALTH\nMODE",
-            "pos": [-3.65, 1.7, 5.03],
-            "size": 64,
+            "pos": [-4.25, 1.7, 5.03],
+            "size": 58,
             "color": "#3ae0ff"
           },
           {
