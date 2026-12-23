@@ -43,14 +43,20 @@ static func controls_window() -> bool:
 	return not OS.has_feature("mobile") and not OS.has_feature("web") and DisplayServer.get_name() != "headless"
 
 
+## Vrai si le rendu sait lisser l'image (FXAA) : pas en Compatibilité (web).
+static func supports_screen_aa() -> bool:
+	return RenderingServer.get_current_rendering_method() != "gl_compatibility"
+
+
 static func apply(settings: GraphicsSettings, viewport: Viewport, scene_root: Node,
 		environment: Environment) -> void:
 	var advanced: bool = is_forward_plus()
 	viewport.scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
 	viewport.scaling_3d_scale = settings.render_scale
 	viewport.msaa_3d = MSAA_MODES[settings.msaa]
-	viewport.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA \
-			if settings.screen_aa == GraphicsSettings.ScreenAA.FXAA else Viewport.SCREEN_SPACE_AA_DISABLED
+	if supports_screen_aa():
+		viewport.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA \
+				if settings.screen_aa == GraphicsSettings.ScreenAA.FXAA else Viewport.SCREEN_SPACE_AA_DISABLED
 	viewport.use_taa = advanced and settings.screen_aa == GraphicsSettings.ScreenAA.TAA
 	viewport.positional_shadow_atlas_size = POSITIONAL_ATLAS[settings.shadows]
 	RenderingServer.directional_shadow_atlas_set_size(DIRECTIONAL_ATLAS[settings.shadows], true)

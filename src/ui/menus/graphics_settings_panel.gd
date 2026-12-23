@@ -218,6 +218,9 @@ func _hide_unsupported() -> void:
 	if not GraphicsApplier.is_forward_plus() and not Engine.is_editor_hint() and DisplayServer.get_name() != "headless":
 		hidden.append_array(ADVANCED_KEYS)
 		_pickers[SCREEN_AA].set_item_disabled(GraphicsSettings.ScreenAA.TAA, true)
+	# En Compatibilité (web), le lissage de l'image n'existe pas : rien à régler.
+	if not GraphicsApplier.supports_screen_aa() and DisplayServer.get_name() != "headless":
+		hidden.append(SCREEN_AA)
 	for key: StringName in hidden:
 		_titles[key].visible = false
 		_pickers[key].visible = false
