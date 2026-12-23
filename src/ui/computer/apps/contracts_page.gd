@@ -19,7 +19,7 @@ func refresh() -> void:
 		OsStyle.stat_tile("revenu / jour", Money.format(company.daily_revenue_cents()), OsStyle.SUCCESS),
 	]
 	add_child(OsStyle.app_hero(OsApps.CLIENT_HUB, "Des clients qui veulent tout, tout de suite, pour pas cher. Comme d'habitude.", tiles))
-	add_child(OsStyle.label("En cours (%d)" % active.size(), OsStyle.SIZE_BODY, OsStyle.TEXT_MUTED))
+	add_child(OsStyle.section("Contrats en cours · %d" % active.size()))
 	if active.is_empty():
 		add_child(OsStyle.label("Aucun contrat. Le garage est calme. Trop calme.", OsStyle.SIZE_SMALL, OsStyle.TEXT_FAINT))
 	for contract: Contract in active:
@@ -27,7 +27,7 @@ func refresh() -> void:
 		if company.deployments().size() > 1:
 			add_child(_move_row(contract))
 
-	add_child(OsStyle.label("Offres (%d)" % offers.size(), OsStyle.SIZE_BODY, OsStyle.TEXT_MUTED))
+	add_child(OsStyle.section("Offres du jour · %d" % offers.size()))
 	if company.deployments().size() > 1:
 		add_child(_target_row())
 	if offers.is_empty():

@@ -19,7 +19,7 @@ func refresh() -> void:
 		OsStyle.stat_tile("posts sur vous", str(about_you), COLOR),
 		OsStyle.stat_tile("hype", "%.0f" % company.funding.hype, OsStyle.WARNING),
 	]
-	add_child(OsStyle.hero("Pioupiou", "Le réseau où tout le monde a un avis sur l'IA, surtout les gens qui n'en font pas.", COLOR, tiles))
+	add_child(OsStyle.app_hero(OsApps.PIOUPIOU, "Le réseau où tout le monde a un avis sur l'IA, surtout les gens qui n'en font pas.", tiles))
 	if company.megaprojects.owns(Feed.OWNER_PROJECT):
 		add_child(OsStyle.label("Vous possédez Pioupiou. Le bouton « modifier l'algorithme » ne fait rien, mais il fait du bien.",
 				OsStyle.SIZE_SMALL, COLOR, true))
@@ -33,11 +33,19 @@ func refresh() -> void:
 
 
 func _publish_card(company: Company) -> PanelContainer:
-	var card: PanelContainer = OsStyle.card()
+	var card: PanelContainer = OsStyle.accent_card(COLOR)
 	card.name = "Publish"
-	var rows: VBoxContainer = OsStyle.column(6)
-	card.add_child(rows)
-	rows.add_child(OsStyle.label("Publier aujourd'hui", OsStyle.SIZE_BODY, COLOR))
+	var line: HBoxContainer = OsStyle.row(14)
+	card.add_child(line)
+	var me: OsAvatar = OsAvatar.create("Overfit Inc.", 54, OsStyle.ACCENT)
+	me.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	line.add_child(me)
+	var rows: VBoxContainer = OsStyle.column(8)
+	rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	line.add_child(rows)
+	var heading: Label = OsStyle.label("Quoi de neuf, Overfit Inc. ?", OsStyle.SIZE_TITLE, OsStyle.TEXT)
+	heading.add_theme_font_override("font", UiKit.FONT_BOLD)
+	rows.add_child(heading)
 	var day: int = _session.time.clock.day()
 	var posted: bool = company.feed.last_player_day == day
 	rows.add_child(OsStyle.label("C'est fait pour aujourd'hui. Les commentaires arrivent, comme toujours." if posted
@@ -49,7 +57,7 @@ func _publish_card(company: Company) -> PanelContainer:
 	rows.add_child(buttons)
 	for post: FeedPlayerPost in _session.data.feed.player_posts:
 		var blocker: String = company.feed.post_blocker(post, day)
-		var button: Button = OsStyle.button(post.label, blocker.is_empty())
+		var button: Button = OsStyle.button(post.label, blocker.is_empty(), COLOR)
 		button.name = "Publish_%s" % post.id
 		button.disabled = not blocker.is_empty()
 		button.tooltip_text = blocker if not blocker.is_empty() else describe(post)
@@ -87,16 +95,34 @@ static func describe(post: FeedPlayerPost) -> String:
 func _post_card(post: FeedPost, index: int) -> PanelContainer:
 	var account: FeedAccount = _session.data.feed.find_account(post.account_id)
 	var color: Color = account.color if account != null else OsStyle.TEXT_MUTED
-	var card: PanelContainer = OsStyle.accent_card(COLOR) if post.about_you else OsStyle.card()
+	var card: PanelContainer = PanelContainer.new()
 	card.name = "Post_%d" % index
-	var rows: VBoxContainer = OsStyle.column(4)
-	card.add_child(rows)
-	var header: HBoxContainer = OsStyle.row()
-	header.add_child(OsStyle.label(account.name if account != null else String(post.account_id), OsStyle.SIZE_BODY, color))
+	var box: StyleBoxFlat = OsStyle.panel(Color(COLOR, 0.07) if post.about_you else Color(0.08, 0.075, 0.14, 0.9),
+			Color(COLOR, 0.45) if post.about_you else Color(1, 1, 1, 0.08), 16)
+	box.set_corner_radius_all(16)
+	card.add_theme_stylebox_override("panel", box)
+	var line: HBoxContainer = OsStyle.row(12)
+	card.add_child(line)
+	var avatar: OsAvatar = OsAvatar.create(account.name if account != null else String(post.account_id), 50, color)
+	avatar.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	line.add_child(avatar)
+	var rows: VBoxContainer = OsStyle.column(6)
+	rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	line.add_child(rows)
+	var header: HBoxContainer = OsStyle.row(8)
+	var author: Label = OsStyle.label(account.name if account != null else String(post.account_id), OsStyle.SIZE_BODY, OsStyle.TEXT)
+	author.add_theme_font_override("font", UiKit.FONT_BOLD)
+	header.add_child(author)
 	header.add_child(OsStyle.label(account.handle if account != null else "", OsStyle.SIZE_SMALL, OsStyle.TEXT_FAINT))
+	if post.about_you:
+		header.add_child(UiKit.pill("parle de vous", COLOR, OsStyle.SIZE_TINY))
 	header.add_child(OsStyle.spacer())
-	header.add_child(OsStyle.label("Jour %d" % (post.day + 1), OsStyle.SIZE_SMALL, OsStyle.TEXT_FAINT))
+	header.add_child(OsStyle.label("· jour %d" % (post.day + 1), OsStyle.SIZE_SMALL, OsStyle.TEXT_FAINT))
 	rows.add_child(header)
-	rows.add_child(OsStyle.label(post.text, OsStyle.SIZE_BODY, OsStyle.TEXT, true))
-	rows.add_child(OsStyle.label("%d j'aime" % post.likes, OsStyle.SIZE_SMALL, OsStyle.TEXT_MUTED))
+	rows.add_child(OsStyle.label(post.text, OsStyle.SIZE_BODY + 1, OsStyle.TEXT, true))
+	var actions: HBoxContainer = OsStyle.row(22)
+	actions.add_child(OsStyle.label("♥ %d j'aime" % post.likes, OsStyle.SIZE_SMALL, Color(0.98, 0.45, 0.6)))
+	actions.add_child(OsStyle.label("↻ %d" % (post.likes / 7), OsStyle.SIZE_SMALL, OsStyle.TEXT_MUTED))
+	actions.add_child(OsStyle.label("↩ %d" % (post.likes / 11), OsStyle.SIZE_SMALL, OsStyle.TEXT_MUTED))
+	rows.add_child(actions)
 	return card

@@ -56,26 +56,79 @@ func selected_id() -> int:
 
 
 func _list_item(mail: MailMessage) -> Button:
-	var item: Button = OsStyle.button("%s%s\n%s · jour %d" % [("● " if not mail.read else "") + ("↩ " if mail.awaits_answer() else ""), mail.subject,
-			mail.from_name, mail.day + 1], mail.id == _selected_id)
+	var selected: bool = mail.id == _selected_id
+	var item: Button = OsStyle.button("", selected)
 	item.name = "Mail_%d" % mail.id
-	item.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	item.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	item.clip_text = true
-	item.custom_minimum_size = Vector2(LIST_WIDTH, 48)
+	item.custom_minimum_size = Vector2(LIST_WIDTH, 66)
+	item.clip_contents = true
 	item.pressed.connect(func() -> void: open_mail(mail.id))
+	var margin: MarginContainer = MarginContainer.new()
+	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for side: String in ["margin_left", "margin_right"]:
+		margin.add_theme_constant_override(side, 10)
+	item.add_child(margin)
+	var line: HBoxContainer = OsStyle.row(10)
+	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	margin.add_child(line)
+	line.add_child(OsAvatar.create(mail.from_name, 40))
+	var texts: VBoxContainer = OsStyle.column(0)
+	texts.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	texts.alignment = BoxContainer.ALIGNMENT_CENTER
+	texts.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	line.add_child(texts)
+	var top: HBoxContainer = OsStyle.row(6)
+	top.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var sender: Label = OsStyle.label(mail.from_name, OsStyle.SIZE_SMALL, OsStyle.TEXT if not mail.read else OsStyle.TEXT_MUTED)
+	if not mail.read:
+		sender.add_theme_font_override("font", UiKit.FONT_BOLD)
+	sender.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	sender.clip_text = true
+	sender.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	top.add_child(sender)
+	top.add_child(OsStyle.label("j%d" % (mail.day + 1), OsStyle.SIZE_TINY, OsStyle.TEXT_FAINT))
+	texts.add_child(top)
+	var subject: Label = OsStyle.label(("↩ " if mail.awaits_answer() else "") + mail.subject, OsStyle.SIZE_SMALL,
+			OsStyle.WARNING if mail.awaits_answer() else OsStyle.TEXT_MUTED)
+	subject.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	subject.clip_text = true
+	texts.add_child(subject)
+	if not mail.read:
+		var dot: ColorRect = ColorRect.new()
+		dot.custom_minimum_size = Vector2(8, 8)
+		dot.color = OsStyle.ACCENT.lightened(0.3)
+		dot.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		line.add_child(dot)
+	for child: Control in [margin, line, texts, top]:
+		child.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return item
 
 
 func _reader(mail: MailMessage) -> PanelContainer:
 	var card: PanelContainer = OsStyle.card()
+	card.add_theme_stylebox_override("panel", OsStyle.panel(Color(0.08, 0.07, 0.15, 0.9), Color(1, 1, 1, 0.1), 22))
 	card.name = "Reader"
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var rows: VBoxContainer = OsStyle.column(6)
+	var rows: VBoxContainer = OsStyle.column(12)
 	card.add_child(rows)
-	rows.add_child(OsStyle.label(mail.subject, OsStyle.SIZE_TITLE, OsStyle.TEXT, true))
-	rows.add_child(OsStyle.label("De : %s <%s> · jour %d" % [mail.from_name, mail.from_address, mail.day + 1],
-			OsStyle.SIZE_SMALL, OsStyle.TEXT_MUTED, true))
+	var head: HBoxContainer = OsStyle.row(14)
+	head.add_child(OsAvatar.create(mail.from_name, 56))
+	var who: VBoxContainer = OsStyle.column(2)
+	who.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var subject: Label = OsStyle.label(mail.subject, OsStyle.SIZE_TITLE, OsStyle.TEXT, true)
+	subject.add_theme_font_override("font", UiKit.FONT_BOLD)
+	who.add_child(subject)
+	who.add_child(OsStyle.label("%s  <%s>" % [mail.from_name, mail.from_address], OsStyle.SIZE_SMALL, OsStyle.TEXT_MUTED, true))
+	head.add_child(who)
+	var badge: PanelContainer = UiKit.pill("Jour %d" % (mail.day + 1), OsStyle.ACCENT, OsStyle.SIZE_TINY)
+	badge.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	head.add_child(badge)
+	rows.add_child(head)
+	var rule: ColorRect = ColorRect.new()
+	rule.custom_minimum_size = Vector2(0, 1)
+	rule.color = Color(1, 1, 1, 0.08)
+	rows.add_child(rule)
 	var body: Label = OsStyle.label(mail.body, OsStyle.SIZE_BODY, OsStyle.TEXT, true)
 	body.name = "Body"
 	rows.add_child(body)

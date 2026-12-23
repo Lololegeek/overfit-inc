@@ -52,27 +52,39 @@ func _machine_row() -> HBoxContainer:
 
 
 func _hardware_card() -> PanelContainer:
-	var card: PanelContainer = OsStyle.card()
-	var rows: VBoxContainer = OsStyle.column(4)
-	card.add_child(rows)
+	var card: PanelContainer = OsStyle.accent_card(OsStyle.SUCCESS if _deployment.is_serving() else OsStyle.WARNING)
+	var line: HBoxContainer = OsStyle.row(20)
+	card.add_child(line)
 	var gpu: GpuSpec = _deployment.gpu
-	var header: HBoxContainer = OsStyle.row()
-	header.add_child(OsStyle.label(_deployment.name, OsStyle.SIZE_BODY))
-	header.add_child(OsStyle.spacer())
-	header.add_child(OsStyle.label("%d × %s · %.0f Go · %.0f W" % [_deployment.gpu_count, gpu.name,
-			gpu.vram_gb * _deployment.gpu_count, _deployment.power_watts()], OsStyle.SIZE_SMALL, OsStyle.TEXT_MUTED))
-	rows.add_child(header)
+	line.add_child(GpuArt.create(_deployment.gpu_count, OsApps.find(OsApps.GPU_MANAGER).icon_color, _deployment.is_serving()))
+	var rows: VBoxContainer = OsStyle.column(6)
+	rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	line.add_child(rows)
+	var title: Label = OsStyle.label(_deployment.name, OsStyle.SIZE_TITLE + 2, OsStyle.TEXT)
+	title.add_theme_font_override("font", UiKit.FONT_BLACK)
+	rows.add_child(title)
+	var specs: HFlowContainer = HFlowContainer.new()
+	specs.add_theme_constant_override("h_separation", 6)
+	specs.add_theme_constant_override("v_separation", 6)
+	for text: String in ["%d × %s" % [_deployment.gpu_count, gpu.name], "%.0f Go de VRAM" % (gpu.vram_gb * _deployment.gpu_count),
+			"%.0f W" % _deployment.power_watts()]:
+		specs.add_child(UiKit.pill(text, OsStyle.ACCENT, OsStyle.SIZE_TINY))
+	rows.add_child(specs)
 	rows.add_child(OsStyle.label(gpu.flavor_text, OsStyle.SIZE_SMALL, OsStyle.TEXT_FAINT, true))
 	if _deployment.is_rented():
 		rows.add_child(OsStyle.label(_deployment.rental.location_text, OsStyle.SIZE_SMALL, OsStyle.TEXT_MUTED, true))
 	var serving: String = "Aucun modèle chargé : tous les contrats échouent."
 	var color: Color = OsStyle.WARNING
 	if _deployment.is_serving():
-		serving = "En service : %s en %s · %d requête(s) simultanée(s)" % [
-			_session.company.find_model(_deployment.model_id).name,
-			_session.data.quantizations.find(_deployment.quant_id).label,
-			_session.company.concurrent_on(_deployment.id)]
+		var model: ModelSpec = _session.company.find_model(_deployment.model_id)
+		var quant: Quantization = _session.data.quantizations.find(_deployment.quant_id)
+		var load: int = _session.company.concurrent_on(_deployment.id)
+		serving = "En service : %s en %s · %d requête(s) simultanée(s)" % [model.name, quant.label, load]
 		color = OsStyle.SUCCESS
+		var estimate: InferenceEstimate = InferencePerf.estimate(model, quant, gpu, _deployment.gpu_count,
+				Workload.new(maxi(1, load)), _session.data.perf)
+		rows.add_child(OsMeter.create("VRAM occupée", "%.1f / %.0f Go" % [estimate.vram_required_gb, estimate.vram_available_gb],
+				estimate.vram_required_gb / maxf(estimate.vram_available_gb, 0.1), OsStyle.SUCCESS, 0.8, 1.0))
 	rows.add_child(OsStyle.label(serving, OsStyle.SIZE_SMALL, color, true))
 	return card
 
@@ -81,7 +93,9 @@ func _deploy_card() -> PanelContainer:
 	var card: PanelContainer = OsStyle.card()
 	var rows: VBoxContainer = OsStyle.column(8)
 	card.add_child(rows)
-	rows.add_child(OsStyle.label("Charger un modèle", OsStyle.SIZE_BODY))
+	var heading: Label = OsStyle.label("Charger un modèle", OsStyle.SIZE_TITLE, OsStyle.TEXT)
+	heading.add_theme_font_override("font", UiKit.FONT_BOLD)
+	rows.add_child(heading)
 	var pickers: HBoxContainer = OsStyle.row()
 	_model_picker = OsStyle.option_button()
 	_model_picker.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -102,7 +116,7 @@ func _deploy_card() -> PanelContainer:
 		everywhere.name = "DeploySiteButton"
 		everywhere.pressed.connect(_on_deploy_site_pressed)
 		rows.add_child(everywhere)
-	_preview = OsStyle.column(4)
+	_preview = OsStyle.column(8)
 	rows.add_child(_preview)
 	return card
 
@@ -150,17 +164,28 @@ func _update_preview() -> void:
 	var load: int = maxi(1, _session.company.concurrent_on(_deployment.id))
 	var estimate: InferenceEstimate = InferencePerf.estimate(model, quant, _deployment.gpu,
 			_deployment.gpu_count, Workload.new(load), data.perf)
+	var ratio: float = estimate.vram_required_gb / maxf(estimate.vram_available_gb, 0.1)
+	_preview.add_child(OsMeter.create("VRAM nécessaire", "%.1f / %.0f Go" % [estimate.vram_required_gb, estimate.vram_available_gb],
+			ratio, OsStyle.SUCCESS, 0.85, 1.0001))
 	if estimate.fits:
-		_preview.add_child(OsStyle.label("VRAM %.1f / %.0f Go · %.0f tok/s par requête pour %d requête(s) · premier token en %.2f s" % [
-			estimate.vram_required_gb, estimate.vram_available_gb, estimate.stream_tokens_per_s, load,
-			estimate.time_to_first_token_s], OsStyle.SIZE_SMALL, OsStyle.SUCCESS, true))
+		_preview.add_child(OsStyle.label("%.0f tok/s par requête pour %d requête(s) · premier token en %.2f s" % [
+			estimate.stream_tokens_per_s, load, estimate.time_to_first_token_s], OsStyle.SIZE_SMALL, OsStyle.SUCCESS, true))
 	else:
 		_preview.add_child(OsStyle.label("Ne tient pas : %.1f Go requis pour %.0f Go de VRAM." % [
 			estimate.vram_required_gb, estimate.vram_available_gb], OsStyle.SIZE_SMALL, OsStyle.DANGER, true))
 	var scores: PackedStringArray = []
+	var values: PackedFloat32Array = PackedFloat32Array()
+	var names: PackedStringArray = PackedStringArray()
 	for bench: BenchDef in data.benches.all():
-		scores.append("%s %.1f" % [bench.name, BenchScore.expected(model, quant, bench, data.scaling)])
-	_preview.add_child(OsStyle.label("Scores attendus : " + " · ".join(scores), OsStyle.SIZE_SMALL, OsStyle.TEXT, true))
+		var score: float = BenchScore.expected(model, quant, bench, data.scaling)
+		scores.append("%s %.1f" % [bench.name, score])
+		values.append(score)
+		names.append("%s %.0f" % [bench.name, score])
+	_preview.add_child(OsStyle.section("Scores attendus"))
+	_preview.add_child(OsBars.create(values, OsStyle.ACCENT, 90, names))
+	var score_text: Label = OsStyle.label("Scores attendus : " + " · ".join(scores), OsStyle.SIZE_TINY, OsStyle.TEXT_FAINT, true)
+	score_text.name = "ScoreText"
+	_preview.add_child(score_text)
 	if model.is_mislabeled():
 		_preview.add_child(OsStyle.label("Étiquette : %s B annoncés, %s B mesurés." % [
 			_format_params(model.advertised_params_b), _format_params(model.params_b)], OsStyle.SIZE_SMALL, OsStyle.WARNING))

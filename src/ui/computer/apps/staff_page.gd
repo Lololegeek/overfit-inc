@@ -19,7 +19,7 @@ func refresh() -> void:
 	if settings.morale != null and not company.staff.employees.is_empty():
 		tiles.append(OsStyle.stat_tile("moral", "%d / 100" % roundi(company.staff.morale.value),
 				MoraleCard.mood_color(company.staff.morale, settings.morale)))
-	add_child(OsStyle.hero("LinkedOut", "Le réseau professionnel où tout le monde est « passionné par l'IA générative ».", COLOR, tiles))
+	add_child(OsStyle.app_hero(OsApps.LINKEDOUT, "Le réseau professionnel où tout le monde est « passionné par l'IA générative ».", tiles))
 	add_child(OsStyle.section("Mon équipe"))
 	if company.staff.employees.is_empty():
 		add_child(OsStyle.label("Personne pour l'instant. Vous faites tout, même le café, même le support, même pleurer.",
@@ -29,30 +29,71 @@ func refresh() -> void:
 	var morale_card: PanelContainer = MoraleCard.build(_session, func(text: String, is_error: bool) -> void: message.emit(text, is_error))
 	if morale_card != null:
 		add_child(morale_card)
-	for employee: Employee in company.staff.employees:
-		add_child(_employee_card(employee, true))
+	add_child(_grid(company.staff.employees, true))
 	add_child(OsStyle.section("Candidats de la semaine"))
 	if company.staff.candidates.is_empty():
 		add_child(OsStyle.label("Aucun CV cette semaine. Les nouveaux arrivent tous les %d jours." % settings.refresh_days,
 				OsStyle.SIZE_SMALL, OsStyle.TEXT_MUTED, true))
-	for candidate: Employee in company.staff.candidates:
-		add_child(_employee_card(candidate, false))
+	add_child(_grid(company.staff.candidates, false))
+
+
+## Les fiches en grille : elles passent à la ligne selon la largeur.
+func _grid(people: Array[Employee], hired: bool) -> HFlowContainer:
+	var flow: HFlowContainer = HFlowContainer.new()
+	flow.name = "Team" if hired else "Candidates"
+	flow.add_theme_constant_override("h_separation", 12)
+	flow.add_theme_constant_override("v_separation", 12)
+	for person: Employee in people:
+		flow.add_child(_employee_card(person, hired))
+	return flow
 
 
 func _employee_card(employee: Employee, hired: bool) -> PanelContainer:
 	var settings: StaffSettings = _session.data.staff
 	var role: StaffRole = settings.find_role(employee.role_id)
 	var quirk: StaffQuirk = settings.find_quirk(employee.quirk_id)
-	var card: PanelContainer = OsStyle.card() if hired else OsStyle.accent_card(COLOR)
+	var card: PanelContainer = PanelContainer.new()
 	card.name = "%s_%d" % ["Employee" if hired else "Candidate", employee.id]
-	var rows: VBoxContainer = OsStyle.column(4)
-	card.add_child(rows)
-	var header: HBoxContainer = OsStyle.row()
-	header.add_child(OsStyle.label(employee.name, OsStyle.SIZE_BODY))
-	header.add_child(OsStyle.label(role.name if role != null else String(employee.role_id), OsStyle.SIZE_SMALL, COLOR))
-	header.add_child(OsStyle.spacer())
-	header.add_child(OsStyle.label("%s / jour" % Money.format(employee.salary_cents), OsStyle.SIZE_SMALL, OsStyle.WARNING))
-	rows.add_child(header)
+	card.custom_minimum_size = Vector2(320, 0)
+	card.clip_contents = true
+	var face_color: Color = OsAvatar.tint_of(employee.name)
+	var box: StyleBoxFlat = OsStyle.panel(Color(0.08, 0.075, 0.15, 0.95), Color(face_color, 0.35), 0)
+	box.set_corner_radius_all(16)
+	card.add_theme_stylebox_override("panel", box)
+	var stack: VBoxContainer = OsStyle.column(0)
+	card.add_child(stack)
+	# Bandeau de profil en dégradé, l'avatar à cheval dessus.
+	var banner: ColorRect = ColorRect.new()
+	banner.custom_minimum_size = Vector2(0, 46)
+	banner.color = Color(face_color.darkened(0.35), 0.85)
+	stack.add_child(banner)
+	var margin: MarginContainer = MarginContainer.new()
+	for side: String in ["margin_left", "margin_right", "margin_bottom"]:
+		margin.add_theme_constant_override(side, 16)
+	margin.add_theme_constant_override("margin_top", -30)
+	stack.add_child(margin)
+	var rows: VBoxContainer = OsStyle.column(6)
+	margin.add_child(rows)
+	var top: HBoxContainer = OsStyle.row(10)
+	top.add_child(OsAvatar.create(employee.name, 64, face_color))
+	top.add_child(OsStyle.spacer())
+	var salary: VBoxContainer = OsStyle.column(0)
+	salary.alignment = BoxContainer.ALIGNMENT_END
+	var pay: Label = OsStyle.label(Money.format(employee.salary_cents), OsStyle.SIZE_TITLE, OsStyle.WARNING)
+	pay.add_theme_font_override("font", UiKit.FONT_BLACK)
+	pay.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	salary.add_child(pay)
+	var per_day: Label = OsStyle.label("par jour", OsStyle.SIZE_TINY, OsStyle.TEXT_MUTED)
+	per_day.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	salary.add_child(per_day)
+	top.add_child(salary)
+	rows.add_child(top)
+	var person: Label = OsStyle.label(employee.name, OsStyle.SIZE_TITLE, OsStyle.TEXT, true)
+	person.add_theme_font_override("font", UiKit.FONT_BOLD)
+	rows.add_child(person)
+	var role_pill: PanelContainer = UiKit.pill(role.name if role != null else String(employee.role_id), COLOR, OsStyle.SIZE_TINY + 1)
+	role_pill.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	rows.add_child(role_pill)
 	if quirk != null:
 		rows.add_child(OsStyle.label("Trait : %s" % quirk.name, OsStyle.SIZE_SMALL, OsStyle.TEXT_MUTED, true))
 	if role != null:

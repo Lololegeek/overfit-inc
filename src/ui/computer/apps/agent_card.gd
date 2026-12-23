@@ -12,13 +12,26 @@ static func create(session: GameSession, agent: Agent, on_message: Callable) -> 
 	var color: Color = OsStyle.SUCCESS if agent.active and agent.last_output > 0.0 else (OsStyle.WARNING if agent.active else OsStyle.TEXT_FAINT)
 	var card: PanelContainer = OsStyle.accent_card(color)
 	card.name = "Agent_%d" % agent.id
-	var rows: VBoxContainer = OsStyle.column(5)
-	card.add_child(rows)
-	var header: HBoxContainer = OsStyle.row()
-	header.add_child(OsStyle.label("« %s »" % agent.name, OsStyle.SIZE_BODY))
-	header.add_child(OsStyle.label(role.name if role != null else "?", OsStyle.SIZE_SMALL, OsStyle.TEXT_MUTED))
+	var line: HBoxContainer = OsStyle.row(14)
+	card.add_child(line)
+	var face: AgentFace = AgentFace.create(74)
+	face.show_agent(agent.role_id, _autonomy_level(settings, agent), agent.active)
+	line.add_child(face)
+	var rows: VBoxContainer = OsStyle.column(6)
+	rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	line.add_child(rows)
+	var header: HBoxContainer = OsStyle.row(10)
+	var title: Label = OsStyle.label("« %s »" % agent.name, OsStyle.SIZE_TITLE, OsStyle.TEXT)
+	title.add_theme_font_override("font", UiKit.FONT_BOLD)
+	header.add_child(title)
+	var role_pill: PanelContainer = UiKit.pill(role.name if role != null else "?", OsAvatar.tint_of(String(agent.role_id)), OsStyle.SIZE_TINY)
+	role_pill.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	header.add_child(role_pill)
 	header.add_child(OsStyle.spacer())
-	header.add_child(OsStyle.label(agent.last_status, OsStyle.SIZE_SMALL, color))
+	var status: Label = OsStyle.label(agent.last_status, OsStyle.SIZE_SMALL, color, true)
+	status.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	status.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	header.add_child(status)
 	rows.add_child(header)
 	var tool_names: PackedStringArray = []
 	for tool_id: StringName in agent.tools:
@@ -61,3 +74,10 @@ static func create(session: GameSession, agent: Agent, on_message: Callable) -> 
 	footer.add_child(remove)
 	rows.add_child(footer)
 	return card
+
+
+static func _autonomy_level(settings: AgentSettings, agent: Agent) -> int:
+	for i: int in settings.autonomy.size():
+		if settings.autonomy[i].id == agent.autonomy_id:
+			return i
+	return 0

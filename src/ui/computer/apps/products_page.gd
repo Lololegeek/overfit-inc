@@ -37,12 +37,11 @@ func _keep(online: bool, current: StringName, wanted: StringName) -> StringName:
 func _api_section(company: Company, settings: ProductSettings) -> void:
 	var api: ApiService = company.products.api
 	var api_settings: ApiSettings = settings.api
-	add_child(OsStyle.section("%s · %s" % [api_settings.name, _state(api.online, api.deployment_id)]))
 	var card: PanelContainer = OsStyle.accent_card(COLOR)
 	card.name = "Api"
-	var rows: VBoxContainer = OsStyle.column(8)
+	var rows: VBoxContainer = OsStyle.column(10)
 	card.add_child(rows)
-	rows.add_child(OsStyle.label(api_settings.tagline, OsStyle.SIZE_SMALL, OsStyle.TEXT_MUTED, true))
+	rows.add_child(_header(&"overfit_cloud", COLOR, api_settings.name, api_settings.tagline, api.online, api.deployment_id))
 	if api_settings.min_tier > company.tier.index:
 		rows.add_child(_locked(api_settings.min_tier))
 	else:
@@ -70,12 +69,17 @@ func _api_section(company: Company, settings: ProductSettings) -> void:
 func _chat_section(company: Company, settings: ProductSettings) -> void:
 	var chat: ChatService = company.products.chat
 	var chat_settings: ChatSettings = settings.chat
-	add_child(OsStyle.section("%s · %s" % [chat_settings.name, _state(chat.online, chat.deployment_id)]))
 	var card: PanelContainer = OsStyle.accent_card(OsStyle.SUCCESS)
 	card.name = "Chat"
-	var rows: VBoxContainer = OsStyle.column(8)
+	var rows: VBoxContainer = OsStyle.column(10)
 	card.add_child(rows)
-	rows.add_child(OsStyle.label(chat_settings.tagline, OsStyle.SIZE_SMALL, OsStyle.TEXT_MUTED, true))
+	rows.add_child(_header(&"persona", OsStyle.SUCCESS, chat_settings.name, chat_settings.tagline, chat.online, chat.deployment_id))
+	var users: float = chat.free_users + chat.pro_users
+	if chat.online and users > 0.0:
+		var gauges: HBoxContainer = OsStyle.row(18)
+		gauges.add_child(OsRing.create(chat.pro_users / users, "%.0f %%" % (100.0 * chat.pro_users / users), "PASSÉS PRO", OsStyle.SUCCESS, 104))
+		gauges.add_child(OsRing.create(clampf(users / 1000.0, 0.0, 1.0), "%d" % roundi(users), "UTILISATEURS", COLOR, 104))
+		rows.add_child(gauges)
 	if chat_settings.min_tier > company.tier.index:
 		rows.add_child(_locked(chat_settings.min_tier))
 	else:
@@ -97,6 +101,23 @@ func _chat_section(company: Company, settings: ProductSettings) -> void:
 				chat.last_departures, chat.load_slots]))
 		rows.add_child(ShareChart.build(chat.pro_history, OsStyle.SUCCESS))
 	add_child(card)
+
+
+## Tête de carte d'un produit : médaillon, nom, accroche et état en ligne.
+func _header(glyph: StringName, tint: Color, title: String, tagline: String, online: bool, deployment_id: StringName) -> HBoxContainer:
+	var line: HBoxContainer = OsStyle.row(14)
+	line.add_child(OsGlyphBadge.create(glyph, tint, 58, online))
+	var texts: VBoxContainer = OsStyle.column(2)
+	texts.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var name_label: Label = OsStyle.label(title, OsStyle.SIZE_TITLE + 2, OsStyle.TEXT)
+	name_label.add_theme_font_override("font", UiKit.FONT_BLACK)
+	texts.add_child(name_label)
+	texts.add_child(OsStyle.label(tagline, OsStyle.SIZE_SMALL, OsStyle.TEXT_MUTED, true))
+	line.add_child(texts)
+	var state: PanelContainer = UiKit.pill(("● " if online else "○ ") + _state(online, deployment_id), OsStyle.SUCCESS if online else OsStyle.TEXT_FAINT, OsStyle.SIZE_TINY + 1)
+	state.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	line.add_child(state)
+	return line
 
 
 func _state(online: bool, deployment_id: StringName) -> String:

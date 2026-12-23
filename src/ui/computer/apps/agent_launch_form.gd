@@ -14,6 +14,7 @@ var _role_index: int = 0
 var _machine_index: int = 0
 var _autonomy_index: int = 1
 var _tools: Array[StringName] = []
+var _face: AgentFace
 
 
 func bind(session: GameSession) -> void:
@@ -28,9 +29,19 @@ func rebuild() -> void:
 	var settings: AgentSettings = _session.data.agents
 	if _name.is_empty():
 		_name = company.agents.random_name(settings)
+	if _face == null:
+		_face = AgentFace.create(190)
+	if _face.get_parent() != null:
+		_face.get_parent().remove_child(_face)
+	var outer: VBoxContainer = OsStyle.column(8)
+	add_child(outer)
+	outer.add_child(OsStyle.section("Lancer un agent"))
+	var layout: HBoxContainer = OsStyle.row(18)
+	outer.add_child(layout)
+	layout.add_child(_face)
 	var rows: VBoxContainer = OsStyle.column(8)
-	add_child(rows)
-	rows.add_child(OsStyle.section("Lancer un agent"))
+	rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	layout.add_child(rows)
 	var machines: Array[Deployment] = []
 	for deployment: Deployment in company.deployments():
 		if deployment.is_serving():
@@ -61,6 +72,7 @@ func rebuild() -> void:
 	rows.add_child(OsStyle.label(settings.autonomy[_autonomy_index].description, OsStyle.SIZE_SMALL, OsStyle.TEXT_MUTED, true))
 	rows.add_child(_tool_row(settings))
 	var machine: Deployment = machines[_machine_index]
+	_face.show_agent(role.id, _autonomy_index, true, _name)
 	var preview_agent: Agent = Agent.new()
 	preview_agent.role_id = role.id
 	preview_agent.deployment_id = machine.id
@@ -86,6 +98,11 @@ func rebuild() -> void:
 			message.emit(error, true))
 	footer.add_child(launch)
 	rows.add_child(footer)
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PREDELETE and is_instance_valid(_face) and _face.get_parent() == null:
+		_face.free()
 
 
 func _tool_row(settings: AgentSettings) -> HBoxContainer:

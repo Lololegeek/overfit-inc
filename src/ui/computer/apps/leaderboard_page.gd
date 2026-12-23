@@ -28,8 +28,13 @@ func refresh() -> void:
 	header.add_child(_bench_picker())
 	add_child(header)
 	add_child(_ranking_card(company))
+	add_child(OsStyle.section("Les concurrents"))
+	var rivals: HFlowContainer = HFlowContainer.new()
+	rivals.add_theme_constant_override("h_separation", 10)
+	rivals.add_theme_constant_override("v_separation", 10)
 	for npc: NpcCompany in market.rivals:
-		add_child(_rival_card(npc))
+		rivals.add_child(_rival_card(npc))
+	add_child(rivals)
 	add_child(_news_card(market))
 
 
@@ -64,6 +69,7 @@ func current_entries() -> Array[LeaderboardEntry]:
 func _ranking_card(company: Company) -> PanelContainer:
 	var card: PanelContainer = OsStyle.card()
 	card.name = "Ranking"
+	card.add_theme_stylebox_override("panel", OsStyle.panel(Color(0.08, 0.07, 0.15, 0.9), Color(1, 1, 1, 0.1), 18))
 	var rows: VBoxContainer = OsStyle.column(6)
 	card.add_child(rows)
 	var title: String = "Classement composite"
@@ -77,8 +83,10 @@ func _ranking_card(company: Company) -> PanelContainer:
 		rows.add_child(OsStyle.label("Moyenne de tous les benchs. Le podium de fin de saison rapporte de la réputation.",
 				OsStyle.SIZE_SMALL, OsStyle.TEXT_FAINT, true))
 	var entries: Array[LeaderboardEntry] = current_entries()
+	rows.add_child(LeaderboardPodium.build(entries))
+	var top_score: float = entries[0].score if not entries.is_empty() else 1.0
 	for i: int in entries.size():
-		rows.add_child(_entry_row(i + 1, entries[i]))
+		rows.add_child(_entry_row(i + 1, entries[i], top_score))
 	if Leaderboard.player_rank(entries) == 0:
 		rows.add_child(OsStyle.label("Vous n'êtes pas classé : chargez un modèle dans GPU Manager pour entrer dans la course.",
 				OsStyle.SIZE_SMALL, OsStyle.WARNING, true))
@@ -89,30 +97,55 @@ func _ranking_card(company: Company) -> PanelContainer:
 	return card
 
 
-func _entry_row(rank: int, entry: LeaderboardEntry) -> HBoxContainer:
-	var row: HBoxContainer = OsStyle.row()
-	var color: Color = OsStyle.ACCENT if entry.is_player else OsStyle.TEXT
-	var medal: Label = OsStyle.label("#%d" % rank, OsStyle.SIZE_BODY, OsStyle.WARNING if rank == 1 else OsStyle.TEXT_MUTED)
+func _entry_row(rank: int, entry: LeaderboardEntry, top_score: float) -> PanelContainer:
+	var holder: PanelContainer = PanelContainer.new()
+	var box: StyleBoxFlat = OsStyle.panel(Color(OsStyle.ACCENT, 0.16) if entry.is_player else Color(1, 1, 1, 0.025),
+			Color(OsStyle.ACCENT, 0.6) if entry.is_player else Color(0, 0, 0, 0), 6)
+	box.content_margin_left = 10
+	box.content_margin_right = 12
+	holder.add_theme_stylebox_override("panel", box)
+	var row: HBoxContainer = OsStyle.row(10)
+	holder.add_child(row)
+	var color: Color = OsStyle.ACCENT.lightened(0.35) if entry.is_player else OsStyle.TEXT
+	var medal_color: Color = LeaderboardPodium.STEP_COLORS[rank - 1] if rank <= 3 else OsStyle.TEXT_MUTED
+	var medal: Label = OsStyle.label("#%d" % rank, OsStyle.SIZE_BODY, medal_color)
+	medal.add_theme_font_override("font", UiKit.FONT_BLACK)
 	medal.custom_minimum_size = Vector2(44, 0)
 	row.add_child(medal)
-	var who: Label = OsStyle.label(entry.company_name, OsStyle.SIZE_BODY, color)
-	who.custom_minimum_size = Vector2(240, 0)
-	row.add_child(who)
-	row.add_child(OsStyle.label(entry.model_name, OsStyle.SIZE_SMALL, OsStyle.TEXT_MUTED))
-	row.add_child(OsStyle.spacer())
-	row.add_child(OsStyle.label("%.1f" % entry.score, OsStyle.SIZE_BODY, color))
-	return row
+	row.add_child(OsAvatar.create(entry.company_name, 32, OsStyle.ACCENT if entry.is_player else Color(0, 0, 0, 0)))
+	var names: VBoxContainer = OsStyle.column(0)
+	names.custom_minimum_size = Vector2(230, 0)
+	var who: Label = OsStyle.label(entry.company_name + ("  (vous)" if entry.is_player else ""), OsStyle.SIZE_BODY, color)
+	who.add_theme_font_override("font", UiKit.FONT_BOLD)
+	names.add_child(who)
+	names.add_child(OsStyle.label(entry.model_name, OsStyle.SIZE_TINY, OsStyle.TEXT_MUTED))
+	row.add_child(names)
+	var bar: MeterBar = MeterBar.create(entry.score / maxf(top_score, 0.001), OsStyle.ACCENT if entry.is_player else medal_color.darkened(0.1), 10)
+	bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(bar)
+	var score: Label = OsStyle.label("%.1f" % entry.score, OsStyle.SIZE_BODY, color)
+	score.add_theme_font_override("font", UiKit.FONT_BOLD)
+	score.custom_minimum_size = Vector2(52, 0)
+	score.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	row.add_child(score)
+	return holder
 
 
 func _rival_card(npc: NpcCompany) -> PanelContainer:
 	var card: PanelContainer = OsStyle.card()
 	card.name = "Rival_%s" % npc.def.id
-	var rows: VBoxContainer = OsStyle.column(4)
+	card.custom_minimum_size = Vector2(300, 0)
+	var rows: VBoxContainer = OsStyle.column(6)
 	card.add_child(rows)
-	var header: HBoxContainer = OsStyle.row()
-	header.add_child(OsStyle.label(npc.def.name, OsStyle.SIZE_BODY))
-	header.add_child(OsStyle.spacer())
-	header.add_child(OsStyle.label("Dernier modèle : %s" % npc.latest().name, OsStyle.SIZE_SMALL, OsStyle.TEXT_MUTED))
+	var header: HBoxContainer = OsStyle.row(10)
+	header.add_child(OsAvatar.create(npc.def.name, 44))
+	var names: VBoxContainer = OsStyle.column(0)
+	names.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var title: Label = OsStyle.label(npc.def.name, OsStyle.SIZE_BODY, OsStyle.TEXT)
+	title.add_theme_font_override("font", UiKit.FONT_BOLD)
+	names.add_child(title)
+	names.add_child(OsStyle.label("Dernier modèle : %s" % npc.latest().name, OsStyle.SIZE_TINY, OsStyle.TEXT_MUTED, true))
+	header.add_child(names)
 	rows.add_child(header)
 	rows.add_child(OsStyle.label(npc.def.tagline, OsStyle.SIZE_SMALL, OsStyle.TEXT_MUTED, true))
 	rows.add_child(OsStyle.label(npc.def.personality, OsStyle.SIZE_SMALL, OsStyle.TEXT_FAINT, true))

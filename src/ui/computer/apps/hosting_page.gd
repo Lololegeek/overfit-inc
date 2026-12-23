@@ -17,20 +17,25 @@ func refresh() -> void:
 		OsStyle.stat_tile("loyers / jour", Money.format(rent), OsStyle.WARNING),
 	]
 	add_child(OsStyle.app_hero(OsApps.CLOUD_SHOP, "Les vitrines promettent. Les serveurs tombent. Lisez les petites lignes.", tiles))
-	add_child(OsStyle.label("Mes serveurs loués (%d)" % rentals.size(), OsStyle.SIZE_BODY, OsStyle.TEXT_MUTED))
+	add_child(OsStyle.section("Mes serveurs loués · %d" % rentals.size()))
 	if rentals.is_empty():
 		add_child(OsStyle.label("Aucun serveur loué. Tout repose sur la RX 6600 et sa bonne volonté.",
 				OsStyle.SIZE_SMALL, OsStyle.TEXT_FAINT, true))
 	for deployment: Deployment in rentals:
 		add_child(_rental_card(deployment))
+	add_child(OsStyle.section("Vitrines des hébergeurs"))
 	for provider: Provider in _session.data.providers.all():
 		add_child(_provider_card(provider))
 
 
 func _rental_card(deployment: Deployment) -> PanelContainer:
-	var card: PanelContainer = OsStyle.card()
-	var rows: VBoxContainer = OsStyle.column(4)
-	card.add_child(rows)
+	var card: PanelContainer = OsStyle.accent_card(OsStyle.DANGER if deployment.rental.outages > 0 else OsStyle.ACCENT)
+	var line: HBoxContainer = OsStyle.row(16)
+	card.add_child(line)
+	line.add_child(GpuArt.create(deployment.gpu_count, OsApps.find(OsApps.CLOUD_SHOP).icon_color, deployment.is_serving(), 150))
+	var rows: VBoxContainer = OsStyle.column(6)
+	rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	line.add_child(rows)
 	var rental: Rental = deployment.rental
 	var provider: Provider = _session.data.providers.find(rental.provider_id)
 	var header: HBoxContainer = OsStyle.row()
@@ -66,43 +71,66 @@ func _rental_card(deployment: Deployment) -> PanelContainer:
 func _provider_card(provider: Provider) -> PanelContainer:
 	var card: PanelContainer = OsStyle.card()
 	card.name = "Provider_%s" % provider.id
-	var rows: VBoxContainer = OsStyle.column(6)
+	card.add_theme_stylebox_override("panel", OsStyle.panel(Color(0.08, 0.07, 0.15, 0.9), Color(1, 1, 1, 0.1), 18))
+	var rows: VBoxContainer = OsStyle.column(10)
 	card.add_child(rows)
-	var header: HBoxContainer = OsStyle.row()
-	header.add_child(OsStyle.label(provider.name, OsStyle.SIZE_TITLE))
-	header.add_child(OsStyle.spacer())
-	header.add_child(OsStyle.label(provider.tagline, OsStyle.SIZE_SMALL, OsStyle.ACCENT))
+	var header: HBoxContainer = OsStyle.row(14)
+	header.add_child(OsAvatar.create(provider.name, 54))
+	var texts: VBoxContainer = OsStyle.column(2)
+	texts.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var title: Label = OsStyle.label(provider.name, OsStyle.SIZE_TITLE + 2, OsStyle.TEXT)
+	title.add_theme_font_override("font", UiKit.FONT_BLACK)
+	texts.add_child(title)
+	texts.add_child(OsStyle.label(provider.sla_text, OsStyle.SIZE_SMALL, OsStyle.TEXT, true))
+	header.add_child(texts)
+	var tagline: PanelContainer = UiKit.pill(provider.tagline, OsAvatar.tint_of(provider.name), OsStyle.SIZE_TINY + 1)
+	tagline.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	header.add_child(tagline)
 	rows.add_child(header)
-	rows.add_child(OsStyle.label(provider.sla_text, OsStyle.SIZE_SMALL, OsStyle.TEXT, true))
 	rows.add_child(OsStyle.label(provider.flavor_text, OsStyle.SIZE_SMALL, OsStyle.TEXT_FAINT, true))
+	var shelf: HFlowContainer = HFlowContainer.new()
+	shelf.add_theme_constant_override("h_separation", 10)
+	shelf.add_theme_constant_override("v_separation", 10)
 	for offer: ServerOffer in provider.offers:
-		rows.add_child(_offer_row(offer))
+		shelf.add_child(_offer_row(offer))
+	rows.add_child(shelf)
 	return card
 
 
+## Fiche d'une offre en vitrine : la carte annoncée, le prix en gros, le bouton.
 func _offer_row(offer: ServerOffer) -> PanelContainer:
-	var box: PanelContainer = PanelContainer.new()
-	box.add_theme_stylebox_override("panel", OsStyle.panel(Color(1, 1, 1, 0.025), OsStyle.BORDER, 10))
-	var rows: VBoxContainer = OsStyle.column(3)
-	box.add_child(rows)
-	var header: HBoxContainer = OsStyle.row()
-	header.add_child(OsStyle.label(offer.name, OsStyle.SIZE_BODY))
-	header.add_child(OsStyle.spacer())
-	var price: int = _session.company.rent_price_cents(offer, _session.time.clock.day())
-	header.add_child(OsStyle.label("%s / jour" % Money.format(price), OsStyle.SIZE_BODY,
-			OsStyle.WARNING if price > offer.price_per_day_cents else OsStyle.SUCCESS))
-	rows.add_child(header)
-	var setup: String = "installation offerte" if offer.setup_fee_cents == 0 else "installation %s" % Money.format(offer.setup_fee_cents)
-	rows.add_child(OsStyle.label("%s · %s" % [offer.advertised_label(), setup], OsStyle.SIZE_SMALL, OsStyle.TEXT))
-	var footer: HBoxContainer = OsStyle.row()
-	footer.add_child(OsStyle.label(offer.flavor_text, OsStyle.SIZE_SMALL, OsStyle.TEXT_FAINT, true))
 	var locked: bool = offer.min_tier > _session.company.tier.index
+	var box: PanelContainer = PanelContainer.new()
+	box.custom_minimum_size = Vector2(250, 0)
+	var style: StyleBoxFlat = OsStyle.panel(Color(1, 1, 1, 0.035), Color(1, 1, 1, 0.1), 14)
+	style.border_width_top = 3
+	style.border_color = Color(OsApps.find(OsApps.CLOUD_SHOP).icon_color, 0.3 if locked else 0.8)
+	box.add_theme_stylebox_override("panel", style)
+	box.modulate = Color(1, 1, 1, 0.6) if locked else Color(1, 1, 1)
+	var rows: VBoxContainer = OsStyle.column(6)
+	box.add_child(rows)
+	var art: CenterContainer = CenterContainer.new()
+	art.add_child(GpuArt.create(offer.advertised_gpu_count, OsApps.find(OsApps.CLOUD_SHOP).icon_color, false, 150))
+	rows.add_child(art)
+	var name_label: Label = OsStyle.label(offer.name, OsStyle.SIZE_BODY, OsStyle.TEXT, true)
+	name_label.add_theme_font_override("font", UiKit.FONT_BOLD)
+	rows.add_child(name_label)
+	var setup: String = "installation offerte" if offer.setup_fee_cents == 0 else "installation %s" % Money.format(offer.setup_fee_cents)
+	rows.add_child(OsStyle.label("%s · %s" % [offer.advertised_label(), setup], OsStyle.SIZE_TINY + 1, OsStyle.TEXT_MUTED, true))
+	var price_line: HBoxContainer = OsStyle.row(4)
+	var price: int = _session.company.rent_price_cents(offer, _session.time.clock.day())
+	var amount: Label = OsStyle.label(Money.format(price), OsStyle.SIZE_TITLE + 2,
+			OsStyle.WARNING if price > offer.price_per_day_cents else OsStyle.SUCCESS)
+	amount.add_theme_font_override("font", UiKit.FONT_BLACK)
+	price_line.add_child(amount)
+	price_line.add_child(OsStyle.label("/ jour", OsStyle.SIZE_SMALL, OsStyle.TEXT_MUTED))
+	rows.add_child(price_line)
+	rows.add_child(OsStyle.label(offer.flavor_text, OsStyle.SIZE_TINY + 1, OsStyle.TEXT_FAINT, true))
 	var rent: Button = OsStyle.button("Palier %s" % _session.data.tiers.at(offer.min_tier).name if locked else "Louer", not locked)
 	rent.name = "Rent_%s" % offer.id
 	rent.disabled = locked
 	rent.pressed.connect(func() -> void: _rent(offer))
-	footer.add_child(rent)
-	rows.add_child(footer)
+	rows.add_child(rent)
 	return box
 
 

@@ -19,7 +19,7 @@ func refresh() -> void:
 		OsStyle.stat_tile("serveurs à vous", str(servers), COLOR),
 		OsStyle.stat_tile("lieux", str(company.infra.sites.size())),
 	]
-	add_child(OsStyle.hero("Matos", "Votre matériel, vos lieux, vos factures d'électricité. Plus de loyer, plus de pigeon.", COLOR, tiles))
+	add_child(OsStyle.app_hero(OsApps.MATOS, "Votre matériel, vos lieux, vos factures d'électricité. Plus de loyer, plus de pigeon.", tiles))
 	add_child(OsStyle.section("Mes lieux"))
 	for site_id: StringName in company.infra.sites:
 		add_child(_site_card(_session.data.infra.find_site(site_id)))
@@ -37,17 +37,33 @@ func refresh() -> void:
 
 func _site_card(site: SiteDef) -> PanelContainer:
 	var company: Company = _session.company
-	var card: PanelContainer = OsStyle.card()
+	var card: PanelContainer = OsStyle.accent_card(COLOR)
 	card.name = "Site_%s" % site.id
-	var rows: VBoxContainer = OsStyle.column(4)
-	card.add_child(rows)
-	var header: HBoxContainer = OsStyle.row()
-	header.add_child(OsStyle.label(site.name, OsStyle.SIZE_BODY))
-	header.add_child(OsStyle.spacer())
-	header.add_child(OsStyle.label("%d / %d places · PUE %.2f%s" % [company.site_used(site.id), site.slots, site.pue,
-			(" · %s / jour" % Money.format(site.upkeep_cents_per_day)) if site.upkeep_cents_per_day > 0 else ""],
-			OsStyle.SIZE_SMALL, OsStyle.TEXT_MUTED))
+	var line: HBoxContainer = OsStyle.row(18)
+	card.add_child(line)
+	var serving: int = 0
+	var idle: int = 0
+	for deployment: Deployment in company.owned_servers():
+		if deployment.site_id == site.id:
+			if deployment.is_serving():
+				serving += 1
+			else:
+				idle += 1
+	line.add_child(RackArt.create(site.slots, serving, idle, COLOR, 96))
+	var rows: VBoxContainer = OsStyle.column(6)
+	rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	line.add_child(rows)
+	var header: HBoxContainer = OsStyle.row(10)
+	var title: Label = OsStyle.label(site.name, OsStyle.SIZE_TITLE + 2, OsStyle.TEXT, true)
+	title.add_theme_font_override("font", UiKit.FONT_BLACK)
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	header.add_child(title)
+	var pue: PanelContainer = UiKit.pill("PUE %.2f%s" % [site.pue, (" · %s / jour" % Money.format(site.upkeep_cents_per_day)) if site.upkeep_cents_per_day > 0 else ""], COLOR, OsStyle.SIZE_TINY)
+	pue.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	header.add_child(pue)
 	rows.add_child(header)
+	rows.add_child(OsMeter.create("Places occupées", "%d / %d places" % [company.site_used(site.id), site.slots],
+			float(company.site_used(site.id)) / float(site.slots), COLOR, 0.0, 1.0))
 	rows.add_child(OsStyle.label(site.flavor_text, OsStyle.SIZE_SMALL, OsStyle.TEXT_FAINT, true))
 	for deployment: Deployment in company.owned_servers():
 		if deployment.site_id == site.id:
@@ -96,17 +112,34 @@ func _workshop() -> PanelContainer:
 	var gpu: GpuSpec = _session.data.gpus.find(_gpu_id)
 	if gpu == null:
 		return card
+	var preview: HBoxContainer = OsStyle.row(18)
+	preview.add_child(GpuArt.create(_count, COLOR, false, 170))
+	var preview_rows: VBoxContainer = OsStyle.column(6)
+	preview_rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	preview.add_child(preview_rows)
+	rows.add_child(preview)
 	var price: int = company.server_price_cents(gpu, _count, _session.time.clock.day())
 	var site: SiteDef = _session.data.infra.find_site(_site_id)
 	var watts: float = Deployment.BASE_POWER_WATTS + gpu.power_watts * _count
 	var power: int = roundi(watts * 24.0 / 1000.0 * _session.data.economy.electricity_eur_per_kwh * 100.0 * (site.pue if site != null else 1.0))
-	rows.add_child(OsStyle.label("%d × %s : %.0f Go de VRAM, %.0f Go/s · %s d'électricité par jour" % [_count, gpu.name,
-			gpu.vram_gb * _count, gpu.bandwidth_gbps, Money.format(power)], OsStyle.SIZE_SMALL, OsStyle.TEXT, true))
+	var gpu_title: Label = OsStyle.label("%d × %s" % [_count, gpu.name], OsStyle.SIZE_TITLE, OsStyle.TEXT, true)
+	gpu_title.add_theme_font_override("font", UiKit.FONT_BOLD)
+	preview_rows.add_child(gpu_title)
+	var specs: HFlowContainer = HFlowContainer.new()
+	specs.add_theme_constant_override("h_separation", 6)
+	specs.add_theme_constant_override("v_separation", 6)
+	for text: String in ["%.0f Go de VRAM" % (gpu.vram_gb * _count), "%.0f Go/s" % gpu.bandwidth_gbps, "%s d'électricité / jour" % Money.format(power)]:
+		specs.add_child(UiKit.pill(text, COLOR, OsStyle.SIZE_TINY))
+	preview_rows.add_child(specs)
+	preview_rows.add_child(OsStyle.label("%d × %s : %.0f Go de VRAM, %.0f Go/s · %s d'électricité par jour" % [_count, gpu.name,
+			gpu.vram_gb * _count, gpu.bandwidth_gbps, Money.format(power)], OsStyle.SIZE_TINY, OsStyle.TEXT_FAINT, true))
 	if not gpu.flavor_text.is_empty():
-		rows.add_child(OsStyle.label(gpu.flavor_text, OsStyle.SIZE_SMALL, OsStyle.TEXT_FAINT, true))
-	var footer: HBoxContainer = OsStyle.row()
-	footer.add_child(OsStyle.label("Prix : %s (revente %d %%)" % [Money.format(price), roundi(_session.data.infra.resale_ratio * 100.0)],
-			OsStyle.SIZE_BODY, OsStyle.WARNING))
+		preview_rows.add_child(OsStyle.label(gpu.flavor_text, OsStyle.SIZE_SMALL, OsStyle.TEXT_MUTED, true))
+	var footer: HBoxContainer = OsStyle.row(10)
+	var amount: Label = OsStyle.label(Money.format(price), OsStyle.SIZE_TITLE + 4, OsStyle.WARNING)
+	amount.add_theme_font_override("font", UiKit.FONT_BLACK)
+	footer.add_child(amount)
+	footer.add_child(OsStyle.label("revente %d %%" % roundi(_session.data.infra.resale_ratio * 100.0), OsStyle.SIZE_SMALL, OsStyle.TEXT_MUTED))
 	footer.add_child(OsStyle.spacer())
 	var locked_tier: int = _session.data.infra.gpu_min_tier(gpu)
 	var locked: bool = locked_tier > company.tier.index
@@ -175,12 +208,22 @@ func _count_picker() -> OptionButton:
 func _sale_card(site: SiteDef) -> PanelContainer:
 	var card: PanelContainer = OsStyle.card()
 	card.name = "Sale_%s" % site.id
+	var locked_site: bool = site.min_tier > _session.company.tier.index
+	card.modulate = Color(1, 1, 1, 0.65) if locked_site else Color(1, 1, 1)
+	var line: HBoxContainer = OsStyle.row(16)
+	card.add_child(line)
+	line.add_child(RackArt.create(site.slots, 0, 0, COLOR, 70))
 	var rows: VBoxContainer = OsStyle.column(4)
-	card.add_child(rows)
+	rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	line.add_child(rows)
 	var header: HBoxContainer = OsStyle.row()
-	header.add_child(OsStyle.label(site.name, OsStyle.SIZE_BODY))
-	header.add_child(OsStyle.spacer())
-	header.add_child(OsStyle.label(Money.format(site.price_cents), OsStyle.SIZE_BODY, OsStyle.WARNING))
+	var title: Label = OsStyle.label(site.name, OsStyle.SIZE_TITLE, OsStyle.TEXT, true)
+	title.add_theme_font_override("font", UiKit.FONT_BOLD)
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	header.add_child(title)
+	var price: Label = OsStyle.label(Money.format(site.price_cents), OsStyle.SIZE_TITLE + 2, OsStyle.WARNING)
+	price.add_theme_font_override("font", UiKit.FONT_BLACK)
+	header.add_child(price)
 	rows.add_child(header)
 	rows.add_child(OsStyle.label("%d places · PUE %.2f · entretien %s / jour" % [site.slots, site.pue, Money.format(site.upkeep_cents_per_day)],
 			OsStyle.SIZE_SMALL, OsStyle.TEXT_MUTED))

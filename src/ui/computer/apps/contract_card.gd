@@ -17,19 +17,46 @@ static func build(contract: Contract, prediction: SlaResult, data: GameData, tod
 		breaks: Array[Contract] = []) -> ContractCard:
 	var card: ContractCard = ContractCard.new()
 	card._contract = contract
-	card.add_theme_stylebox_override("panel", OsStyle.panel())
-	var rows: VBoxContainer = OsStyle.column(6)
-	card.add_child(rows)
+	var tint: Color = OsStyle.SUCCESS if prediction.ok and breaks.is_empty() else (OsStyle.WARNING if prediction.ok else OsStyle.DANGER)
+	var box: StyleBoxFlat = OsStyle.panel(Color(0.07, 0.065, 0.13, 0.92), Color(tint, 0.35), 16)
+	box.set_corner_radius_all(14)
+	box.border_width_left = 4
+	card.add_theme_stylebox_override("panel", box)
+	var line: HBoxContainer = OsStyle.row(14)
+	card.add_child(line)
+	var avatar: OsAvatar = OsAvatar.create(contract.client_name, 52)
+	avatar.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	line.add_child(avatar)
+	var rows: VBoxContainer = OsStyle.column(8)
+	rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	line.add_child(rows)
 	rows.add_child(card._header())
 	rows.add_child(OsStyle.label("« %s »" % contract.request_text, OsStyle.SIZE_SMALL, OsStyle.TEXT_MUTED, true))
-	rows.add_child(OsStyle.label(_requirements(contract, data), OsStyle.SIZE_SMALL, OsStyle.TEXT))
-	rows.add_child(OsStyle.label(_terms(contract), OsStyle.SIZE_SMALL, OsStyle.TEXT_MUTED))
+	rows.add_child(_requirement_chips(contract, data))
+	if contract.is_active():
+		rows.add_child(OsMeter.create("Jour %d sur %d" % [contract.days_served, contract.duration_days],
+				_terms(contract), float(contract.days_served) / float(maxi(contract.duration_days, 1)), OsStyle.ACCENT))
+	else:
+		rows.add_child(OsStyle.label(_terms(contract), OsStyle.SIZE_SMALL, OsStyle.TEXT_FAINT, true))
 	if not breaks.is_empty():
 		var warning: Label = OsStyle.label(_breaks_text(breaks), OsStyle.SIZE_SMALL, OsStyle.WARNING, true)
 		warning.name = "BreaksWarning"
 		rows.add_child(warning)
 	rows.add_child(card._footer(prediction, today))
 	return card
+
+
+## Exigences du client en pastilles : une par critère.
+static func _requirement_chips(contract: Contract, data: GameData) -> HFlowContainer:
+	var flow: HFlowContainer = HFlowContainer.new()
+	flow.add_theme_constant_override("h_separation", 6)
+	flow.add_theme_constant_override("v_separation", 6)
+	var bench: BenchDef = data.benches.find(contract.bench_id)
+	var requests: int = contract.workload.concurrent_requests
+	for text: String in ["%d requête%s" % [requests, "s" if requests > 1 else ""], "≥ %.0f tok/s" % contract.min_stream_tps,
+			"réponse ≤ %.0f s" % contract.max_response_s, "%s ≥ %.0f" % [bench.name, contract.min_score]]:
+		flow.add_child(UiKit.pill(text, OsStyle.ACCENT, OsStyle.SIZE_TINY))
+	return flow
 
 
 static func _breaks_text(breaks: Array[Contract]) -> String:
@@ -40,11 +67,18 @@ static func _breaks_text(breaks: Array[Contract]) -> String:
 
 
 func _header() -> HBoxContainer:
-	var header: HBoxContainer = OsStyle.row()
-	header.add_child(OsStyle.label(_contract.client_name, OsStyle.SIZE_BODY, OsStyle.TEXT))
-	header.add_child(OsStyle.label(_contract.client_type_name, OsStyle.SIZE_SMALL, OsStyle.TEXT_FAINT))
+	var header: HBoxContainer = OsStyle.row(10)
+	var client: Label = OsStyle.label(_contract.client_name, OsStyle.SIZE_TITLE, OsStyle.TEXT)
+	client.add_theme_font_override("font", UiKit.FONT_BOLD)
+	header.add_child(client)
+	var kind: PanelContainer = UiKit.pill(_contract.client_type_name, OsAvatar.tint_of(_contract.client_name), OsStyle.SIZE_TINY)
+	kind.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	header.add_child(kind)
 	header.add_child(OsStyle.spacer())
-	header.add_child(OsStyle.label("%s / jour" % Money.format(_contract.daily_pay_cents), OsStyle.SIZE_BODY, OsStyle.SUCCESS))
+	var pay: Label = OsStyle.label(Money.format(_contract.daily_pay_cents), OsStyle.SIZE_TITLE + 3, OsStyle.SUCCESS)
+	pay.add_theme_font_override("font", UiKit.FONT_BLACK)
+	header.add_child(pay)
+	header.add_child(OsStyle.label("/ jour", OsStyle.SIZE_SMALL, OsStyle.TEXT_MUTED))
 	return header
 
 
@@ -67,9 +101,11 @@ static func _terms(contract: Contract) -> String:
 
 
 func _footer(prediction: SlaResult, today: int) -> HBoxContainer:
-	var footer: HBoxContainer = OsStyle.row()
+	var footer: HBoxContainer = OsStyle.row(10)
 	var verdict: Label = OsStyle.label(_verdict_text(prediction), OsStyle.SIZE_SMALL,
 			OsStyle.SUCCESS if prediction.ok else OsStyle.DANGER, true)
+	verdict.add_theme_font_override("font", UiKit.FONT_BOLD)
+	verdict.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	footer.add_child(verdict)
 	if _contract.is_offer():
 		var days_left: int = _contract.offer_expires_day - today
