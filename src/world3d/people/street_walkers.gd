@@ -3,6 +3,9 @@ extends Node3D
 ## Les passants de la rue (StreetWalker) : créés au chargement, animés tant
 ## que la rue est affichée. Enfant de la rue : tout est dans son repère.
 
+## Taille du gadget dans la main (les modèles sont à l'échelle de l'étagère).
+const GADGET_SCALE: float = 1.7
+
 var _walkers: Array[StreetWalker] = []
 
 
@@ -43,6 +46,41 @@ func _spawn_couriers(courier: CourierDef, catalog: PeopleCatalog, lanes: Sidewal
 		runner.name = "Courier"
 		add_child(runner, true)
 		_walkers.append(runner)
+
+
+## Des passants tiennent le gadget IA le plus vendu du joueur : un pour
+## GADGETS_PER_WALKER ventes, au plus un tiers des passants (pas les livreurs).
+const GADGETS_PER_WALKER: int = 150
+var _gadget_signature: String = ""
+
+
+func sync_gadgets(company: Company) -> void:
+	var best: Gadget = null
+	for gadget: Gadget in company.store.gadgets:
+		if gadget.sold_total > 0 and (best == null or gadget.sold_total > best.sold_total):
+			best = gadget
+	var settings: GadgetSettings = company.data.consumer.gadgets
+	var form: GadgetForm = settings.find_form(best.form_id) if best != null else null
+	var strollers: Array[StreetWalker] = _walkers.filter(func(walker: StreetWalker) -> bool: return not walker.rush)
+	var count: int = 0
+	if form != null:
+		count = clampi(1 + best.sold_total / GADGETS_PER_WALKER, 1, maxi(1, strollers.size() / 3))
+	var signature: String = "%d:%s:%d" % [best.id if best != null else 0, ",".join(best.options) if best != null else "", count]
+	if signature == _gadget_signature:
+		return
+	_gadget_signature = signature
+	for index: int in strollers.size():
+		if index < count:
+			var model: Node3D = GadgetModel.build(form.look, form.color, best.options)
+			model.scale = Vector3.ONE * GADGET_SCALE
+			strollers[index].carry(model)
+		else:
+			strollers[index].carry(null)
+
+
+## Passants qui tiennent un gadget.
+func carriers() -> int:
+	return _walkers.filter(func(walker: StreetWalker) -> bool: return walker.is_carrying()).size()
 
 
 func walkers() -> Array[StreetWalker]:

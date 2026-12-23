@@ -383,6 +383,9 @@ func _add_street_robots(root: Node3D) -> void:
 	root.add_child(robots)
 	if _session.is_ready():
 		robots.sync(_session.company)
+		var walkers: StreetWalkers = root.get_node_or_null("Walkers") as StreetWalkers
+		if walkers != null:
+			walkers.sync_gadgets(_session.company)
 
 
 func robot_showcase() -> RobotShowcase:
@@ -403,6 +406,10 @@ func assistant_tv() -> AssistantTv:
 
 func gadget_shelf() -> GadgetShelf:
 	return _gadget_shelf
+
+
+func street_walkers() -> StreetWalkers:
+	return zones.street().get_node_or_null("Walkers") as StreetWalkers if zones.has_street() else null
 
 
 func street_robots() -> StreetRobots:
@@ -459,5 +466,8 @@ func _on_session_changed() -> void:
 	var robots: StreetRobots = street_robots()
 	if robots != null and _session.is_ready():
 		robots.sync(_session.company)
+	var walkers: StreetWalkers = street_walkers()
+	if walkers != null and _session.is_ready():
+		walkers.sync_gadgets(_session.company)
 	if zones.current == WorldZones.STREET:
 		refresh_sites()

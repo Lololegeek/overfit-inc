@@ -85,3 +85,26 @@ func test_couriers_sprint_and_shout_without_stopping() -> void:
 	var label: Label3D = runner.get_node("Line") as Label3D
 	assert_true(courier.shouts.has(label.text), "Il crie en doublant le joueur")
 	assert_ne(runner.position.x, start, "Il continue de courir")
+
+
+func test_passersby_hold_the_best_selling_gadget() -> void:
+	var data: GameData = GameData.load_all()
+	var company: Company = Company.create(data, 4)
+	var walkers: StreetWalkers = StreetWalkers.new()
+	walkers.setup(_world.street, _world.people, 3)
+	add_child_autofree(walkers)
+	walkers.sync_gadgets(company)
+	assert_eq(walkers.carriers(), 0, "Pas de gadget vendu : mains vides.")
+	var gadget: Gadget = Gadget.new()
+	gadget.id = 1
+	gadget.form_id = data.consumer.gadgets.forms[0].id
+	gadget.sold_total = 320
+	company.store.gadgets.append(gadget)
+	walkers.sync_gadgets(company)
+	assert_eq(walkers.carriers(), 3, "Un passant de plus tous les 150 gadgets vendus.")
+	for walker: StreetWalker in walkers.walkers():
+		if walker.rush:
+			assert_false(walker.is_carrying(), "Les livreurs courent les mains libres.")
+	gadget.sold_total = 100000
+	walkers.sync_gadgets(company)
+	assert_lte(walkers.carriers(), walkers.walkers().size() / 3 + 1, "Au plus un tiers des passants.")

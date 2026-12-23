@@ -22,6 +22,8 @@ const WALK_ANIM_SPEED: float = 1.3
 const SPRINT_ANIM_SPEED: float = 4.0
 const SHOUT_TIME: float = 2.5
 
+## Os de la main droite des modèles de passants (objet tenu).
+const HAND_BONE: String = "hand_r"
 var stage: Stage = Stage.WALK
 ## Sens de marche le long de la route : 1 vers +x, -1 vers -x.
 var direction: float = 1.0
@@ -61,6 +63,30 @@ func setup(look: PersonLook, lanes: SidewalkLanes, spot: Vector2, walk_direction
 		_player.speed_scale = speed / (SPRINT_ANIM_SPEED if rush else WALK_ANIM_SPEED)
 	_label = SpeechLabel.make(LABEL_HEIGHT)
 	add_child(_label)
+
+
+## Fait tenir un objet dans la main droite (un gadget IA du joueur, par
+## exemple), ou rien avec `null`.
+func carry(item: Node3D) -> void:
+	var held: Node = find_child("Carried", true, false)
+	if held != null:
+		held.get_parent().remove_child(held)
+		held.queue_free()
+	if item == null or _body == null:
+		return
+	var skeleton: Skeleton3D = _body.find_children("*", "Skeleton3D", true, false).front() as Skeleton3D \
+			if not _body.find_children("*", "Skeleton3D", true, false).is_empty() else null
+	if skeleton == null or skeleton.find_bone(HAND_BONE) < 0:
+		return
+	var hand: BoneAttachment3D = BoneAttachment3D.new()
+	hand.name = "Carried"
+	hand.bone_name = HAND_BONE
+	skeleton.add_child(hand)
+	hand.add_child(item)
+
+
+func is_carrying() -> bool:
+	return find_child("Carried", true, false) != null
 
 
 ## En fait un livreur pressé ; à appeler avant setup().
