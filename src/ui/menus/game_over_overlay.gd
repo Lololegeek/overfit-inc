@@ -6,6 +6,7 @@ signal restart_requested
 
 var _summary: Label
 var _career: VBoxContainer
+var _frame: EndingFrame
 
 
 func _init() -> void:
@@ -14,15 +15,8 @@ func _init() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	visible = false
 	add_child(UiKit.dim(0.9))
-	var center: CenterContainer = CenterContainer.new()
-	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(center)
-	var card: PanelContainer = PanelContainer.new()
-	card.add_theme_stylebox_override("panel", UiKit.glass(22, 28, UiKit.GLASS, Color(UiKit.PINK, 0.45)))
-	center.add_child(card)
-	var rows: VBoxContainer = OsStyle.column(14)
-	rows.custom_minimum_size = Vector2(620, 0)
-	card.add_child(rows)
+	_frame = EndingFrame.create(self, UiKit.glass(22, 28, UiKit.GLASS, Color(UiKit.PINK, 0.45)), 620)
+	var rows: VBoxContainer = _frame.content
 	# Le logo, éteint : même la courbe de validation a lâché.
 	var emblem: TextureRect = TextureRect.new()
 	emblem.texture = UiKit.LOGO_EMBLEM
@@ -42,7 +36,7 @@ func _init() -> void:
 	var restart: Button = UiKit.menu_button("Recommencer une partie", true)
 	restart.name = "RestartButton"
 	restart.pressed.connect(func() -> void: restart_requested.emit())
-	rows.add_child(restart)
+	_frame.footer.add_child(restart)
 
 
 func show_report(report: DayReport, company: Company) -> void:
@@ -53,6 +47,7 @@ func show_report(report: DayReport, company: Company) -> void:
 	_career.add_child(CareerCard.build(CareerSummary.of(company), UiKit.PINK))
 	_career.add_child(EndingChart.build(company, UiKit.PINK, "Votre trésorerie, jusqu'au dernier euro"))
 	visible = true
+	_frame.fit.call_deferred()
 
 
 func summary_text() -> String:

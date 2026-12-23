@@ -15,6 +15,7 @@ const EXIT_CONTINUE: String = "Rester comme consultant·e (mode libre)"
 var _title: Label
 var _summary: Label
 var _career: VBoxContainer
+var _frame: EndingFrame
 var _keep_going: Button
 
 
@@ -29,15 +30,8 @@ func _init() -> void:
 	visible = false
 	add_child(TitleBackdrop.new())
 	add_child(EndingConfetti.new())
-	var center: CenterContainer = CenterContainer.new()
-	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(center)
-	var card: PanelContainer = PanelContainer.new()
-	card.add_theme_stylebox_override("panel", UiKit.glass(22, 28, UiKit.GLASS, Color(UiKit.GOLD, 0.5)))
-	center.add_child(card)
-	var rows: VBoxContainer = OsStyle.column(14)
-	rows.custom_minimum_size = Vector2(660, 0)
-	card.add_child(rows)
+	_frame = EndingFrame.create(self, UiKit.glass(22, 28, UiKit.GLASS, Color(UiKit.GOLD, 0.5)), 660)
+	var rows: VBoxContainer = _frame.content
 	var medal: CenterContainer = CenterContainer.new()
 	_medal = OsGlyphBadge.create(&"leaderboard", UiKit.GOLD, 110)
 	medal.add_child(_medal)
@@ -56,11 +50,11 @@ func _init() -> void:
 	_keep_going.pressed.connect(func() -> void:
 		visible = false
 		continue_requested.emit())
-	rows.add_child(_keep_going)
+	_frame.footer.add_child(_keep_going)
 	var restart: Button = UiKit.menu_button("Nouvelle partie", false, 44)
 	restart.name = "RestartButton"
 	restart.pressed.connect(func() -> void: restart_requested.emit())
-	rows.add_child(restart)
+	_frame.footer.add_child(restart)
 
 
 func show_victory(company: Company, day: int) -> void:
@@ -70,6 +64,7 @@ func show_victory(company: Company, day: int) -> void:
 	_summary.text = "Jour %d : Overfit Inc. finit la saison en tête du classement général, devant ClosedMind et tous les grands labos.\n\nCommuniqué officiel : « Nous avons atteint l'AGI. » (Annonce Générée Incorrectement.) Le garage, lui, est toujours un garage." % [day + 1]
 	_fill_career(company)
 	visible = true
+	_frame.fit.call_deferred()
 
 
 ## Fin « Vendu ! » : un géant a racheté Overfit Inc.
@@ -83,6 +78,7 @@ func show_exit(company: Company, settings: AcquisitionSettings, day: int) -> voi
 			day + 1, buyer_name, Money.format(company.acquisitions.sold_share_cents), buyer_name]
 	_fill_career(company, "Votre trésorerie, du garage jusqu'au chèque")
 	visible = true
+	_frame.fit.call_deferred()
 
 
 func title_text() -> String:
