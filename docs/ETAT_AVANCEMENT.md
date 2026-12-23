@@ -2,7 +2,7 @@
 
 Document de passation : il permet à un agent (ou un humain) qui reprend le projet sur une autre machine de continuer sans rien re-découvrir. À mettre à jour à chaque fin de session de travail.
 
-Dernière mise à jour : 17/12/2026, après le commit `85772d1` (journée de mises à jour v0.92.4 → v0.145.0 : volume, sauvegarde du monde, saga saisons 2 à 8, paliers corrigés, bilan de fin de partie, offres de rachat et fin « Vendu ! », défis de la semaine, événements d'équipe, mégaprojets Folies, 40 trophées, concurrent Roucoule AI, 44 événements, 13 Folies, nouveaux traits d'employé, réseau Pioupiou avec posts du joueur, nouveaux clients, moral de l'équipe, build web allégé). Les releases sont sur la page Releases du dépôt, avec un APK Android à chaque version.
+Dernière mise à jour : 23/12/2026 (grosse mise à jour vers la 1.0 : robots, agents IA, assistant IA et gadgets IA vendus au public, objets à attraper). Ces commits sont sur `main` mais **pas encore publiés** : depuis le 22/12 vers 13 h 30, GitHub Actions refuse de lancer les jobs (problème de facturation du compte), donc pas de CI, pas de release et pas de mise à jour du site (resté en v0.164.3). Les tests ont été passés en local sur l'ordi cloud de Claude (Godot 4.8 officiel).
 
 ## 1. Le jeu en bref
 
@@ -44,7 +44,7 @@ Décisions de design complètes, jalons et arborescence : `docs/PLAN_MVP.md`. Fo
    godot --headless --path . -s addons/gut/gut_cmdln.gd
    ```
 
-   Résultat attendu : **354 tests, tous verts**, et aucune ligne `SCRIPT ERROR`. GUT 9.7.1 est inclus dans `addons/gut`. Pendant `--import`, une erreur « No loader found for resource Inter-Medium.otf » peut apparaître : elle est sans gravité (la police n'est pas encore importée à ce moment-là).
+   Résultat attendu : **plus de 600 tests, tous verts** (607 le 23/12), et aucune ligne `SCRIPT ERROR`. GUT 9.7.1 est inclus dans `addons/gut`. Pendant `--import`, une erreur « No loader found for resource Inter-Medium.otf » peut apparaître : elle est sans gravité (la police n'est pas encore importée à ce moment-là).
 4. Lancer le jeu : `godot --path .`. La scène principale est `src/game/boot.tscn` (écran titre), qui charge ensuite `src/game/main.tscn`.
 5. Équilibrage des contrats en console :
 
@@ -378,9 +378,23 @@ Piège : un script lancé avec `-s` n'a pas les autoloads (`EventBus`). Pour tes
 - Poids v0.164.3 : web 59 Mo, Android 79 Mo, Windows 122 Mo (v0.145.1 : 47, 67 et 102 Mo).
 - Reste visible : la camionnette du kebab est encore un bloc, le tableau noir est petit vu de loin.
 
+### Journée du 23/12/2026 : grosse mise à jour vers la 1.0 (pas encore publiée)
+
+- **Robots IA (appli RoboFab)** : on conçoit une gamme (6 corps de l'aspirateur au mécha, 9 métiers du ménage au salon pro, un cerveau = modèle + quantification qui doit tenir dans la puce), on fabrique par unités, ils travaillent chaque soir (réussite selon la qualité du modèle), font des bêtises, peuvent s'évader. Les robots se promènent dans la rue en 3D (`StreetRobots`, 10 au plus). Code : `src/sim/robots/`, `src/world3d/robots/`, `data/robots.json`.
+- **Agents IA employés (appli AgentOps)** : 7 rôles, 3 niveaux d'autonomie jusqu'au YOLO, 4 outils (dont la carte bancaire). Ils prennent de la place sur une machine comme un contrat. `src/sim/agents/`, `data/agents.json`.
+- **Assistant IA vendu au public (appli Persona)** : le joueur a précisé le 23/12 qu'il voulait surtout des agents IA à vendre au public, comme les assistants grand public du moment. On lance jusqu'à 4 assistants à son nom (5 caractères, 6 talents dont la voix en direct qui charge beaucoup la machine), prix mensuel, abonnés qui arrivent et partent, bêtises selon les talents. `src/sim/consumer/` (`AssistantDesk`, `ConsumerMarket`, `ConsumerStore`), `data/consumer.json`.
+- **Gadgets IA (appli Bidule)** : inspirés des petits objets où vit un assistant (breloque porte-clés à écran, broche, lunettes…). 7 formes, 6 options (écran, caméra, 4G/5G, micro, batterie, coque à oreilles), prototype puis lots à l'« Usine Shenzou n°7 » (remise de volume), ventes selon le prix et la qualité de l'assistant, acheteurs qui s'abonnent à l'assistant, défauts et rappels. Les prototypes s'affichent en 3D sur l'étagère du garage (`GadgetShelf`, `GadgetModel`). `GadgetDesk`.
+- **Objets à attraper** : ballon, cartons, cônes, caddie, pneus… dans le garage et la rue (`src/world3d/loose/`), à prendre, lancer, ou renverser en voiture (`CarBumper`).
+- Contenu : 13 trophées (robots, agents, assistants, gadgets), 16 posts Pioupiou, compte parodique « Mega · Muze », réactions au lancement d'un assistant ou d'un gadget, mails de Mega et de l'usine.
+- Outils de capture locaux : `tools/app_shots.tscn` (applis du PC, partie de démo `AppShotsDemo`), `tools/robot_shots.tscn`, `tools/gadget_shots.tscn`.
+- Équilibrage indicatif (partie test, palier Startup, RX 6600) : un assistant plafonne vers 900 abonnés (la VRAM sature), environ 300 € par jour ; une breloque se vend environ 8 par jour, 36 au palier Licorne.
+
 ## 5. Tâche en cours
 
-Rien en cours. Points à vérifier en jouant :
+Publier la grosse mise à jour du 23/12 dès que GitHub Actions remarche (facturation du compte à régler par le propriétaire). Pour la sortir en 1.0.0, ajouter le footer `Release-As: 1.0.0` au commit voulu (voir `docs/VERSIONING.md`). Points à vérifier en jouant :
+
+- Persona, Bidule, RoboFab et AgentOps : vérifiés par les tests et des captures, pas encore en jouant (équilibrage à sentir) ;
+- prendre et lancer un objet : testé par GUT seulement, pas encore manette en main ni au tactile ;
 
 - le nouveau HUD, l'écran titre, le bureau du PC, les paramètres graphiques, les commandes tactiles et les applications (Labo compris) n'ont été vérifiés que par les tests, jamais à l'écran ;
 - l'APK n'a jamais été installé sur un vrai téléphone (performances, taille des boutons, lisibilité du bureau sur petit écran) ;
@@ -405,7 +419,7 @@ Rien en cours. Points à vérifier en jouant :
 | `src/game/` | Orchestration : `boot.gd` (démarrage, `BootHandoff`), `main.gd`, `GameTime`, `GameSession`, `EventBus` (autoload), `InputActions` |
 | `src/ui/ui_kit.gd` | Palette et composants communs de l'interface |
 | `src/ui/hud/`, `src/ui/menus/` | HUD en cartes, écran titre, menus pause, victoire, faillite, panneau Graphismes |
-| `src/ui/computer/` | Bureau du PC : `desktop/` (fenêtres, barre des tâches) et `apps/` (16 applis, dont Matos, LinkedOut, Pitchr, Overfit Cloud, Pioupiou et Folies) |
+| `src/ui/computer/` | Bureau du PC : `desktop/` (fenêtres, barre des tâches) et `apps/` (20 applis, dont Matos, LinkedOut, Pitchr, Overfit Cloud, Pioupiou, Folies, AgentOps, RoboFab, Persona et Bidule) |
 | `src/ui/touch/` | Commandes tactiles du téléphone |
 | `src/game/settings/` | Paramètres graphiques |
 | `src/world3d/` | Garage, joueur, rack, éclairage, interactions ; kit de décors, bureaux, rue, voiture (`kit/`, `offices/`, `street/`, `vehicle/`, `world/`) |

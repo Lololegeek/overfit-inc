@@ -172,6 +172,36 @@ départs        = gratuits × (free_churn + panne) ; Pro × (pro_churn × max(1,
 
 La machine d'un produit est vérifiée avec toute sa charge (contrats, API, chatbot) contre `min_stream_tps` et `max_response_s` ; les contrats comptent aussi la charge des produits.
 
+## Robots, agents et produits grand public
+
+**Robots** (`Robots`, `RobotJob`, `data/robots.json`) : mémoire du cerveau = paramètres (milliards) × bits / 8 × 1,1 Go, doit tenir dans la puce du corps. Réussite = clamp(0,6 + (q − qualité minimale du métier) / 40, 0,05, 0,97). Revenu du soir = paie × robots × réussite × part de marché, moins l'entretien (`upkeep_share`).
+
+**Agents employés** (`AgentTeam`, `data/agents.json`) : rendement = réussite du rôle (clamp(0,6 + (q − min) / 35, 0,05, 0,97)) × autonomie × (1 + bonus des outils). Les montants suivent √(échelle d'argent du palier des événements). Chaque agent prend `slots_per_agent` requêtes et `context_tokens` de cache sur sa machine.
+
+**Assistants vendus au public** (`ConsumerMarket`, `AssistantDesk`, `data/consumer.json`, section `assistants`) :
+
+```
+attrait assistant = attrait du caractère × (1 + Σ attrait des talents)
+prix juste       = prix de référence × fq × (1 + ½ × Σ attrait des talents)
+inscrits/jour    = base_signups × attrait entreprise × fq × attrait assistant × facteur prix
+                   × max(0, 1 − abonnés / (market_size × marché)) × (1 + palier)^(tier_growth / 2)
+messages         = abonnés × messages_per_user × (1 + Σ charge des talents)
+revenu/jour      = abonnés × prix mensuel / 30
+départs          = abonnés × (churn × max(1, prix / prix juste) + panne)
+```
+
+**Gadgets** (section `gadgets`) :
+
+```
+coût d'une pièce = coût de la forme + Σ coût des options ; lot × remise (1 000 : ×0,85, 5 000 : ×0,75, 20 000 : ×0,65)
+prix juste       = (prix de la forme + Σ prix des options) × (0,5 + 0,5 × min((q/réf)^exp, 2))
+acheteurs/jour   = base_demand × attrait de la forme × (1 + Σ attrait des options) × attrait entreprise
+                   × fq × facteur prix × (1 + palier)^tier_growth   (× 0,2 sans assistant en ligne)
+nouveaux abonnés = vendus × activation
+```
+
+`q` est la qualité du modèle servi par la machine de l'assistant.
+
 ## Équilibrage vérifié (`tests/sim/balance/test_balance.gd`)
 
 Un joueur automatique prudent (il évite l'hébergeur qui tombe en panne, ne signe que ce qui tient, entraîne des fine-tunings) joue 360 jours sur trois graines. Il doit survivre, atteindre au moins Scale-up, sortir un modèle maison, valider 8 objectifs et ne pas gagner avant le jour 150. Relevé actuel : Hyperscaler vers le jour 120, victoire au jour 180 sur une graine, pas encore sur les deux autres au bout d'un an.
