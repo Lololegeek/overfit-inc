@@ -15,6 +15,8 @@ var tier_growth: float = 1.8
 var activation: float = 0.6
 var defect_chance: float = 0.04
 var factory: String = "l'usine"
+## Noms proposés au hasard pour un nouveau gadget.
+var names: PackedStringArray
 var forms: Array[GadgetForm] = []
 var options: Array[GadgetOption] = []
 var defects: Array[ConsumerIncident] = []
@@ -35,6 +37,7 @@ static func from_dict(data: Dictionary, context: String, reader: DataReader) -> 
 	settings.activation = reader.read_float(data, "activation", context, 0.0, 1.0)
 	settings.defect_chance = reader.read_float(data, "defect_chance", context, 0.0, 1.0)
 	settings.factory = reader.read_string(data, "factory", context)
+	settings.names = reader.read_string_list(data, "names", context)
 	for record: Dictionary in reader.read_records(data, "forms", context):
 		settings.forms.append(GadgetForm.from_dict(record, context + ".forms", reader))
 	for record: Dictionary in reader.read_records(data, "options", context):

@@ -20,11 +20,11 @@ static func fill(session: GameSession) -> void:
 		robots.build(company, line.id, 6, 1, 0)
 	company.deploy(Company.HOME_DEPLOYMENT, &"qwan_2_5_7b", &"q4")
 	var tools: Array[StringName] = [&"navigateur", &"carte"]
-	company.agents.launch(company, "Claudette", &"sav", Company.HOME_DEPLOYMENT, &"semi", [], 0)
+	company.agents.launch(company, "Ginette", &"sav", Company.HOME_DEPLOYMENT, &"semi", [], 0)
 	company.agents.launch(company, "Super-Stagiaire.exe", &"community", Company.HOME_DEPLOYMENT, &"yolo", tools, 0)
 	AssistantDesk.launch(company, "Brioche", &"compagnon", [&"agenda", &"courses", &"memoire"],
 			Company.HOME_DEPLOYMENT, 1000, 0)
-	AssistantDesk.launch(company, "Gaston", &"majordome", [&"mails", &"maison"], Company.HOME_DEPLOYMENT, 1500, 0)
+	AssistantDesk.launch(company, "Firmin", &"majordome", [&"mails", &"maison"], Company.HOME_DEPLOYMENT, 1500, 0)
 	var settings: GadgetSettings = session.data.consumer.gadgets
 	var store: ConsumerStore = company.store
 	var charm: Array[StringName] = [&"oled", &"reseau", &"doudou"]
@@ -34,7 +34,7 @@ static func fill(session: GameSession) -> void:
 	GadgetDesk.design(company, "Zieuteur 3000", &"lunettes", glasses, store.assistants[1].id,
 			GadgetDesk.price_steps_cents(settings, &"lunettes", glasses)[3], 0)
 	var plush: Array[StringName] = [&"batterie"]
-	GadgetDesk.design(company, "Doudou Gaston", &"peluche", plush, store.assistants[1].id,
+	GadgetDesk.design(company, "Doudou Firmin", &"peluche", plush, store.assistants[1].id,
 			GadgetDesk.price_steps_cents(settings, &"peluche", plush)[4], 0)
 	for gadget: Gadget in store.gadgets:
 		GadgetDesk.order(company, gadget.id, 1000, 0, 0)

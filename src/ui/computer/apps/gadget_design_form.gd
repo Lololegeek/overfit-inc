@@ -7,7 +7,6 @@ extends PanelContainer
 signal message(text: String, is_error: bool)
 
 const COLOR: Color = Color(0.48, 0.66, 1.0)
-const NAMES: Array[String] = ["Bibou", "Pixou", "Galet", "Nono", "Plic", "Bzzz", "Mochi", "Tchoupi", "Kiwi", "Pouic"]
 
 var _session: GameSession
 var _name: String = ""
@@ -110,4 +109,4 @@ func rebuild() -> void:
 
 
 func _random_name() -> String:
-	return NAMES[randi() % NAMES.size()]
+	return _session.company.store.random_gadget_name(_session.data.consumer.gadgets)

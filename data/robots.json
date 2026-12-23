@@ -5,7 +5,7 @@
     "max_units_per_line": 60,
     "upkeep_share": 0.12,
     "chatter": ["Bonjour humain. Je ne suis pas là pour vous remplacer. Pas aujourd'hui.", "Mon modèle a 8 milliards de paramètres et aucune idée de où je suis.", "Je cherche le Wi-Fi. Vous êtes le Wi-Fi ?", "Analyse en cours… vous avez une tête à aimer les kebabs.", "Je suis à 97 % fiable. Les 3 % restants, on n'en parle pas.", "Ne marchez pas sur mes câbles, je ne marche pas sur les vôtres.", "J'ai lu tout Internet. Je déconseille.", "Erreur 418 : je suis une théière. Non, attendez.", "Mon patron dit que je suis l'avenir. Il dit ça au grille-pain aussi.", "Pause syndicale dans 3, 2, 1…"],
-    "names": ["Robert", "Kévin-9000", "Aspirator Prime", "Gérard 2.0", "R2-Dédé", "Bip-Bop", "Terminateur de Miettes", "Wall-Eugène", "Robocop de Lille", "Michel l'Automate", "Josiane", "Roomba Dupont", "Petit Robot Têtu", "ChatGPTête", "Bob l'Éponge Électrique", "Sergent Boulon", "Monique 3000", "Didier.exe"],
+    "names": ["Robert", "Kévin-9000", "Aspirator Prime", "Gérard 2.0", "Bidule-3", "Bip-Bop", "Chasseur de Miettes", "Balai-Eugène", "Gardien de Lille", "Michel l'Automate", "Josiane", "Aspiro Dupont", "Petit Robot Têtu", "Têtu.exe", "L'Éponge Électrique", "Sergent Boulon", "Monique 3000", "Didier.exe"],
     "chassis": [
       {
         "id": "aspi",

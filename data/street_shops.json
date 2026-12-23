@@ -337,7 +337,7 @@
             "effect": "hype",
             "value": 3,
             "fail_chance": 0.3,
-            "success_lines": ["Idée géniale à 3 h du matin : « ChatGPT, mais pour les pigeons ». Les investisseurs adorent.", "Tout le monde a pivoté deux fois. Le pitch deck est enfin cohérent."],
+            "success_lines": ["Idée géniale à 3 h du matin : « ClosedChat, mais pour les pigeons ». Les investisseurs adorent.", "Tout le monde a pivoté deux fois. Le pitch deck est enfin cohérent."],
             "fail_lines": ["L'idée du soir : « la blockchain, mais en papier ». Même le DJ a arrêté la musique."],
             "fail_value": -1
           }

@@ -76,6 +76,10 @@ func random_name(settings: AssistantSettings) -> String:
 	return Provider.pick_line(settings.names, rng) if not settings.names.is_empty() else "Assistant"
 
 
+func random_gadget_name(settings: GadgetSettings) -> String:
+	return Provider.pick_line(settings.names, rng) if not settings.names.is_empty() else "Gadget"
+
+
 ## Une machine vendue ou rendue : ses assistants passent hors ligne.
 func orphan(deployment_id: StringName) -> void:
 	for assistant: ConsumerAssistant in assistants:

@@ -22,7 +22,7 @@
       "max_response_s": 30,
       "failure_reputation": -0.4,
       "incident_chance": 0.05,
-      "names": ["Mimi", "Lumo", "Pépite", "Zéphyr", "Octave", "Brioche", "Nova", "Kiki", "Plume", "Gaston", "Ondine", "Biscotte"],
+      "names": ["Mimi", "Lumo", "Pépite", "Zéphyr", "Octave", "Brioche", "Nova", "Capucine", "Plume", "Firmin", "Ondine", "Biscotte"],
       "personas": [
         {
           "id": "majordome",
@@ -143,6 +143,7 @@
       "activation": 0.6,
       "defect_chance": 0.04,
       "factory": "Usine Shenzou n°7",
+      "names": ["Bibou", "Galet", "Plic", "Bzzz", "Mochi", "Kiwi", "Pouic", "Grelot", "Pépin", "Bidulon", "Frimousse", "Tiko"],
       "forms": [
         {
           "id": "breloque",

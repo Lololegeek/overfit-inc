@@ -112,7 +112,7 @@
         "description": "Ramène des clients et négocie les prix. Promet parfois des fonctionnalités qui n'existent pas.",
         "lines": [
           "{name} a promis à un client une IA « consciente d'ici jeudi ». On est mercredi.",
-          "{name} a vendu un contrat en disant « c'est comme ChatGPT mais en mieux ». Sans préciser en quoi.",
+          "{name} a vendu un contrat en disant « c'est comme ClosedChat mais en mieux ». Sans préciser en quoi.",
           "{name} a fait un déjeuner d'affaires de 4 heures. Note de frais : un menu enfant et un tiramisu."
         ]
       },
@@ -341,7 +341,7 @@
         "value": 1.5,
         "morale": 5,
         "lines": [
-          "Un post de {name} sur « le garage qui veut battre OpenAI » fait deux millions de vues.",
+          "Un post de {name} sur « le garage qui veut battre ClosedMind » fait deux millions de vues.",
           "{name} a publié une vidéo du pigeon qui surveille les serveurs. Elle est partout. Le pigeon a reçu des offres de sponsoring."
         ]
       },

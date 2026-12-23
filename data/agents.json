@@ -9,7 +9,7 @@
     "output_tokens": 600,
     "min_stream_tps": 4,
     "max_response_s": 90,
-    "names": ["Agent Smith (pas celui-là)", "Agent 007-B", "Jarvis du pauvre", "Copilote Bernard", "AutoGérard", "Agent Orange Mécanique", "Devin de Lens", "Claudette", "Agent Double Café", "Bot de Pique", "HAL 2026", "Agentine", "Super-Stagiaire.exe", "L'Agent qui murmurait aux tickets"],
+    "names": ["Agent Michu (pas celui-là)", "Agent 0,07", "Majordome du pauvre", "Second Bernard", "AutoGérard", "Agent Orange Mécanique", "Kévin de Lens", "Ginette", "Agent Double Café", "Bot de Pique", "Ordi 2026", "Agentine", "Super-Stagiaire.exe", "L'Agent qui murmurait aux tickets"],
     "autonomy": [
       {"id": "supervise", "name": "Supervisé", "description": "Il demande la permission pour tout, même pour respirer.", "output": 0.6, "risk": 0.3},
       {"id": "semi", "name": "Semi-autonome", "description": "Il fait le travail et vous montre le résultat. En général.", "output": 1.0, "risk": 1.0},
