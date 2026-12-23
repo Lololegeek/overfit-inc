@@ -17,6 +17,9 @@ var _megaprojects_seen: int = 0
 ## Assistants et gadgets grand public déjà annoncés (prochains numéros vus).
 var _assistants_seen: int = 1
 var _gadgets_seen: int = 1
+## Gammes de robots et agents IA déjà annoncés (prochains numéros vus).
+var _robots_seen: int = 1
+var _agents_seen: int = 1
 ## Dernier jour où le joueur a publié, et dernier jour avec une panne.
 var last_player_day: int = -1
 var last_outage_day: int = -1
@@ -134,6 +137,16 @@ func _triggers(company: Company, report: DayReport, day: int) -> Array[StringNam
 	if company.store.next_gadget_id > _gadgets_seen:
 		result.append(&"gadget_launch")
 	_gadgets_seen = company.store.next_gadget_id
+	if _robots_seen < 0:
+		_robots_seen = company.robots.next_id()
+	if _agents_seen < 0:
+		_agents_seen = company.agents.next_id()
+	if company.robots.next_id() > _robots_seen:
+		result.append(&"robot_launch")
+	_robots_seen = company.robots.next_id()
+	if company.agents.next_id() > _agents_seen:
+		result.append(&"agent_launch")
+	_agents_seen = company.agents.next_id()
 	return result
 
 
@@ -156,6 +169,7 @@ func to_dict() -> Dictionary:
 		raw.append(post.to_dict())
 	return {"rng": rng.to_dict(), "posts": raw, "megaprojects_seen": _megaprojects_seen,
 			"assistants_seen": _assistants_seen, "gadgets_seen": _gadgets_seen,
+			"robots_seen": _robots_seen, "agents_seen": _agents_seen,
 			"last_player_day": last_player_day, "last_outage_day": last_outage_day,
 			"published": published, "backfires": backfires}
 
@@ -165,6 +179,9 @@ func load_dict(data: Dictionary) -> void:
 	_megaprojects_seen = SaveRead.int_of(data, "megaprojects_seen")
 	_assistants_seen = SaveRead.int_of(data, "assistants_seen", 1)
 	_gadgets_seen = SaveRead.int_of(data, "gadgets_seen", 1)
+	# Anciennes sauvegardes : on ne réannonce pas les gammes et agents déjà là.
+	_robots_seen = SaveRead.int_of(data, "robots_seen", -1)
+	_agents_seen = SaveRead.int_of(data, "agents_seen", -1)
 	last_player_day = SaveRead.int_of(data, "last_player_day", -1)
 	last_outage_day = SaveRead.int_of(data, "last_outage_day", -1)
 	published = SaveRead.int_of(data, "published")

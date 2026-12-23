@@ -162,6 +162,18 @@
         {"account": "pomme", "text": "Un gadget IA chez {company}. Intéressant. Nous avions eu l'idée en 2011, mais nous attendions qu'elle soit plus ronde."},
         {"account": "client", "text": "Précommandé le gadget de {company}. Je ne sais pas ce qu'il fait. Mais il a des yeux, et ils me regardent avec gentillesse."}
       ],
+      "robot_launch": [
+        {"account": "gazette", "text": "{company} se lance dans la robotique. Les premiers robots sortent du garage, les voisins ferment leurs volets."},
+        {"account": "kevin", "text": "Un robot de {company} m'a livré mon kebab. Il a dit « bon appétit » avec une voix de GPS. Je lui ai laissé un pourboire, il l'a refusé."},
+        {"account": "closedmind", "text": "Nous saluons l'entrée de {company} dans la robotique. Notre propre robot vous envoie ses salutations, il ne sait pas encore ouvrir les portes."},
+        {"account": "boulangerie", "text": "Un robot de {company} fait la queue devant la boulangerie depuis 6 h. Il ne mange pas. Il observe. On lui a donné une chouquette quand même."}
+      ],
+      "agent_launch": [
+        {"account": "agent7", "text": "Bienvenue au nouvel agent IA de {company}. Conseil de collègue : ne jamais répondre « oui » à un mail qui commence par « petite question rapide »."},
+        {"account": "dev", "text": "{company} lance un agent IA autonome. J'ai déjà vu ce film, ça finit avec 400 rouleaux de scotch commandés un dimanche."},
+        {"account": "jean_michel", "text": "Les agents IA de {company} vont remplacer les stagiaires. Excellente nouvelle pour les stagiaires, ils pourront enfin faire autre chose que des cafés."},
+        {"account": "client", "text": "L'agent IA de {company} a répondu à mon ticket en 4 secondes. Il était faux, mais quelle vitesse."}
+      ],
       "outage": [
         {"account": "wei", "text": "Petit souci technique chez {company}. Pas de panique : le serveur a juste besoin d'un câlin et d'un redémarrage."},
         {"account": "client", "text": "L'API de {company} est encore tombée. Je commence à connaître le message d'erreur par cœur. Il est presque beau."},

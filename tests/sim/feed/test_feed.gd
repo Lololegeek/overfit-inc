@@ -260,3 +260,37 @@ func test_the_feed_talks_about_the_season_eight_news() -> void:
 		texts += post.text + "\n"
 	assert_string_contains(texts, "RouBench")
 	assert_string_contains(texts, "syndicat")
+
+
+func _posts_about_you() -> Array[String]:
+	var texts: Array[String] = []
+	for post: FeedPost in _company.feed.posts:
+		if post.about_you:
+			texts.append(post.text)
+	return texts
+
+
+func test_a_first_robot_line_and_agent_are_commented() -> void:
+	_company.feed.end_day(_data.feed, _company, DayReport.new(), 0)
+	_company.feed.posts.clear()
+	_company.robots._next_id = 2
+	_company.agents._next_id = 2
+	_company.feed.end_day(_data.feed, _company, DayReport.new(), 1)
+	var texts: Array[String] = _posts_about_you()
+	assert_true(texts.size() >= 2, "Une réaction pour le robot et une pour l'agent.")
+	assert_true(texts.any(func(text: String) -> bool: return text.contains("robot")))
+	assert_true(texts.any(func(text: String) -> bool: return text.contains("agent")))
+
+
+func test_an_old_save_does_not_reannounce_its_robots() -> void:
+	_company.robots._next_id = 3
+	_company.agents._next_id = 2
+	var raw: Dictionary = _company.feed.to_dict()
+	raw.erase("robots_seen")
+	raw.erase("agents_seen")
+	_company.feed.load_dict(raw)
+	_company.feed.posts.clear()
+	_company.feed.end_day(_data.feed, _company, DayReport.new(), 5)
+	var launches: Array[String] = _posts_about_you().filter(func(text: String) -> bool:
+		return text.contains("robot") or text.contains("agent IA"))
+	assert_eq(launches.size(), 0, "Rien de neuf : pas d'annonce.")

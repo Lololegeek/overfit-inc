@@ -26,6 +26,11 @@ static func create(seed_value: int) -> Robots:
 
 # --- Lecture ------------------------------------------------------------------
 
+## Numéro de la prochaine gamme (les gammes conçues depuis le début, plus un).
+func next_id() -> int:
+	return _next_id
+
+
 func find(line_id: int) -> RobotLine:
 	for line: RobotLine in lines:
 		if line.id == line_id:

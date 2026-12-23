@@ -26,6 +26,11 @@ static func create(seed_value: int) -> AgentTeam:
 
 # --- Lecture ------------------------------------------------------------------
 
+
+## Numéro du prochain agent (les agents lancés depuis le début, plus un).
+func next_id() -> int:
+	return _next_id
+
 func find(agent_id: int) -> Agent:
 	for agent: Agent in agents:
 		if agent.id == agent_id:
