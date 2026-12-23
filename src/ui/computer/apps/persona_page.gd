@@ -21,7 +21,7 @@ func refresh() -> void:
 		OsStyle.stat_tile("assistants", str(store.assistants.size()), OsStyle.TEXT),
 		OsStyle.stat_tile("recette d'hier", Money.format(revenue), OsStyle.SUCCESS),
 	]
-	add_child(OsStyle.app_hero(OsApps.PERSONA, "Votre assistant IA, vendu au grand public. Mega a Muze, vous aurez le vôtre. Avec plus de personnalité, et moins d'avocats.", tiles))
+	add_child(OsStyle.app_hero(OsApps.PERSONA, "Votre assistant IA, vendu au grand public. Méga a Muze, vous aurez le vôtre. Avec plus de personnalité, et moins d'avocats.", tiles))
 	if _form == null:
 		_form = AssistantLaunchForm.new()
 		_form.bind(_session)

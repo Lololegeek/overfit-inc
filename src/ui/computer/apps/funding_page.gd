@@ -88,7 +88,7 @@ func _investor_card(company: Company, round_def: FundingRound, investor: Investo
 	rows.add_child(OsStyle.label(investor.name, OsStyle.SIZE_BODY))
 	rows.add_child(OsStyle.label(investor.description, OsStyle.SIZE_SMALL, OsStyle.TEXT_MUTED, true))
 	var footer: HBoxContainer = OsStyle.row()
-	footer.add_child(OsStyle.label("Valorisation %s · vous levez %s · chances %.0f %%" % [
+	footer.add_child(OsStyle.label("Valorisation %s · vous levez %s · chances %.0f\u00a0%%" % [
 			Money.format(funding.valuation_cents(company, round_def, investor, style)),
 			Money.format(funding.raise_cents(company, round_def, investor, style)),
 			funding.chance(company, round_def, investor, style) * 100.0], OsStyle.SIZE_SMALL, OsStyle.SUCCESS, true))

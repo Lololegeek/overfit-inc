@@ -1,12 +1,12 @@
 class_name ConsumerMail
 extends RefCounted
 ## Mails qui accompagnent les débuts dans le grand public : la « lettre
-## amicale » de Mega au premier assistant, et l'usine au premier gadget.
+## amicale » de Méga au premier assistant, et l'usine au premier gadget.
 
 
 static func first_assistant(assistant_name: String, day: int) -> MailMessage:
-	var body: String = "Bonjour,\n\nNous avons appris avec un immense plaisir le lancement de « %s ». Chez Mega, nous adorons la concurrence : elle nous donne des idées, et parfois des employés.\n\nNous tenions simplement à rappeler, en toute amitié, que Muze compte 800 millions d'utilisateurs, une breloque porte-clés en rupture de stock et 4 000 avocats qui s'ennuient.\n\nBonne chance, sincèrement. Enfin, presque sincèrement.\n\nLe service Relations Concurrentes de Mega\n\nP.-S. Si votre assistant cherche un emploi plus stable, notre porte est ouverte." % assistant_name
-	return MailMessage.new("Mega · Muze", "amitie@mega.muze", "Bienvenue dans le grand public (amicalement)", body, day)
+	var body: String = "Bonjour,\n\nNous avons appris avec un immense plaisir le lancement de « %s ». Chez Méga, nous adorons la concurrence : elle nous donne des idées, et parfois des employés.\n\nNous tenions simplement à rappeler, en toute amitié, que Muze compte 800 millions d'utilisateurs, une breloque porte-clés en rupture de stock et 4 000 avocats qui s'ennuient.\n\nBonne chance, sincèrement. Enfin, presque sincèrement.\n\nLe service Relations Concurrentes de Méga\n\nP.-S. Si votre assistant cherche un emploi plus stable, notre porte est ouverte." % assistant_name
+	return MailMessage.new("Méga · Muze", "amitie@mega.muze", "Bienvenue dans le grand public (amicalement)", body, day)
 
 
 static func first_gadget(gadget_name: String, factory: String, day: int) -> MailMessage:

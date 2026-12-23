@@ -20,7 +20,7 @@
       {"id": "gazette", "name": "La Gazette de l'IA", "handle": "@gazette_ia", "color": "#f5d76e"},
       {"id": "agent7", "name": "Agent Autonome n°7", "handle": "@agent_autonome_7", "color": "#9d8cff"},
       {"id": "boulangerie", "name": "Boulangerie 2.0", "handle": "@boulangerie_2_0", "color": "#e8b86d"},
-      {"id": "mega", "name": "Mega · Muze", "handle": "@mega_muze", "color": "#4f7cff"},
+      {"id": "mega", "name": "Méga · Muze", "handle": "@mega_muze", "color": "#4f7cff"},
       {"id": "you", "name": "Overfit Inc. (vous)", "handle": "@overfit_inc", "color": "#7cf0b0"}
     ],
     "player_posts": [
