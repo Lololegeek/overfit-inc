@@ -60,6 +60,7 @@ var _gadget_shelf: GadgetShelf = GadgetShelf.new()
 var _robot_showcase: RobotShowcase = RobotShowcase.new()
 var _machine_board: MachineBoard = MachineBoard.new()
 var _garage_robots: GarageRobots = GarageRobots.new()
+var _assistant_tv: AssistantTv = AssistantTv.new()
 
 
 func setup(world_data: WorldData, session: GameSession, player: FirstPersonPlayer, hud: GameHud,
@@ -75,11 +76,13 @@ func setup(world_data: WorldData, session: GameSession, player: FirstPersonPlaye
 	garage.add_child(_robot_showcase)
 	garage.add_child(_machine_board)
 	garage.add_child(_garage_robots)
+	garage.add_child(_assistant_tv)
 	if session.is_ready():
 		_gadget_shelf.sync(session.company)
 		_robot_showcase.sync(session.company)
 		_machine_board.sync(session.company)
 		_garage_robots.sync(session.company)
+		_assistant_tv.sync(session.company)
 	zones.built.connect(_on_zone_built)
 	add_child(zones)
 	look = OutdoorLook.create(environment)
@@ -394,6 +397,10 @@ func garage_robots() -> GarageRobots:
 	return _garage_robots
 
 
+func assistant_tv() -> AssistantTv:
+	return _assistant_tv
+
+
 func gadget_shelf() -> GadgetShelf:
 	return _gadget_shelf
 
@@ -448,6 +455,7 @@ func _on_session_changed() -> void:
 		_robot_showcase.sync(_session.company)
 		_machine_board.sync(_session.company)
 		_garage_robots.sync(_session.company)
+		_assistant_tv.sync(_session.company)
 	var robots: StreetRobots = street_robots()
 	if robots != null and _session.is_ready():
 		robots.sync(_session.company)
