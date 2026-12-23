@@ -55,6 +55,8 @@ var _shown_kmh: int = -1
 var _snack_until: int = 0
 ## Voiture relue d'une sauvegarde, posée dès que la rue est construite.
 var _pending_car: WorldState = null
+## Prototypes des gadgets IA du joueur, sur l'étagère du garage.
+var _gadget_shelf: GadgetShelf = GadgetShelf.new()
 
 
 func setup(world_data: WorldData, session: GameSession, player: FirstPersonPlayer, hud: GameHud,
@@ -66,6 +68,9 @@ func setup(world_data: WorldData, session: GameSession, player: FirstPersonPlaye
 	zones.name = "Zones"
 	zones.setup(world_data, garage)
 	garage.add_child(LooseProps.create(world_data.loose.garage))
+	garage.add_child(_gadget_shelf)
+	if session.is_ready():
+		_gadget_shelf.sync(session.company)
 	zones.built.connect(_on_zone_built)
 	add_child(zones)
 	look = OutdoorLook.create(environment)
@@ -368,6 +373,10 @@ func _add_street_robots(root: Node3D) -> void:
 		robots.sync(_session.company)
 
 
+func gadget_shelf() -> GadgetShelf:
+	return _gadget_shelf
+
+
 func street_robots() -> StreetRobots:
 	return zones.street().get_node_or_null("Robots") as StreetRobots if zones.has_street() else null
 
@@ -413,6 +422,8 @@ func _on_session_loaded() -> void:
 
 
 func _on_session_changed() -> void:
+	if _session.is_ready():
+		_gadget_shelf.sync(_session.company)
 	var robots: StreetRobots = street_robots()
 	if robots != null and _session.is_ready():
 		robots.sync(_session.company)

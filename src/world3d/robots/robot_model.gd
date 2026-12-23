@@ -148,13 +148,13 @@ static func _part(parent: Node3D, shape: StringName, size: Vector3, at: Vector3,
 	var instance: MeshInstance3D = MeshInstance3D.new()
 	instance.mesh = MeshCache.mesh(shape, size)
 	instance.position = at
-	instance.material_override = MeshCache.material(color, glow) if glow > 0.0 or color == DARK else _paint(color)
+	instance.material_override = MeshCache.material(color, glow) if glow > 0.0 or color == DARK else paint(color)
 	parent.add_child(instance)
 	return instance
 
 
 ## Peinture brillante de carrosserie, partagée par couleur.
-static func _paint(color: Color) -> StandardMaterial3D:
+static func paint(color: Color) -> StandardMaterial3D:
 	var key: String = color.to_html()
 	if _paints.has(key):
 		return _paints[key]
