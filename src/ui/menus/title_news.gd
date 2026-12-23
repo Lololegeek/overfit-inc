@@ -4,14 +4,16 @@ extends RefCounted
 ## quelques lignes, pour que le joueur sache où les trouver sur le PC du garage.
 
 const TITLE: String = "Nouveau dans le garage"
-const LINES: PackedStringArray = [
-	"Persona : vendez votre propre assistant IA au public",
-	"Bidule : concevez des gadgets IA et faites-les fabriquer",
-	"RoboFab : des robots qui tournent avec vos modèles",
-	"AgentOps : des agents IA qui bossent (ou cassent tout)",
-	"Des objets à attraper, lancer et renverser en voiture",
+## Paires « appli dont l'icône s'affiche, ligne ». Une appli vide : pas d'icône.
+const LINES: Array[Array] = [
+	[&"persona", "Persona : vendez votre propre assistant IA au public"],
+	[&"bidule", "Bidule : concevez des gadgets IA et faites-les fabriquer"],
+	[&"robofab", "RoboFab : des robots qui tournent avec vos modèles"],
+	[&"agentops", "AgentOps : des agents IA qui bossent (ou cassent tout)"],
+	[&"folies", "Nouvelle interface néon sur tout le PC du garage"],
+	[&"", "Des objets à attraper, lancer et renverser en voiture"],
 ]
-const WIDTH: float = 300.0
+const WIDTH: float = 400.0
 
 
 static func create() -> PanelContainer:
@@ -26,11 +28,22 @@ static func create() -> PanelContainer:
 	var rows: VBoxContainer = VBoxContainer.new()
 	rows.add_theme_constant_override("separation", 6)
 	card.add_child(rows)
-	var title: Label = UiKit.label(TITLE, 15, UiKit.GOLD)
+	rows.add_theme_constant_override("separation", 10)
+	var title: Label = UiKit.label(TITLE, 19, UiKit.GOLD, UiKit.FONT_BLACK)
 	rows.add_child(title)
-	for line: String in LINES:
-		var item: Label = UiKit.label("•  " + line, 13, UiKit.TEXT_MUTED)
+	for entry: Array in LINES:
+		var line: HBoxContainer = HBoxContainer.new()
+		line.add_theme_constant_override("separation", 10)
+		var app: OsApp = OsApps.find(entry[0] as StringName) if entry[0] != &"" else null
+		if app != null:
+			line.add_child(OsIcon.create(app, 34))
+		else:
+			var dot: OsGlyphBadge = OsGlyphBadge.create(&"", UiKit.GOLD, 34, true, "!")
+			line.add_child(dot)
+		var item: Label = UiKit.label(str(entry[1]), 15, UiKit.TEXT)
 		item.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		item.custom_minimum_size.x = WIDTH - 32
-		rows.add_child(item)
+		item.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		item.custom_minimum_size.x = WIDTH - 90
+		line.add_child(item)
+		rows.add_child(line)
 	return card

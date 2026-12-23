@@ -36,7 +36,7 @@ func _init() -> void:
 	add_child(center)
 	var rows: VBoxContainer = VBoxContainer.new()
 	rows.add_theme_constant_override("separation", 14)
-	rows.custom_minimum_size = Vector2(580, 0)
+	rows.custom_minimum_size = Vector2(620, 0)
 	center.add_child(rows)
 	_logo = TextureRect.new()
 	_logo.name = "Logo"
@@ -45,7 +45,7 @@ func _init() -> void:
 	_logo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	_logo.custom_minimum_size = Vector2(580, 127)
 	rows.add_child(_logo)
-	_tagline = UiKit.label("", 17, UiKit.TEXT_MUTED)
+	_tagline = UiKit.label("", 20, UiKit.TEXT_MUTED)
 	_tagline.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_tagline.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	rows.add_child(_tagline)
@@ -107,15 +107,41 @@ func open(slots: SaveSlots, data: GameData, tagline_index: int) -> void:
 		var summary: String = slots.summary(slot, data)
 		if summary.is_empty():
 			continue
-		var button: Button = UiKit.menu_button("Charger %d  ·  %s" % [slot, summary], false, 38)
-		button.name = "Load_%d" % slot
-		button.add_theme_font_size_override("font_size", 13)
-		button.add_theme_color_override("font_color", UiKit.TEXT_MUTED)
-		button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		button.pressed.connect(_request_load.bind(slot))
-		_slots_box.add_child(button)
+		_slots_box.add_child(_slot_button(slot, summary))
 	visible = true
 	_animate_in.call_deferred()
+
+
+## Bouton d'un emplacement : un médaillon numéroté, « Charger » et le résumé
+## de la partie sur deux lignes.
+func _slot_button(slot: int, summary: String) -> Button:
+	var button: Button = UiKit.menu_button("", false, 60)
+	button.name = "Load_%d" % slot
+	button.tooltip_text = "Charger %d  ·  %s" % [slot, summary]
+	button.pressed.connect(_request_load.bind(slot))
+	var margin: MarginContainer = MarginContainer.new()
+	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	margin.add_theme_constant_override("margin_left", 12)
+	margin.add_theme_constant_override("margin_right", 12)
+	margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	button.add_child(margin)
+	var line: HBoxContainer = HBoxContainer.new()
+	line.add_theme_constant_override("separation", 12)
+	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	margin.add_child(line)
+	line.add_child(OsGlyphBadge.create(&"", UiKit.VIOLET, 40, true, str(slot)))
+	var texts: VBoxContainer = VBoxContainer.new()
+	texts.add_theme_constant_override("separation", 0)
+	texts.alignment = BoxContainer.ALIGNMENT_CENTER
+	texts.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	texts.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	line.add_child(texts)
+	texts.add_child(UiKit.label("Charger l'emplacement %d" % slot, 16, UiKit.TEXT, UiKit.FONT_BOLD))
+	var detail: Label = UiKit.label(summary, 13, UiKit.TEXT_MUTED)
+	detail.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	detail.clip_text = true
+	texts.add_child(detail)
+	return button
 
 
 func _animate_in() -> void:

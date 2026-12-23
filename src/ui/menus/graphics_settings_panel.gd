@@ -31,12 +31,14 @@ const MSAA_LABELS: PackedStringArray = ["Désactivé", "MSAA 2x", "MSAA 4x"]
 const SHADOW_LABELS: PackedStringArray = ["Désactivées", "Soleil seulement", "Toutes"]
 const TOGGLE_LABELS: PackedStringArray = ["Désactivée", "Activée"]
 const FPS_LABELS: PackedStringArray = ["30", "60", "Illimitées"]
-const WIDTH: float = 560.0
+const WIDTH: float = 640.0
 
 var _settings: GraphicsSettings = GraphicsSettings.new()
 var _pickers: Dictionary[StringName, OptionButton] = {}
 var _titles: Dictionary[StringName, Label] = {}
 var _syncing: bool = false
+var _scroll: ScrollContainer
+var _rows: VBoxContainer
 
 
 func _init() -> void:
@@ -44,41 +46,76 @@ func _init() -> void:
 	visible = false
 	custom_minimum_size = Vector2(WIDTH, 0)
 	add_theme_stylebox_override("panel", UiKit.glass(20, 26))
+	# Sur un petit écran (téléphone, interface agrandie), la liste défile.
+	_scroll = ScrollContainer.new()
+	_scroll.name = "Scroll"
+	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	add_child(_scroll)
 	var rows: VBoxContainer = OsStyle.column(12)
-	add_child(rows)
+	rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_scroll.add_child(rows)
+	_rows = rows
 	rows.add_child(UiKit.label("Graphismes et son", 30, UiKit.TEXT, UiKit.FONT_BLACK))
-	rows.add_child(OsStyle.label("Moins de détails, plus d'images par seconde. Et un téléphone moins chaud.",
-			OsStyle.SIZE_SMALL, OsStyle.TEXT_MUTED, true))
-	var grid: GridContainer = GridContainer.new()
-	grid.columns = 2
-	grid.add_theme_constant_override("h_separation", 18)
-	grid.add_theme_constant_override("v_separation", 10)
-	rows.add_child(grid)
-	_add_row(grid, PRESET, "Préréglage", PRESET_LABELS)
-	_add_row(grid, WINDOW_MODE, "Affichage (F11)", WINDOW_LABELS)
-	_add_row(grid, RENDER_SCALE, "Définition 3D", _scale_labels())
-	_add_row(grid, MSAA, "Anti-crénelage", MSAA_LABELS)
-	_add_row(grid, SCREEN_AA, "Lissage de l'image", SCREEN_AA_LABELS)
-	_add_row(grid, SHADOWS, "Ombres", SHADOW_LABELS)
-	_add_row(grid, GLOW, "Lueur des écrans", TOGGLE_LABELS)
-	_add_row(grid, AMBIENT_OCCLUSION, "Occlusion ambiante", TOGGLE_LABELS)
-	_add_row(grid, INDIRECT_LIGHT, "Éclairage indirect", TOGGLE_LABELS)
-	_add_row(grid, VOLUMETRIC_FOG, "Brouillard volumétrique", TOGGLE_LABELS)
-	_add_row(grid, MAX_FPS, "Images par seconde", FPS_LABELS)
-	_add_row(grid, VSYNC, "Synchro verticale", TOGGLE_LABELS)
-	_add_row(grid, UI_SCALE, "Taille de l'interface", _ui_scale_labels())
-	_add_row(grid, VOLUME, "Volume des sons", _volume_labels())
+	var intro: Label = OsStyle.label("Moins de détails, plus d'images par seconde. Et un téléphone moins chaud.",
+			OsStyle.SIZE_SMALL, OsStyle.TEXT_MUTED, true)
+	# Largeur fixe : un texte qui passe à la ligne sans largeur annonce une
+	# hauteur énorme, et la liste prendrait toute la hauteur de l'écran.
+	intro.custom_minimum_size = Vector2(WIDTH - 80.0, 0)
+	rows.add_child(intro)
+	var image: GridContainer = _section(rows, "Image")
+	_add_row(image, PRESET, "Préréglage", PRESET_LABELS)
+	_add_row(image, WINDOW_MODE, "Affichage (F11)", WINDOW_LABELS)
+	_add_row(image, RENDER_SCALE, "Définition 3D", _scale_labels())
+	_add_row(image, MSAA, "Anti-crénelage", MSAA_LABELS)
+	_add_row(image, SCREEN_AA, "Lissage de l'image", SCREEN_AA_LABELS)
+	var light: GridContainer = _section(rows, "Lumière et effets")
+	_add_row(light, SHADOWS, "Ombres", SHADOW_LABELS)
+	_add_row(light, GLOW, "Lueur des écrans", TOGGLE_LABELS)
+	_add_row(light, AMBIENT_OCCLUSION, "Occlusion ambiante", TOGGLE_LABELS)
+	_add_row(light, INDIRECT_LIGHT, "Éclairage indirect", TOGGLE_LABELS)
+	_add_row(light, VOLUMETRIC_FOG, "Brouillard volumétrique", TOGGLE_LABELS)
+	var comfort: GridContainer = _section(rows, "Fluidité, interface et son")
+	_add_row(comfort, MAX_FPS, "Images par seconde", FPS_LABELS)
+	_add_row(comfort, VSYNC, "Synchro verticale", TOGGLE_LABELS)
+	_add_row(comfort, UI_SCALE, "Taille de l'interface", _ui_scale_labels())
+	_add_row(comfort, VOLUME, "Volume des sons", _volume_labels())
 	_hide_unsupported()
 	var back: Button = OsStyle.button("Retour")
 	back.name = "Back"
-	back.custom_minimum_size = Vector2(0, 40)
+	back.custom_minimum_size = Vector2(0, 48)
 	back.pressed.connect(func() -> void: back_pressed.emit())
 	rows.add_child(back)
+
+
+## Titre de groupe et sa grille « libellé, choix ».
+func _section(rows: VBoxContainer, title: String) -> GridContainer:
+	rows.add_child(OsStyle.section(title))
+	var grid: GridContainer = GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 18)
+	grid.add_theme_constant_override("v_separation", 8)
+	rows.add_child(grid)
+	return grid
 
 
 func show_settings(settings: GraphicsSettings) -> void:
 	_settings = settings.duplicate_settings()
 	_sync_pickers()
+	_fit.call_deferred()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_VISIBILITY_CHANGED and visible:
+		_fit.call_deferred()
+
+
+## Hauteur de la liste : tout son contenu si l'écran le permet, sinon la
+## place disponible (la liste défile alors au doigt ou à la molette).
+func _fit() -> void:
+	if not is_inside_tree() or _rows == null:
+		return
+	var room: float = get_viewport_rect().size.y - 80.0
+	_scroll.custom_minimum_size = Vector2(0, minf(_rows.get_combined_minimum_size().y, room))
 
 
 func current_settings() -> GraphicsSettings:
@@ -93,6 +130,7 @@ func choose(key: StringName, index: int) -> void:
 
 func _add_row(grid: GridContainer, key: StringName, title: String, labels: PackedStringArray) -> void:
 	var title_label: Label = OsStyle.label(title, OsStyle.SIZE_BODY, OsStyle.TEXT)
+	title_label.custom_minimum_size = Vector2(240, 0)
 	grid.add_child(title_label)
 	_titles[key] = title_label
 	var picker: OptionButton = OsStyle.option_button()

@@ -69,13 +69,25 @@ func close() -> void:
 func _apply_style() -> void:
 	($Dim as ColorRect).color = Color(0.04, 0.025, 0.1, 0.78)
 	_card.add_theme_stylebox_override("panel", UiKit.glass(20, 26))
-	_card.custom_minimum_size = Vector2(380, 0)
+	_card.custom_minimum_size = Vector2(440, 0)
 	var title: Label = $Center/Card/Rows/Title as Label
+	# Le logo au-dessus du titre, comme sur l'écran titre.
+	var emblem: TextureRect = TextureRect.new()
+	emblem.name = "Emblem"
+	emblem.texture = UiKit.LOGO_EMBLEM
+	emblem.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	emblem.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	emblem.custom_minimum_size = Vector2(0, 72)
+	title.add_sibling(emblem)
+	title.get_parent().move_child(emblem, title.get_index())
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	($Center/Card/Rows/Subtitle as Label).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	($Center/Card/Rows/Subtitle as Label).add_theme_font_size_override("font_size", 17)
 	title.add_theme_font_override("font", UiKit.FONT_BLACK)
 	title.add_theme_font_size_override("font_size", 34)
 	($Center/Card/Rows/Subtitle as Label).add_theme_color_override("font_color", UiKit.TEXT_MUTED)
 	for button: Button in [_resume_button, _graphics_button, _quit_button]:
-		UiKit.style_button(button, button == _resume_button, 48)
+		UiKit.style_button(button, button == _resume_button, 54)
 		# Le menu pause se pilote aussi au clavier et à la manette.
 		button.focus_mode = Control.FOCUS_ALL
 	_quit_button.add_theme_color_override("font_color", UiKit.TEXT_MUTED)
