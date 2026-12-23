@@ -337,6 +337,7 @@ func _on_zone_built(root: Node3D) -> void:
 	if flock != null:
 		flock.scattered.connect(_on_pigeons_scattered.bind(flock))
 	_car.exit_requested.connect(stop_driving)
+	_add_street_robots(root)
 	var buildings: Node = root.get_node("Buildings")
 	for building: BuildingDef in zones.data.street.buildings:
 		var door: Interactable = buildings.get_node_or_null("Building_%s/Door" % building.id) as Interactable
@@ -349,6 +350,22 @@ func _on_zone_built(root: Node3D) -> void:
 				var shop: StreetShop = _session.data.street.find_shop(building.ref)
 				door.prompt = "Entrer chez %s" % shop.name if shop != null else "Entrer"
 	refresh_sites()
+
+
+## Les robots fabriqués à l'atelier se promènent dans la rue.
+func _add_street_robots(root: Node3D) -> void:
+	var people: PeopleCatalog = zones.data.people
+	if people == null or people.walkers == null:
+		return
+	var robots: StreetRobots = StreetRobots.new()
+	robots.setup(SidewalkLanes.plan(zones.data.street, people.walkers))
+	root.add_child(robots)
+	if _session.is_ready():
+		robots.sync(_session.company)
+
+
+func street_robots() -> StreetRobots:
+	return zones.street().get_node_or_null("Robots") as StreetRobots if zones.has_street() else null
 
 
 func _on_car_crashed(speed_kmh: int) -> void:
@@ -392,5 +409,8 @@ func _on_session_loaded() -> void:
 
 
 func _on_session_changed() -> void:
+	var robots: StreetRobots = street_robots()
+	if robots != null and _session.is_ready():
+		robots.sync(_session.company)
 	if zones.current == WorldZones.STREET:
 		refresh_sites()
