@@ -65,6 +65,7 @@ func setup(world_data: WorldData, session: GameSession, player: FirstPersonPlaye
 	_rng.randomize()
 	zones.name = "Zones"
 	zones.setup(world_data, garage)
+	garage.add_child(LooseProps.create(world_data.loose.garage))
 	zones.built.connect(_on_zone_built)
 	add_child(zones)
 	look = OutdoorLook.create(environment)
@@ -177,6 +178,8 @@ func handle_interaction(action: StringName, source: Node3D) -> bool:
 			_talk(source)
 		&"drive_car":
 			start_driving()
+		&"grab_prop":
+			_player.grabber.grab(source.get_parent() as LooseProp)
 		&"use_computer":
 			return _refuse_foreign_computer(source)
 		_:
@@ -338,6 +341,7 @@ func _on_zone_built(root: Node3D) -> void:
 		flock.scattered.connect(_on_pigeons_scattered.bind(flock))
 	_car.exit_requested.connect(stop_driving)
 	_add_street_robots(root)
+	root.add_child(LooseProps.create(zones.data.loose.street))
 	var buildings: Node = root.get_node("Buildings")
 	for building: BuildingDef in zones.data.street.buildings:
 		var door: Interactable = buildings.get_node_or_null("Building_%s/Door" % building.id) as Interactable

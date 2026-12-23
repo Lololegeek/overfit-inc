@@ -7,6 +7,8 @@ var props: PropCatalog
 var offices: OfficeCatalog
 var street: StreetDef
 var people: PeopleCatalog
+## Objets libres (physiques) du garage et de la rue.
+var loose: LooseCatalog
 var _errors: Array[String] = []
 
 
@@ -17,6 +19,7 @@ static func load_all() -> WorldData:
 	data.offices = OfficeCatalog.load_file(reader, data.props)
 	data.street = StreetDef.load_file(reader, data.props)
 	data.people = PeopleCatalog.load_file(reader)
+	data.loose = LooseCatalog.load_file(reader, data.props)
 	data.people.check(data.street.all_people(), StreetDef.DEFAULT_PATH, reader)
 	data._errors = reader.errors()
 	return data

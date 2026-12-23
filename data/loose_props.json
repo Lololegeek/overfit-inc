@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "loose": {
+    "garage": [
+      {"prop": "yoga_ball", "name": "le ballon de yoga", "pos": [0.4, 0.4, 0.9], "mass": 1.2, "shape": "sphere"},
+      {"prop": "cardboard_box", "name": "le carton", "pos": [-0.9, 0.3, 1.5], "mass": 2.0},
+      {"prop": "cardboard_box", "name": "le carton", "pos": [-0.9, 0.8, 1.5], "mass": 2.0, "scale": 0.8},
+      {"prop": "plastic_crate", "name": "la caisse", "pos": [1.1, 0.3, 1.9], "mass": 3.0}
+    ],
+    "street": [
+      {"prop": "cone", "name": "le cône", "pos": [35, 0.4, -1.0], "mass": 2.5},
+      {"prop": "cone", "name": "le cône", "pos": [37, 0.4, -0.8], "mass": 2.5},
+      {"prop": "cone", "name": "le cône", "pos": [39, 0.4, -1.1], "mass": 2.5},
+      {"prop": "shopping_cart", "name": "le caddie", "pos": [-36, 0.6, 6.4], "rot": 50, "mass": 18.0},
+      {"prop": "cardboard_box", "name": "le carton", "pos": [-53.0, 0.3, -7.6], "mass": 2.0},
+      {"prop": "cardboard_box", "name": "le carton", "pos": [-52.3, 0.3, -7.7], "rot": 20, "mass": 2.0},
+      {"prop": "cardboard_box", "name": "le carton", "pos": [-52.7, 0.8, -7.65], "mass": 2.0, "scale": 0.8},
+      {"prop": "trash_bag", "name": "le sac poubelle", "pos": [-46.6, 0.4, 7.9], "mass": 4.0},
+      {"prop": "trash_bag", "name": "le sac poubelle", "pos": [-47.3, 0.4, 7.5], "rot": 70, "mass": 4.0},
+      {"prop": "old_tyre", "name": "le vieux pneu", "pos": [-44.8, 0.4, 7.8], "mass": 7.0},
+      {"prop": "yoga_ball", "name": "le gros ballon", "pos": [2.0, 0.5, -14.0], "mass": 1.2, "shape": "sphere"},
+      {"prop": "plastic_crate", "name": "la caisse", "pos": [-30.5, 0.3, -7.6], "mass": 3.0},
+      {"prop": "wet_floor_sign", "name": "le panneau « sol glissant »", "pos": [-28.8, 0.5, -7.2], "mass": 1.5}
+    ]
+  }
+}

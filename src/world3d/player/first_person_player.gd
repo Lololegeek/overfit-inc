@@ -35,11 +35,18 @@ var _camera_rest: Vector3 = Vector3.ZERO
 var _tween: Tween = null
 var _look_enabled_frame: int = 0
 var _saved_layers: Vector2i = Vector2i(1, 1)
+## Main du joueur : ramasser et lancer les objets libres.
+var grabber: PropGrabber = PropGrabber.new()
 
 
 func _ready() -> void:
 	_camera_rest = _camera.position
 	_ray.add_exception(self)
+	collision_mask |= LooseProp.LAYER
+	grabber.setup(self, _camera)
+	add_child(grabber)
+	grabber.held_changed.connect(func(prompt: String) -> void:
+		focus_changed.emit(prompt if not prompt.is_empty() else (_focused.prompt if _focused != null else "")))
 
 
 func state() -> State:
@@ -58,6 +65,7 @@ func is_driving() -> bool:
 
 func set_driving(value: bool) -> void:
 	if value and _state == State.WALKING:
+		grabber.drop()
 		_state = State.DRIVING
 		_set_focus(null)
 		velocity = Vector3.ZERO
@@ -80,6 +88,7 @@ func make_camera_current() -> void:
 ## Déplace le joueur d'un coup (passage d'une porte) et l'oriente : `yaw`
 ## en radians, 0 regarde vers -z.
 func teleport(target: Vector3, yaw: float) -> void:
+	grabber.drop()
 	global_position = target
 	rotation.y = yaw
 	_head.rotation.x = 0.0
@@ -155,6 +164,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 		look(motion.screen_relative)
 		return
+	if event.is_action_pressed(InputActions.INTERACT) and grabber.is_holding():
+		get_viewport().set_input_as_handled()
+		grabber.throw()
+		return
 	if event.is_action_pressed(InputActions.INTERACT) and _focused != null:
 		get_viewport().set_input_as_handled()
 		_focused.interact()
@@ -177,9 +190,19 @@ func _physics_process(delta: float) -> void:
 	velocity.x = horizontal.x
 	velocity.z = horizontal.z
 	move_and_slide()
+	_push_bodies()
 	_update_head_bob(delta, horizontal.length())
 	if _state == State.WALKING:
 		_update_focus()
+
+
+## En marchant dans un objet libre, on le bouscule un peu.
+func _push_bodies() -> void:
+	for index: int in get_slide_collision_count():
+		var hit: KinematicCollision3D = get_slide_collision(index)
+		var body: RigidBody3D = hit.get_collider() as RigidBody3D
+		if body != null and body != grabber.held:
+			body.apply_central_impulse(-hit.get_normal() * minf(body.mass, 6.0) * 0.4)
 
 
 func _update_head_bob(delta: float, speed: float) -> void:
@@ -193,6 +216,8 @@ func _update_head_bob(delta: float, speed: float) -> void:
 
 
 func _update_focus() -> void:
+	if grabber.is_holding():
+		return
 	var target: Interactable = null
 	if _ray.is_colliding():
 		target = _ray.get_collider() as Interactable

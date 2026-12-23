@@ -54,6 +54,7 @@ var _engine: LoopingSound
 var dents: int = 0
 var _body: Node3D
 var _camera_yaw: float = 0.0
+var _bumper: CarBumper
 
 
 static func create(props: PropCatalog, paint: Color) -> OverfitCar:
@@ -95,6 +96,8 @@ static func create(props: PropCatalog, paint: Color) -> OverfitCar:
 	car._engine.position = Vector3(0, 0.6, 1.4)
 	car._engine.enabled = false
 	car.add_child(car._engine)
+	car._bumper = CarBumper.create(BODY_SIZE)
+	car.add_child(car._bumper)
 	car.add_to_group(GROUP)
 	return car
 
@@ -183,6 +186,7 @@ func drive(throttle: float, steer: float, delta: float) -> void:
 	velocity.y = 0.0 if is_on_floor() else velocity.y - _gravity * delta
 	var before: int = physics.kmh()
 	move_and_slide()
+	_bumper.push(velocity)
 	_crash_cooldown = maxf(0.0, _crash_cooldown - delta)
 	if is_on_wall():
 		# On garde ce que le mur laisse : la voiture glisse le long au lieu de

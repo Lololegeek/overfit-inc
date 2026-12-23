@@ -1348,11 +1348,6 @@
         "rot": 180
       },
       {
-        "prop": "shopping_cart",
-        "pos": [-36, 0, 6.4],
-        "rot": 50
-      },
-      {
         "prop": "scooter",
         "pos": [30, 0, 6.6],
         "rot": 25
@@ -1445,18 +1440,6 @@
       {
         "prop": "barrier",
         "pos": [38, 0, -2.2]
-      },
-      {
-        "prop": "cone",
-        "pos": [35, 0, -1.0]
-      },
-      {
-        "prop": "cone",
-        "pos": [37, 0, -0.8]
-      },
-      {
-        "prop": "cone",
-        "pos": [39, 0, -1.1]
       },
       {
         "prop": "antenna",
