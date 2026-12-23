@@ -2,7 +2,7 @@
 
 Document de passation : il permet à un agent (ou un humain) qui reprend le projet sur une autre machine de continuer sans rien re-découvrir. À mettre à jour à chaque fin de session de travail.
 
-Dernière mise à jour : 23/12/2026 (grosse mise à jour vers la 1.0 : robots, agents IA, assistant IA et gadgets IA vendus au public, objets à attraper). Ces commits sont sur `main` mais **pas encore publiés** : depuis le 22/12 vers 13 h 30, GitHub Actions refuse de lancer les jobs (problème de facturation du compte), donc pas de CI, pas de release et pas de mise à jour du site (resté en v0.164.3). Les tests ont été passés en local sur l'ordi cloud de Claude (Godot 4.8 officiel).
+Dernière mise à jour : 24/12/2026 (grosse mise à jour vers la 1.0 : robots, agents IA, assistant IA et gadgets IA vendus au public, objets à attraper ; nuit du 23 au 24 : parties complètes jouées par un bot, écrans de fin, notifications, vitrine et écran de bord du garage, saison 9). Ces commits sont sur `main` mais **pas encore publiés** : depuis le 22/12 vers 13 h 30, GitHub Actions refuse de lancer les jobs (problème de facturation du compte), donc pas de CI, pas de release et pas de mise à jour du site (resté en v0.164.3). Les tests ont été passés en local sur l'ordi cloud de Claude (Godot 4.8 officiel).
 
 ## 1. Le jeu en bref
 
@@ -44,7 +44,7 @@ Décisions de design complètes, jalons et arborescence : `docs/PLAN_MVP.md`. Fo
    godot --headless --path . -s addons/gut/gut_cmdln.gd
    ```
 
-   Résultat attendu : **plus de 600 tests, tous verts** (614 le 23/12), et aucune ligne `SCRIPT ERROR`. GUT 9.7.1 est inclus dans `addons/gut`. Pendant `--import`, une erreur « No loader found for resource Inter-Medium.otf » peut apparaître : elle est sans gravité (la police n'est pas encore importée à ce moment-là).
+   Résultat attendu : **plus de 600 tests, tous verts** (638 le 24/12), et aucune ligne `SCRIPT ERROR`. GUT 9.7.1 est inclus dans `addons/gut`. Pendant `--import`, une erreur « No loader found for resource Inter-Medium.otf » peut apparaître : elle est sans gravité (la police n'est pas encore importée à ce moment-là).
 4. Lancer le jeu : `godot --path .`. La scène principale est `src/game/boot.tscn` (écran titre), qui charge ensuite `src/game/main.tscn`.
 5. Équilibrage des contrats en console :
 
@@ -393,12 +393,26 @@ Piège : un script lancé avec `-s` n'a pas les autoloads (`EventBus`). Pour tes
 - **Refonte de toutes les applis (23/12 après-midi)** : briques visuelles dans `src/ui/computer/visuals/` (`OsAvatar` initiales colorées, `OsRing` anneau, `OsMeter`/`MeterBar` jauges, `OsBars` barres ou courbe, `OsGlyphBadge` médaillon, `StepDot` frise, `GpuArt` carte graphique aux ventilateurs qui tournent, `RackArt` baie de serveurs). Chaque appli a un visuel à elle : Mail (avatars, lecteur), Objectifs (anneau + frise de campagne + trophées en tuiles), ClientHub (fiches clients, exigences en pastilles), GPU Manager (carte graphique, VRAM, scores en barres), Overfit Cloud (en-têtes de produit, anneaux Pro), Labo (anneau d'entraînement, scores en barres), AgentOps (tête d'agent `AgentFace`), CloudShop (vitrine en fiches), Matos (baies), LinkedOut (fiches de profil), Pitchr (anneaux hype/capital, frise des levées, cartes d'investisseurs), Pioupiou (fil social), Folies (catalogue), Classements (`LeaderboardPodium` + barres), Sauvegardes (médaillons), Banque (courbe de trésorerie `FinancePage.balance_history`, flux, anneau de palier). Écran titre (emplacements en médaillons, nouveautés avec icônes), menu pause (logo), réglages graphiques groupés et qui défilent sur téléphone. Test `tests/ui/computer/test_os_visuals.gd`. Listes déroulantes : toutes passent par `OsStyle.option_button()`, habillées par `OsSelect` (chevron et coche dessinés, menu `PopupMenu` sombre arrondi, lignes plus hautes au tactile, 560 px de haut au plus puis défilement) ; `OsSelect.style_popup()` sert pour tout futur menu.
 - Outils de capture locaux en plus (ignorés par git, à recréer au besoin) : HUD et menu pause, et mode téléphone (tactile émulé, `ui_scale` 1,5, fenêtres en plein écran).
 
+### Nuit du 23 au 24/12/2026 : vérifications et finitions (pas encore publié)
+
+- **Vérifié en faisant jouer un bot dans la vraie scène** (outil local `tools/_playthrough`, HUD, PC, mails et fenêtres) : deux parties de 180 jours (graines 7 et 22), victoire au jour 180, aucune erreur de script ; robots, agents, assistants et gadgets lancés pendant la partie, chaque appli ouverte tous les 7 jours. Observé (non changé) : avec les levées de fonds du bot, la trésorerie passe ~6 M€ vers le jour 40 et ~30 M€ après l'entrée en Bourse.
+- **Anciennes sauvegardes** : une partie v0.164.3 du jour 12 (fixture `tests/fixtures/saves/v0_164_jour12.json`, test `tests/sim/save/test_old_saves.gd`) se recharge, se rejoue 28 jours avec Persona et se réécrit ; une partie du jour 90 a été rechargée dans le vrai jeu, jouée 6 jours, nouvelles applis ouvertes et resauvegardée (capture).
+- **Prendre et lancer avec les vraies touches** : `tests/world3d/test_grab_with_input.gd` (touche Interagir et bouton tactile).
+- Correctif : le lissage d'écran (FXAA) n'existe pas en rendu compatible (web, téléphone) ; la ligne est cachée dans les réglages (`GraphicsApplier.supports_screen_aa()`).
+- **Notifications refaites** (`HudToastCard`) : médaillon selon le sujet (bilan → Banque, panne → « ! » rouge, trophée, objectif, robot, agent…), titre court, barre de temps ; même style pour la notification du PC (`OsNotifier`).
+- **Écrans de fin refaits** : confettis (`EndingConfetti`) et trophée doré pour la victoire, billet pour « Vendu ! », logo éteint pour la faillite, courbe de trésorerie de la partie (`EndingChart`). Sur téléphone, le bilan défile et les boutons restent visibles (`EndingFrame`, trouvé en capture : les boutons étaient coupés).
+- **Comptoir des boutiques de rue refait** (`StreetShopPanel`) : bandeau aux couleurs de la boutique, vendeur et bulle, articles en fiches numérotées, ticket de caisse.
+- **Garage** : vitrine RoboFab sur l'établi vert (`RobotShowcase`, un modèle réduit par gamme, deux au plus) et écran de bord au mur du fond (`MachineBoard` : agents, abonnés, gadgets vendus, robots au travail, recettes de la veille), qui apparaissent avec la première activité.
+- **Défi de la semaine** : carte refaite (médaillon selon le sujet, jauge, frise des 7 jours, `WeekStrip`) ; 6 défis robots/agents/assistants/gadgets avec un prérequis (`requires` dans `data/challenges.json`) pour n'être tirés que si le joueur a déjà l'activité.
+- **Contenu** : 7 événements robots/agents/assistants/gadgets (`requires` dans `data/events.json`), réactions Pioupiou au premier robot et au premier agent (`robot_launch`, `agent_launch`, pas de réannonce pour une vieille sauvegarde), **saison 9 de la saga** (le pigeon consultant, 9 mails dont une branche, trophée « Neuf saisons » à 64 mails, 54 trophées).
+- Outils locaux de la nuit (ignorés par git) : `_playthrough` (partie complète jouée par un bot), `_ending_shot` (notifs, boutique, fins, défi), `_showcase_shot`, `_old_save_play`, `_topdown`.
+
 ## 5. Tâche en cours
 
 Publier la grosse mise à jour du 23/12 dès que GitHub Actions remarche (facturation du compte à régler par le propriétaire). Pour la sortir en 1.0.0, ajouter le footer `Release-As: 1.0.0` au commit voulu (voir `docs/VERSIONING.md`). Points à vérifier en jouant :
 
-- Persona, Bidule, RoboFab et AgentOps : vérifiés par les tests et des captures, pas encore en jouant (équilibrage à sentir) ;
-- prendre et lancer un objet : testé par GUT seulement, pas encore manette en main ni au tactile ;
+- Persona, Bidule, RoboFab et AgentOps : vérifiés par les tests, des captures et deux parties complètes jouées par un bot dans la vraie scène (nuit du 23/12), pas encore par un humain (équilibrage à sentir) ;
+- prendre et lancer un objet : testé par GUT avec les vraies touches (clavier et bouton tactile émulés), pas encore manette en main ni sur un vrai téléphone ;
 
 - le HUD, l'écran titre, le bureau du PC et les applications ont été vérifiés par captures (PC et format téléphone émulé), pas encore en jouant ni sur un vrai écran tactile ;
 - l'APK n'a jamais été installé sur un vrai téléphone (performances, taille des boutons, lisibilité du bureau sur petit écran) ;
@@ -409,7 +423,7 @@ Publier la grosse mise à jour du 23/12 dès que GitHub Actions remarche (factur
 1. Essayer le jeu pour de vrai (section 5) et corriger ce qui gêne, surtout sur téléphone.
 2. Équilibrer l'API et les abonnements en jouant (aujourd'hui : quelques euros par jour au Garage, 30 à 80 € par jour au palier Startup sur la RX 6600, qui sature vite en VRAM). Économie : depuis la v0.118.4, le bot d'équilibrage entre en Bourse vers le jour 110 et gagne au jour 180 ; il plafonne à 10 serveurs, un vrai joueur ira plus vite. Les Folies (v0.97.0) donnent de quoi dépenser ; reste à vérifier en jouant si les levées sont trop généreuses.
 3. Monde : façades en kit pour l'entrepôt et le data center (kit Poly Haven « modular_factory_facade » déjà téléchargé), réduire encore les appels de dessin de la rue en enfilade (regrouper en rangées les décors identiques).
-4. Contenu : saison 9 de la saga (le finale de la saison 8 l'annonce « en consultant »), vérifier à l'écran l'écran « Vendu ! » et la carte du défi de la semaine (testés seulement par GUT).
+4. Contenu : saison 10 de la saga (le final de la saison 9 parle d'un « film »). L'écran « Vendu ! » et la carte du défi de la semaine ont été vérifiés en capture (nuit du 23/12).
 5. Mesurer les FPS sur un vrai téléphone (l'outil `tools/street_fps.tscn` existe, les chiffres RX 6600 sont en section 4).
 6. Dette connue :
    - le zip Windows pèse environ 108 Mo (textures complètes) ; l'APK et le build web sont plus légers depuis la v0.97.1 ;
