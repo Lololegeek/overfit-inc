@@ -8,6 +8,8 @@ const WIDTH: float = 420.0
 
 var _label: Label
 var _title: Label
+## Message complet (le titre court est retiré du texte affiché).
+var _text: String = ""
 var _badge_slot: CenterContainer
 var _tween: Tween
 
@@ -40,7 +42,7 @@ func _init() -> void:
 
 
 func notify(text: String, is_error: bool = false) -> void:
-	_label.text = text
+	_text = text
 	_label.add_theme_color_override("font_color", OsStyle.DANGER.lightened(0.2) if is_error else OsStyle.TEXT)
 	# Même famille de messages que les notifications du HUD : médaillon et titre.
 	var kind: Array = HudToastCard.kind_of(text)
@@ -49,6 +51,7 @@ func notify(text: String, is_error: bool = false) -> void:
 	_badge_slot.add_child(OsGlyphBadge.create(kind[1], color, 40, true, "!" if is_error else str(kind[2])))
 	var parts: PackedStringArray = HudToastCard.split(text)
 	_title.text = parts[0] if not parts[0].is_empty() else ("Oups" if is_error else "Overfit OS")
+	_label.text = parts[1]
 	_title.add_theme_color_override("font_color", color.lightened(0.3))
 	add_theme_stylebox_override("panel", _style(is_error, color))
 	if _tween != null and _tween.is_valid():
@@ -60,13 +63,14 @@ func notify(text: String, is_error: bool = false) -> void:
 
 
 func text() -> String:
-	return _label.text
+	return _text
 
 
 func clear() -> void:
 	if _tween != null and _tween.is_valid():
 		_tween.kill()
 	modulate.a = 0.0
+	_text = ""
 	_label.text = ""
 
 

@@ -20,3 +20,11 @@ func test_short_prefix_becomes_the_title() -> void:
 func test_card_shows_the_message() -> void:
 	var card: HudToastCard = autofree(HudToastCard.build("Trophée débloqué : Premier robot"))
 	assert_eq((card.find_child("Text", true, false) as Label).text, "Premier robot")
+
+
+func test_pc_notifier_shows_the_title_once() -> void:
+	var notifier: OsNotifier = OsNotifier.new()
+	add_child_autofree(notifier)
+	notifier.notify("Bilan du jour 12 : +4 120,50 € · 18 SLA tenus")
+	assert_eq(notifier.text(), "Bilan du jour 12 : +4 120,50 € · 18 SLA tenus", "Le message complet reste lisible par le code.")
+	assert_eq((notifier.find_child("Text", true, false) as Label).text, "+4 120,50 € · 18 SLA tenus", "Le titre n'est pas répété.")
