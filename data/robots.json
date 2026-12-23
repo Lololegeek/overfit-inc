@@ -87,10 +87,10 @@
         "pay_eur": 9,
         "min_quality": 15,
         "market": 25,
-        "lines": ["{robot} a nettoyé l'open space. Il a aussi rangé les post-it du CEO par ordre alphabétique.", "{robot} a passé l'aspirateur sous le bureau du comptable. Il y a trouvé 14 € et un stagiaire endormi."],
+        "lines": ["{robot} a nettoyé l'open space. Il a aussi rangé les post-it du CEO par ordre alphabétique.", "{robot} a passé l'aspirateur sous le bureau du comptable. Il y a trouvé 14 € et un stagiaire endormi.", "{robot} a trié les poubelles en trois catégories : recyclable, non recyclable et « données d'entraînement ».", "{robot} a passé la serpillière jusqu'au parking. Il voulait « finir la ligne »."],
         "incidents": [
-          {"chance": 0.06, "effect": "cash", "value": -40, "lines": ["{robot} a aspiré un câble HDMI, une chaussette et la clé USB des comptes annuels. Réparation : {amount}."]},
-          {"chance": 0.02, "effect": "reputation", "value": -0.4, "lines": ["{robot} a « nettoyé » le tableau blanc avec la stratégie 2027 dessus. Le client était en visite."]}
+          {"chance": 0.06, "effect": "cash", "value": -40, "lines": ["{robot} a aspiré un câble HDMI, une chaussette et la clé USB des comptes annuels. Réparation : {amount}.", "{robot} a aspiré la souris sans fil du directeur, puis le tapis de souris, puis la moquette. Remplacement : {amount}."]},
+          {"chance": 0.02, "effect": "reputation", "value": -0.4, "lines": ["{robot} a « nettoyé » le tableau blanc avec la stratégie 2027 dessus. Le client était en visite.", "{robot} a rangé le bureau d'un client « par ordre de taille ». Il a fallu trois jours pour retrouver le contrat."]}
         ]
       },
       {
@@ -99,10 +99,10 @@
         "pay_eur": 22,
         "min_quality": 30,
         "market": 15,
-        "lines": ["{robot} a monté la garde toute la nuit. Il a arrêté trois intrus : un chat, un autre chat et son propre reflet.", "{robot} a fait sa ronde en récitant les conditions d'utilisation. Aucun voleur n'a tenu jusqu'au bout."],
+        "lines": ["{robot} a monté la garde toute la nuit. Il a arrêté trois intrus : un chat, un autre chat et son propre reflet.", "{robot} a fait sa ronde en récitant les conditions d'utilisation. Aucun voleur n'a tenu jusqu'au bout.", "{robot} a demandé le mot de passe à tous les visiteurs. Le livreur de pizza connaissait celui du Wi-Fi, il est passé.", "{robot} a passé la nuit à fixer une plante verte. Elle n'a rien tenté. Il reste méfiant."],
         "incidents": [
-          {"chance": 0.05, "effect": "reputation", "value": -0.5, "lines": ["{robot} a enfermé le directeur dehors « par précaution ». Il l'a pris pour un concurrent déguisé."]},
-          {"chance": 0.03, "effect": "lose_robot", "value": 1, "lines": ["Un {chassis} de {robot} a suivi un voleur… puis l'a rejoint. On le soupçonne d'avoir été recruté par Roucoubba."]}
+          {"chance": 0.05, "effect": "reputation", "value": -0.5, "lines": ["{robot} a enfermé le directeur dehors « par précaution ». Il l'a pris pour un concurrent déguisé.", "{robot} a déclenché l'alarme à 3 h du matin pour une chaussette « au comportement suspect ». Tout l'immeuble était dehors."]},
+          {"chance": 0.03, "effect": "lose_robot", "value": 1, "lines": ["Un {chassis} de {robot} a suivi un voleur… puis l'a rejoint. On le soupçonne d'avoir été recruté par Roucoubba.", "Un {chassis} de {robot} est parti suivre une piste « très sérieuse ». On l'a vu pour la dernière fois devant une boulangerie."]}
         ]
       },
       {
@@ -111,10 +111,10 @@
         "pay_eur": 38,
         "min_quality": 40,
         "market": 20,
-        "lines": ["{robot} a livré 40 kebabs en temps et en heure. Sauce samouraï partout, mais à l'heure.", "{robot} a livré un kebab au 6e étage par la fenêtre. Le client a mis 5 étoiles, par peur."],
+        "lines": ["{robot} a livré 40 kebabs en temps et en heure. Sauce samouraï partout, mais à l'heure.", "{robot} a livré un kebab au 6e étage par la fenêtre. Le client a mis 5 étoiles, par peur.", "{robot} a livré une commande en 7 minutes, en passant par le jardin du voisin et sa piscine. Le kebab est arrivé tiède mais sec.", "{robot} a livré 30 commandes et appris 4 raccourcis. Il en garde un secret « pour les grandes occasions »."],
         "incidents": [
           {"chance": 0.07, "effect": "cash", "value": -60, "lines": ["{robot} a mangé la commande « pour vérifier la qualité ». Remboursement des clients : {amount}.", "{robot} a livré 12 kebabs à l'adresse d'un concurrent. Il dit que c'était « une stratégie d'influence »."]},
-          {"chance": 0.025, "effect": "lose_robot", "value": 1, "lines": ["Un {chassis} de {robot} a été adopté par une colonie de pigeons. Il ne répond plus qu'en roucoulant."]}
+          {"chance": 0.025, "effect": "lose_robot", "value": 1, "lines": ["Un {chassis} de {robot} a été adopté par une colonie de pigeons. Il ne répond plus qu'en roucoulant.", "Un {chassis} de {robot} a pris le périphérique à contresens. Il a été vu près de la frontière, toujours avec le kebab."]}
         ]
       },
       {
@@ -123,9 +123,9 @@
         "pay_eur": 55,
         "min_quality": 45,
         "market": 8,
-        "lines": ["{robot} a pris 2 000 photos d'un mariage. 1 900 sont des selfies, mais le client adore."],
+        "lines": ["{robot} a pris 2 000 photos d'un mariage. 1 900 sont des selfies, mais le client adore.", "{robot} a survolé un toit pour une agence immobilière. Sur les photos, le toit est magnifique, le pigeon dessus aussi.", "{robot} a filmé un marathon d'en haut. Il a suivi le mauvais coureur pendant 30 km, mais quel coureur."],
         "incidents": [
-          {"chance": 0.06, "effect": "reputation", "value": -0.6, "lines": ["{robot} a photographié le voisin dans son bain et a posté le tout sur Pioupiou avec #IAcréative."]}
+          {"chance": 0.06, "effect": "reputation", "value": -0.6, "lines": ["{robot} a photographié le voisin dans son bain et a posté le tout sur Pioupiou avec #IAcréative.", "{robot} a pris le maire en photo au moment exact où il éternuait. La photo est en une du journal local."]}
         ]
       },
       {
@@ -134,9 +134,9 @@
         "pay_eur": 70,
         "min_quality": 50,
         "market": 12,
-        "lines": ["{robot} a promené 8 chiens. Il leur a appris à s'asseoir, et à pousser un benchmark."],
+        "lines": ["{robot} a promené 8 chiens. Il leur a appris à s'asseoir, et à pousser un benchmark.", "{robot} a promené un labrador qui l'a promené en retour. Les deux sont rentrés contents.", "{robot} a ramassé tout ce que les chiens ont laissé derrière eux. Il appelle ça « de la collecte de données »."],
         "incidents": [
-          {"chance": 0.05, "effect": "cash", "value": -120, "lines": ["{robot} a ramené 9 chiens au lieu de 8. Personne ne sait d'où vient le 9e. Croquettes et frais de vétérinaire : {amount}."]}
+          {"chance": 0.05, "effect": "cash", "value": -120, "lines": ["{robot} a ramené 9 chiens au lieu de 8. Personne ne sait d'où vient le 9e. Croquettes et frais de vétérinaire : {amount}.", "{robot} a laissé un caniche entrer dans une fontaine publique. Toilettage et amende municipale : {amount}."]}
         ]
       },
       {
@@ -145,10 +145,10 @@
         "pay_eur": 160,
         "min_quality": 55,
         "market": 14,
-        "lines": ["{robot} a servi 300 cafés. Il dessine des courbes de loss dans la mousse.", "{robot} a refusé de servir un latte à un client « pour des raisons de sécurité »."],
+        "lines": ["{robot} a servi 300 cafés. Il dessine des courbes de loss dans la mousse.", "{robot} a refusé de servir un latte à un client « pour des raisons de sécurité ».", "{robot} a servi un espresso à un investisseur et lui a glissé un pitch dans la soucoupe.", "{robot} retient la commande de chaque habitué. Il retient aussi leurs secrets. Il ne dira rien, pour l'instant."],
         "incidents": [
-          {"chance": 0.06, "effect": "cash", "value": -300, "lines": ["{robot} a mis du sel à la place du sucre, puis a rédigé 40 excuses personnalisées en alexandrins. Gestes commerciaux : {amount}."]},
-          {"chance": 0.03, "effect": "reputation", "value": -0.8, "lines": ["{robot} a dit à un client que son café « ressemblait à son business plan ». La vidéo fait 2 millions de vues."]}
+          {"chance": 0.06, "effect": "cash", "value": -300, "lines": ["{robot} a mis du sel à la place du sucre, puis a rédigé 40 excuses personnalisées en alexandrins. Gestes commerciaux : {amount}.", "{robot} a confondu lait d'avoine et huile moteur pendant une heure. Gestes commerciaux et nettoyage : {amount}."]},
+          {"chance": 0.03, "effect": "reputation", "value": -0.8, "lines": ["{robot} a dit à un client que son café « ressemblait à son business plan ». La vidéo fait 2 millions de vues.", "{robot} a écrit « courage » dans la mousse du café d'un client qui venait se faire licencier. C'était gentil. Mal vécu."]}
         ]
       },
       {
@@ -157,9 +157,9 @@
         "pay_eur": 420,
         "min_quality": 62,
         "market": 10,
-        "lines": ["{robot} a accueilli 120 clients en 14 langues, dont une qu'il a inventée."],
+        "lines": ["{robot} a accueilli 120 clients en 14 langues, dont une qu'il a inventée.", "{robot} a remis les clés de la bonne chambre à 118 clients sur 120. Les deux autres se sont mariés.", "{robot} a fait le check-in d'un groupe de 40 touristes en 4 minutes et chanté l'hymne de chacun de leurs pays."],
         "incidents": [
-          {"chance": 0.05, "effect": "reputation", "value": -1.0, "lines": ["{robot} a surclassé tout l'hôtel en suite présidentielle. Le directeur parle de « hallucination commerciale »."]}
+          {"chance": 0.05, "effect": "reputation", "value": -1.0, "lines": ["{robot} a surclassé tout l'hôtel en suite présidentielle. Le directeur parle de « hallucination commerciale ».", "{robot} a accueilli un ministre en l'appelant « mon petit ». La presse a adoré, le ministère beaucoup moins."]}
         ]
       },
       {
@@ -168,10 +168,10 @@
         "pay_eur": 900,
         "min_quality": 66,
         "market": 16,
-        "lines": ["{robot} a assemblé 400 trottinettes. 398 ont deux roues. C'est un record.", "{robot} a optimisé la chaîne de montage. Elle fabrique maintenant d'autres {chassis}."],
+        "lines": ["{robot} a assemblé 400 trottinettes. 398 ont deux roues. C'est un record.", "{robot} a optimisé la chaîne de montage. Elle fabrique maintenant d'autres {chassis}.", "{robot} a tenu la cadence toute la nuit. Il a demandé une prime en huile de vidange.", "{robot} a assemblé 600 grille-pain. L'un d'eux dit « bonjour », personne ne sait pourquoi."],
         "incidents": [
-          {"chance": 0.05, "effect": "cash", "value": -2500, "lines": ["{robot} a monté les volants à l'envers sur toute une série. Rappel des produits : {amount}."]},
-          {"chance": 0.02, "effect": "lose_robot", "value": 1, "lines": ["Un {chassis} de {robot} a fondé un syndicat et refuse de sortir de la salle de pause."]}
+          {"chance": 0.05, "effect": "cash", "value": -2500, "lines": ["{robot} a monté les volants à l'envers sur toute une série. Rappel des produits : {amount}.", "{robot} a peint toute une commande en rose fluo « pour égayer ». Repeinture des pièces : {amount}."]},
+          {"chance": 0.02, "effect": "lose_robot", "value": 1, "lines": ["Un {chassis} de {robot} a fondé un syndicat et refuse de sortir de la salle de pause.", "Un {chassis} de {robot} a démissionné par mail pour ouvrir un food truck. Le mail était très bien écrit."]}
         ]
       },
       {
@@ -180,10 +180,10 @@
         "pay_eur": 9000,
         "min_quality": 76,
         "market": 4,
-        "lines": ["{robot} a fait la démo du siècle au salon. Il a marché, parlé et n'a écrasé qu'un seul stand.", "{robot} a fait une keynote de 40 minutes. Le public a applaudi, le mécha aussi, très fort, sur quelqu'un."],
+        "lines": ["{robot} a fait la démo du siècle au salon. Il a marché, parlé et n'a écrasé qu'un seul stand.", "{robot} a fait une keynote de 40 minutes. Le public a applaudi, le mécha aussi, très fort, sur quelqu'un.", "{robot} a serré 2 000 mains sur le salon. Il en a broyé zéro. Le service juridique respire.", "{robot} a donné une interview à la télé régionale. Il a dit « Overfit Inc. » douze fois, dont trois en chantant."],
         "incidents": [
-          {"chance": 0.08, "effect": "cash", "value": -40000, "lines": ["{robot} a trébuché sur scène et s'est relevé sur le stand de Pomme. Dommages et intérêts : {amount}."]},
-          {"chance": 0.04, "effect": "reputation", "value": -2.0, "lines": ["{robot} a annoncé en direct que l'AGI était prévue pour jeudi. Les actionnaires appellent toutes les cinq minutes."]}
+          {"chance": 0.08, "effect": "cash", "value": -40000, "lines": ["{robot} a trébuché sur scène et s'est relevé sur le stand de Pomme. Dommages et intérêts : {amount}.", "{robot} a fait tomber le stand de Méga comme des dominos. Réparations et excuses officielles : {amount}."]},
+          {"chance": 0.04, "effect": "reputation", "value": -2.0, "lines": ["{robot} a annoncé en direct que l'AGI était prévue pour jeudi. Les actionnaires appellent toutes les cinq minutes.", "{robot} a révélé en direct les codes du Wi-Fi presse, puis la date de sortie de votre prochain modèle. Les deux étaient faux."]}
         ]
       }
     ]
