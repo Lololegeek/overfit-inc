@@ -38,6 +38,8 @@ var _rng: RandomNumberGenerator
 var _pause_rate: float = 0.0
 var _timer: float = 0.0
 var _cooldown: float = 0.0
+## Phrases sur l'objet tenu (le gadget du joueur), dites plus souvent que les autres.
+var _held_lines: PackedStringArray = []
 var _body: Node3D
 var _player: AnimationPlayer
 var _label: SpeechBubble
@@ -67,7 +69,8 @@ func setup(look: PersonLook, lanes: SidewalkLanes, spot: Vector2, walk_direction
 
 ## Fait tenir un objet dans la main droite (un gadget IA du joueur, par
 ## exemple), ou rien avec `null`.
-func carry(item: Node3D) -> void:
+func carry(item: Node3D, lines: PackedStringArray = []) -> void:
+	_held_lines = lines if item != null else PackedStringArray()
 	var held: Node = find_child("Carried", true, false)
 	if held != null:
 		held.get_parent().remove_child(held)
@@ -161,7 +164,8 @@ func _chat(player: Vector3) -> void:
 	stage = Stage.CHAT
 	_timer = CHAT_TIME
 	_cooldown = CHAT_COOLDOWN
-	_label.say(_lines[_rng.randi() % _lines.size()])
+	var pool: PackedStringArray = _held_lines if not _held_lines.is_empty() and _rng.randf() < 0.6 else _lines
+	_label.say(pool[_rng.randi() % pool.size()])
 	_animate(&"Idle_Talking")
 	rotation.y = atan2(player.x - position.x, player.z - position.z)
 

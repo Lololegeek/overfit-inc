@@ -108,3 +108,8 @@ func test_passersby_hold_the_best_selling_gadget() -> void:
 	gadget.sold_total = 100000
 	walkers.sync_gadgets(company)
 	assert_lte(walkers.carriers(), walkers.walkers().size() / 3 + 1, "Au plus un tiers des passants.")
+
+
+func test_gadget_lines_name_the_gadget() -> void:
+	for line: String in StreetWalkers.gadget_lines("Grelot"):
+		assert_string_contains(line, "Grelot")

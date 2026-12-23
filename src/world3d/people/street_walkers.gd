@@ -5,6 +5,13 @@ extends Node3D
 
 ## Taille du gadget dans la main (les modèles sont à l'échelle de l'étagère).
 const GADGET_SCALE: float = 1.7
+const GADGET_LINES: Array[String] = [
+	"Vous connaissez %s ? Ça me dit quand boire de l'eau. Je n'ai jamais aussi bien bu.",
+	"%s a dit bonjour au chien. Le chien a répondu. On ne sait pas quoi.",
+	"J'ai acheté %s pour ma mère. Elle lui parle plus qu'à moi.",
+	"%s me rappelle mes rendez-vous, et en a pris un pour moi chez le coiffeur. Je n'avais rien demandé.",
+	"Avec %s, je ne me perds plus. Enfin si, mais avec quelqu'un.",
+]
 
 var _walkers: Array[StreetWalker] = []
 
@@ -73,9 +80,17 @@ func sync_gadgets(company: Company) -> void:
 		if index < count:
 			var model: Node3D = GadgetModel.build(form.look, form.color, best.options)
 			model.scale = Vector3.ONE * GADGET_SCALE
-			strollers[index].carry(model)
+			strollers[index].carry(model, gadget_lines(best.name))
 		else:
 			strollers[index].carry(null)
+
+
+## Ce que disent les passants qui tiennent le gadget du joueur.
+static func gadget_lines(gadget_name: String) -> PackedStringArray:
+	var lines: PackedStringArray = []
+	for line: String in GADGET_LINES:
+		lines.append(line % gadget_name)
+	return lines
 
 
 ## Passants qui tiennent un gadget.
