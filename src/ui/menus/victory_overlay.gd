@@ -18,6 +18,10 @@ var _career: VBoxContainer
 var _keep_going: Button
 
 
+## Trophée pour la victoire, billet de banque pour la vente.
+var _medal: OsGlyphBadge
+
+
 func _init() -> void:
 	name = "VictoryOverlay"
 	layer = 20
@@ -35,7 +39,8 @@ func _init() -> void:
 	rows.custom_minimum_size = Vector2(660, 0)
 	card.add_child(rows)
 	var medal: CenterContainer = CenterContainer.new()
-	medal.add_child(OsGlyphBadge.create(&"leaderboard", UiKit.GOLD, 110))
+	_medal = OsGlyphBadge.create(&"leaderboard", UiKit.GOLD, 110)
+	medal.add_child(_medal)
 	rows.add_child(medal)
 	_title = UiKit.label(WIN_TITLE, 52, UiKit.GOLD, UiKit.FONT_BLACK)
 	_title.name = "VictoryTitle"
@@ -61,6 +66,7 @@ func _init() -> void:
 func show_victory(company: Company, day: int) -> void:
 	_title.text = WIN_TITLE
 	_keep_going.text = WIN_CONTINUE
+	_set_medal(&"leaderboard")
 	_summary.text = "Jour %d : Overfit Inc. finit la saison en tête du classement général, devant ClosedMind et tous les grands labos.\n\nCommuniqué officiel : « Nous avons atteint l'AGI. » (Annonce Générée Incorrectement.) Le garage, lui, est toujours un garage." % [day + 1]
 	_fill_career(company)
 	visible = true
@@ -72,9 +78,10 @@ func show_exit(company: Company, settings: AcquisitionSettings, day: int) -> voi
 	var buyer_name: String = buyer.name if buyer != null else "un géant de l'IA"
 	_title.text = EXIT_TITLE
 	_keep_going.text = EXIT_CONTINUE
+	_set_medal(&"bank")
 	_summary.text = "Jour %d : Overfit Inc. est rachetée par %s. Votre part : %s.\n\nLe garage devient « Campus Innovation Overfit by %s ». Le canapé reste. Personne n'a jamais su pourquoi." % [
 			day + 1, buyer_name, Money.format(company.acquisitions.sold_share_cents), buyer_name]
-	_fill_career(company)
+	_fill_career(company, "Votre trésorerie, du garage jusqu'au chèque")
 	visible = true
 
 
@@ -82,11 +89,16 @@ func title_text() -> String:
 	return _title.text
 
 
-func _fill_career(company: Company) -> void:
+func _set_medal(glyph_id: StringName) -> void:
+	_medal.glyph = glyph_id
+	_medal.queue_redraw()
+
+
+func _fill_career(company: Company, caption: String = "Votre trésorerie, du garage au sommet") -> void:
 	for child: Node in _career.get_children():
 		child.queue_free()
 	_career.add_child(CareerCard.build(CareerSummary.of(company), UiKit.GOLD))
-	_career.add_child(EndingChart.build(company, UiKit.GOLD, "Votre trésorerie, du garage au sommet"))
+	_career.add_child(EndingChart.build(company, UiKit.GOLD, caption))
 
 
 func summary_text() -> String:
