@@ -43,6 +43,7 @@ func sync(company: Company) -> void:
 		if settings.find_chassis(line.chassis_id) != null and shown_lines.size() < 2:
 			shown_lines.append(line)
 	add_child(_sign(company.robots.units_total()))
+	add_child(AppShortcut.create(&"robofab", "Voir les robots dans RoboFab", Vector3(BENCH_X, BENCH_TOP + 0.3, 1.25), Vector3(0.6, 0.6, 0.9)))
 	for i: int in shown_lines.size():
 		var z: float = SLOTS_Z[2] if shown_lines.size() == 1 else SLOTS_Z[i]
 		add_child(_display(shown_lines[i], settings.find_chassis(shown_lines[i].chassis_id), z))

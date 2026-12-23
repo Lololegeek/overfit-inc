@@ -41,10 +41,16 @@ func sync(company: Company) -> void:
 			continue
 		add_child(_display(gadget, form, SLOTS[index]))
 		index += 1
+	if index > 0:
+		add_child(AppShortcut.create(&"bidule", "Voir les gadgets dans Bidule", Vector3(2.66, 1.05, -0.4), Vector3(0.42, 1.1, 0.95)))
 
 
 func shown() -> int:
-	return get_child_count()
+	var count: int = 0
+	for child: Node in get_children():
+		if child.name.begins_with("Gadget_"):
+			count += 1
+	return count
 
 
 static func _display(gadget: Gadget, form: GadgetForm, at: Vector3) -> Node3D:

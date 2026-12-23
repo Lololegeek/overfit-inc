@@ -82,6 +82,7 @@ func _build() -> void:
 	_screen.material_override = material
 	_screen.position = SCREEN_CENTER
 	add_child(_screen)
+	add_child(AppShortcut.create(&"persona", "Voir l'assistant dans Persona", Vector3(0, 0.23, 0.05), Vector3(0.62, 0.48, 0.42)))
 
 
 func _clear() -> void:

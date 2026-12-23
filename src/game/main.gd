@@ -292,6 +292,8 @@ func _on_interaction_requested(action: StringName, source: Node3D) -> void:
 			_sleep()
 		&"use_computer":
 			_sit_at_computer(source as Interactable)
+		AppShortcut.ACTION:
+			_open_app_from_garage(AppShortcut.app_of(source))
 		_:
 			var line: String = InteractionMessages.pick(action, _rng)
 			if not line.is_empty():
@@ -322,6 +324,15 @@ func _sit_at_computer(source: Interactable) -> void:
 	_hud.set_crosshair_visible(false)
 	_computer.open(_time.clock)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+
+## Raccourci du garage (vitrine, écran de bord, télé) : au bureau, appli ouverte.
+func _open_app_from_garage(app_id: StringName) -> void:
+	var computer: Interactable = get_node_or_null("Garage/Interactables/Computer") as Interactable
+	if computer == null or app_id.is_empty():
+		return
+	_sit_at_computer(computer)
+	_computer.open_app(app_id)
 
 
 func _stand_up() -> void:

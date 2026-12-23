@@ -274,3 +274,13 @@ func test_unknown_zone_restores_to_the_garage() -> void:
 
 func _interactable_in_street_garage_door(world: WorldController) -> Interactable:
 	return world.zones.street().get_node("Buildings/Building_garage/Door") as Interactable
+
+
+func test_a_garage_shortcut_seats_the_player_with_the_app_open() -> void:
+	var shortcut: Interactable = AppShortcut.create(&"robofab", "Voir les robots dans RoboFab", Vector3.ZERO, Vector3.ONE)
+	_main.add_child(shortcut)
+	shortcut.interact()
+	await wait_physics_frames(2)
+	assert_true(_overlay().visible, "Le PC s'ouvre.")
+	assert_true(_overlay().windows().is_open(&"robofab"), "Avec RoboFab ouvert.")
+	shortcut.queue_free()

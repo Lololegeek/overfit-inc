@@ -78,6 +78,7 @@ func _build(values: Dictionary[StringName, String]) -> void:
 	screen.material_override = MeshCache.material(SCREEN, 0.6)
 	screen.position = CENTER + Vector3(0, 0, 0.016)
 	add_child(screen)
+	add_child(AppShortcut.create(&"bank", "Voir les chiffres dans la Banque", CENTER + Vector3(0, 0, 0.05), Vector3(SIZE.x, SIZE.y, 0.1)))
 	var top: float = CENTER.y + SIZE.y * 0.5 - 0.08
 	var left: float = CENTER.x - SIZE.x * 0.5 + 0.07
 	var right: float = CENTER.x + SIZE.x * 0.5 - 0.07
