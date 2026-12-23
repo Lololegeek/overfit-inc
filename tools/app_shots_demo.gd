@@ -17,6 +17,10 @@ static func fill(session: GameSession) -> void:
 	robots.design(company, "Mécha-Keynote", &"mecha", &"salon", &"lama_3_1_70b", &"q8")
 	for line: RobotLine in robots.lines:
 		robots.build(company, line.id, 6, 1, 0)
+	company.deploy(Company.HOME_DEPLOYMENT, &"qwan_2_5_7b", &"q4")
+	var tools: Array[StringName] = [&"navigateur", &"carte"]
+	company.agents.launch(company, "Claudette", &"sav", Company.HOME_DEPLOYMENT, &"semi", [], 0)
+	company.agents.launch(company, "Super-Stagiaire.exe", &"community", Company.HOME_DEPLOYMENT, &"yolo", tools, 0)
 	for day: int in 7:
 		company.end_day(day + 1, 0)
 	session.changed.emit()

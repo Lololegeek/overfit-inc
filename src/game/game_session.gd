@@ -152,6 +152,25 @@ func scrap_robots(line_id: int) -> String:
 	return _notify(company.robots.scrap(company, line_id, time.clock.tick()))
 
 
+# --- Agents IA -----------------------------------------------------------------
+
+func launch_agent(name: String, role_id: StringName, deployment_id: StringName, autonomy_id: StringName,
+		tools: Array[StringName]) -> String:
+	return _notify(company.agents.launch(company, name, role_id, deployment_id, autonomy_id, tools, time.clock.tick()))
+
+
+func set_agent_autonomy(agent_id: int, autonomy_id: StringName) -> String:
+	return _notify(company.agents.set_autonomy(company, agent_id, autonomy_id))
+
+
+func set_agent_active(agent_id: int, active: bool) -> String:
+	return _notify(company.agents.set_active(agent_id, active))
+
+
+func remove_agent(agent_id: int) -> String:
+	return _notify(company.agents.remove(agent_id))
+
+
 func hire(candidate_id: int) -> String:
 	return _notify(company.hire(candidate_id, time.clock.day()))
 
