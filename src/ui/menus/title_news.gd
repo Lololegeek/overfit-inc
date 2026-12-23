@@ -10,7 +10,7 @@ const LINES: Array[Array] = [
 	[&"bidule", "Bidule : concevez des gadgets IA et faites-les fabriquer"],
 	[&"robofab", "RoboFab : des robots qui tournent avec vos modèles"],
 	[&"agentops", "AgentOps : des agents IA qui bossent (ou cassent tout)"],
-	[&"mail", "Saga : saison 9, le pigeon revient en consultant"],
+	[&"mail", "Saga : saisons 9 et 10, le pigeon consultant puis le film"],
 	[&"", "Garage : vitrine des robots, écran de bord en direct, objets à lancer"],
 ]
 const WIDTH: float = 400.0

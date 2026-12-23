@@ -329,3 +329,26 @@ func test_the_shortest_path_still_reaches_the_nine_seasons_trophy() -> void:
 	assert_gte(_company.saga.received, 64, "Même le chemin le plus court donne les neuf saisons.")
 	_company.check_achievements(_company.saga.last_day)
 	assert_true(_company.achievements.is_unlocked(&"saga_nine_seasons"))
+
+
+func test_season_ten_branches_on_playing_yourself() -> void:
+	var actor: Array[StringName] = _play_all({&"s10_movie": &"play_yourself"})
+	assert_true(actor.has(&"s10_on_set"), "L'acteur a un agent artistique.")
+	assert_false(actor.has(&"s10_rights"))
+	for id: StringName in [&"s10_casting", &"s10_trailer", &"s10_robots_extras", &"s10_premiere", &"season_ten_finale"]:
+		assert_true(actor.has(id), "Chapitre %s reçu." % id)
+	assert_true(actor.find(&"season_nine_finale") < actor.find(&"s10_movie"), "La saison 10 suit la saison 9.")
+	before_each()
+	var landlord: Array[StringName] = _play_all({&"s10_movie": &"rent_garage"})
+	assert_true(landlord.has(&"s10_rights"), "Sans rôle, on parle des droits du film.")
+	assert_false(landlord.has(&"s10_on_set"))
+
+
+func test_the_shortest_path_still_reaches_the_ten_seasons_trophy() -> void:
+	_play_all({&"s5_closedbubba": &"read_all", &"s5_moon": &"ask_latency", &"buyout": &"pass_buyout", &"s4_reasoning": &"ask_hello", &"s4_ipo": &"pass",
+			&"s6_roucoule": &"harder_bench", &"s6_jm_agent": &"pay_mugs", &"s6_pigeon_ipo": &"write_analysis",
+			&"s7_regulation": &"skip_form", &"s7_distill": &"distill_back",
+			&"s8_convergence": &"wait_convergence", &"s8_agents_union": &"turn_it_off_and_on"})
+	assert_gte(_company.saga.received, 71, "Même le chemin le plus court donne les dix saisons.")
+	_company.check_achievements(_company.saga.last_day)
+	assert_true(_company.achievements.is_unlocked(&"saga_ten_seasons"))

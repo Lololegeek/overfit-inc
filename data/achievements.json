@@ -251,6 +251,12 @@
         "condition": {"type": "saga_mails", "value": 64}
       },
       {
+        "id": "saga_ten_seasons",
+        "name": "Dix saisons, un film et une scène cachée",
+        "description": "Recevoir 71 mails de la saga Alibubba. Le pigeon a eu son film, vous avez eu votre tapis rouge. Il a dit « rou » au générique.",
+        "condition": {"type": "saga_mails", "value": 71}
+      },
+      {
         "id": "weekly_regular",
         "name": "Hebdo-maniaque",
         "description": "Réussir 5 défis de la semaine. Votre agenda a maintenant un agenda.",

@@ -2000,6 +2000,184 @@
             "outage_days": 10
           }
         ]
+      },
+      {
+        "id": "s10_movie",
+        "min_gap_days": 14,
+        "subject": "Saison 10 : on fait un film (vous êtes dedans)",
+        "body": "Client n°1,\n\nDepuis ma promotion, j'ai un budget. Un vrai. Roucoubba produit un film sur notre histoire : « Le Pigeon et le Garage ». Sortie prévue au cinéma, puis en streaming, puis sur un écran de micro-ondes.\n\nLe réalisateur veut tourner les scènes clés dans votre garage. Il propose 1 500 € de location, ou vous pouvez jouer votre propre rôle (non payé, mais « très bon pour l'image »).\n\nJean-Michel\nDirecteur du Bonheur Client Galactique (Roucoubba)",
+        "choices": [
+          {
+            "id": "rent_garage",
+            "label": "Louer le garage au tournage (+1 500 €)",
+            "reply": "L'équipe de tournage arrive avec 14 camions. Elle repeint le garage « plus garage ». Le canapé a désormais un agent. Vous encaissez 1 500 €.",
+            "cash_eur": 1500,
+            "reputation": 0.3
+          },
+          {
+            "id": "play_yourself",
+            "label": "Jouer votre propre rôle",
+            "reply": "Vous jouez votre rôle. Le réalisateur dit que vous êtes « trop crédible ». On vous demande de refaire la scène du serveur en panne 31 fois. Vous êtes excellent·e à la 31e.",
+            "reputation": 0.7,
+            "flag": "s10_actor"
+          }
+        ]
+      },
+      {
+        "id": "s10_casting",
+        "min_gap_days": 10,
+        "subject": "Le casting du pigeon (il refuse les doublures)",
+        "body": "Client n°1,\n\nProblème de casting : le pigeon refuse d'être joué par un autre pigeon. Il dit que « personne ne roucoule comme lui ». Il exige sa loge, un perchoir en velours et des miettes bio.\n\nLe studio propose de le remplacer par un pigeon en images de synthèse, généré par votre modèle. Le pigeon menace de faire grève.\n\nJean-Michel\nDirecteur du Bonheur Client Galactique (Roucoubba)",
+        "choices": [
+          {
+            "id": "real_pigeon",
+            "label": "Garder le vrai pigeon (500 € de miettes bio)",
+            "reply": "Le pigeon joue son propre rôle. Il improvise une scène de 8 minutes. Le réalisateur pleure. Les miettes bio coûtent 500 €. Ça valait le coup.",
+            "cash_eur": -500,
+            "reputation": 0.6
+          },
+          {
+            "id": "cgi_pigeon",
+            "label": "Générer un pigeon avec votre modèle",
+            "reply": "Votre modèle génère un pigeon parfait, à un détail près : il a six pattes. Le studio dit que c'est « une vision artistique ». Le vrai pigeon boude depuis le plateau.",
+            "reputation": 0.4,
+            "outage_factor": 1.1,
+            "outage_days": 3
+          }
+        ]
+      },
+      {
+        "id": "s10_on_set",
+        "min_gap_days": 9,
+        "requires_flag": "s10_actor",
+        "subject": "Vous êtes une star (selon votre agent)",
+        "body": "Client n°1,\n\nDepuis le tournage, vous avez un agent artistique. C'est un agent IA, il a été lancé par votre agent IA. Il négocie vos apparitions dans les talk-shows.\n\nIl a déjà accepté trois émissions, une pub pour des chaussettes connectées et un concours de danse. Vous pouvez valider ou tout annuler.\n\nJean-Michel\nDirecteur du Bonheur Client Galactique (Roucoubba)",
+        "choices": [
+          {
+            "id": "accept_fame",
+            "label": "Tout accepter",
+            "reply": "Vous enchaînez trois talk-shows et la pub de chaussettes. Les chaussettes se vendent bien. On vous reconnaît à la boulangerie. La boulangère vous demande un selfie avec le pigeon.",
+            "reputation": 0.8,
+            "cash_eur": 600
+          },
+          {
+            "id": "cancel_fame",
+            "label": "Tout annuler et retourner au garage",
+            "reply": "Vous annulez tout. Votre agent artistique démissionne et rejoint Méga. Le garage est calme. Les serveurs aussi. C'est presque reposant.",
+            "reputation": 0.3,
+            "outage_factor": 0.9,
+            "outage_days": 5
+          }
+        ]
+      },
+      {
+        "id": "s10_rights",
+        "min_gap_days": 9,
+        "forbids_flag": "s10_actor",
+        "subject": "Les droits du film (le pigeon a un avocat)",
+        "body": "Client n°1,\n\nLe film sort bientôt, et le pigeon a pris un avocat. Il réclame 30 % des droits « pour l'utilisation de son image et de son roucoulement ».\n\nRoucoubba propose de partager : un tiers pour vous, un tiers pour Roucoubba, un tiers pour le pigeon. Ou vous pouvez renoncer à vos droits « pour l'art ».\n\nJean-Michel\nDirecteur du Bonheur Client Galactique (Roucoubba)",
+        "choices": [
+          {
+            "id": "share_rights",
+            "label": "Partager en trois",
+            "reply": "Accord signé. L'avocat du pigeon signe d'une patte. Vous touchez une avance de 900 €. Le pigeon investit la sienne dans des graines de luxe.",
+            "cash_eur": 900,
+            "reputation": 0.4
+          },
+          {
+            "id": "give_rights",
+            "label": "Renoncer à vos droits pour l'art",
+            "reply": "Vous renoncez à vos droits. Pioupiou vous trouve « incroyablement classe ». Le pigeon vous envoie une lettre de remerciement, tamponnée d'une plume.",
+            "reputation": 0.9
+          }
+        ]
+      },
+      {
+        "id": "s10_trailer",
+        "min_gap_days": 10,
+        "subject": "La bande-annonce est sortie (on en parle)",
+        "body": "Client n°1,\n\nLa bande-annonce du film est sortie hier. 40 millions de vues. La scène où le serveur prend feu pendant la levée de fonds est devenue un mème.\n\nPetit souci : le monteur a utilisé votre modèle pour écrire les sous-titres. Dans la version anglaise, le pigeon dit « I am the AGI ». Ça crée un léger débat mondial.\n\nJean-Michel\nDirecteur du Bonheur Client Galactique (Roucoubba)",
+        "choices": [
+          {
+            "id": "keep_subtitles",
+            "label": "Garder les sous-titres (c'est le buzz)",
+            "reply": "Le débat dure une semaine. Des philosophes en parlent sur les plateaux. Le pigeon refuse de commenter. Votre réputation monte, vos serveurs chauffent sous les demandes.",
+            "reputation": 0.8,
+            "outage_factor": 1.1,
+            "outage_days": 4
+          },
+          {
+            "id": "fix_subtitles",
+            "label": "Corriger les sous-titres",
+            "reply": "Vous corrigez : le pigeon dit maintenant « rou ». Les puristes saluent la fidélité de la traduction. Le débat se calme. Un linguiste écrit une thèse sur le mot « rou ».",
+            "reputation": 0.5
+          }
+        ]
+      },
+      {
+        "id": "s10_robots_extras",
+        "min_gap_days": 10,
+        "subject": "On a besoin de vos robots comme figurants",
+        "body": "Client n°1,\n\nPour la grande scène finale, le réalisateur veut une foule de robots. Il a pensé aux vôtres : aspirateurs, drones, chiens, tout ce qui roule ou vole.\n\nIl paie 800 € pour la journée. Il demande juste qu'ils « jouent la surprise ». Vos robots ne savent pas jouer la surprise. Ils sont toujours surpris.\n\nJean-Michel\nDirecteur du Bonheur Client Galactique (Roucoubba)",
+        "choices": [
+          {
+            "id": "send_robots",
+            "label": "Envoyer vos robots (+800 €)",
+            "reply": "Vos robots font une foule parfaite. Un aspirateur vole la vedette en aspirant le tapis rouge pendant la scène. Le réalisateur garde la prise. Vous encaissez 800 €.",
+            "cash_eur": 800,
+            "reputation": 0.4
+          },
+          {
+            "id": "keep_robots",
+            "label": "Garder les robots au travail",
+            "reply": "Vos robots restent au travail. Le studio loue ceux de Méga à la place. Ils ont tous la même tête et regardent la caméra. Les critiques trouvent la scène « un peu froide ».",
+            "reputation": 0.3
+          }
+        ]
+      },
+      {
+        "id": "s10_premiere",
+        "min_gap_days": 10,
+        "subject": "Avant-première : tapis rouge et miettes",
+        "body": "Client n°1,\n\nC'est le grand soir : l'avant-première du film. Tapis rouge, photographes, et un buffet de miettes pour le pigeon. ClosedMind, Méga et Pomme sont invités. Groquette s'est invité tout seul.\n\nVous devez choisir votre tenue. Votre assistant vous conseille « quelque chose qui dit : je dors au-dessus d'un serveur ».\n\nJean-Michel\nDirecteur du Bonheur Client Galactique (Roucoubba)",
+        "choices": [
+          {
+            "id": "hoodie",
+            "label": "Venir en sweat à capuche Overfit",
+            "reply": "Vous arrivez en sweat Overfit. Les photographes adorent : « l'authenticité du garage ». Le sweat est en rupture de stock le lendemain. Vous en vendez pour 700 €.",
+            "cash_eur": 700,
+            "reputation": 0.5
+          },
+          {
+            "id": "tuxedo",
+            "label": "Venir en costume de soirée",
+            "reply": "Vous arrivez en tenue de soirée. Le pigeon porte un nœud papillon assorti. Vous faites la une des magazines : « Le duo le plus élégant de la tech ».",
+            "reputation": 0.8
+          }
+        ]
+      },
+      {
+        "id": "season_ten_finale",
+        "min_gap_days": 12,
+        "subject": "Saison 10, épisode final : le générique de fin",
+        "body": "Client n°1,\n\nLe film est sorti. Il a fait un carton : premier au box-office, devant un film de super-héros et un documentaire sur les GPU. Les critiques parlent d'une « histoire vraie, à peine exagérée ».\n\nÀ la fin du générique, il y a une scène cachée : le pigeon regarde la caméra et dit « rou ». Tout le monde se demande ce que ça annonce.\n\nMerci pour ces dix saisons. Je n'ai plus de mug, je pleure dans le trophée.\n\nJean-Michel\nDirecteur du Bonheur Client Galactique (Roucoubba)",
+        "choices": [
+          {
+            "id": "sequel",
+            "label": "Signer pour une suite",
+            "reply": "Vous signez pour « Le Pigeon et le Garage 2 : le retour du rack ». Le pigeon a déjà écrit le scénario. Il fait une page et dit « rou » 400 fois. Fin de la saison 10.",
+            "reputation": 0.8,
+            "cash_eur": 1000
+          },
+          {
+            "id": "back_to_work",
+            "label": "Retourner au garage, simplement",
+            "reply": "Vous rangez le trophée à côté de la RX 6600 et vous retournez au travail. Le pigeon se pose sur le rack. Tout est à sa place. Fin de la saison 10.",
+            "reputation": 0.9,
+            "outage_factor": 0.9,
+            "outage_days": 7
+          }
+        ]
       }
     ]
   }
