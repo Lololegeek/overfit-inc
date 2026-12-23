@@ -140,10 +140,8 @@ static func option_button() -> OptionButton:
 	var result: OptionButton = OptionButton.new()
 	result.focus_mode = Control.FOCUS_NONE
 	result.add_theme_font_size_override("font_size", SIZE_SMALL)
-	result.custom_minimum_size.y = 38
-	result.add_theme_stylebox_override("normal", _button_box(Color(1, 1, 1, 0.06), Color(1, 1, 1, 0.14), false, ACCENT))
-	result.add_theme_stylebox_override("hover", _button_box(Color(1, 1, 1, 0.1), Color(ACCENT, 0.6), false, ACCENT))
-	result.add_theme_stylebox_override("pressed", _button_box(Color(1, 1, 1, 0.1), Color(ACCENT, 0.6), false, ACCENT))
+	result.custom_minimum_size.y = 44 if TouchInput.is_enabled() else 40
+	OsSelect.style(result)
 	return result
 
 
