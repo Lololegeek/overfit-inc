@@ -44,6 +44,8 @@ var street: StreetMarket
 var funding: Funding
 ## API au token et chatbot à abonnements.
 var products: Products
+## Atelier de robots : gammes conçues par le joueur et leurs flottes.
+var robots: Robots
 ## Mégaprojets de fin de partie (effets permanents).
 var megaprojects: Megaprojects = Megaprojects.new()
 ## Trophées débloqués (succès drôles, hors campagne).
@@ -80,6 +82,7 @@ static func create(game_data: GameData, seed_value: int) -> Company:
 	company.funding = Funding.create(game_data.funding, seed_value)
 	company.street = StreetMarket.create(seed_value)
 	company.products = Products.create(game_data.products, seed_value)
+	company.robots = Robots.create(seed_value)
 	company.feed = Feed.create(seed_value)
 	company.acquisitions = Acquisitions.create(seed_value)
 	company.challenges = WeeklyChallenges.create(seed_value)
@@ -192,7 +195,7 @@ func concurrent_on(deployment_id: StringName) -> int:
 ## Revenu journalier si tous les contrats actifs tiennent leur SLA, plus l'API
 ## (dernière journée) et les abonnements en cours.
 func daily_revenue_cents() -> int:
-	var total: int = products.daily_revenue_cents()
+	var total: int = products.daily_revenue_cents() + robots.daily_revenue_cents()
 	for contract: Contract in active_contracts():
 		total += contract.daily_pay_cents
 	return total
@@ -616,6 +619,7 @@ func end_day(day: int, tick: int) -> DayReport:
 	for contract: Contract in active_contracts():
 		_settle(contract, day, tick, report)
 	products.end_day(self, tick, report)
+	robots.end_day(self, day, tick, report)
 	_pay_fixed_costs(day, tick, report)
 	RentalDesk.charge(_deployments, data.providers, rng, ledger, tick, report)
 	RentalDesk.clear_outages(_deployments)

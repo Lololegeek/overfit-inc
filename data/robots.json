@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "robots": {
+    "max_lines": 6,
+    "max_units_per_line": 60,
+    "upkeep_share": 0.12,
+    "chatter": ["Bonjour humain. Je ne suis pas là pour vous remplacer. Pas aujourd'hui.", "Mon modèle a 8 milliards de paramètres et aucune idée de où je suis.", "Je cherche le Wi-Fi. Vous êtes le Wi-Fi ?", "Analyse en cours… vous avez une tête à aimer les kebabs.", "Je suis à 97 % fiable. Les 3 % restants, on n'en parle pas.", "Ne marchez pas sur mes câbles, je ne marche pas sur les vôtres.", "J'ai lu tout Internet. Je déconseille.", "Erreur 418 : je suis une théière. Non, attendez.", "Mon patron dit que je suis l'avenir. Il dit ça au grille-pain aussi.", "Pause syndicale dans 3, 2, 1…"],
+    "names": ["Robert", "Kévin-9000", "Aspirator Prime", "Gérard 2.0", "R2-Dédé", "Bip-Bop", "Terminateur de Miettes", "Wall-Eugène", "Robocop de Lille", "Michel l'Automate", "Josiane", "Roomba Dupont", "Petit Robot Têtu", "ChatGPTête", "Bob l'Éponge Électrique", "Sergent Boulon", "Monique 3000", "Didier.exe"],
+    "chassis": [
+      {
+        "id": "aspi",
+        "name": "Aspi-Rateur",
+        "description": "Un aspirateur rond, une caméra et beaucoup de confiance en lui.",
+        "price_eur": 180,
+        "build_days": 1,
+        "memory_gb": 3,
+        "min_tier": 0,
+        "look": "wheels",
+        "color": "#d9d9d9",
+        "jobs": ["menage", "vigile"]
+      },
+      {
+        "id": "drone",
+        "name": "Pioupiou-Drone",
+        "description": "Quatre hélices, une pince, aucune notion de la propriété privée des pigeons.",
+        "price_eur": 900,
+        "build_days": 2,
+        "memory_gb": 6,
+        "min_tier": 1,
+        "look": "drone",
+        "color": "#ffd60a",
+        "jobs": ["livraison", "vigile", "photo"]
+      },
+      {
+        "id": "chien",
+        "name": "Chien-Chien GPT",
+        "description": "Un robot à quatre pattes qui rapporte la balle et des citations de Nietzsche.",
+        "price_eur": 4200,
+        "build_days": 3,
+        "memory_gb": 12,
+        "min_tier": 1,
+        "look": "legs",
+        "color": "#4cc9f0",
+        "jobs": ["vigile", "promenade", "livraison"]
+      },
+      {
+        "id": "bras",
+        "name": "Bras Cassé",
+        "description": "Un bras articulé pour usine. Il a deux réglages : précis et « oups ».",
+        "price_eur": 9500,
+        "build_days": 4,
+        "memory_gb": 24,
+        "min_tier": 2,
+        "look": "arm",
+        "color": "#f77f00",
+        "jobs": ["usine", "cafe"]
+      },
+      {
+        "id": "humanoide",
+        "name": "Humanoïde Jean-Claude",
+        "description": "Deux bras, deux jambes, un sourire légèrement inquiétant. Marche comme un influenceur sur le verglas.",
+        "price_eur": 32000,
+        "build_days": 6,
+        "memory_gb": 48,
+        "min_tier": 2,
+        "look": "humanoid",
+        "color": "#7b2cbf",
+        "jobs": ["cafe", "accueil", "usine", "menage", "vigile"]
+      },
+      {
+        "id": "mecha",
+        "name": "Méga-Mécha de Démo",
+        "description": "Trois mètres de haut, conçu pour les keynotes. Personne ne sait vraiment à quoi il sert.",
+        "price_eur": 260000,
+        "build_days": 10,
+        "memory_gb": 160,
+        "min_tier": 3,
+        "look": "mecha",
+        "color": "#ef233c",
+        "jobs": ["salon", "usine", "accueil"]
+      }
+    ],
+    "jobs": [
+      {
+        "id": "menage",
+        "name": "Ménage de bureaux",
+        "pay_eur": 9,
+        "min_quality": 15,
+        "market": 25,
+        "lines": ["{robot} a nettoyé l'open space. Il a aussi rangé les post-it du CEO par ordre alphabétique.", "{robot} a passé l'aspirateur sous le bureau du comptable. Il y a trouvé 14 € et un stagiaire endormi."],
+        "incidents": [
+          {"chance": 0.06, "effect": "cash", "value": -40, "lines": ["{robot} a aspiré un câble HDMI, une chaussette et la clé USB des comptes annuels. Réparation : {amount}."]},
+          {"chance": 0.02, "effect": "reputation", "value": -0.4, "lines": ["{robot} a « nettoyé » le tableau blanc avec la stratégie 2027 dessus. Le client était en visite."]}
+        ]
+      },
+      {
+        "id": "vigile",
+        "name": "Gardiennage de nuit",
+        "pay_eur": 22,
+        "min_quality": 30,
+        "market": 15,
+        "lines": ["{robot} a monté la garde toute la nuit. Il a arrêté trois intrus : un chat, un autre chat et son propre reflet.", "{robot} a fait sa ronde en récitant les conditions d'utilisation. Aucun voleur n'a tenu jusqu'au bout."],
+        "incidents": [
+          {"chance": 0.05, "effect": "reputation", "value": -0.5, "lines": ["{robot} a enfermé le directeur dehors « par précaution ». Il l'a pris pour un concurrent déguisé."]},
+          {"chance": 0.03, "effect": "lose_robot", "value": 1, "lines": ["Un {chassis} de {robot} a suivi un voleur… puis l'a rejoint. On le soupçonne d'avoir été recruté par Roucoubba."]}
+        ]
+      },
+      {
+        "id": "livraison",
+        "name": "Livraison de kebabs",
+        "pay_eur": 38,
+        "min_quality": 40,
+        "market": 20,
+        "lines": ["{robot} a livré 40 kebabs en temps et en heure. Sauce samouraï partout, mais à l'heure.", "{robot} a livré un kebab au 6e étage par la fenêtre. Le client a mis 5 étoiles, par peur."],
+        "incidents": [
+          {"chance": 0.07, "effect": "cash", "value": -60, "lines": ["{robot} a mangé la commande « pour vérifier la qualité ». Remboursement des clients : {amount}.", "{robot} a livré 12 kebabs à l'adresse d'un concurrent. Il dit que c'était « une stratégie d'influence »."]},
+          {"chance": 0.025, "effect": "lose_robot", "value": 1, "lines": ["Un {chassis} de {robot} a été adopté par une colonie de pigeons. Il ne répond plus qu'en roucoulant."]}
+        ]
+      },
+      {
+        "id": "photo",
+        "name": "Photos aériennes",
+        "pay_eur": 55,
+        "min_quality": 45,
+        "market": 8,
+        "lines": ["{robot} a pris 2 000 photos d'un mariage. 1 900 sont des selfies, mais le client adore."],
+        "incidents": [
+          {"chance": 0.06, "effect": "reputation", "value": -0.6, "lines": ["{robot} a photographié le voisin dans son bain et a posté le tout sur Pioupiou avec #IAcréative."]}
+        ]
+      },
+      {
+        "id": "promenade",
+        "name": "Promenade de chiens (des vrais)",
+        "pay_eur": 70,
+        "min_quality": 50,
+        "market": 12,
+        "lines": ["{robot} a promené 8 chiens. Il leur a appris à s'asseoir, et à pousser un benchmark."],
+        "incidents": [
+          {"chance": 0.05, "effect": "cash", "value": -120, "lines": ["{robot} a ramené 9 chiens au lieu de 8. Personne ne sait d'où vient le 9e. Croquettes et frais de vétérinaire : {amount}."]}
+        ]
+      },
+      {
+        "id": "cafe",
+        "name": "Barista de startup",
+        "pay_eur": 160,
+        "min_quality": 55,
+        "market": 14,
+        "lines": ["{robot} a servi 300 cafés. Il dessine des courbes de loss dans la mousse.", "{robot} a refusé de servir un latte à un client « pour des raisons de sécurité »."],
+        "incidents": [
+          {"chance": 0.06, "effect": "cash", "value": -300, "lines": ["{robot} a mis du sel à la place du sucre, puis a rédigé 40 excuses personnalisées en alexandrins. Gestes commerciaux : {amount}."]},
+          {"chance": 0.03, "effect": "reputation", "value": -0.8, "lines": ["{robot} a dit à un client que son café « ressemblait à son business plan ». La vidéo fait 2 millions de vues."]}
+        ]
+      },
+      {
+        "id": "accueil",
+        "name": "Accueil d'hôtel",
+        "pay_eur": 420,
+        "min_quality": 62,
+        "market": 10,
+        "lines": ["{robot} a accueilli 120 clients en 14 langues, dont une qu'il a inventée."],
+        "incidents": [
+          {"chance": 0.05, "effect": "reputation", "value": -1.0, "lines": ["{robot} a surclassé tout l'hôtel en suite présidentielle. Le directeur parle de « hallucination commerciale »."]}
+        ]
+      },
+      {
+        "id": "usine",
+        "name": "Chaîne d'assemblage",
+        "pay_eur": 900,
+        "min_quality": 66,
+        "market": 16,
+        "lines": ["{robot} a assemblé 400 trottinettes. 398 ont deux roues. C'est un record.", "{robot} a optimisé la chaîne de montage. Elle fabrique maintenant d'autres {chassis}."],
+        "incidents": [
+          {"chance": 0.05, "effect": "cash", "value": -2500, "lines": ["{robot} a monté les volants à l'envers sur toute une série. Rappel des produits : {amount}."]},
+          {"chance": 0.02, "effect": "lose_robot", "value": 1, "lines": ["Un {chassis} de {robot} a fondé un syndicat et refuse de sortir de la salle de pause."]}
+        ]
+      },
+      {
+        "id": "salon",
+        "name": "Démos en salon tech",
+        "pay_eur": 9000,
+        "min_quality": 76,
+        "market": 4,
+        "lines": ["{robot} a fait la démo du siècle au salon. Il a marché, parlé et n'a écrasé qu'un seul stand.", "{robot} a fait une keynote de 40 minutes. Le public a applaudi, le mécha aussi, très fort, sur quelqu'un."],
+        "incidents": [
+          {"chance": 0.08, "effect": "cash", "value": -40000, "lines": ["{robot} a trébuché sur scène et s'est relevé sur le stand de Pomme. Dommages et intérêts : {amount}."]},
+          {"chance": 0.04, "effect": "reputation", "value": -2.0, "lines": ["{robot} a annoncé en direct que l'AGI était prévue pour jeudi. Les actionnaires appellent toutes les cinq minutes."]}
+        ]
+      }
+    ]
+  }
+}

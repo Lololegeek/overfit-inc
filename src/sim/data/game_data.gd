@@ -31,6 +31,7 @@ var feed: FeedSettings
 var careers: CareerCatalog
 var acquisitions: AcquisitionSettings
 var challenges: ChallengeCatalog
+var robots: RobotSettings
 var _errors: Array[String] = []
 
 
@@ -65,6 +66,7 @@ static func load_all() -> GameData:
 	data.careers = CareerCatalog.load_file(reader)
 	data.acquisitions = AcquisitionSettings.load_file(reader)
 	data.challenges = ChallengeCatalog.load_file(reader)
+	data.robots = RobotSettings.load_file(reader)
 	data._errors = reader.errors()
 	return data
 
