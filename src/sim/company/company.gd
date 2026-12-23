@@ -46,6 +46,8 @@ var funding: Funding
 var products: Products
 ## Atelier de robots : gammes conçues par le joueur et leurs flottes.
 var robots: Robots
+## Agents IA lancés depuis AgentOps.
+var agents: AgentTeam
 ## Mégaprojets de fin de partie (effets permanents).
 var megaprojects: Megaprojects = Megaprojects.new()
 ## Trophées débloqués (succès drôles, hors campagne).
@@ -83,6 +85,7 @@ static func create(game_data: GameData, seed_value: int) -> Company:
 	company.street = StreetMarket.create(seed_value)
 	company.products = Products.create(game_data.products, seed_value)
 	company.robots = Robots.create(seed_value)
+	company.agents = AgentTeam.create(seed_value)
 	company.feed = Feed.create(seed_value)
 	company.acquisitions = Acquisitions.create(seed_value)
 	company.challenges = WeeklyChallenges.create(seed_value)
@@ -185,7 +188,7 @@ func _where(predicate: Callable) -> Array[Contract]:
 
 ## Requêtes simultanées servies par un déploiement (contrats actifs, API et chatbot).
 func concurrent_on(deployment_id: StringName) -> int:
-	var total: int = products.load_slots_on(deployment_id)
+	var total: int = products.load_slots_on(deployment_id) + agents.load_slots_on(data.agents, deployment_id)
 	for contract: Contract in active_contracts():
 		if contract.deployment_id == deployment_id:
 			total += contract.workload.concurrent_requests
@@ -314,6 +317,7 @@ func sell_server(deployment_id: StringName, tick: int) -> String:
 	if resale > 0:
 		ledger.credit(resale, &"infra", "Revente : %s" % deployment.name, tick)
 		stats.invested_cents = maxi(0, stats.invested_cents - resale)
+	agents.orphan(deployment.id)
 	_deployments.erase(deployment)
 	return ""
 
@@ -349,8 +353,8 @@ func _predict(contract: Contract, deployment_id: StringName, extra: Contract) ->
 	for counted_contract: Contract in counted:
 		load += counted_contract.workload.concurrent_requests
 		kv_tokens += counted_contract.workload.concurrent_requests * counted_contract.workload.context_tokens()
-	load += products.load_slots_on(deployment_id)
-	kv_tokens += products.kv_tokens_on(deployment_id, data.products)
+	load += products.load_slots_on(deployment_id) + agents.load_slots_on(data.agents, deployment_id)
+	kv_tokens += products.kv_tokens_on(deployment_id, data.products) + agents.kv_tokens_on(data.agents, deployment_id)
 	return SlaCheck.evaluate(contract, deployment, load, data, find_model(deployment.model_id), kv_tokens)
 
 
@@ -426,6 +430,7 @@ func release_server(deployment_id: StringName) -> String:
 	var product: String = products.product_on(deployment_id, data.products)
 	if not product.is_empty():
 		return "%s tourne sur %s : coupez-le ou changez-le de machine d'abord." % [product, deployment.name]
+	agents.orphan(deployment.id)
 	_deployments.erase(deployment)
 	return ""
 
@@ -498,9 +503,19 @@ func post_on_feed(id: StringName, day: int) -> String:
 	return feed.post_as_player(data.feed, self, id, day)
 
 
-## Multiplicateur permanent des mégaprojets achetés pour cet effet.
+## Multiplicateur des mégaprojets achetés pour cet effet, et de ce que les
+## agents IA ont apporté la veille (offres, paie, électricité, labo).
 func megaproject_factor(effect: StringName) -> float:
-	return megaprojects.factor(data.megaprojects, effect)
+	return megaprojects.factor(data.megaprojects, effect) * agents.factor(effect)
+
+
+## Tokens de contexte gardés en mémoire sur une machine : contrats, produits, agents.
+func kv_tokens_on(deployment_id: StringName) -> int:
+	var total: int = products.kv_tokens_on(deployment_id, data.products) + agents.kv_tokens_on(data.agents, deployment_id)
+	for contract: Contract in active_contracts():
+		if contract.deployment_id == deployment_id:
+			total += contract.workload.concurrent_requests * contract.workload.context_tokens()
+	return total
 
 
 ## Achète un mégaprojet de fin de partie. Renvoie l'erreur, ou "".
@@ -619,6 +634,7 @@ func end_day(day: int, tick: int) -> DayReport:
 	for contract: Contract in active_contracts():
 		_settle(contract, day, tick, report)
 	products.end_day(self, tick, report)
+	agents.end_day(self, tick, report)
 	robots.end_day(self, day, tick, report)
 	_pay_fixed_costs(day, tick, report)
 	RentalDesk.charge(_deployments, data.providers, rng, ledger, tick, report)
