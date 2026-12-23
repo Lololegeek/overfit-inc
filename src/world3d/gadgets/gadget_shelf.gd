@@ -6,9 +6,12 @@ extends Node3D
 
 ## Emplacements libres sur l'étagère (Y = dessus de la planche).
 const SLOTS: Array[Vector3] = [
-	Vector3(2.66, 1.49, -0.75), Vector3(2.66, 1.49, -0.42), Vector3(2.66, 1.49, -0.09),
-	Vector3(2.66, 1.04, -0.8), Vector3(2.66, 1.04, -0.5), Vector3(2.66, 0.58, -0.6),
+	Vector3(2.66, 1.49, -0.72), Vector3(2.66, 1.49, -0.4), Vector3(2.66, 1.49, -0.08),
+	Vector3(2.66, 1.04, -0.72), Vector3(2.66, 1.04, -0.44), Vector3(2.66, 0.58, -0.6),
 ]
+## Étiquette collée sur la tranche de la planche, devant chaque prototype
+## (repère du prototype : +Z vers la pièce).
+const TAG_AT: Vector3 = Vector3(0, -0.016, 0.178)
 ## Les prototypes sont un peu plus gros que nature, pour se voir de la pièce.
 const DISPLAY_SCALE: float = 1.7
 const FACING_YAW: float = -PI * 0.5
@@ -55,11 +58,17 @@ static func _display(gadget: Gadget, form: GadgetForm, at: Vector3) -> Node3D:
 	var tag: Label3D = Label3D.new()
 	tag.name = "Tag"
 	tag.text = gadget.name
-	tag.font_size = 28
-	tag.pixel_size = 0.0011
-	tag.outline_size = 6
-	tag.position = Vector3(0, 0.032, 0.085)
-	tag.rotation.x = -0.35
-	tag.modulate = Color(0.95, 0.95, 0.98)
+	tag.font_size = 24
+	tag.pixel_size = 0.0008
+	tag.outline_size = 0
+	tag.position = TAG_AT + Vector3(0, 0, 0.002)
+	tag.modulate = Color(0.1, 0.1, 0.12)
+	var plate: MeshInstance3D = MeshInstance3D.new()
+	plate.name = "TagPlate"
+	var width: float = gadget.name.length() * tag.font_size * 0.56 * tag.pixel_size + 0.02
+	plate.mesh = MeshCache.mesh(&"box", Vector3(width, 0.026, 0.002))
+	plate.material_override = MeshCache.material(Color(0.95, 0.93, 0.86))
+	plate.position = TAG_AT
+	holder.add_child(plate)
 	holder.add_child(tag)
 	return holder

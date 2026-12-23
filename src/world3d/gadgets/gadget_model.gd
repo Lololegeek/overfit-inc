@@ -163,7 +163,9 @@ static func _options(root: Node3D, color: Color, options: Array[StringName], top
 static func _part(parent: Node3D, shape: StringName, size: Vector3, at: Vector3, color: Color,
 		glow: float = 0.0) -> MeshInstance3D:
 	var instance: MeshInstance3D = MeshInstance3D.new()
-	instance.mesh = MeshCache.mesh(shape, size)
+	instance.mesh = MeshCache.smooth(shape, size)
+	if shape == &"sphere" and not is_equal_approx(size.z, size.x):
+		instance.scale.z = size.z / size.x
 	instance.position = at
 	instance.material_override = MeshCache.material(color, glow) if glow > 0.0 or color == DARK else _gloss(color)
 	parent.add_child(instance)
@@ -176,8 +178,8 @@ static func _torus(parent: Node3D, inner: float, outer: float, at: Vector3, colo
 		var torus: TorusMesh = TorusMesh.new()
 		torus.inner_radius = inner
 		torus.outer_radius = outer
-		torus.rings = 24
-		torus.ring_segments = 8
+		torus.rings = 40
+		torus.ring_segments = 12
 		_toruses[key] = torus
 	var instance: MeshInstance3D = MeshInstance3D.new()
 	instance.mesh = _toruses[key]

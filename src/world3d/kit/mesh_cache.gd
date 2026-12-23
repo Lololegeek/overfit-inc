@@ -38,6 +38,43 @@ static func mesh(shape: StringName, size: Vector3) -> Mesh:
 	return result
 
 
+## Version lisse pour les petits objets vus de près (gadgets, robots) :
+## plus de segments, sphère et gélule étirées en hauteur (`size.y`). Une
+## profondeur différente (`size.z`) se fait par l'échelle de l'instance.
+static func smooth(shape: StringName, size: Vector3) -> Mesh:
+	var key: String = "smooth:%s:%.3f:%.3f" % [shape, size.x, size.y]
+	if _meshes.has(key):
+		return _meshes[key]
+	var result: Mesh
+	match shape:
+		&"cylinder", &"cone":
+			var cylinder: CylinderMesh = CylinderMesh.new()
+			cylinder.top_radius = size.x * 0.5 if shape == &"cylinder" else 0.0
+			cylinder.bottom_radius = size.x * 0.5
+			cylinder.height = size.y
+			cylinder.radial_segments = 32
+			cylinder.rings = 1
+			result = cylinder
+		&"sphere":
+			var sphere: SphereMesh = SphereMesh.new()
+			sphere.radius = size.x * 0.5
+			sphere.height = size.y
+			sphere.radial_segments = 32
+			sphere.rings = 16
+			result = sphere
+		&"capsule":
+			var capsule: CapsuleMesh = CapsuleMesh.new()
+			capsule.radius = size.x * 0.5
+			capsule.height = maxf(size.y, size.x)
+			capsule.radial_segments = 24
+			capsule.rings = 6
+			result = capsule
+		_:
+			result = mesh(shape, size)
+	_meshes[key] = result
+	return result
+
+
 static func material(color: Color, emission: float = 0.0) -> StandardMaterial3D:
 	var key: String = "%s:%.2f" % [color.to_html(), emission]
 	if _materials.has(key):
