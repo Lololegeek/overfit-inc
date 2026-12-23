@@ -26,9 +26,9 @@ static func create(session: GameSession, assistant: ConsumerAssistant, on_messag
 		var skill: AssistantSkill = settings.find_skill(skill_id)
 		if skill != null:
 			skill_names.append(skill.name.to_lower())
-	rows.add_child(OsStyle.label("%d abonnés (+%d / −%d hier) · %s / jour · talents : %s · sur %s" % [
+	rows.add_child(OsStyle.label("%d abonnés (+%d / −%d hier) · recette d'hier %s · talents : %s · sur %s" % [
 			roundi(assistant.users), assistant.last_signups, assistant.last_departures,
-			Money.format(assistant.daily_revenue_cents()), ", ".join(skill_names) if not skill_names.is_empty() else "aucun",
+			Money.format(assistant.last_revenue_cents), ", ".join(skill_names) if not skill_names.is_empty() else "aucun",
 			deployment.name if deployment != null else "machine disparue"], OsStyle.SIZE_SMALL, OsStyle.TEXT_MUTED, true))
 	if assistant.incidents > 0:
 		rows.add_child(OsStyle.label("%d bêtise%s au compteur" % [assistant.incidents, "s" if assistant.incidents > 1 else ""],

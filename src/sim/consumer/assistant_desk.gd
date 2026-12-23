@@ -131,7 +131,11 @@ static func _plan(company: Company, settings: AssistantSettings, assistant: Cons
 static func _settle(company: Company, settings: AssistantSettings, store: ConsumerStore,
 		assistant: ConsumerAssistant, tick: int, report: DayReport) -> void:
 	var result: SlaResult = _check(company, settings, assistant.deployment_id)
-	assistant.last_revenue_cents = assistant.daily_revenue_cents()
+	if not result.ok:
+		# Un jour de panne, personne ne peut s'inscrire et la journée est remboursée.
+		assistant.users = maxf(0.0, assistant.users - assistant.last_signups)
+		assistant.last_signups = 0
+	assistant.last_revenue_cents = assistant.daily_revenue_cents() if result.ok else 0
 	if assistant.last_revenue_cents > 0:
 		company.ledger.credit(assistant.last_revenue_cents, &"consumer", "Assistant « %s » : %d abonnés" % [assistant.name, roundi(assistant.users)], tick)
 		report.add_income(assistant.last_revenue_cents, "Assistant « %s » : %d abonnés, %s" % [

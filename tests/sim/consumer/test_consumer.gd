@@ -168,3 +168,15 @@ func test_first_launches_bring_mails() -> void:
 	var assistant: ConsumerAssistant = _launch()
 	_gadget(assistant)
 	assert_eq(_company.mailbox.messages().size(), before + 2, "Mega écrit, puis l'usine.")
+
+
+func test_overloaded_assistant_gets_no_one_and_earns_nothing() -> void:
+	var assistant: ConsumerAssistant = _launch([&"voix"])
+	assistant.users = 200_000.0
+	var before: int = _company.ledger.balance_cents()
+	_company.store.end_day(_company, 0, 0, DayReport.new())
+	assert_ne(assistant.last_status, "En ligne", "200 000 abonnés vocaux ne tiennent pas sur la RX 6600.")
+	assert_eq(assistant.last_signups, 0)
+	assert_eq(assistant.last_revenue_cents, 0)
+	assert_eq(_company.ledger.balance_cents(), before)
+	assert_lt(assistant.users, 200_000.0)

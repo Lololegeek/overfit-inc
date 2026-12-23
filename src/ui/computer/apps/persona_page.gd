@@ -15,11 +15,11 @@ func refresh() -> void:
 	var store: ConsumerStore = _session.company.store
 	var revenue: int = 0
 	for assistant: ConsumerAssistant in store.assistants:
-		revenue += assistant.daily_revenue_cents()
+		revenue += assistant.last_revenue_cents
 	var tiles: Array[Control] = [
 		OsStyle.stat_tile("abonnés", str(store.subscribers()), COLOR),
 		OsStyle.stat_tile("assistants", str(store.assistants.size()), OsStyle.TEXT),
-		OsStyle.stat_tile("par jour", Money.format(revenue), OsStyle.SUCCESS),
+		OsStyle.stat_tile("recette d'hier", Money.format(revenue), OsStyle.SUCCESS),
 	]
 	add_child(OsStyle.app_hero(OsApps.PERSONA, "Votre assistant IA, vendu au grand public. Mega a Muze, vous aurez le vôtre. Avec plus de personnalité, et moins d'avocats.", tiles))
 	if _form == null:

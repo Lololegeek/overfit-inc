@@ -190,6 +190,8 @@ revenu/jour      = abonnés × prix mensuel / 30
 départs          = abonnés × (churn × max(1, prix / prix juste) + panne)
 ```
 
+Un jour où la machine ne tient pas la charge (VRAM, débit, délai), l'assistant n'a aucun nouvel abonné, la journée est remboursée et `failure_churn` des abonnés partent.
+
 **Gadgets** (section `gadgets`) :
 
 ```
