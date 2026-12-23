@@ -24,6 +24,7 @@ func _init() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	visible = false
 	add_child(TitleBackdrop.new())
+	add_child(EndingConfetti.new())
 	var center: CenterContainer = CenterContainer.new()
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(center)
@@ -33,12 +34,9 @@ func _init() -> void:
 	var rows: VBoxContainer = OsStyle.column(14)
 	rows.custom_minimum_size = Vector2(660, 0)
 	card.add_child(rows)
-	var emblem: TextureRect = TextureRect.new()
-	emblem.texture = UiKit.LOGO_EMBLEM
-	emblem.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	emblem.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	emblem.custom_minimum_size = Vector2(0, 96)
-	rows.add_child(emblem)
+	var medal: CenterContainer = CenterContainer.new()
+	medal.add_child(OsGlyphBadge.create(&"leaderboard", UiKit.GOLD, 110))
+	rows.add_child(medal)
 	_title = UiKit.label(WIN_TITLE, 52, UiKit.GOLD, UiKit.FONT_BLACK)
 	_title.name = "VictoryTitle"
 	_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -88,6 +86,7 @@ func _fill_career(company: Company) -> void:
 	for child: Node in _career.get_children():
 		child.queue_free()
 	_career.add_child(CareerCard.build(CareerSummary.of(company), UiKit.GOLD))
+	_career.add_child(EndingChart.build(company, UiKit.GOLD, "Votre trésorerie, du garage au sommet"))
 
 
 func summary_text() -> String:

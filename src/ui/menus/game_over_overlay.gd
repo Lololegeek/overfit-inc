@@ -23,6 +23,14 @@ func _init() -> void:
 	var rows: VBoxContainer = OsStyle.column(14)
 	rows.custom_minimum_size = Vector2(620, 0)
 	card.add_child(rows)
+	# Le logo, éteint : même la courbe de validation a lâché.
+	var emblem: TextureRect = TextureRect.new()
+	emblem.texture = UiKit.LOGO_EMBLEM
+	emblem.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	emblem.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	emblem.custom_minimum_size = Vector2(0, 88)
+	emblem.modulate = Color(0.55, 0.45, 0.5, 0.8)
+	rows.add_child(emblem)
 	var title: Label = UiKit.label("Faillite", 52, UiKit.PINK, UiKit.FONT_BLACK)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	rows.add_child(title)
@@ -43,6 +51,7 @@ func show_report(report: DayReport, company: Company) -> void:
 	for child: Node in _career.get_children():
 		child.queue_free()
 	_career.add_child(CareerCard.build(CareerSummary.of(company), UiKit.PINK))
+	_career.add_child(EndingChart.build(company, UiKit.PINK, "Votre trésorerie, jusqu'au dernier euro"))
 	visible = true
 
 
