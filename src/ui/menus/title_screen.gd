@@ -14,6 +14,8 @@ const TAGLINES: PackedStringArray = [
 	"Hébergé chez Alibubba Cloud ULTRA PRO MAX. Que pourrait-il arriver ?",
 	"Overfit Inc. : nous battons tous les benchmarks que nous avons écrits.",
 	"Notre courbe de validation remonte. C'est voulu. C'est le logo.",
+	"Nos robots font le ménage. Parfois même dans la base de données.",
+	"Notre assistant vit dans un porte-clés. Il dit que c'est cosy.",
 ]
 
 var _slots_box: VBoxContainer
@@ -87,6 +89,7 @@ func _init() -> void:
 	footer.offset_top = -36
 	footer.offset_bottom = -14
 	add_child(footer)
+	add_child(TitleNews.create())
 
 
 ## Affiche l'écran avec l'état des emplacements de sauvegarde.
