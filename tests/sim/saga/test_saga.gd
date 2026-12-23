@@ -306,3 +306,26 @@ func test_the_shortest_path_still_reaches_the_eight_seasons_trophy() -> void:
 	assert_gte(_company.saga.received, 56, "Même le chemin le plus court donne les huit saisons.")
 	_company.check_achievements(_company.saga.last_day)
 	assert_true(_company.achievements.is_unlocked(&"saga_eight_seasons"))
+
+
+func test_season_nine_branches_on_the_pigeon_consultant() -> void:
+	var hired: Array[StringName] = _play_all({&"s9_consultant": &"hire_pigeon_consultant"})
+	assert_true(hired.has(&"s9_audit"), "Le consultant rend son audit.")
+	assert_false(hired.has(&"s9_mega_consultant"))
+	for id: StringName in [&"s9_roucou_bot", &"s9_breloque", &"s9_copain", &"s9_agent_wedding", &"s9_jm_promotion", &"season_nine_finale"]:
+		assert_true(hired.has(id), "Chapitre %s reçu." % id)
+	assert_true(hired.find(&"season_eight_finale") < hired.find(&"s9_consultant"), "La saison 9 suit la saison 8.")
+	before_each()
+	var declined: Array[StringName] = _play_all({&"s9_consultant": &"just_coffee"})
+	assert_true(declined.has(&"s9_mega_consultant"), "Sans mission, le pigeon part chez Méga.")
+	assert_false(declined.has(&"s9_audit"))
+
+
+func test_the_shortest_path_still_reaches_the_nine_seasons_trophy() -> void:
+	_play_all({&"s5_closedbubba": &"read_all", &"s5_moon": &"ask_latency", &"buyout": &"pass_buyout", &"s4_reasoning": &"ask_hello", &"s4_ipo": &"pass",
+			&"s6_roucoule": &"harder_bench", &"s6_jm_agent": &"pay_mugs", &"s6_pigeon_ipo": &"write_analysis",
+			&"s7_regulation": &"skip_form", &"s7_distill": &"distill_back",
+			&"s8_convergence": &"wait_convergence", &"s8_agents_union": &"turn_it_off_and_on"})
+	assert_gte(_company.saga.received, 64, "Même le chemin le plus court donne les neuf saisons.")
+	_company.check_achievements(_company.saga.last_day)
+	assert_true(_company.achievements.is_unlocked(&"saga_nine_seasons"))

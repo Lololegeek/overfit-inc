@@ -245,6 +245,12 @@
         "condition": {"type": "saga_mails", "value": 56}
       },
       {
+        "id": "saga_nine_seasons",
+        "name": "Neuf saisons, un consultant à plumes",
+        "description": "Recevoir 64 mails de la saga Alibubba. Le pigeon est revenu, a rendu 217 pages d'audit et vous a laissé une plume. Vous l'avez gardée.",
+        "condition": {"type": "saga_mails", "value": 64}
+      },
+      {
         "id": "weekly_regular",
         "name": "Hebdo-maniaque",
         "description": "Réussir 5 défis de la semaine. Votre agenda a maintenant un agenda.",

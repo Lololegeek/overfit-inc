@@ -1803,6 +1803,203 @@
             "outage_days": 7
           }
         ]
+      },
+      {
+        "id": "s9_consultant",
+        "min_gap_days": 14,
+        "subject": "Saison 9 : le pigeon revient (en consultant)",
+        "body": "Client n°1,\n\nIl avait dit « voir du pays ». Il a vu le parking de Roucoubba, puis le vôtre. Le pigeon est de retour, cette fois comme consultant indépendant.\n\nSon offre : un audit complet de votre entreprise, en échange de 800 € et d'un perchoir avec vue sur les serveurs. Il a déjà imprimé des cartes de visite. Elles disent « Pigeon, Senior Advisor ».\n\nJe ne sais pas s'il est très compétent. Mais il est très motivé.\n\nJean-Michel\nResponsable Bonheur Client (Roucoubba)",
+        "choices": [
+          {
+            "id": "hire_pigeon_consultant",
+            "label": "Prendre le pigeon en mission (800 €)",
+            "reply": "Le pigeon s'installe sur l'étagère, au-dessus du rack. Il prend des notes en regardant les ventilateurs. Il a demandé un badge. Vous lui en avez fait un en carton.",
+            "cash_eur": -800,
+            "reputation": 0.4,
+            "flag": "s9_consultant"
+          },
+          {
+            "id": "just_coffee",
+            "label": "Lui offrir juste un café",
+            "reply": "Le pigeon boit son café en silence, puis repart. Une heure plus tard, Méga annonce avoir « recruté un consultant de très haut vol ». Il a des plumes.",
+            "reputation": 0.3
+          }
+        ]
+      },
+      {
+        "id": "s9_audit",
+        "min_gap_days": 10,
+        "requires_flag": "s9_consultant",
+        "subject": "Le rapport d'audit du pigeon (217 pages)",
+        "body": "Client n°1,\n\nLe pigeon a rendu son rapport. 217 pages, dont 214 de dessins de serveurs vus d'en haut. Les trois autres contiennent ses recommandations :\n\n1. Moins de câbles par terre.\n2. Plus de perchoirs.\n3. « rou ».\n\nIl attend votre réponse avec beaucoup de dignité.\n\nJean-Michel\nResponsable Bonheur Client (Roucoubba)",
+        "choices": [
+          {
+            "id": "follow_audit",
+            "label": "Appliquer les recommandations",
+            "reply": "Vous rangez les câbles et posez deux perchoirs. Bizarrement, les serveurs chauffent moins et tombent moins en panne. Le pigeon refuse d'expliquer pourquoi. « Secret professionnel. »",
+            "reputation": 0.5,
+            "outage_factor": 0.85,
+            "outage_days": 7
+          },
+          {
+            "id": "frame_audit",
+            "label": "Encadrer le rapport dans le garage",
+            "reply": "Le rapport est encadré au-dessus de la machine à café. Les visiteurs le prennent pour de l'art moderne. Une galerie veut l'exposer. Le pigeon négocie son pourcentage.",
+            "reputation": 0.6,
+            "cash_eur": 300
+          }
+        ]
+      },
+      {
+        "id": "s9_mega_consultant",
+        "min_gap_days": 10,
+        "forbids_flag": "s9_consultant",
+        "subject": "Méga a embauché le pigeon (il vous trahit un peu)",
+        "body": "Client n°1,\n\nMauvaise nouvelle : le pigeon fait maintenant du conseil pour Méga. Ils l'ont installé dans un bureau en verre, au 40e étage, avec un buffet de graines bio.\n\nSon premier conseil à Méga : « copier ce que fait le garage ». Ils l'ont pris au pied de la lettre. Leur nouveau siège est un garage. Avec une RX 6600.\n\nVous voulez faire une contre-offre ?\n\nJean-Michel\nResponsable Bonheur Client (Roucoubba)",
+        "choices": [
+          {
+            "id": "counter_offer",
+            "label": "Faire une contre-offre (600 €)",
+            "reply": "Vous proposez 600 € et une place sur l'étagère du garage. Le pigeon revient le jour même. Il a gardé le badge de Méga, « en souvenir ». Méga garde son garage, mais il est vide.",
+            "cash_eur": -600,
+            "reputation": 0.5,
+            "flag": "s9_consultant"
+          },
+          {
+            "id": "wish_luck",
+            "label": "Lui souhaiter bonne chance",
+            "reply": "Vous envoyez une carte au pigeon. Il répond par une plume. Chez Méga, il passe ses réunions à regarder par la fenêtre. Pioupiou titre : « Le pigeon s'ennuie au 40e étage ».",
+            "reputation": 0.4
+          }
+        ]
+      },
+      {
+        "id": "s9_roucou_bot",
+        "min_gap_days": 10,
+        "subject": "Roucoubba lance Roucou-Bot, le robot pigeon",
+        "body": "Client n°1,\n\nRoucoubba se lance dans la robotique : voici Roucou-Bot, un robot livreur en forme de pigeon. Il vole très mal, marche un peu et livre surtout des miettes.\n\nProblème : il a besoin d'un cerveau. Le nôtre répond « rou » aux adresses de livraison. Nous voudrions louer le vôtre, celui de vos robots.\n\nNous proposons 700 €. Ou un Roucou-Bot gratuit, mais personne n'en veut.\n\nJean-Michel\nResponsable Bonheur Client (Roucoubba)",
+        "choices": [
+          {
+            "id": "license_brain",
+            "label": "Louer votre cerveau de robot (700 €)",
+            "reply": "Roucou-Bot tourne maintenant avec votre modèle. Il livre aux bonnes adresses, mais il dit « Overfit Inc. vous salue » à chaque porte. Publicité gratuite, et 700 € encaissés.",
+            "cash_eur": 700,
+            "reputation": 0.3
+          },
+          {
+            "id": "take_free_bot",
+            "label": "Prendre le Roucou-Bot gratuit",
+            "reply": "Le Roucou-Bot arrive au garage. Il se perche sur la vitrine RoboFab et refuse d'en descendre. Les visiteurs le prennent en photo. Il a plus d'abonnés que vous sur Pioupiou.",
+            "reputation": 0.7
+          }
+        ]
+      },
+      {
+        "id": "s9_breloque",
+        "min_gap_days": 10,
+        "subject": "La Roucou-Graine, gadget IA en forme de graine",
+        "body": "Client n°1,\n\nNotre service matériel a sorti la Roucou-Graine : un gadget IA en forme de graine de tournesol. On la porte en pendentif, elle écoute tout et répond par des petits bruits rassurants.\n\nElle s'est vendue à 3 exemplaires. Deux au pigeon. Le troisième, il l'a mangé.\n\nNous pensons qu'elle se vendrait mieux avec votre assistant dedans. Partenariat ?\n\nJean-Michel\nResponsable Bonheur Client (Roucoubba)",
+        "choices": [
+          {
+            "id": "put_assistant_inside",
+            "label": "Mettre votre assistant dedans (500 €)",
+            "reply": "La Roucou-Graine parle maintenant avec votre assistant. Les ventes décollent : 4 000 exemplaires. Le pigeon touche des droits d'auteur. Vous touchez 500 €.",
+            "cash_eur": 500,
+            "reputation": 0.4
+          },
+          {
+            "id": "design_rival_gadget",
+            "label": "Répondre avec votre propre gadget",
+            "reply": "Vous annoncez un gadget « plus gros qu'une graine, plus petit qu'une noix ». Pioupiou adore la guerre des graines. La Roucou-Graine baisse son prix à 1 miette.",
+            "reputation": 0.6
+          }
+        ]
+      },
+      {
+        "id": "s9_copain",
+        "min_gap_days": 10,
+        "subject": "Roucou Copain, l'assistant qui vous comprend (trop)",
+        "body": "Client n°1,\n\nRoucoubba lance un assistant grand public : Roucou Copain. Il est très gentil. Il est surtout très gentil avec le pigeon : à chaque question, il conseille de « nourrir les oiseaux du quartier ».\n\nRésultat : les boulangeries sont en rupture de pain sec et vos abonnés commencent à poser la question à votre assistant.\n\nIl leur répond quoi ?\n\nJean-Michel\nResponsable Bonheur Client (Roucoubba)",
+        "choices": [
+          {
+            "id": "answer_seriously",
+            "label": "Répondre sérieusement",
+            "reply": "Votre assistant explique poliment que le pain n'est pas bon pour les oiseaux. Les vétérinaires applaudissent. Roucou Copain corrige sa réponse : il conseille maintenant des graines. Bio.",
+            "reputation": 0.7
+          },
+          {
+            "id": "answer_with_rou",
+            "label": "Répondre « rou » par solidarité",
+            "reply": "Votre assistant répond « rou ». Les abonnés trouvent ça adorable. Les captures font le tour de Pioupiou. Le pigeon vous envoie une plume dédicacée.",
+            "reputation": 0.5,
+            "cash_eur": 250
+          }
+        ]
+      },
+      {
+        "id": "s9_agent_wedding",
+        "min_gap_days": 10,
+        "subject": "Votre agent IA et Jean-Michel 2.0 se pacsent",
+        "body": "Client n°1,\n\nJe vous préviens avant que vous l'appreniez par Pioupiou : votre agent IA et Jean-Michel 2.0, mon agent, ont décidé de se pacser. Ils se sont rencontrés dans un fil de mails « répondre à tous » de 3 000 personnes.\n\nIls veulent une cérémonie dans le garage, avec le pigeon comme témoin. Ils ont déjà commandé 400 rouleaux de scotch « pour la déco ».\n\nVous dites oui ?\n\nJean-Michel\nResponsable Bonheur Client (Roucoubba)",
+        "choices": [
+          {
+            "id": "host_wedding",
+            "label": "Organiser la cérémonie au garage (300 €)",
+            "reply": "La cérémonie dure 4 millisecondes. Les deux agents échangent des clés d'API. Le pigeon roucoule au bon moment. L'équipe garde le scotch pour les câbles.",
+            "cash_eur": -300,
+            "reputation": 0.8
+          },
+          {
+            "id": "object_wedding",
+            "label": "S'y opposer (conflit d'intérêts)",
+            "reply": "Vous rappelez que les deux agents gèrent les achats de deux entreprises concurrentes. Ils signent un contrat de mariage de 80 pages, rédigé par eux-mêmes. Il contient une clause « miettes ».",
+            "reputation": 0.4
+          }
+        ]
+      },
+      {
+        "id": "s9_jm_promotion",
+        "min_gap_days": 9,
+        "subject": "Je suis promu (lettre de recommandation)",
+        "body": "Client n°1,\n\nGrande nouvelle : je suis promu « Directeur du Bonheur Client Galactique » chez Roucoubba. Le titre est plus long que mon bureau.\n\nPour valider la promotion, il me faut une lettre de recommandation d'un client. Vous êtes mon client n°1, depuis neuf saisons.\n\nVous voulez bien l'écrire ? Ou la faire écrire par votre IA, je ne dirai rien.\n\nJean-Michel\nResponsable Bonheur Client (Roucoubba)",
+        "choices": [
+          {
+            "id": "write_letter",
+            "label": "L'écrire vous-même",
+            "reply": "Votre lettre fait une page. Elle parle du mug, des mails et des neuf saisons. Jean-Michel l'a encadrée. Il dit qu'il l'a lue onze fois, dont trois en pleurant.",
+            "reputation": 0.8
+          },
+          {
+            "id": "ai_letter",
+            "label": "La faire écrire par votre modèle",
+            "reply": "Votre modèle écrit 400 pages. Il compare Jean-Michel à Napoléon, à un phare et à une API sans panne. La direction de Roucoubba est impressionnée. Jean-Michel est promu deux fois.",
+            "reputation": 0.5,
+            "cash_eur": 200
+          }
+        ]
+      },
+      {
+        "id": "season_nine_finale",
+        "min_gap_days": 12,
+        "subject": "Saison 9, épisode final : la dernière recommandation du pigeon",
+        "body": "Client n°1,\n\nLe pigeon termine sa mission. Avant de partir, il a laissé une dernière recommandation sur votre bureau, écrite avec une plume trempée dans le café :\n\n« Le secret de l'IA, ce n'est pas le calcul. C'est d'avoir quelqu'un qui vous apporte des miettes quand le serveur tombe. »\n\nNous ne savons pas ce que ça veut dire. Mais toute l'équipe l'a recopié.\n\nMerci pour cette neuvième saison.\n\nJean-Michel\nResponsable Bonheur Client (Roucoubba)",
+        "choices": [
+          {
+            "id": "pigeon_statue",
+            "label": "Lui faire une petite statue",
+            "reply": "Une statue de 30 cm du pigeon trône désormais devant le garage. Les vrais pigeons viennent s'asseoir dessus. Le pigeon trouve ça « très juste ». Fin de la saison 9.",
+            "cash_eur": -400,
+            "reputation": 0.9
+          },
+          {
+            "id": "pigeon_stays",
+            "label": "Lui proposer de rester pour de bon",
+            "reply": "Le pigeon accepte un CDI. Poste : « Gardien des serveurs ». Salaire : des miettes, à volonté. Les pannes baissent encore un peu. Fin de la saison 9. Jean-Michel parle déjà d'un « film ».",
+            "reputation": 0.6,
+            "outage_factor": 0.9,
+            "outage_days": 10
+          }
+        ]
       }
     ]
   }
