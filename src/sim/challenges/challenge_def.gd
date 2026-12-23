@@ -16,6 +16,9 @@ var mode: StringName = GAIN
 var min_tier: int = 0
 ## Le seuil grandit avec le palier (comme les montants des événements).
 var scale_value: bool = false
+## Ce que l'entreprise doit déjà avoir pour qu'on lui propose ce défi
+## (un défi de robots attend la première gamme), ou null.
+var requires: GoalCondition = null
 var reward_cash_cents: int = 0
 var reward_hype: float = 0.0
 
@@ -31,6 +34,9 @@ static func from_dict(data: Dictionary, context: String, reader: DataReader) -> 
 	else:
 		reader.add_error(context, "« condition » manquante")
 		def.condition = GoalCondition.new()
+	var raw_requires: Variant = data.get("requires")
+	if raw_requires is Dictionary:
+		def.requires = GoalCondition.from_dict(raw_requires, context + ".requires", reader)
 	def.mode = StringName(reader.read_optional_string(data, "mode", context, String(GAIN)))
 	if def.mode != GAIN and def.mode != CAP:
 		reader.add_error(context, "mode inconnu « %s » (gain ou cap)" % def.mode)
@@ -39,6 +45,11 @@ static func from_dict(data: Dictionary, context: String, reader: DataReader) -> 
 	def.reward_cash_cents = roundi(reader.read_optional_float(data, "reward_eur", context, 0.0, 0.0) * Provider.CENTS_PER_EURO)
 	def.reward_hype = reader.read_optional_float(data, "reward_hype", context, 0.0, 0.0, 100.0)
 	return def
+
+
+## Le défi peut-il être tiré pour cette entreprise ?
+func fits(company: Company) -> bool:
+	return requires == null or company == null or requires.is_met(company)
 
 
 ## Seuil à atteindre (ou à ne pas dépasser) avec ce multiplicateur de palier.

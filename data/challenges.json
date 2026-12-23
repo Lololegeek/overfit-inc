@@ -178,6 +178,68 @@
         "min_tier": 2,
         "reward_eur": 250,
         "reward_hype": 3
+      },
+      {
+        "id": "robot_rush",
+        "title": "Cadence robotique",
+        "text": "Fabriquez 5 robots de plus cette semaine. L'atelier sent le fer à souder et le café froid, c'est bon signe.",
+        "condition": {"type": "robots_built", "value": 5},
+        "requires": {"type": "robots_built", "value": 1},
+        "min_tier": 1,
+        "reward_eur": 200,
+        "reward_hype": 2
+      },
+      {
+        "id": "no_runaway",
+        "title": "Personne ne s'échappe",
+        "text": "Aucun robot perdu dans la nature cette semaine. Oui, même celui qui suit les pigeons.",
+        "condition": {"type": "robots_lost", "value": 0},
+        "mode": "cap",
+        "requires": {"type": "robots_working", "value": 3},
+        "min_tier": 1,
+        "reward_eur": 180,
+        "reward_hype": 2
+      },
+      {
+        "id": "wise_agents",
+        "title": "Agents sages comme des images",
+        "text": "Aucune bêtise d'agent IA cette semaine. Pas de commande de 400 rouleaux de scotch, pas de mail au PDG de ClosedMind.",
+        "condition": {"type": "agent_incidents", "value": 0},
+        "mode": "cap",
+        "requires": {"type": "agents", "value": 1},
+        "min_tier": 1,
+        "reward_eur": 200,
+        "reward_hype": 2
+      },
+      {
+        "id": "viral_assistant",
+        "title": "Assistant viral",
+        "text": "Gagnez 300 abonnés à vos assistants cette semaine. Il suffit qu'il dise « excellente question » au bon moment.",
+        "condition": {"type": "assistant_users", "value": 300},
+        "requires": {"type": "assistant_users", "value": 100},
+        "min_tier": 1,
+        "reward_eur": 220,
+        "reward_hype": 3
+      },
+      {
+        "id": "gadget_sale",
+        "title": "Soldes de breloques",
+        "text": "Vendez 150 gadgets IA cette semaine. Le marketing promet qu'ils « comprennent vos émotions ». Ils comprennent surtout le Bluetooth.",
+        "condition": {"type": "gadgets_sold", "value": 150},
+        "requires": {"type": "gadget_designs", "value": 1},
+        "min_tier": 1,
+        "reward_eur": 220,
+        "reward_hype": 2
+      },
+      {
+        "id": "new_gadget",
+        "title": "Nouvelle breloque",
+        "text": "Concevez un nouveau gadget IA cette semaine. Le premier se vend bien, le deuxième aura un écran en plus (il ne sert à rien).",
+        "condition": {"type": "gadget_designs", "value": 1},
+        "requires": {"type": "gadget_designs", "value": 1},
+        "min_tier": 1,
+        "reward_eur": 250,
+        "reward_hype": 3
       }
     ]
   }

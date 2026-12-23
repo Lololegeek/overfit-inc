@@ -122,3 +122,19 @@ func test_almost_stable_forgives_a_single_outage() -> void:
 	assert_eq(_company.challenges.failed, 1, "Deux pannes, c'est trop.")
 	for id: StringName in [&"compute_shopping", &"big_week", &"sales_rush", &"delivery_marathon", &"hype_storm"]:
 		assert_not_null(_data.challenges.find(id), String(id))
+
+
+func test_robot_and_gadget_challenges_wait_until_the_player_has_them() -> void:
+	_company.tier.index = 2
+	var ids: Array[StringName] = []
+	for def: ChallengeDef in _data.challenges.available(2, &"", _company):
+		ids.append(def.id)
+	assert_false(ids.has(&"robot_rush"), "Pas de défi robots sans gamme RoboFab.")
+	assert_false(ids.has(&"gadget_sale"), "Pas de défi gadgets sans gadget conçu.")
+	assert_false(ids.has(&"wise_agents"), "Pas de défi agents sans agent.")
+	_company.robots.built_total = 3
+	var after: Array[StringName] = []
+	for def: ChallengeDef in _data.challenges.available(2, &"", _company):
+		after.append(def.id)
+	assert_true(after.has(&"robot_rush"), "Le défi robots arrive une fois la première gamme lancée.")
+	assert_true(_data.challenges.available(2, &"").size() > after.size(), "Sans entreprise, tous les défis du palier.")

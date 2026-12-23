@@ -81,7 +81,7 @@ func end_day(catalog: ChallengeCatalog, company: Company, day: int, tick: int, r
 ## Tire le défi qui commence le jour `day` (son compteur part de maintenant),
 ## différent de celui de la semaine passée.
 func _start(catalog: ChallengeCatalog, company: Company, day: int, previous: StringName) -> ChallengeDef:
-	var choices: Array[ChallengeDef] = catalog.available(company.tier.index, previous)
+	var choices: Array[ChallengeDef] = catalog.available(company.tier.index, previous, company)
 	if choices.is_empty():
 		return null
 	var def: ChallengeDef = choices[rng.next_int_range(0, choices.size() - 1)]

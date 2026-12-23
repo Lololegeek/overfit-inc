@@ -34,11 +34,12 @@ func find(id: StringName) -> ChallengeDef:
 	return null
 
 
-## Défis possibles à ce palier, sans `except` (pour ne pas répéter la semaine passée).
-func available(tier_index: int, except: StringName) -> Array[ChallengeDef]:
+## Défis possibles à ce palier, sans `except` (pour ne pas répéter la semaine
+## passée) ; avec `company`, seulement ceux dont elle remplit les prérequis.
+func available(tier_index: int, except: StringName, company: Company = null) -> Array[ChallengeDef]:
 	var result: Array[ChallengeDef] = []
 	for def: ChallengeDef in list:
-		if def.min_tier <= tier_index and def.id != except:
+		if def.min_tier <= tier_index and def.id != except and def.fits(company):
 			result.append(def)
 	return result
 
