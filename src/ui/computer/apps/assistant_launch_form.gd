@@ -14,6 +14,7 @@ var _persona_index: int = 1
 var _skills: Array[StringName] = [&"agenda"]
 var _machine_index: int = 0
 var _price_index: int = -1
+var _preview: AssistantAvatar
 
 
 func bind(session: GameSession) -> void:
@@ -23,11 +24,19 @@ func bind(session: GameSession) -> void:
 
 
 func rebuild() -> void:
+	if _preview == null:
+		_preview = AssistantAvatar.create()
+	if _preview.get_parent() != null:
+		_preview.get_parent().remove_child(_preview)
 	OsStyle.clear(self)
 	var company: Company = _session.company
 	var settings: AssistantSettings = _session.data.consumer.assistants
+	var layout: HBoxContainer = OsStyle.row(18)
+	add_child(layout)
+	layout.add_child(_preview)
 	var rows: VBoxContainer = OsStyle.column(8)
-	add_child(rows)
+	rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	layout.add_child(rows)
 	rows.add_child(OsStyle.section("Lancer un assistant grand public"))
 	if settings.min_tier > company.tier.index:
 		rows.add_child(OsStyle.label("Passez au palier « %s » pour vendre votre propre assistant au public." % \
@@ -42,14 +51,18 @@ func rebuild() -> void:
 		_name = company.store.random_name(settings)
 	rows.add_child(OsFormRows.name_row(_name, 24, func(text: String) -> void: _name = text,
 			func() -> String: return company.store.random_name(settings)))
+	_persona_index = clampi(_persona_index, 0, settings.personas.size() - 1)
+	var persona_ids: Array[StringName] = []
 	var persona_names: Array[String] = []
 	for persona: AssistantPersona in settings.personas:
+		persona_ids.append(persona.id)
 		persona_names.append(persona.name)
-	_persona_index = clampi(_persona_index, 0, settings.personas.size() - 1)
-	rows.add_child(OsFormRows.picker("Persona", "Caractère", persona_names, _persona_index, func(index: int) -> void:
-		_persona_index = index
-		rebuild()))
+	rows.add_child(OsFormRows.checks("Persona", "Caractère", persona_ids, persona_names,
+			[persona_ids[_persona_index]], func(id: StringName, _on: bool) -> void:
+		_persona_index = persona_ids.find(id)
+		rebuild(), COLOR))
 	var persona: AssistantPersona = settings.personas[_persona_index]
+	_preview.show_persona(persona.id, _skills.size(), _name)
 	rows.add_child(OsStyle.label(persona.description, OsStyle.SIZE_SMALL, OsStyle.TEXT_MUTED, true))
 	var ids: Array[StringName] = []
 	var labels: Array[String] = []
@@ -61,7 +74,7 @@ func rebuild() -> void:
 			_skills.append(id)
 		elif not on:
 			_skills.erase(id)
-		rebuild()))
+		rebuild(), COLOR))
 	var machine_names: Array[String] = []
 	for deployment: Deployment in machines:
 		machine_names.append(OsFormRows.machine_label(company, deployment))
@@ -103,3 +116,8 @@ func rebuild() -> void:
 			message.emit(error, true))
 	footer.add_child(launch)
 	rows.add_child(footer)
+
+
+func _exit_tree() -> void:
+	if _preview != null and _preview.get_parent() == null:
+		_preview.free()

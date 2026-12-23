@@ -51,11 +51,22 @@ func sync(windows: WindowManager) -> void:
 		var app: OsApp = OsApps.find(app_id)
 		var button: Button = OsStyle.button(app.title)
 		button.name = "Task_%s" % app_id
-		button.custom_minimum_size = Vector2(150, 0)
+		button.custom_minimum_size = Vector2(170, 0)
+		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		button.add_theme_constant_override("h_separation", 0)
+		for state: String in ["normal", "hover", "pressed"]:
+			var box: StyleBoxFlat = (button.get_theme_stylebox(state) as StyleBoxFlat).duplicate() as StyleBoxFlat
+			box.content_margin_left = 44
+			button.add_theme_stylebox_override(state, box)
+		var icon: OsIcon = OsIcon.create(app, 26)
+		icon.position = Vector2(10, 6)
+		button.add_child(icon)
 		button.pressed.connect(func() -> void: app_pressed.emit(app_id))
 		if app_id == active:
-			button.add_theme_stylebox_override("normal",
-					OsStyle.panel(Color(1, 1, 1, 0.12), Color(OsStyle.ACCENT, 0.7), 8))
+			var active_box: StyleBoxFlat = OsStyle.panel(Color(OsStyle.ACCENT, 0.22), Color(OsStyle.ACCENT, 0.8), 8)
+			active_box.set_corner_radius_all(10)
+			active_box.content_margin_left = 44
+			button.add_theme_stylebox_override("normal", active_box)
 		elif windows.is_minimized(app_id):
 			button.add_theme_color_override("font_color", OsStyle.TEXT_FAINT)
 		_apps_row.add_child(button)

@@ -73,12 +73,10 @@ func build(company: Company) -> void:
 				Money.format(cluster.cents_per_day()), lock])
 	_add_picker("ClusterPicker", "Calcul", cluster_names, cluster_ids.find(cluster_id),
 			func(index: int) -> void: cluster_id = cluster_ids[index])
-	var cheat: CheckBox = CheckBox.new()
+	var cheat: Button = OsStyle.chip("Réviser avec les questions des benchs (triche : gros bonus, risque de scandale)",
+			contaminate, OsStyle.WARNING)
 	cheat.name = "CheatBox"
-	cheat.focus_mode = Control.FOCUS_NONE
-	cheat.text = "Réviser avec les questions des benchs (triche : gros bonus, risque de scandale)"
-	cheat.add_theme_font_size_override("font_size", OsStyle.SIZE_SMALL)
-	cheat.button_pressed = contaminate
+	cheat.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	cheat.toggled.connect(func(pressed: bool) -> void:
 		contaminate = pressed
 		plan_changed.emit())

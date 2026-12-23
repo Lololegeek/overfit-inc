@@ -37,7 +37,7 @@ static func build(app: OsApp, group: ButtonGroup) -> DesktopIcon:
 	result.add_child(rows)
 	var tile: CenterContainer = CenterContainer.new()
 	tile.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	tile.add_child(OsStyle.app_badge(app.icon_text, app.icon_color, 56, 18))
+	tile.add_child(OsIcon.create(app, 64))
 	rows.add_child(tile)
 	var caption: Label = OsStyle.label(app.title, OsStyle.SIZE_SMALL, OsStyle.TEXT)
 	caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

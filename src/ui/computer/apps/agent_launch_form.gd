@@ -89,26 +89,17 @@ func rebuild() -> void:
 
 
 func _tool_row(settings: AgentSettings) -> HBoxContainer:
-	var line: HBoxContainer = OsStyle.row(6)
-	line.add_child(_caption("Outils"))
-	var flow: HFlowContainer = HFlowContainer.new()
-	flow.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var ids: Array[StringName] = []
+	var labels: Array[String] = []
 	for tool: AgentTool in settings.tools:
-		var box: CheckBox = CheckBox.new()
-		box.name = "Tool_%s" % tool.id
-		box.text = "%s (+%d %%)" % [tool.name, roundi(tool.bonus * 100.0)]
-		box.focus_mode = Control.FOCUS_NONE
-		box.add_theme_font_size_override("font_size", OsStyle.SIZE_SMALL)
-		box.button_pressed = _tools.has(tool.id)
-		box.toggled.connect(func(on: bool) -> void:
-			if on and not _tools.has(tool.id):
-				_tools.append(tool.id)
-			elif not on:
-				_tools.erase(tool.id)
-			rebuild.call_deferred())
-		flow.add_child(box)
-	line.add_child(flow)
-	return line
+		ids.append(tool.id)
+		labels.append("%s (+%d %%)" % [tool.name, roundi(tool.bonus * 100.0)])
+	return OsFormRows.checks("Tool", "Outils", ids, labels, _tools, func(id: StringName, on: bool) -> void:
+		if on and not _tools.has(id):
+			_tools.append(id)
+		elif not on:
+			_tools.erase(id)
+		rebuild(), COLOR)
 
 
 func _name_row() -> HBoxContainer:

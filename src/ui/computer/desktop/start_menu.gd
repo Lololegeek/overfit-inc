@@ -55,7 +55,7 @@ func _entry(app: OsApp) -> Button:
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 8)
 	button.add_child(row)
-	row.add_child(OsStyle.app_badge(app.icon_text, app.icon_color, 34, 12))
+	row.add_child(OsIcon.create(app, 38))
 	var texts: VBoxContainer = OsStyle.column(0)
 	texts.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	texts.alignment = BoxContainer.ALIGNMENT_CENTER

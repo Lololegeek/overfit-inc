@@ -13,6 +13,7 @@ var _name: String = ""
 var _chassis_id: StringName = &""
 var _job_id: StringName = &""
 var _brain_index: int = 0
+var _preview: ModelPreview
 
 
 func bind(session: GameSession) -> void:
@@ -22,6 +23,10 @@ func bind(session: GameSession) -> void:
 
 
 func rebuild() -> void:
+	if _preview == null:
+		_preview = ModelPreview.create()
+	if _preview.get_parent() != null:
+		_preview.get_parent().remove_child(_preview)
 	OsStyle.clear(self)
 	var company: Company = _session.company
 	var settings: RobotSettings = _session.data.robots
@@ -34,8 +39,17 @@ func rebuild() -> void:
 	if settings.find_chassis(_chassis_id) == null or not unlocked.has(settings.find_chassis(_chassis_id)):
 		_chassis_id = unlocked[0].id if not unlocked.is_empty() else &""
 	var chassis: RobotChassis = settings.find_chassis(_chassis_id)
+	if chassis != null:
+		var body: Node3D = RobotModel.build(chassis.look, chassis.color)
+		if chassis.look == &"drone":
+			body.position.y = 0.45
+		_preview.show_model(String(chassis.id), body, RobotModel.height(chassis.look))
+	var layout: HBoxContainer = OsStyle.row(18)
+	add_child(layout)
+	layout.add_child(_preview)
 	var rows: VBoxContainer = OsStyle.column(8)
-	add_child(rows)
+	rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	layout.add_child(rows)
 	rows.add_child(OsStyle.section("Concevoir un robot"))
 	if chassis == null:
 		rows.add_child(OsStyle.label("Aucun corps de robot disponible.", OsStyle.SIZE_SMALL, OsStyle.TEXT_MUTED))
@@ -132,3 +146,8 @@ static func _caption(text: String) -> Label:
 	var title: Label = OsStyle.label(text, OsStyle.SIZE_SMALL, OsStyle.TEXT_MUTED)
 	title.custom_minimum_size.x = 80
 	return title
+
+
+func _exit_tree() -> void:
+	if _preview != null and _preview.get_parent() == null:
+		_preview.free()

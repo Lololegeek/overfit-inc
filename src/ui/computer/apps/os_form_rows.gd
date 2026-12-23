@@ -3,7 +3,7 @@ extends RefCounted
 ## Lignes de formulaire partagées par les applis de conception (nom avec dé,
 ## liste déroulante, cases à cocher) : une légende à gauche, le champ à droite.
 
-const CAPTION_WIDTH: float = 80.0
+const CAPTION_WIDTH: float = 110.0
 
 
 static func caption(text: String) -> Label:
@@ -50,21 +50,19 @@ static func picker(node_name: String, title: String, items: Array[String], selec
 	return line
 
 
-## Cases à cocher : `ids` et `labels` vont par paires ; `on_toggle(id, on)`.
+## Pastilles à cocher : `ids` et `labels` vont par paires ; `on_toggle(id, on)`.
 static func checks(prefix: String, title: String, ids: Array[StringName], labels: Array[String],
-		selected: Array[StringName], on_toggle: Callable) -> HBoxContainer:
+		selected: Array[StringName], on_toggle: Callable, color: Color = OsStyle.ACCENT) -> HBoxContainer:
 	var line: HBoxContainer = OsStyle.row(6)
 	line.add_child(caption(title))
 	var flow: HFlowContainer = HFlowContainer.new()
 	flow.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	flow.add_theme_constant_override("h_separation", 8)
+	flow.add_theme_constant_override("v_separation", 8)
 	for i: int in ids.size():
 		var id: StringName = ids[i]
-		var box: CheckBox = CheckBox.new()
+		var box: Button = OsStyle.chip(labels[i], selected.has(id), color)
 		box.name = "%s_%s" % [prefix, id]
-		box.text = labels[i]
-		box.focus_mode = Control.FOCUS_NONE
-		box.add_theme_font_size_override("font_size", OsStyle.SIZE_SMALL)
-		box.button_pressed = selected.has(id)
 		box.toggled.connect(func(on: bool) -> void: on_toggle.call_deferred(id, on))
 		flow.add_child(box)
 	line.add_child(flow)

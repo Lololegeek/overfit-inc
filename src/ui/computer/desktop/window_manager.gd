@@ -53,7 +53,8 @@ func open_app(app_id: StringName) -> OsWindow:
 	if should_maximize(app.window_size):
 		window.maximize(size)
 	else:
-		window.move_to(_cascade_position(app.window_size))
+		window.size = roomy_size(app.window_size)
+		window.move_to(_cascade_position(window.size))
 	_windows[app_id] = window
 	_order.append(app_id)
 	_opened_count += 1
@@ -145,6 +146,16 @@ func _update_active() -> void:
 	for window_id: StringName in _windows:
 		_windows[window_id].set_active(window_id == active)
 	windows_changed.emit()
+
+
+## Taille d'ouverture : au moins celle prévue par l'appli, et jusqu'aux trois
+## quarts de la place libre à droite des icônes, pour ne pas laisser un grand
+## vide sur un écran large.
+func roomy_size(window_size: Vector2) -> Vector2:
+	var icons: float = DesktopIcons.width_for(OsApps.all().size(), size.y - 2.0 * DesktopIcons.MARGIN) + 16.0
+	var free: Vector2 = Vector2(maxf(0.0, size.x - icons - CASCADE_STEP.x * CASCADE_SLOTS), maxf(0.0, size.y - CASCADE_ORIGIN.y - 24.0))
+	return Vector2(clampf(free.x * 0.85, window_size.x, maxf(window_size.x, free.x)),
+			clampf(free.y, minf(window_size.y, free.y), maxf(window_size.y, free.y)))
 
 
 func should_maximize(window_size: Vector2) -> bool:

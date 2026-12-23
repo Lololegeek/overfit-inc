@@ -14,6 +14,7 @@ var _form_index: int = 0
 var _options: Array[StringName] = [&"oled"]
 var _assistant_index: int = 0
 var _price_index: int = 3
+var _preview: ModelPreview
 
 
 func bind(session: GameSession) -> void:
@@ -23,11 +24,19 @@ func bind(session: GameSession) -> void:
 
 
 func rebuild() -> void:
+	if _preview == null:
+		_preview = ModelPreview.create()
+	if _preview.get_parent() != null:
+		_preview.get_parent().remove_child(_preview)
 	OsStyle.clear(self)
 	var company: Company = _session.company
 	var settings: GadgetSettings = _session.data.consumer.gadgets
+	var layout: HBoxContainer = OsStyle.row(18)
+	add_child(layout)
+	layout.add_child(_preview)
 	var rows: VBoxContainer = OsStyle.column(8)
-	add_child(rows)
+	rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	layout.add_child(rows)
 	rows.add_child(OsStyle.section("Concevoir un gadget IA"))
 	if settings.min_tier > company.tier.index:
 		rows.add_child(OsStyle.label("Passez au palier « %s » pour fabriquer du matériel." % \
@@ -52,6 +61,8 @@ func rebuild() -> void:
 		_form_index = index
 		rebuild()))
 	var form: GadgetForm = forms[_form_index]
+	_preview.show_model("%s:%s" % [form.id, ",".join(_options)], GadgetModel.build(form.look, form.color, _options),
+			GadgetModel.height(form.look) * 1.3)
 	rows.add_child(OsStyle.label(form.description, OsStyle.SIZE_SMALL, OsStyle.TEXT_MUTED, true))
 	var ids: Array[StringName] = []
 	var labels: Array[String] = []
@@ -63,7 +74,7 @@ func rebuild() -> void:
 			_options.append(id)
 		elif not on:
 			_options.erase(id)
-		rebuild()))
+		rebuild(), COLOR))
 	var assistants: Array[ConsumerAssistant] = company.store.assistants
 	_assistant_index = clampi(_assistant_index, 0, assistants.size() - 1)
 	var assistant_names: Array[String] = []
@@ -110,3 +121,8 @@ func rebuild() -> void:
 
 func _random_name() -> String:
 	return _session.company.store.random_gadget_name(_session.data.consumer.gadgets)
+
+
+func _exit_tree() -> void:
+	if _preview != null and _preview.get_parent() == null:
+		_preview.free()

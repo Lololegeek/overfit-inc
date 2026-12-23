@@ -29,7 +29,7 @@ static func build(app: OsApp) -> WindowTitleBar:
 	var row: HBoxContainer = OsStyle.row(10)
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bar.add_child(row)
-	row.add_child(OsStyle.app_badge(app.icon_text, app.icon_color, 22, 10))
+	row.add_child(OsIcon.create(app, 26))
 	bar._title = OsStyle.label(app.title, OsStyle.SIZE_BODY, OsStyle.TEXT)
 	bar._title.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bar._title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
