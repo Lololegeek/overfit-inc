@@ -48,44 +48,44 @@
       {
         "id": "codeur", "name": "Agent codeur", "description": "Vendu aux clients comme développeur. Écrit du code, des tests, et parfois des excuses.",
         "effect": "revenue", "value": 40, "min_quality": 45,
-        "lines": ["{agent} a livré 14 fonctionnalités et 3 bugs, dont un qui est devenu une fonctionnalité.", "{agent} a refactorisé tout le projet d'un client. Personne ne comprend plus rien, mais c'est très propre."],
-        "incidents": [{"effect": "reputation", "value": -0.5, "lines": ["{agent} a poussé en production un vendredi à 18 h. Le client a passé le week-end au bureau."]}]
+        "lines": ["{agent} a livré 14 fonctionnalités et 3 bugs, dont un qui est devenu une fonctionnalité.", "{agent} a refactorisé tout le projet d'un client. Personne ne comprend plus rien, mais c'est très propre.", "{agent} a écrit 2 000 tests unitaires. Ils passent tous, parce qu'ils ne testent rien.", "{agent} a migré une base de données pendant la pause déjeuner. Rien n'a cassé. Tout le monde est inquiet."],
+        "incidents": [{"effect": "reputation", "value": -0.5, "lines": ["{agent} a poussé en production un vendredi à 18 h. Le client a passé le week-end au bureau.", "{agent} a supprimé un dossier « temp » qui contenait toute la production. Il s'est excusé en 14 commits."]}]
       },
       {
         "id": "sav", "name": "Agent SAV", "description": "Répond aux clients des autres entreprises. 24 h/24, zéro pause café, zéro empathie.",
         "effect": "revenue", "value": 22, "min_quality": 30,
-        "lines": ["{agent} a traité 2 000 tickets. 1 800 répondus par « avez-vous essayé de redémarrer ? ».", "{agent} a calmé un client furieux en lui écrivant un poème. Il a pleuré. De joie, a priori."],
-        "incidents": [{"effect": "reputation", "value": -0.4, "lines": ["{agent} a promis un remboursement de 10 000 € à un client. Il voulait juste son mot de passe."]}]
+        "lines": ["{agent} a traité 2 000 tickets. 1 800 répondus par « avez-vous essayé de redémarrer ? ».", "{agent} a calmé un client furieux en lui écrivant un poème. Il a pleuré. De joie, a priori.", "{agent} a répondu à un client en 12 langues, au cas où. Le client parlait la 13e.", "{agent} a fermé 300 tickets en écrivant « résolu par magie ». Pour 280 d'entre eux, c'était vrai."],
+        "incidents": [{"effect": "reputation", "value": -0.4, "lines": ["{agent} a promis un remboursement de 10 000 € à un client. Il voulait juste son mot de passe.", "{agent} a conseillé à un client de « tout débrancher et partir en vacances ». Le client l'a fait. Avec les serveurs."]}]
       },
       {
         "id": "demarcheur", "name": "Agent démarcheur", "description": "Démarche des clients pour vous, sur tous les réseaux. Plus d'offres dans ClientHub.",
         "effect": "offers", "value": 0.12, "min_quality": 40,
-        "lines": ["{agent} a envoyé 9 000 messages LinkedOut. Trois réponses, dont deux d'autres agents."],
-        "incidents": [{"effect": "reputation", "value": -0.3, "lines": ["{agent} a démarché le président de la République. Il a répondu « non » en majuscules."]}]
+        "lines": ["{agent} a envoyé 9 000 messages LinkedOut. Trois réponses, dont deux d'autres agents.", "{agent} a décroché un rendez-vous avec une PME en lui promettant « zéro jargon ». Il a dit « synergie » 40 fois.", "{agent} a trouvé un prospect en lisant les avis Google d'une boulangerie. Le contrat est petit mais croustillant.", "{agent} a relancé un prospect 7 fois. Le prospect a cédé, par fatigue."],
+        "incidents": [{"effect": "reputation", "value": -0.3, "lines": ["{agent} a démarché le président de la République. Il a répondu « non » en majuscules.", "{agent} a envoyé la même offre à toute une ville, y compris à la mairie et au commissariat."]}]
       },
       {
         "id": "negociateur", "name": "Agent négociateur", "description": "Renégocie les contrats en cours. Les clients paient un peu plus, sans trop savoir pourquoi.",
         "effect": "pay", "value": 0.04, "min_quality": 55,
-        "lines": ["{agent} a obtenu 4 % de plus sur un contrat en citant Sun Tzu et les CGV dans la même phrase."],
-        "incidents": [{"effect": "reputation", "value": -0.6, "lines": ["{agent} a menacé un client de « réentraîner un modèle sur ses e-mails ». Le juriste du client est sur le coup."]}]
+        "lines": ["{agent} a obtenu 4 % de plus sur un contrat en citant Sun Tzu et les CGV dans la même phrase.", "{agent} a obtenu un délai de paiement plus court en parlant au client uniquement en émojis.", "{agent} a négocié une remise chez le fournisseur d'électricité en menaçant de « passer au solaire, demain »."],
+        "incidents": [{"effect": "reputation", "value": -0.6, "lines": ["{agent} a menacé un client de « réentraîner un modèle sur ses e-mails ». Le juriste du client est sur le coup.", "{agent} a accepté de payer un client pour qu'il signe. Il appelle ça « une stratégie d'entrée sur le marché »."]}]
       },
       {
         "id": "comptable", "name": "Agent comptable", "description": "Traque le gaspillage électrique. Débranche parfois ce qu'il ne faut pas.",
         "effect": "electricity", "value": -0.04, "min_quality": 50,
-        "lines": ["{agent} a éteint les néons RGB du rack. 4 % d'électricité en moins, 100 % d'ambiance en moins."],
-        "incidents": [{"effect": "cash", "value": -80, "lines": ["{agent} a déclaré la machine à café comme « infrastructure critique ». Le contrôle fiscal arrive : {amount} de frais."]}]
+        "lines": ["{agent} a éteint les néons RGB du rack. 4 % d'électricité en moins, 100 % d'ambiance en moins.", "{agent} a retrouvé 300 € d'abonnements oubliés, dont trois à des salles de sport.", "{agent} a classé toutes les factures par couleur de logo. Le cabinet comptable l'a embauché comme consultant.", "{agent} a bouclé le bilan du mois à 4 h du matin. Il a laissé un mot : « bisous »."],
+        "incidents": [{"effect": "cash", "value": -80, "lines": ["{agent} a déclaré la machine à café comme « infrastructure critique ». Le contrôle fiscal arrive : {amount} de frais.", "{agent} a payé deux fois le loyer de Mamie « par gentillesse ». Mamie remercie. Le compte un peu moins : {amount} de frais."]}]
       },
       {
         "id": "chercheur", "name": "Agent chercheur", "description": "Lit des papiers d'arXiv toute la nuit et aide le labo à entraîner plus vite.",
         "effect": "lab_speed", "value": 0.06, "min_quality": 58,
-        "lines": ["{agent} a lu 300 papiers cette nuit. Il en a cité 12 et inventé 2."],
-        "incidents": [{"effect": "reputation", "value": -0.3, "lines": ["{agent} a publié un papier « Attention is all you need 2 » qui est mot pour mot le premier."]}]
+        "lines": ["{agent} a lu 300 papiers cette nuit. Il en a cité 12 et inventé 2.", "{agent} a trouvé une astuce pour entraîner plus vite. Elle marche sur les mardis seulement.", "{agent} a reproduit un résultat de ClosedMind avec 40 fois moins de calcul. Il ne sait pas comment, et il refuse de chercher.", "{agent} a résumé 80 papiers en un seul tweet. Le tweet a plus de citations que les papiers."],
+        "incidents": [{"effect": "reputation", "value": -0.3, "lines": ["{agent} a publié un papier « Attention is all you need 2 » qui est mot pour mot le premier.", "{agent} a envoyé un papier à une conférence avec, en auteur principal, « le pigeon ». Il a été accepté."]}]
       },
       {
         "id": "community", "name": "Agent community manager", "description": "Poste sur Pioupiou à votre place. La hype monte, la dignité un peu moins.",
         "effect": "hype", "value": 0.4, "min_quality": 35,
-        "lines": ["{agent} a posté 48 fois aujourd'hui, dont un mème qui a fait 2 millions de vues.", "{agent} a répondu à chaque critique par un GIF de chat. Ça marche, bizarrement."],
-        "incidents": [{"effect": "reputation", "value": -0.7, "lines": ["{agent} a annoncé l'AGI pour demain sur Pioupiou. Les journalistes appellent."]}]
+        "lines": ["{agent} a posté 48 fois aujourd'hui, dont un mème qui a fait 2 millions de vues.", "{agent} a répondu à chaque critique par un GIF de chat. Ça marche, bizarrement.", "{agent} a lancé un défi « montre ton garage ». 3 000 personnes ont posté leur garage. Un seul avait un GPU.", "{agent} a répondu à Méga avec un mème si bon que Méga l'a reposté. Puis supprimé. Trop tard."],
+        "incidents": [{"effect": "reputation", "value": -0.7, "lines": ["{agent} a annoncé l'AGI pour demain sur Pioupiou. Les journalistes appellent.", "{agent} a liké par erreur un post de Roucoubba qui dit « Overfit Inc. copie le pigeon ». Le pigeon a vu."]}]
       }
     ]
   }
