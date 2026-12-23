@@ -26,7 +26,7 @@ func roll(company: Company, day: int, tick: int, report: DayReport) -> EventDef:
 	if not enabled:
 		return null
 	for def: EventDef in company.data.events.all():
-		if day < def.min_day or (def.needs_team() and company.staff.employees.is_empty()):
+		if day < def.min_day or not def.fits(company):
 			continue
 		if not rng.chance(def.chance_per_day):
 			continue

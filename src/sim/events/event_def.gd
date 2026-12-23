@@ -21,6 +21,9 @@ var target: StringName
 var value: float
 var days: int
 var lines: PackedStringArray
+## Ce que l'entreprise doit déjà avoir pour que l'événement tombe (des robots
+## pour une fugue de robot), ou null.
+var requires: GoalCondition = null
 
 
 static func from_dict(data: Dictionary, context: String, reader: DataReader) -> EventDef:
@@ -36,7 +39,17 @@ static func from_dict(data: Dictionary, context: String, reader: DataReader) -> 
 	def.value = reader.read_float(data, "value", context, -100000.0, 100000.0)
 	def.days = reader.read_int(data, "days", context, 1, 365)
 	def.lines = reader.read_string_list(data, "lines", context)
+	var raw_requires: Variant = data.get("requires")
+	if raw_requires is Dictionary:
+		def.requires = GoalCondition.from_dict(raw_requires, context + ".requires", reader)
 	return def
+
+
+## Vrai si l'entreprise a ce qu'il faut pour que l'événement la concerne.
+func fits(company: Company) -> bool:
+	if needs_team() and company.staff.employees.is_empty():
+		return false
+	return requires == null or requires.is_met(company)
 
 
 func needs_team() -> bool:

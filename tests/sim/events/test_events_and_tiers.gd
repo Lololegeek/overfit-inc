@@ -235,3 +235,16 @@ func test_new_events_hit_the_right_targets() -> void:
 	_trigger(&"bug_bounty")
 	_trigger(&"llm_wrote_contract")
 	assert_lt(_company.ledger.balance_cents(), balance, "La prime et le contrat coûtent cher.")
+
+
+func test_machine_events_only_hit_players_who_have_machines() -> void:
+	var star: EventDef = _data.events.find(&"robot_star")
+	var meme: EventDef = _data.events.find(&"assistant_meme")
+	assert_not_null(star)
+	assert_false(star.fits(_company), "Pas de robot star sans robots.")
+	assert_false(meme.fits(_company), "Pas de mème sans abonnés.")
+	for def: EventDef in _data.events.all():
+		if def.requires != null:
+			assert_true(GoalCondition.TYPES.has(def.requires.type), "Prérequis connu pour %s" % def.id)
+	var report: DayReport = _trigger(&"gadget_recall")
+	assert_true(report.lines[-1].contains("€"), "Le montant du rappel est écrit dans la phrase.")
