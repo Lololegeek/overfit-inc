@@ -124,3 +124,14 @@ func test_new_quirks_trade_one_strength_for_one_weakness() -> void:
 		assert_false(quirk.hidden)
 		for line: String in quirk.lines:
 			assert_true(line.contains("{name}"), line)
+
+
+func test_candidates_never_share_a_name() -> void:
+	var data: GameData = GameData.load_all()
+	for seed_value: int in 40:
+		var staff: Staff = Staff.create(seed_value)
+		staff.refresh_candidates(data.staff, 4, 0)
+		var names: Dictionary = {}
+		for candidate: Employee in staff.candidates:
+			assert_false(names.has(candidate.name), "doublon %s (seed %d)" % [candidate.name, seed_value])
+			names[candidate.name] = true

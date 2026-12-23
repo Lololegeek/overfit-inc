@@ -92,9 +92,26 @@ func refresh_candidates(settings: StaffSettings, tier_index: int, day: int) -> v
 	for i: int in settings.candidates:
 		var role: StaffRole = roles[rng.next_int_range(0, roles.size() - 1)]
 		var quirk: StaffQuirk = quirks[rng.next_int_range(0, quirks.size() - 1)]
-		var name: String = "%s %s" % [Provider.pick_line(settings.first_names, rng), Provider.pick_line(settings.last_names, rng)]
+		var name: String = _fresh_name(settings)
 		candidates.append(Employee.new(_take_id(), name, role.id, quirk.id,
 				rng.next_int_range(role.salary_cents.x, role.salary_cents.y)))
+
+
+## Prénom et nom tirés au hasard, sans doublon parmi l'équipe et les candidats.
+func _fresh_name(settings: StaffSettings) -> String:
+	var name: String = ""
+	for attempt: int in 8:
+		name = "%s %s" % [Provider.pick_line(settings.first_names, rng), Provider.pick_line(settings.last_names, rng)]
+		if not _name_taken(name):
+			return name
+	return name
+
+
+func _name_taken(name: String) -> bool:
+	for person: Employee in candidates + employees:
+		if person.name == name:
+			return true
+	return false
 
 
 ## Embauche un candidat de la semaine.
