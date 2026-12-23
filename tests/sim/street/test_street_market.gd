@@ -116,3 +116,25 @@ func test_team_treats_need_a_team_and_move_morale() -> void:
 		if outcome.success:
 			return
 	fail_test("Le plateau kebab finit toujours par arriver.")
+
+
+func test_robot_care_needs_robots_and_calms_them_for_a_while() -> void:
+	var refused: StreetOutcome = _company.buy_street_item(&"kevin_gpu", &"robot_grease", 5, 100)
+	assert_false(refused.error.is_empty(), "Pas de graisse sans robots.")
+	var line: RobotLine = RobotLine.new()
+	line.id = 1
+	line.chassis_id = &"aspi"
+	line.units = 3
+	_company.robots.lines.append(line)
+	_company.street.rng = RngService.new(1)
+	_company.street.robot_factor_value = 1.0
+	_company.street.robot_until_day = -1
+	var item: StreetItem = _data.street.find_shop(&"alibubba_relay").find_item(&"robot_gps")
+	item.fail_chance = 0.0
+	_company.buy_street_item(&"alibubba_relay", &"robot_gps", 5, 100)
+	item.fail_chance = 0.15
+	assert_almost_eq(_company.street.robot_factor(), 0.4, 0.001)
+	_company.street.end_day(16)
+	assert_eq(_company.street.robot_factor(), 1.0, "L'effet s'arrête après 10 jours.")
+	var restored: Company = CompanyCodec.decode(CompanyCodec.encode(_company), _data)
+	assert_eq(restored.street.robot_until_day, 15)

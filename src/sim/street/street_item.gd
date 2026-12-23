@@ -3,11 +3,14 @@ extends RefCounted
 ## Article d'une boutique de la rue (data/street_shops.json) : moins cher que
 ## les applis du PC, mais il peut rater. `value` dépend de l'effet :
 ## gain en euros (cash), points (reputation, hype), bonus de vitesse du labo
-## (lab_speed, en part : 0.4 = +40 %) ou facteur de pannes (outage, < 1 = mieux).
+## (lab_speed, en part : 0.4 = +40 %), facteur de pannes (outage, < 1 = mieux) ou
+## facteur de bêtises des robots (robot_care, < 1 = mieux).
 ## Un échec peut frapper ailleurs (`fail_effect`) : le minage sur GPU volés
 ## rapporte de l'argent, la descente de police coûte de la réputation.
 
-const EFFECTS: Array[StringName] = [&"cash", &"reputation", &"hype", &"lab_speed", &"outage", &"morale"]
+const EFFECTS: Array[StringName] = [&"cash", &"reputation", &"hype", &"lab_speed", &"outage", &"morale", &"robot_care"]
+## Effets temporaires, qui demandent une durée (« days »).
+const TIMED_EFFECTS: Array[StringName] = [&"lab_speed", &"outage", &"robot_care"]
 
 var id: StringName
 var name: String
@@ -37,7 +40,7 @@ static func from_dict(data: Dictionary, context: String, reader: DataReader) -> 
 		reader.add_error(context, "effet inconnu « %s »" % item.effect)
 	item.value = reader.read_float(data, "value", context)
 	item.days = reader.read_int(data, "days", context, 0, 365) if data.has("days") else 0
-	if (item.effect == &"lab_speed" or item.effect == &"outage") and item.days <= 0:
+	if TIMED_EFFECTS.has(item.effect) and item.days <= 0:
 		reader.add_error(context, "« days » obligatoire pour l'effet %s" % item.effect)
 	item.fail_chance = reader.read_float(data, "fail_chance", context, 0.0, 1.0)
 	item.fail_effect = StringName(reader.read_optional_string(data, "fail_effect", context, String(item.effect)))

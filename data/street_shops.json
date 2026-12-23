@@ -47,6 +47,18 @@
             "fail_chance": 0.7,
             "success_lines": ["Une carte réseau 100 Gb neuve dedans ! Revendue 400 € sur Leboncoin.", "Un vieux disque dur avec un portefeuille Bitcoin oublié : 400 € !"],
             "fail_lines": ["Dedans : 300 câbles VGA et une souris à boule.", "Le carton contenait un autre carton. Et un chat, qui est reparti."]
+          },
+          {
+            "id": "robot_grease",
+            "name": "Graisse pour robots (presque bio)",
+            "description": "Moins de bêtises de vos robots pendant 7 jours.",
+            "price_eur": 80,
+            "effect": "robot_care",
+            "value": 0.5,
+            "fail_chance": 0.2,
+            "success_lines": ["Les robots glissent mieux, réfléchissent mieux, et sentent le beurre de cacahuète.", "L'aspirateur ronronne de bonheur. Il n'a rien aspiré de travers depuis une heure. Un record."],
+            "fail_lines": ["C'était de la margarine. Les robots ont attiré tous les pigeons du quartier."],
+            "days": 7
           }
         ]
       },
@@ -95,6 +107,18 @@
             "success_lines": ["Les clients ont reçu leur mug. Trois ont pleuré de joie.", "Mugs livrés. Un client en a fait sa photo de profil."],
             "fail_lines": ["Les mugs fuient. Les clients aussi."],
             "fail_value": -1.0
+          },
+          {
+            "id": "robot_gps",
+            "name": "Colliers GPS pour robots",
+            "description": "Bien moins de bêtises (et de fugues) pendant 10 jours.",
+            "price_eur": 150,
+            "effect": "robot_care",
+            "value": 0.4,
+            "fail_chance": 0.15,
+            "success_lines": ["Chaque robot a son collier. Ils se sentent surveillés, donc ils se tiennent bien.", "Le suivi en direct est installé. Un drone a été repéré à la boulangerie. Il a fait demi-tour, penaud."],
+            "fail_lines": ["Les colliers étaient pour chats. Ils miaulent quand les robots tournent à gauche."],
+            "days": 10
           }
         ]
       },

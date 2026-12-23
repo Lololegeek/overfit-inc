@@ -12,6 +12,9 @@ var lab_bonus: float = 0.0
 var lab_until_day: int = -1
 var outage_factor_value: float = 1.0
 var outage_until_day: int = -1
+## Bêtises des robots (entretien acheté dans la rue) : facteur et dernier jour.
+var robot_factor_value: float = 1.0
+var robot_until_day: int = -1
 ## Dernier jour d'achat par article (« shop:item »).
 var bought_day: Dictionary[String, int] = {}
 var purchases: int = 0
@@ -33,6 +36,11 @@ func outage_factor() -> float:
 	return outage_factor_value if today <= outage_until_day else 1.0
 
 
+## Multiplicateur des bêtises des robots dû aux achats de la rue (< 1 : moins de bêtises).
+func robot_factor() -> float:
+	return robot_factor_value if today <= robot_until_day else 1.0
+
+
 func can_buy(shop_id: StringName, item_id: StringName, day: int) -> bool:
 	return int(bought_day.get(_key(shop_id, item_id), -1)) != day
 
@@ -47,6 +55,8 @@ func buy(company: Company, shop_id: StringName, item_id: StringName, day: int, t
 		return StreetOutcome.refused("Rupture de stock : revenez demain.")
 	if item.effect == &"morale" and company.staff.employees.is_empty():
 		return StreetOutcome.refused("Il faut une équipe à régaler. Pour l'instant, c'est vous et le serveur.")
+	if item.effect == &"robot_care" and company.robots.units_total() == 0:
+		return StreetOutcome.refused("Pas encore de robots à bichonner. Revenez quand l'atelier tourne.")
 	if not company.sandbox and not company.ledger.can_afford(item.price_cents):
 		return StreetOutcome.refused("Pas assez d'argent, même pour ici.")
 	company.ledger.debit(item.price_cents, &"street", "%s : %s" % [shop.name, item.name], tick)
@@ -87,6 +97,9 @@ func _apply(company: Company, item: StreetItem, effect: StringName, amount: floa
 		&"outage":
 			outage_factor_value = minf(amount, outage_factor_value if day <= outage_until_day else 1.0)
 			outage_until_day = maxi(outage_until_day, day + item.days)
+		&"robot_care":
+			robot_factor_value = minf(amount, robot_factor_value if day <= robot_until_day else 1.0)
+			robot_until_day = maxi(robot_until_day, day + item.days)
 
 
 func to_dict() -> Dictionary:
@@ -97,6 +110,8 @@ func to_dict() -> Dictionary:
 		"lab_until_day": lab_until_day,
 		"outage_factor": outage_factor_value,
 		"outage_until_day": outage_until_day,
+		"robot_factor": robot_factor_value,
+		"robot_until_day": robot_until_day,
 		"bought_day": bought_day.duplicate(),
 		"purchases": purchases,
 	}
@@ -109,6 +124,8 @@ func load_dict(data: Dictionary) -> void:
 	lab_until_day = SaveRead.int_of(data, "lab_until_day", -1)
 	outage_factor_value = SaveRead.float_of(data, "outage_factor", 1.0)
 	outage_until_day = SaveRead.int_of(data, "outage_until_day", -1)
+	robot_factor_value = SaveRead.float_of(data, "robot_factor", 1.0)
+	robot_until_day = SaveRead.int_of(data, "robot_until_day", -1)
 	purchases = SaveRead.int_of(data, "purchases", 0)
 	bought_day.clear()
 	var raw: Dictionary = SaveRead.dict(data, "bought_day")
