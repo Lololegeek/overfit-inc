@@ -130,6 +130,28 @@ func buy_megaproject(id: StringName) -> String:
 	return _notify(company.buy_megaproject(id, time.clock.tick()))
 
 
+# --- Atelier de robots ---------------------------------------------------------
+
+func design_robot(name: String, chassis_id: StringName, job_id: StringName, model_id: StringName, quant_id: StringName) -> String:
+	return _notify(company.robots.design(company, name, chassis_id, job_id, model_id, quant_id))
+
+
+func build_robots(line_id: int, count: int) -> String:
+	return _notify(company.robots.build(company, line_id, count, time.clock.day(), time.clock.tick()))
+
+
+func set_robot_job(line_id: int, job_id: StringName) -> String:
+	return _notify(company.robots.set_job(company, line_id, job_id))
+
+
+func reflash_robots(line_id: int, model_id: StringName, quant_id: StringName) -> String:
+	return _notify(company.robots.reflash(company, line_id, model_id, quant_id))
+
+
+func scrap_robots(line_id: int) -> String:
+	return _notify(company.robots.scrap(company, line_id, time.clock.tick()))
+
+
 func hire(candidate_id: int) -> String:
 	return _notify(company.hire(candidate_id, time.clock.day()))
 

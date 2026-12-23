@@ -18,6 +18,7 @@ const PITCHR: StringName = &"pitchr"
 const OVERFIT_CLOUD: StringName = &"overfit_cloud"
 const FOLIES: StringName = &"folies"
 const PIOUPIOU: StringName = &"pioupiou"
+const ROBOFAB: StringName = &"robofab"
 
 
 static func all() -> Array[OsApp]:
@@ -34,6 +35,8 @@ static func all() -> Array[OsApp]:
 				Color(0.3, 0.86, 0.98), Vector2(960, 780), ProductsPage),
 		OsApp.new(LAB, "Labo", "Entraîner vos propres modèles", "LAB",
 				Color(0.4, 0.86, 0.72), Vector2(960, 760), LabPage),
+		OsApp.new(ROBOFAB, "RoboFab", "Concevoir et fabriquer des robots qui tournent avec l'IA", "BOT",
+				Color(0.98, 0.7, 0.28), Vector2(980, 800), RobotsPage),
 		OsApp.new(BANK, "Banque", "Trésorerie, bilan et transactions", "€",
 				Color(0.93, 0.66, 0.26), Vector2(920, 660), FinancePage),
 		OsApp.new(CLOUD_SHOP, "CloudShop", "Louer des serveurs chez les hébergeurs", "VPS",
