@@ -28,6 +28,14 @@ func _init() -> void:
 		_icons[app.id] = item
 
 
+## Largeur prise par `count` icônes rangées en colonnes dans `height` pixels.
+static func width_for(count: int, height: float) -> float:
+	var separation: float = 8.0
+	var per_column: int = maxi(1, floori((height + separation) / (DesktopIcon.SIZE.y + separation)))
+	var columns: int = ceili(float(count) / per_column)
+	return MARGIN + columns * DesktopIcon.SIZE.x + (columns - 1) * separation
+
+
 func icon_of(app_id: StringName) -> DesktopIcon:
 	return _icons.get(app_id) as DesktopIcon
 

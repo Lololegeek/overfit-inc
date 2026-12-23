@@ -53,7 +53,7 @@ func open_app(app_id: StringName) -> OsWindow:
 	if should_maximize(app.window_size):
 		window.maximize(size)
 	else:
-		window.move_to(_cascade_position())
+		window.move_to(_cascade_position(app.window_size))
 	_windows[app_id] = window
 	_order.append(app_id)
 	_opened_count += 1
@@ -157,8 +157,15 @@ func _fit_maximized() -> void:
 			window.maximize(size)
 
 
-func _cascade_position() -> Vector2:
-	return CASCADE_ORIGIN + CASCADE_STEP * float(_opened_count % CASCADE_SLOTS)
+## En cascade, à droite des colonnes d'icônes du bureau quand la place le
+## permet (sinon on recule, sans sortir de l'écran).
+func _cascade_position(window_size: Vector2) -> Vector2:
+	var icons: float = DesktopIcons.width_for(OsApps.all().size(), size.y - 2.0 * DesktopIcons.MARGIN) + 16.0
+	var origin: Vector2 = Vector2(maxf(CASCADE_ORIGIN.x, icons), CASCADE_ORIGIN.y)
+	var at: Vector2 = origin + CASCADE_STEP * float(_opened_count % CASCADE_SLOTS)
+	at.x = clampf(at.x, 0.0, maxf(0.0, size.x - window_size.x - 8.0))
+	at.y = clampf(at.y, 0.0, maxf(0.0, size.y - window_size.y))
+	return at
 
 
 ## Un clic n'importe où dans une fenêtre la met au premier plan, avant que le
