@@ -676,6 +676,9 @@ func end_day(day: int, tick: int) -> DayReport:
 	tier.check(tier_progress_cents(), data.tiers, report)
 	if report.tier_reached >= 0:
 		mailbox.add(MailWriter.tier_mail(data.tiers.at(report.tier_reached), day))
+	var tip: MailMessage = FeatureTips.end_day(self, day)
+	if tip != null:
+		report.lines.append("Mail · %s : %s" % [tip.from_name, tip.subject])
 	stats.days_played = maxi(stats.days_played, day + 1)
 	stats.record_season_rank(report.season_rank, funding.is_public)
 	stats.outages += report.outages

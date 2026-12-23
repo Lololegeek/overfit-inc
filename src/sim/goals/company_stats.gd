@@ -25,6 +25,8 @@ var parties_thrown: int = 0
 ## Argent investi (labo, lieux, matériel, moins les reventes), en centimes.
 ## Investir ne fait pas reculer vers le palier suivant.
 var invested_cents: int = 0
+## Mails « astuce » déjà envoyés (`FeatureTips`).
+var tips_sent: Array[String] = []
 
 
 func record_season_rank(rank: int, listed: bool = false) -> void:
@@ -40,7 +42,7 @@ func to_dict() -> Dictionary:
 		"best_season_rank": best_season_rank, "best_listed_season_rank": best_listed_season_rank, "days_played": days_played,
 		"trained_models": trained_models, "servers_built": servers_built,
 		"staff_hired": staff_hired, "outages": outages, "staff_fired": staff_fired,
-		"parties_thrown": parties_thrown, "invested_cents": invested_cents,
+		"parties_thrown": parties_thrown, "invested_cents": invested_cents, "tips_sent": tips_sent,
 	}
 
 
@@ -58,4 +60,5 @@ static func from_dict(data: Dictionary) -> CompanyStats:
 	stats.staff_fired = SaveRead.int_of(data, "staff_fired")
 	stats.parties_thrown = SaveRead.int_of(data, "parties_thrown")
 	stats.invested_cents = SaveRead.int_of(data, "invested_cents")
+	stats.tips_sent = SaveRead.texts(data, "tips_sent")
 	return stats
