@@ -20,6 +20,8 @@ const FOLIES: StringName = &"folies"
 const PIOUPIOU: StringName = &"pioupiou"
 const ROBOFAB: StringName = &"robofab"
 const AGENTOPS: StringName = &"agentops"
+const PERSONA: StringName = &"persona"
+const BIDULE: StringName = &"bidule"
 
 
 static func all() -> Array[OsApp]:
@@ -36,6 +38,10 @@ static func all() -> Array[OsApp]:
 				Color(0.3, 0.86, 0.98), Vector2(960, 780), ProductsPage),
 		OsApp.new(LAB, "Labo", "Entraîner vos propres modèles", "LAB",
 				Color(0.4, 0.86, 0.72), Vector2(960, 760), LabPage),
+		OsApp.new(PERSONA, "Persona", "Vendre votre propre assistant IA au grand public", "PA",
+				Color(0.96, 0.46, 0.7), Vector2(980, 800), PersonaPage),
+		OsApp.new(BIDULE, "Bidule", "Concevoir et fabriquer des gadgets IA à vendre", "GAD",
+				Color(0.48, 0.66, 1.0), Vector2(980, 800), GadgetsPage),
 		OsApp.new(AGENTOPS, "AgentOps", "Des agents IA autonomes qui bossent pour vous", "AG",
 				Color(0.55, 0.9, 0.55), Vector2(980, 800), AgentsPage),
 		OsApp.new(ROBOFAB, "RoboFab", "Concevoir et fabriquer des robots qui tournent avec l'IA", "BOT",

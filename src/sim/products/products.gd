@@ -165,8 +165,8 @@ func quality_on(company: Company, deployment_id: StringName) -> float:
 func _check(company: Company, deployment_id: StringName, prompt_tokens: int, output_tokens: int,
 		min_stream_tps: float, max_response_s: float) -> SlaResult:
 	var deployment: Deployment = company.find_deployment(deployment_id)
-	var concurrent: int = load_slots_on(deployment_id) + company.agents.load_slots_on(company.data.agents, deployment_id)
-	var kv_tokens: int = kv_tokens_on(deployment_id, company.data.products) + company.agents.kv_tokens_on(company.data.agents, deployment_id)
+	var concurrent: int = load_slots_on(deployment_id) + company.side_load_slots(deployment_id)
+	var kv_tokens: int = kv_tokens_on(deployment_id, company.data.products) + company.side_kv_tokens(deployment_id)
 	for contract: Contract in company.active_contracts():
 		if contract.deployment_id == deployment_id:
 			concurrent += contract.workload.concurrent_requests

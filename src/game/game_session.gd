@@ -171,6 +171,50 @@ func remove_agent(agent_id: int) -> String:
 	return _notify(company.agents.remove(agent_id))
 
 
+# --- Assistants et gadgets grand public ---------------------------------------
+
+func launch_assistant(name: String, persona_id: StringName, skills: Array[StringName], deployment_id: StringName,
+		price_cents: int) -> String:
+	return _notify(AssistantDesk.launch(company, name, persona_id, skills, deployment_id, price_cents, time.clock.tick()))
+
+
+func set_assistant_price(assistant_id: int, price_cents: int) -> String:
+	return _notify(AssistantDesk.set_price(company, assistant_id, price_cents))
+
+
+func set_assistant_online(assistant_id: int, online: bool) -> String:
+	return _notify(AssistantDesk.set_online(company, assistant_id, online))
+
+
+func move_assistant(assistant_id: int, deployment_id: StringName) -> String:
+	return _notify(AssistantDesk.move(company, assistant_id, deployment_id))
+
+
+func remove_assistant(assistant_id: int) -> String:
+	return _notify(AssistantDesk.remove(company, assistant_id))
+
+
+func design_gadget(name: String, form_id: StringName, options: Array[StringName], assistant_id: int,
+		price_cents: int) -> String:
+	return _notify(GadgetDesk.design(company, name, form_id, options, assistant_id, price_cents, time.clock.tick()))
+
+
+func order_gadgets(gadget_id: int, units: int) -> String:
+	return _notify(GadgetDesk.order(company, gadget_id, units, time.clock.day(), time.clock.tick()))
+
+
+func set_gadget_price(gadget_id: int, price_cents: int) -> String:
+	return _notify(GadgetDesk.set_price(company, gadget_id, price_cents))
+
+
+func set_gadget_on_sale(gadget_id: int, on_sale: bool) -> String:
+	return _notify(GadgetDesk.set_on_sale(company, gadget_id, on_sale))
+
+
+func remove_gadget(gadget_id: int) -> String:
+	return _notify(GadgetDesk.remove(company, gadget_id))
+
+
 func hire(candidate_id: int) -> String:
 	return _notify(company.hire(candidate_id, time.clock.day()))
 

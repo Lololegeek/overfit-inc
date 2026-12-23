@@ -14,6 +14,9 @@ const PODIUM_SIZE: int = 3
 var rng: RngService
 var posts: Array[FeedPost] = []
 var _megaprojects_seen: int = 0
+## Assistants et gadgets grand public déjà annoncés (prochains numéros vus).
+var _assistants_seen: int = 1
+var _gadgets_seen: int = 1
 ## Dernier jour où le joueur a publié, et dernier jour avec une panne.
 var last_player_day: int = -1
 var last_outage_day: int = -1
@@ -125,6 +128,12 @@ func _triggers(company: Company, report: DayReport, day: int) -> Array[StringNam
 	if owned > _megaprojects_seen:
 		result.append(&"megaproject")
 	_megaprojects_seen = owned
+	if company.store.next_assistant_id > _assistants_seen:
+		result.append(&"assistant_launch")
+	_assistants_seen = company.store.next_assistant_id
+	if company.store.next_gadget_id > _gadgets_seen:
+		result.append(&"gadget_launch")
+	_gadgets_seen = company.store.next_gadget_id
 	return result
 
 
@@ -146,6 +155,7 @@ func to_dict() -> Dictionary:
 	for post: FeedPost in posts:
 		raw.append(post.to_dict())
 	return {"rng": rng.to_dict(), "posts": raw, "megaprojects_seen": _megaprojects_seen,
+			"assistants_seen": _assistants_seen, "gadgets_seen": _gadgets_seen,
 			"last_player_day": last_player_day, "last_outage_day": last_outage_day,
 			"published": published, "backfires": backfires}
 
@@ -153,6 +163,8 @@ func to_dict() -> Dictionary:
 func load_dict(data: Dictionary) -> void:
 	rng = RngService.from_dict(SaveRead.dict(data, "rng"))
 	_megaprojects_seen = SaveRead.int_of(data, "megaprojects_seen")
+	_assistants_seen = SaveRead.int_of(data, "assistants_seen", 1)
+	_gadgets_seen = SaveRead.int_of(data, "gadgets_seen", 1)
 	last_player_day = SaveRead.int_of(data, "last_player_day", -1)
 	last_outage_day = SaveRead.int_of(data, "last_outage_day", -1)
 	published = SaveRead.int_of(data, "published")

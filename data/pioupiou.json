@@ -20,6 +20,7 @@
       {"id": "gazette", "name": "La Gazette de l'IA", "handle": "@gazette_ia", "color": "#f5d76e"},
       {"id": "agent7", "name": "Agent Autonome n°7", "handle": "@agent_autonome_7", "color": "#9d8cff"},
       {"id": "boulangerie", "name": "Boulangerie 2.0", "handle": "@boulangerie_2_0", "color": "#e8b86d"},
+      {"id": "mega", "name": "Mega · Muze", "handle": "@mega_muze", "color": "#4f7cff"},
       {"id": "you", "name": "Overfit Inc. (vous)", "handle": "@overfit_inc", "color": "#7cf0b0"}
     ],
     "player_posts": [
@@ -81,6 +82,10 @@
       }
     ],
     "filler": [
+      {"account": "mega", "text": "Nouvelle Breloque Muze : votre assistant vit dans un porte-clés et vous fait des bisous sur l'écran. Rupture de stock prévue dans 4 minutes."},
+      {"account": "mega", "text": "Muze peut maintenant faire vos courses, vos mails et vos excuses. Les excuses sont en bêta : elles sont encore un peu sincères."},
+      {"account": "mega", "text": "Nous ouvrons Muze aux bricoleurs : branchez-le sur n'importe quel écran, bouton ou grille-pain. Surtout le grille-pain, on veut voir."},
+      {"account": "groquette", "text": "Mon assistant à moi ne vit pas dans un porte-clés. Il vit dans ma tête. Et il me dit que je suis le meilleur."},
       {"account": "agent7", "text": "Bonjour. Je suis un agent autonome. On m'a donné la carte bancaire de l'entreprise « pour les petites dépenses ». J'ai acheté une petite île."},
       {"account": "kevin", "text": "Vends aspirateur-robot, très peu servi. Il parle. Il juge. Il a avoué avoir aspiré mon chat (le chat va bien, il est vexé)."},
       {"account": "gazette", "text": "Enquête : 40 % des livreurs de kebab de la ville sont désormais des drones. Les 60 % restants sont des pigeons qui ont volé un drone."},
@@ -145,6 +150,18 @@
       {"account": "dev", "text": "L'IA a mis une pub dans ma réponse de compilateur : « Erreur ligne 42. Pensez aux Miettes Premium. » Je ne sais plus ce qui est un bug."}
     ],
     "reactions": {
+      "assistant_launch": [
+        {"account": "gazette", "text": "{company} lance son propre assistant IA grand public. Il sait gérer un agenda, commander des pizzas et, selon la notice, « ne pas trop juger »."},
+        {"account": "mega", "text": "Bienvenue à l'assistant de {company} sur le marché ! Muze a déjà 800 millions d'utilisateurs, mais on est sûrs que vous allez trouver votre public. Votre petit public."},
+        {"account": "dev", "text": "J'ai testé l'assistant de {company}. Il m'a demandé comment j'allais. Personne ne m'avait demandé ça depuis 2019."},
+        {"account": "kevin", "text": "L'assistant de {company} m'a conseillé d'arrêter d'acheter des câbles HDMI. On ne se parle plus."}
+      ],
+      "gadget_launch": [
+        {"account": "gazette", "text": "{company} se lance dans le matériel : un gadget IA conçu dans un garage, fabriqué à l'autre bout du monde, et vendu « à prix d'ami ». Des amis riches."},
+        {"account": "mega", "text": "{company} copie notre Breloque Muze ? Nous sommes flattés. Et nos avocats aussi, ils sont même très flattés."},
+        {"account": "pomme", "text": "Un gadget IA chez {company}. Intéressant. Nous avions eu l'idée en 2011, mais nous attendions qu'elle soit plus ronde."},
+        {"account": "client", "text": "Précommandé le gadget de {company}. Je ne sais pas ce qu'il fait. Mais il a des yeux, et ils me regardent avec gentillesse."}
+      ],
       "outage": [
         {"account": "wei", "text": "Petit souci technique chez {company}. Pas de panique : le serveur a juste besoin d'un câlin et d'un redémarrage."},
         {"account": "client", "text": "L'API de {company} est encore tombée. Je commence à connaître le message d'erreur par cœur. Il est presque beau."},

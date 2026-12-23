@@ -1,6 +1,7 @@
 class_name MachineStats
 extends RefCounted
-## Mesures des objectifs et trophées sur les robots et les agents IA.
+## Mesures des objectifs et trophées sur les robots, les agents IA, les
+## assistants vendus au public et les gadgets IA.
 
 
 static func measure(company: Company, type: StringName) -> float:
@@ -26,4 +27,10 @@ static func measure(company: Company, type: StringName) -> float:
 			for agent: Agent in company.agents.agents:
 				total += agent.incidents
 			return total
+		GoalCondition.ASSISTANT_USERS:
+			return company.store.subscribers()
+		GoalCondition.GADGETS_SOLD:
+			return company.store.gadgets_sold()
+		GoalCondition.GADGET_DESIGNS:
+			return company.store.next_gadget_id - 1
 	return 0.0

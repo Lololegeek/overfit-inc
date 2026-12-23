@@ -33,6 +33,7 @@ var acquisitions: AcquisitionSettings
 var challenges: ChallengeCatalog
 var robots: RobotSettings
 var agents: AgentSettings
+var consumer: ConsumerSettings
 var _errors: Array[String] = []
 
 
@@ -69,6 +70,7 @@ static func load_all() -> GameData:
 	data.challenges = ChallengeCatalog.load_file(reader)
 	data.robots = RobotSettings.load_file(reader)
 	data.agents = AgentSettings.load_file(reader)
+	data.consumer = ConsumerSettings.load_file(reader)
 	data._errors = reader.errors()
 	return data
 

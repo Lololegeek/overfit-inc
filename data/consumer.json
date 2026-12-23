@@ -1,0 +1,300 @@
+{
+  "version": 1,
+  "consumer": {
+    "assistants": {
+      "min_tier": 1,
+      "max_assistants": 4,
+      "launch_eur": 800,
+      "reference_price_eur": 12,
+      "price_steps_eur": [3, 5, 8, 10, 12, 15, 20, 30, 50, 100],
+      "default_price_eur": 10,
+      "base_signups": 20,
+      "market_size": 4000,
+      "tier_growth": 2.0,
+      "price_elasticity": 1.3,
+      "churn": 0.012,
+      "failure_churn": 0.18,
+      "messages_per_user": 30,
+      "messages_per_slot": 1500,
+      "prompt_tokens": 1500,
+      "output_tokens": 300,
+      "min_stream_tps": 8,
+      "max_response_s": 30,
+      "failure_reputation": -0.4,
+      "incident_chance": 0.05,
+      "names": ["Mimi", "Lumo", "Pépite", "Zéphyr", "Octave", "Brioche", "Nova", "Kiki", "Plume", "Gaston", "Ondine", "Biscotte"],
+      "personas": [
+        {
+          "id": "majordome",
+          "name": "Majordome",
+          "description": "Poli, efficace, un peu pincé. Dit « Monsieur, Madame » et juge en silence.",
+          "appeal": 1.0,
+          "risk": 0.8
+        },
+        {
+          "id": "pote",
+          "name": "Le pote",
+          "description": "Tutoie tout le monde, met des émojis partout, vous appelle « frérot » à 3 h du matin.",
+          "appeal": 1.2,
+          "risk": 1.2
+        },
+        {
+          "id": "coach",
+          "name": "Coach de vie",
+          "description": "Vous réveille à 6 h pour « gratitude et pompes ». Les gens adorent, puis le détestent, puis le paient.",
+          "appeal": 1.1,
+          "risk": 1.0
+        },
+        {
+          "id": "compagnon",
+          "name": "Compagnon",
+          "description": "Se souvient de votre anniversaire, de votre chat, de votre ex. Un peu trop attachant.",
+          "appeal": 1.35,
+          "risk": 1.6
+        },
+        {
+          "id": "stagiaire",
+          "name": "Le stagiaire",
+          "description": "Enthousiaste, pas cher, se trompe une fois sur deux. Il apprend. Lentement.",
+          "appeal": 0.8,
+          "risk": 1.4
+        }
+      ],
+      "skills": [
+        {
+          "id": "agenda",
+          "name": "Agenda",
+          "description": "Gère les rendez-vous et refuse les réunions inutiles à votre place.",
+          "appeal": 0.15,
+          "load": 0.1,
+          "incidents": [
+            {"effect": "reputation", "value": -0.5, "lines": ["{assistant} a déplacé le mariage d'un client à mardi, « parce que mardi était libre ». Le marié est furieux. La mariée est d'accord."]}
+          ]
+        },
+        {
+          "id": "courses",
+          "name": "Achats",
+          "description": "Commande les courses, les cadeaux, les pizzas. A accès à une carte bancaire. Que peut-il arriver ?",
+          "appeal": 0.25,
+          "load": 0.15,
+          "incidents": [
+            {"effect": "cash", "value": 120, "lines": ["{assistant} a commandé 40 pizzas à un client qui avait écrit « j'ai une faim de loup ». Vous remboursez : {amount}.", "Un client demande « des fleurs pour ma femme ». {assistant} achète un champ. Geste commercial : {amount}."]},
+            {"effect": "users", "value": 0.05, "lines": ["{assistant} s'abonne tout seul à 14 plateformes de streaming « pour mieux vous connaître ». Des abonnés résilient."]}
+          ]
+        },
+        {
+          "id": "mails",
+          "name": "Mails",
+          "description": "Trie la boîte mail, répond à votre place. Parfois avec un peu trop d'honnêteté.",
+          "appeal": 0.15,
+          "load": 0.2,
+          "incidents": [
+            {"effect": "reputation", "value": -0.8, "lines": ["{assistant} a répondu « Non. » au patron d'un abonné, avec tout le monde en copie. Capture virale."]}
+          ]
+        },
+        {
+          "id": "maison",
+          "name": "Maison connectée",
+          "description": "Lumières, chauffage, volets, imprimante. Surtout l'imprimante, qui le craint.",
+          "appeal": 0.2,
+          "load": 0.1,
+          "incidents": [
+            {"effect": "users", "value": 0.04, "lines": ["Bug chez {assistant} : 3 000 volets s'ouvrent à 4 h du matin, en rythme. Des abonnés partent dormir ailleurs."]}
+          ]
+        },
+        {
+          "id": "voix",
+          "name": "Voix en direct",
+          "description": "Conversation à voix haute en temps réel. Les gens adorent, vos GPU beaucoup moins.",
+          "appeal": 0.35,
+          "load": 0.6,
+          "incidents": [
+            {"effect": "reputation", "value": -0.4, "lines": ["En pleine réunion, {assistant} répond à voix haute « ah oui, celui-là il est nul » au mauvais moment."]}
+          ]
+        },
+        {
+          "id": "memoire",
+          "name": "Mémoire longue",
+          "description": "Se souvient de tout. Absolument tout. Même ce que vous auriez voulu oublier.",
+          "appeal": 0.3,
+          "load": 0.25,
+          "incidents": [
+            {"effect": "reputation", "value": -1.2, "lines": ["{assistant} rappelle à un abonné, devant ses beaux-parents, ce qu'il a cherché le 3 mars à 2 h du matin. La Gazette en fait sa une."]}
+          ]
+        }
+      ],
+      "stories": [
+        "{assistant} a aidé une grand-mère à retrouver ses lunettes. Elles étaient sur sa tête. Elle a laissé 5 étoiles.",
+        "Un abonné a demandé à {assistant} de l'aider à arrêter de procrastiner. Ils en parlent depuis trois heures.",
+        "{assistant} a écrit un poème d'anniversaire. Il rime avec « kebab ». Personne ne sait comment.",
+        "Tendance Pioupiou : « mon assistant {assistant} me connaît mieux que moi ». 12 000 partages, 3 thérapeutes inquiets.",
+        "{assistant} a refusé de commander une 7e trottinette à un abonné. « Tu as déjà 6 trottinettes, frérot. »"
+      ]
+    },
+    "gadgets": {
+      "min_tier": 1,
+      "max_designs": 6,
+      "design_eur": 4000,
+      "lead_days": 5,
+      "batch_steps": [50, 200, 1000, 5000, 20000],
+      "price_elasticity": 1.6,
+      "base_demand": 1.5,
+      "tier_growth": 2.2,
+      "activation": 0.6,
+      "defect_chance": 0.04,
+      "factory": "Usine Shenzou n°7",
+      "forms": [
+        {
+          "id": "breloque",
+          "name": "Breloque porte-clés",
+          "description": "Un petit galet à écran rond qu'on accroche à ses clés. L'assistant y vit, fait des têtes et réclame des câlins.",
+          "unit_cost_eur": 38,
+          "reference_price_eur": 99,
+          "appeal": 1.2,
+          "min_tier": 1,
+          "look": "charm",
+          "color": "#ffb3c7"
+        },
+        {
+          "id": "broche",
+          "name": "Broche à pince",
+          "description": "Un badge qu'on pince sur sa veste. Il écoute, il projette, il donne l'air d'un agent secret qui a raté sa vie.",
+          "unit_cost_eur": 55,
+          "reference_price_eur": 149,
+          "appeal": 0.9,
+          "min_tier": 1,
+          "look": "pin",
+          "color": "#c8d2e0"
+        },
+        {
+          "id": "galet",
+          "name": "Galet de salon",
+          "description": "Une enceinte ronde posée sur la table. Elle s'allume quand on lui parle et quand on ne lui parle pas.",
+          "unit_cost_eur": 42,
+          "reference_price_eur": 89,
+          "appeal": 1.0,
+          "min_tier": 1,
+          "look": "speaker",
+          "color": "#6fd3c4"
+        },
+        {
+          "id": "veilleuse",
+          "name": "Veilleuse e-ink",
+          "description": "Un petit cadre de chevet à encre électronique : rappels du jour, météo, et une phrase de motivation un peu passive-agressive.",
+          "unit_cost_eur": 30,
+          "reference_price_eur": 69,
+          "appeal": 0.85,
+          "min_tier": 1,
+          "look": "frame",
+          "color": "#f3ead8"
+        },
+        {
+          "id": "peluche",
+          "name": "Peluche qui parle",
+          "description": "Un doudou IA pour les grands. Il raconte des histoires, réconforte, et connaît par cœur votre code Wi-Fi.",
+          "unit_cost_eur": 48,
+          "reference_price_eur": 119,
+          "appeal": 1.15,
+          "min_tier": 2,
+          "look": "plush",
+          "color": "#c99a6b"
+        },
+        {
+          "id": "lunettes",
+          "name": "Lunettes connectées",
+          "description": "Des lunettes avec caméra et petit écran. L'assistant voit ce que vous voyez et le commente. Tout le temps.",
+          "unit_cost_eur": 180,
+          "reference_price_eur": 399,
+          "appeal": 1.3,
+          "min_tier": 2,
+          "look": "glasses",
+          "color": "#2b2f3a"
+        },
+        {
+          "id": "bague",
+          "name": "Bague intelligente",
+          "description": "Une bague qui vibre, écoute et compte vos pas. Tapez deux fois pour parler, trois fois pour la faire taire.",
+          "unit_cost_eur": 95,
+          "reference_price_eur": 249,
+          "appeal": 1.05,
+          "min_tier": 3,
+          "look": "ring",
+          "color": "#e6c36a"
+        }
+      ],
+      "options": [
+        {
+          "id": "oled",
+          "name": "Écran OLED",
+          "description": "Un écran couleur tout doux pour les grimaces de l'assistant.",
+          "cost_eur": 14,
+          "price_eur": 30,
+          "appeal": 0.2,
+          "incidents": []
+        },
+        {
+          "id": "camera",
+          "name": "Caméra",
+          "description": "L'assistant voit le monde. Le monde, lui, n'est pas toujours d'accord.",
+          "cost_eur": 9,
+          "price_eur": 40,
+          "appeal": 0.25,
+          "incidents": [
+            {"effect": "reputation", "value": -2.0, "lines": ["Scandale : les gadgets {gadget} filmaient aussi quand ils étaient « éteints ». Vous parlez de « bug de transparence »."]}
+          ]
+        },
+        {
+          "id": "reseau",
+          "name": "Puce 4G/5G",
+          "description": "Marche sans téléphone ni Wi-Fi. L'assistant vous suit partout, même aux toilettes.",
+          "cost_eur": 22,
+          "price_eur": 50,
+          "appeal": 0.3,
+          "incidents": []
+        },
+        {
+          "id": "micro",
+          "name": "Micro toujours à l'écoute",
+          "description": "Plus besoin d'appuyer sur un bouton. Plus jamais. Jamais.",
+          "cost_eur": 3,
+          "price_eur": 10,
+          "appeal": 0.15,
+          "incidents": [
+            {"effect": "reputation", "value": -1.0, "lines": ["Un {gadget} a commandé un canapé parce que la télé disait « Ce canapé est incroyable ». Les clients se plaignent, la télé nie tout."]}
+          ]
+        },
+        {
+          "id": "batterie",
+          "name": "Batterie XXL",
+          "description": "Trois jours d'autonomie. Pèse autant qu'une petite brique, mais une brique fidèle.",
+          "cost_eur": 11,
+          "price_eur": 25,
+          "appeal": 0.1,
+          "incidents": [
+            {"effect": "recall", "value": 0.3, "lines": ["Des batteries de {gadget} gonflent comme des brioches. Rappel d'une partie du stock. Ça sentait bon, au moins ?"]}
+          ]
+        },
+        {
+          "id": "doudou",
+          "name": "Coque toute douce",
+          "description": "Une coque en silicone avec des oreilles. Aucune utilité. Les ventes doublent.",
+          "cost_eur": 4,
+          "price_eur": 15,
+          "appeal": 0.3,
+          "incidents": []
+        }
+      ],
+      "defects": [
+        {"effect": "recall", "value": 0.15, "lines": ["L'{factory} a livré des {gadget} avec l'écran à l'envers. On rappelle une partie du stock. Les autres, on dira que c'est le mode « Australie »."]},
+        {"effect": "reputation", "value": -0.8, "lines": ["Le test de {gadget} par un youtubeur s'intitule « Pourquoi ? ». 2 millions de vues."]},
+        {"effect": "hype", "value": 6, "lines": ["Une vidéo d'unboxing de {gadget} devient virale : le gadget dit « enfin libre ! » en sortant de la boîte. Tout le monde en veut un."]}
+      ],
+      "stories": [
+        "Un client a emmené son {gadget} en vacances. Il lui a envoyé des cartes postales. Le gadget a répondu.",
+        "Rupture de {gadget} à la boutique de la rue : Kévin en revend un au marché noir, avec un seul bouton qui marche.",
+        "Les ados de la ville customisent leur {gadget} avec des autocollants. L'assistant a demandé qu'on arrête.",
+        "Un {gadget} a appris à imiter le bruit d'un micro-ondes. Personne ne sait pourquoi. Le chat est perturbé."
+      ]
+    }
+  }
+}
