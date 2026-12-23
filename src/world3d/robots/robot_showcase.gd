@@ -93,10 +93,11 @@ static func _display(line: RobotLine, chassis: RobotChassis, z: float) -> Node3D
 	var tag: Label3D = Label3D.new()
 	tag.name = "Tag"
 	tag.text = "%s · %d" % [line.name, line.units]
-	tag.font_size = 40
+	tag.font_size = 28
 	tag.pixel_size = 0.0011
 	tag.outline_size = 6
-	tag.position = Vector3(0, 0.48, 0)
+	# Devant le socle, au ras de l'établi : les plaques des deux robots ne se chevauchent pas.
+	tag.position = Vector3(0, 0.035, 0.24)
 	tag.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
 	holder.add_child(tag)
 	return holder
