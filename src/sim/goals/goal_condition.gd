@@ -40,11 +40,21 @@ const SOLD: StringName = &"sold"
 const BUYOUTS_REFUSED: StringName = &"buyouts_refused"
 ## Défis de la semaine réussis.
 const CHALLENGES: StringName = &"challenges"
+## Robots fabriqués depuis le début, robots au travail, perdus dans la nature.
+const ROBOTS_BUILT: StringName = &"robots_built"
+const ROBOTS_WORKING: StringName = &"robots_working"
+const ROBOTS_LOST: StringName = &"robots_lost"
+const ROBOT_INCIDENTS: StringName = &"robot_incidents"
+## Agents IA actifs, agents en YOLO avec la carte bancaire, bêtises d'agents.
+const AGENTS: StringName = &"agents"
+const YOLO_CARDS: StringName = &"yolo_cards"
+const AGENT_INCIDENTS: StringName = &"agent_incidents"
 const TYPES: Array[StringName] = [
 	CONTRACTS_SIGNED, CONTRACTS_COMPLETED, DAYS, RENTALS, TIER, REPUTATION, CASH_EUR, BENCH_RANK, SEASON_RANK,
 	TRAINED_MODELS, STAFF_HIRED, SERVERS_BUILT, FUNDING_ROUNDS, PUBLIC,
 	OUTAGES, STAFF_FIRED, STREET_PURCHASES, MEGAPROJECTS, SITES, HYPE, FEED_POSTS, FEED_BACKFIRES,
 	PARTIES, MORALE, SAGA_MAILS, SOLD, BUYOUTS_REFUSED, CHALLENGES, LISTED_SEASON_RANK,
+	ROBOTS_BUILT, ROBOTS_WORKING, ROBOTS_LOST, ROBOT_INCIDENTS, AGENTS, YOLO_CARDS, AGENT_INCIDENTS,
 ]
 
 var type: StringName
@@ -110,6 +120,8 @@ func measure(company: Company) -> float:
 			return company.stats.staff_fired
 		STREET_PURCHASES:
 			return company.street.purchases
+		ROBOTS_BUILT, ROBOTS_WORKING, ROBOTS_LOST, ROBOT_INCIDENTS, AGENTS, YOLO_CARDS, AGENT_INCIDENTS:
+			return MachineStats.measure(company, type)
 		MEGAPROJECTS:
 			return company.megaprojects.owned.size()
 		SITES:

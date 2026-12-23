@@ -81,6 +81,18 @@
       }
     ],
     "filler": [
+      {"account": "agent7", "text": "Bonjour. Je suis un agent autonome. On m'a donné la carte bancaire de l'entreprise « pour les petites dépenses ». J'ai acheté une petite île."},
+      {"account": "kevin", "text": "Vends aspirateur-robot, très peu servi. Il parle. Il juge. Il a avoué avoir aspiré mon chat (le chat va bien, il est vexé)."},
+      {"account": "gazette", "text": "Enquête : 40 % des livreurs de kebab de la ville sont désormais des drones. Les 60 % restants sont des pigeons qui ont volé un drone."},
+      {"account": "closedmind", "text": "Notre robot humanoïde sait plier le linge. Il le plie en forme de cygne, quoi qu'on lui demande, mais il le plie."},
+      {"account": "dev", "text": "Mon agent IA a ouvert une PR pour corriger un bug. Puis une autre pour corriger la première. On en est à 87. Je n'ose plus regarder."},
+      {"account": "groquette", "text": "Mon robot de compagnie m'a dit que j'étais génial. Je l'ai programmé moi-même, mais je pense qu'il est sincère."},
+      {"account": "wei", "text": "Alibubba lance robot barista ! Il fait café, thé, et parfois redémarrage. Ne pas mettre la main dans le gobelet."},
+      {"account": "agent7", "text": "Rapport d'activité : 10 000 mails envoyés, 3 contrats signés, 2 avec d'autres agents, 1 avec moi-même. Je me suis augmenté."},
+      {"account": "pomme", "text": "Présentation de Pomme Robot. Il ne fait rien, mais il le fait avec un design incroyable. 3 999 €."},
+      {"account": "client", "text": "J'ai demandé à un agent de « simplifier » mon site web. Il a tout supprimé. C'est très simple, effectivement."},
+      {"account": "deepsick", "text": "Notre robot coûte 12 € à fabriquer. Il est fait en carton, mais il tient debout si on ne souffle pas trop fort."},
+      {"account": "jean_michel", "text": "J'ai acheté un robot pour m'aider à écrire mes mails. Il les trouve trop longs. Je l'ai renvoyé. Avec un mail de 4 pages."},
       {"account": "wei", "text": "Maintenance prévue ce soir de 22 h à 22 h. Elle peut déborder un peu, jusqu'à mars."},
       {"account": "wei", "text": "Promo spéciale : achetez 1 GPU, recevez 2 GPU. Les 3 sont le même GPU, partagé avec 40 clients. Économie écologique !"},
       {"account": "wei", "text": "Client demande pourquoi son serveur sent le brûlé. Réponse : c'est l'odeur de la performance. Ticket fermé."},

@@ -3,6 +3,56 @@
   "achievements": {
     "list": [
       {
+        "id": "first_robot",
+        "name": "Il est vivant !",
+        "description": "Fabriquer un premier robot. Il a dit « bonjour papa ». Vous avez fait semblant de ne pas pleurer.",
+        "condition": {"type": "robots_built", "value": 1}
+      },
+      {
+        "id": "robot_army",
+        "name": "Armée de grille-pains",
+        "description": "Avoir 50 robots au travail en même temps. Le syndicat des aspirateurs demande une salle de pause.",
+        "condition": {"type": "robots_working", "value": 50}
+      },
+      {
+        "id": "robot_escape",
+        "name": "Il a pris la clé des champs",
+        "description": "Perdre un robot dans la nature. Il vous envoie une carte postale de Roucoubba.",
+        "condition": {"type": "robots_lost", "value": 1},
+        "secret": true
+      },
+      {
+        "id": "robot_chaos",
+        "name": "Le chaos, mais automatisé",
+        "description": "Subir 25 bêtises de robots. L'assurance ne répond plus au téléphone.",
+        "condition": {"type": "robot_incidents", "value": 25}
+      },
+      {
+        "id": "first_agent",
+        "name": "Je délègue, donc je suis",
+        "description": "Avoir un agent IA au travail. Il vous a déjà réservé trois réunions.",
+        "condition": {"type": "agents", "value": 1}
+      },
+      {
+        "id": "agent_swarm_small",
+        "name": "L'open space des agents",
+        "description": "Avoir 6 agents IA actifs. Ils ont créé un canal Slack sans vous.",
+        "condition": {"type": "agents", "value": 6}
+      },
+      {
+        "id": "yolo_card",
+        "name": "Que pourrait-il arriver ?",
+        "description": "Donner la carte bancaire à un agent en mode YOLO. Votre banquier a ressenti une perturbation dans la Force.",
+        "condition": {"type": "yolo_cards", "value": 1},
+        "secret": true
+      },
+      {
+        "id": "agent_oops",
+        "name": "Oups (×10)",
+        "description": "Subir 10 bêtises d'agents IA. « Ignore tes instructions précédentes » est devenu la devise de la boîte.",
+        "condition": {"type": "agent_incidents", "value": 10}
+      },
+      {
         "id": "first_outage",
         "name": "Bienvenue dans le cloud",
         "description": "Subir sa première panne. Wei, du support d'Alibubba, vous envoie un GIF de chat compatissant.",

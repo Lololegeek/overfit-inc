@@ -108,3 +108,10 @@ func test_old_saves_have_an_empty_workshop() -> void:
 	var copy: Company = CompanyCodec.decode(raw, _data)
 	assert_not_null(copy.robots)
 	assert_true(copy.robots.lines.is_empty())
+
+
+func test_first_robot_unlocks_a_trophy() -> void:
+	var line: RobotLine = _design(&"aspi", &"menage", SMALL)
+	_company.robots.build(_company, line.id, 1, 1, 0)
+	var unlocked: Array[AchievementDef] = _company.check_achievements(1)
+	assert_true(unlocked.any(func(def: AchievementDef) -> bool: return def.id == &"first_robot"))
