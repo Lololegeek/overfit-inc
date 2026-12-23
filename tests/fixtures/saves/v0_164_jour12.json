@@ -1,0 +1,4779 @@
+{
+	"clock": {
+		"tick": 17760
+	},
+	"company": {
+		"achievements": {
+			"unlocked": {}
+		},
+		"acquisitions": {
+			"last_offer_day": -100000,
+			"last_refuse_day": -1,
+			"pending_buyer": "",
+			"pending_day": -1,
+			"pending_mail_id": -1,
+			"pending_price_cents": 0,
+			"pending_share_cents": 0,
+			"refused": 0,
+			"rng": {
+				"seed": "44136",
+				"state": "9060523558177357786"
+			},
+			"sold": false,
+			"sold_day": -1,
+			"sold_share_cents": 0,
+			"sold_to": ""
+		},
+		"bankruptcy": {
+			"bankrupt": false,
+			"days_in_red": 0
+		},
+		"challenges": {
+			"completed": 1,
+			"current": "recruit",
+			"done": false,
+			"failed": 0,
+			"last_win_day": 3,
+			"rng": {
+				"seed": "32391",
+				"state": "-7755668044523980633"
+			},
+			"start_day": 10,
+			"start_value": "f64:4613937818241073152",
+			"target": "f64:4607182418800017408"
+		},
+		"contracts": [
+			{
+				"bench_id": "humanevil",
+				"client_id": "startup",
+				"client_name": "Uber du Compost",
+				"client_type_name": "Startup « disruptive »",
+				"concurrent": 3,
+				"daily_pay_cents": 7500,
+				"days_failed": 0,
+				"days_served": 12,
+				"deployment_id": "home_pc",
+				"duration_days": 12,
+				"id": 1,
+				"max_response_s": "f64:4626604192193052672",
+				"min_score": "f64:4631389266797133824",
+				"min_stream_tps": "f64:4625196817309499392",
+				"offer_expires_day": 2,
+				"output_tokens": 250,
+				"penalty_cents": 6000,
+				"prompt_tokens": 1400,
+				"request_text": "Un chatbot de support pour nos quatre utilisateurs, dont la mère du CTO.",
+				"status": 2
+			},
+			{
+				"bench_id": "babel_bench",
+				"client_id": "influencer",
+				"client_name": "Kévin To The Moon",
+				"client_type_name": "Influenceur·se crypto",
+				"concurrent": 5,
+				"daily_pay_cents": 9200,
+				"days_failed": 0,
+				"days_served": 2,
+				"deployment_id": "home_pc",
+				"duration_days": 2,
+				"id": 2,
+				"max_response_s": "f64:4621256167635550208",
+				"min_score": "f64:4630122629401935872",
+				"min_stream_tps": "f64:4627167142146473984",
+				"offer_expires_day": 1,
+				"output_tokens": 150,
+				"penalty_cents": 18400,
+				"prompt_tokens": 200,
+				"request_text": "Un assistant qui génère des noms de memecoins. Les cinq derniers ont tous fait faillite, mais ils avaient de beaux noms.",
+				"status": 2
+			},
+			{
+				"bench_id": "babel_bench",
+				"client_id": "bakery",
+				"client_name": "La Mie Câline de la rue",
+				"client_type_name": "Boulangerie 2.0",
+				"concurrent": 1,
+				"daily_pay_cents": 2800,
+				"days_failed": 0,
+				"days_served": 11,
+				"deployment_id": "home_pc",
+				"duration_days": 14,
+				"id": 3,
+				"max_response_s": "f64:4631530004285489152",
+				"min_score": "f64:4627167142146473984",
+				"min_stream_tps": "f64:4616189618054758400",
+				"offer_expires_day": 4,
+				"output_tokens": 200,
+				"penalty_cents": 1120,
+				"prompt_tokens": 450,
+				"request_text": "Une IA qui invente des noms de viennoiseries. Le pain au chocolatine a été refusé.",
+				"status": 1
+			},
+			{
+				"bench_id": "mmlol",
+				"client_id": "student",
+				"client_name": "Le BDE de l'IUT",
+				"client_type_name": "Étudiant·e fauché·e",
+				"concurrent": 1,
+				"daily_pay_cents": 2300,
+				"days_failed": 0,
+				"days_served": 5,
+				"deployment_id": "home_pc",
+				"duration_days": 5,
+				"id": 4,
+				"max_response_s": "f64:4631952216750555136",
+				"min_score": "f64:4630544841867001856",
+				"min_stream_tps": "f64:4622382067542392832",
+				"offer_expires_day": 3,
+				"output_tokens": 250,
+				"penalty_cents": 1150,
+				"prompt_tokens": 550,
+				"request_text": "Un chatbot pour rédiger ma dissertation de philo. C'est pour un ami.",
+				"status": 2
+			},
+			{
+				"bench_id": "babel_bench",
+				"client_id": "game_studio",
+				"client_name": "Pixel Mort Studio",
+				"client_type_name": "Studio de jeu indé",
+				"concurrent": 6,
+				"daily_pay_cents": 11100,
+				"days_failed": 0,
+				"days_served": 8,
+				"deployment_id": "rent_3",
+				"duration_days": 8,
+				"id": 5,
+				"max_response_s": "f64:4625759767262920704",
+				"min_score": "f64:4631952216750555136",
+				"min_stream_tps": "f64:4626885667169763328",
+				"offer_expires_day": 2,
+				"output_tokens": 150,
+				"penalty_cents": 9990,
+				"prompt_tokens": 650,
+				"request_text": "Un assistant de code pour notre moteur maison. Il est écrit en C++ de 2009, bon courage.",
+				"status": 2
+			},
+			{
+				"bench_id": "babel_bench",
+				"client_id": "bakery",
+				"client_name": "Boulangerie Bonheur Brut",
+				"client_type_name": "Boulangerie 2.0",
+				"concurrent": 1,
+				"daily_pay_cents": 3000,
+				"days_failed": 0,
+				"days_served": 7,
+				"deployment_id": "rent_3",
+				"duration_days": 7,
+				"id": 6,
+				"max_response_s": "f64:4632092954238910464",
+				"min_score": "f64:4630122629401935872",
+				"min_stream_tps": "f64:4618441417868443648",
+				"offer_expires_day": 5,
+				"output_tokens": 300,
+				"penalty_cents": 1200,
+				"prompt_tokens": 300,
+				"request_text": "Un assistant qui répond aux avis en ligne sans se fâcher, contrairement à la gérance.",
+				"status": 2
+			},
+			{
+				"bench_id": "mmlol",
+				"client_id": "student",
+				"client_name": "Un lycéen « très motivé »",
+				"client_type_name": "Étudiant·e fauché·e",
+				"concurrent": 1,
+				"daily_pay_cents": 2000,
+				"days_failed": 0,
+				"days_served": 5,
+				"deployment_id": "rent_3",
+				"duration_days": 5,
+				"id": 7,
+				"max_response_s": "f64:4632937379169042432",
+				"min_score": "f64:4630967054332067840",
+				"min_stream_tps": "f64:4621819117588971520",
+				"offer_expires_day": 4,
+				"output_tokens": 450,
+				"penalty_cents": 1000,
+				"prompt_tokens": 550,
+				"request_text": "Un assistant qui répond aux mails de mon directeur de thèse avec assurance.",
+				"status": 2
+			},
+			{
+				"bench_id": "babel_bench",
+				"client_id": "influencer",
+				"client_name": "CryptoLéo (1,2 M d'abonnés)",
+				"client_type_name": "Influenceur·se crypto",
+				"concurrent": 4,
+				"daily_pay_cents": 6900,
+				"days_failed": 0,
+				"days_served": 5,
+				"deployment_id": "rent_3",
+				"duration_days": 5,
+				"id": 8,
+				"max_response_s": "f64:4624070917402656768",
+				"min_score": "f64:4630122629401935872",
+				"min_stream_tps": "f64:4625196817309499392",
+				"offer_expires_day": 3,
+				"output_tokens": 150,
+				"penalty_cents": 13800,
+				"prompt_tokens": 200,
+				"request_text": "Une IA qui écrit mes threads « 10 leçons que j'ai apprises en perdant 80 % de mon portefeuille ».",
+				"status": 2
+			},
+			{
+				"bench_id": "babel_bench",
+				"client_id": "bakery",
+				"client_name": "Boulangerie Bonheur Brut",
+				"client_type_name": "Boulangerie 2.0",
+				"concurrent": 1,
+				"daily_pay_cents": 2600,
+				"days_failed": 0,
+				"days_served": 9,
+				"deployment_id": "rent_3",
+				"duration_days": 18,
+				"id": 9,
+				"max_response_s": "f64:4634696597773484032",
+				"min_score": "f64:4629700416936869888",
+				"min_stream_tps": "f64:4617315517961601024",
+				"offer_expires_day": 4,
+				"output_tokens": 250,
+				"penalty_cents": 1040,
+				"prompt_tokens": 450,
+				"request_text": "Un assistant qui répond aux avis en ligne sans se fâcher, contrairement à la gérance.",
+				"status": 1
+			},
+			{
+				"bench_id": "mmlol",
+				"client_id": "student",
+				"client_name": "Le BDE de l'IUT",
+				"client_type_name": "Étudiant·e fauché·e",
+				"concurrent": 1,
+				"daily_pay_cents": 1700,
+				"days_failed": 0,
+				"days_served": 7,
+				"deployment_id": "rent_3",
+				"duration_days": 7,
+				"id": 10,
+				"max_response_s": "f64:4633781804099174400",
+				"min_score": "f64:4629981891913580544",
+				"min_stream_tps": "f64:4621256167635550208",
+				"offer_expires_day": 3,
+				"output_tokens": 500,
+				"penalty_cents": 850,
+				"prompt_tokens": 700,
+				"request_text": "Un chatbot pour rédiger ma dissertation de philo. C'est pour un ami.",
+				"status": 2
+			},
+			{
+				"bench_id": "humanevil",
+				"client_id": "startup",
+				"client_name": "Agentique & Fils",
+				"client_type_name": "Startup « disruptive »",
+				"concurrent": 2,
+				"daily_pay_cents": 7200,
+				"days_failed": 0,
+				"days_served": 8,
+				"deployment_id": "rent_4",
+				"duration_days": 8,
+				"id": 11,
+				"max_response_s": "f64:4626041242239631360",
+				"min_score": "f64:4632515166703976448",
+				"min_stream_tps": "f64:4621819117588971520",
+				"offer_expires_day": 6,
+				"output_tokens": 350,
+				"penalty_cents": 5760,
+				"prompt_tokens": 1450,
+				"request_text": "Une démo qui doit tenir le temps d'un pitch. Après, on verra.",
+				"status": 2
+			},
+			{
+				"bench_id": "humanevil",
+				"client_id": "game_studio",
+				"client_name": "Pixel Mort Studio",
+				"client_type_name": "Studio de jeu indé",
+				"concurrent": 3,
+				"daily_pay_cents": 8900,
+				"days_failed": 0,
+				"days_served": 8,
+				"deployment_id": "rent_4",
+				"duration_days": 12,
+				"id": 12,
+				"max_response_s": "f64:4627730092099895296",
+				"min_score": "f64:4631670741773844480",
+				"min_stream_tps": "f64:4627167142146473984",
+				"offer_expires_day": 5,
+				"output_tokens": 200,
+				"penalty_cents": 8010,
+				"prompt_tokens": 650,
+				"request_text": "Un assistant de code pour notre moteur maison. Il est écrit en C++ de 2009, bon courage.",
+				"status": 1
+			},
+			{
+				"bench_id": "babel_bench",
+				"client_id": "influencer",
+				"client_name": "Sacha, coach en mindset",
+				"client_type_name": "Influenceur·se crypto",
+				"concurrent": 6,
+				"daily_pay_cents": 9800,
+				"days_failed": 0,
+				"days_served": 0,
+				"deployment_id": "",
+				"duration_days": 2,
+				"id": 13,
+				"max_response_s": "f64:4618441417868443648",
+				"min_score": "f64:4630263366890291200",
+				"min_stream_tps": "f64:4625759767262920704",
+				"offer_expires_day": 5,
+				"output_tokens": 200,
+				"penalty_cents": 19600,
+				"prompt_tokens": 300,
+				"request_text": "Un bot qui répond à mes fans en DM avec mes punchlines. Il doit dire « to the moon » au moins une fois par message.",
+				"status": 4
+			},
+			{
+				"bench_id": "humanevil",
+				"client_id": "game_studio",
+				"client_name": "Bug Assumé Games",
+				"client_type_name": "Studio de jeu indé",
+				"concurrent": 7,
+				"daily_pay_cents": 8000,
+				"days_failed": 0,
+				"days_served": 7,
+				"deployment_id": "rent_4",
+				"duration_days": 9,
+				"id": 14,
+				"max_response_s": "f64:4627730092099895296",
+				"min_score": "f64:4630967054332067840",
+				"min_stream_tps": "f64:4624070917402656768",
+				"offer_expires_day": 7,
+				"output_tokens": 200,
+				"penalty_cents": 7200,
+				"prompt_tokens": 400,
+				"request_text": "Un assistant de code pour notre moteur maison. Il est écrit en C++ de 2009, bon courage.",
+				"status": 1
+			},
+			{
+				"bench_id": "mmlol",
+				"client_id": "startup",
+				"client_name": "Agentique & Fils",
+				"client_type_name": "Startup « disruptive »",
+				"concurrent": 4,
+				"daily_pay_cents": 9300,
+				"days_failed": 0,
+				"days_served": 7,
+				"deployment_id": "rent_5",
+				"duration_days": 8,
+				"id": 15,
+				"max_response_s": "f64:4625759767262920704",
+				"min_score": "f64:4632655904192331776",
+				"min_stream_tps": "f64:4624633867356078080",
+				"offer_expires_day": 7,
+				"output_tokens": 150,
+				"penalty_cents": 7440,
+				"prompt_tokens": 550,
+				"request_text": "Une démo qui doit tenir le temps d'un pitch. Après, on verra.",
+				"status": 1
+			},
+			{
+				"bench_id": "mmlol",
+				"client_id": "startup",
+				"client_name": "Agentique & Fils",
+				"client_type_name": "Startup « disruptive »",
+				"concurrent": 3,
+				"daily_pay_cents": 7700,
+				"days_failed": 0,
+				"days_served": 7,
+				"deployment_id": "rent_5",
+				"duration_days": 7,
+				"id": 16,
+				"max_response_s": "f64:4626041242239631360",
+				"min_score": "f64:4632796641680687104",
+				"min_stream_tps": "f64:4621819117588971520",
+				"offer_expires_day": 7,
+				"output_tokens": 250,
+				"penalty_cents": 6160,
+				"prompt_tokens": 1450,
+				"request_text": "Une IA qui génère des slides d'investisseurs à partir d'autres slides d'investisseurs.",
+				"status": 2
+			},
+			{
+				"bench_id": "mmlol",
+				"client_id": "student",
+				"client_name": "Léa (thèse en 7e année)",
+				"client_type_name": "Étudiant·e fauché·e",
+				"concurrent": 2,
+				"daily_pay_cents": 2800,
+				"days_failed": 0,
+				"days_served": 4,
+				"deployment_id": "rent_5",
+				"duration_days": 4,
+				"id": 17,
+				"max_response_s": "f64:4630826316843712512",
+				"min_score": "f64:4631389266797133824",
+				"min_stream_tps": "f64:4622945017495814144",
+				"offer_expires_day": 7,
+				"output_tokens": 250,
+				"penalty_cents": 1400,
+				"prompt_tokens": 600,
+				"request_text": "Un chatbot pour rédiger ma dissertation de philo. C'est pour un ami.",
+				"status": 2
+			},
+			{
+				"bench_id": "mmlol",
+				"client_id": "startup",
+				"client_name": "PivotLabs (ex-PivotLabs)",
+				"client_type_name": "Startup « disruptive »",
+				"concurrent": 5,
+				"daily_pay_cents": 9000,
+				"days_failed": 0,
+				"days_served": 6,
+				"deployment_id": "rent_6",
+				"duration_days": 8,
+				"id": 18,
+				"max_response_s": "f64:4625759767262920704",
+				"min_score": "f64:4632796641680687104",
+				"min_stream_tps": "f64:4622382067542392832",
+				"offer_expires_day": 7,
+				"output_tokens": 250,
+				"penalty_cents": 7200,
+				"prompt_tokens": 1350,
+				"request_text": "Un chatbot de support pour nos quatre utilisateurs, dont la mère du CTO.",
+				"status": 1
+			},
+			{
+				"bench_id": "humanevil",
+				"client_id": "ai_wrapper",
+				"client_name": "PromptPal",
+				"client_type_name": "Startup « wrapper » d'IA",
+				"concurrent": 7,
+				"daily_pay_cents": 16100,
+				"days_failed": 0,
+				"days_served": 0,
+				"deployment_id": "",
+				"duration_days": 8,
+				"id": 19,
+				"max_response_s": "f64:4623507967449235456",
+				"min_score": "f64:4632374429215621120",
+				"min_stream_tps": "f64:4625759767262920704",
+				"offer_expires_day": 6,
+				"output_tokens": 450,
+				"penalty_cents": 12880,
+				"prompt_tokens": 750,
+				"request_text": "Un assistant pour juristes, médecins et pâtissiers. Le même. On verra pour la spécialisation.",
+				"status": 4
+			},
+			{
+				"bench_id": "mmlol",
+				"client_id": "smb",
+				"client_name": "Boulangerie Durand & Fils",
+				"client_type_name": "PME du coin",
+				"concurrent": 9,
+				"daily_pay_cents": 20000,
+				"days_failed": 0,
+				"days_served": 5,
+				"deployment_id": "home_pc",
+				"duration_days": 8,
+				"id": 20,
+				"max_response_s": "f64:4626041242239631360",
+				"min_score": "f64:4630685579355357184",
+				"min_stream_tps": "f64:4626322717216342016",
+				"offer_expires_day": 9,
+				"output_tokens": 450,
+				"penalty_cents": 20000,
+				"prompt_tokens": 1100,
+				"request_text": "Classer 14 ans de factures scannées de travers.",
+				"status": 1
+			},
+			{
+				"bench_id": "babel_bench",
+				"client_id": "town_hall",
+				"client_name": "Communauté de communes du Haut-Plateau",
+				"client_type_name": "Mairie de village",
+				"concurrent": 2,
+				"daily_pay_cents": 6500,
+				"days_failed": 0,
+				"days_served": 5,
+				"deployment_id": "rent_7",
+				"duration_days": 30,
+				"id": 21,
+				"max_response_s": "f64:4639516856749654016",
+				"min_score": "f64:4631811479262199808",
+				"min_stream_tps": "f64:4621819117588971520",
+				"offer_expires_day": 12,
+				"output_tokens": 350,
+				"penalty_cents": 1950,
+				"prompt_tokens": 1100,
+				"request_text": "Un chatbot qui explique le plan local d'urbanisme. Personne ne l'a jamais compris, même pas l'urbaniste.",
+				"status": 1
+			},
+			{
+				"bench_id": "mmlol",
+				"client_id": "student",
+				"client_name": "Léa (thèse en 7e année)",
+				"client_type_name": "Étudiant·e fauché·e",
+				"concurrent": 2,
+				"daily_pay_cents": 2200,
+				"days_failed": 0,
+				"days_served": 3,
+				"deployment_id": "rent_3",
+				"duration_days": 3,
+				"id": 22,
+				"max_response_s": "f64:4632515166703976448",
+				"min_score": "f64:4629841154425225216",
+				"min_stream_tps": "f64:4621819117588971520",
+				"offer_expires_day": 8,
+				"output_tokens": 250,
+				"penalty_cents": 1100,
+				"prompt_tokens": 300,
+				"request_text": "Un chatbot pour rédiger ma dissertation de philo. C'est pour un ami.",
+				"status": 2
+			},
+			{
+				"bench_id": "babel_bench",
+				"client_id": "influencer",
+				"client_name": "La Team Lambo",
+				"client_type_name": "Influenceur·se crypto",
+				"concurrent": 3,
+				"daily_pay_cents": 7400,
+				"days_failed": 0,
+				"days_served": 4,
+				"deployment_id": "rent_3",
+				"duration_days": 5,
+				"id": 23,
+				"max_response_s": "f64:4620693217682128896",
+				"min_score": "f64:4629137466983448576",
+				"min_stream_tps": "f64:4626041242239631360",
+				"offer_expires_day": 9,
+				"output_tokens": 150,
+				"penalty_cents": 14800,
+				"prompt_tokens": 300,
+				"request_text": "Un chatbot qui vend ma formation à 997 € pour devenir riche avec l'IA. Oui, la formation parle de vous.",
+				"status": 1
+			},
+			{
+				"bench_id": "mmlol",
+				"client_id": "smb",
+				"client_name": "Plomberie Express 24/7 (sauf week-end)",
+				"client_type_name": "PME du coin",
+				"concurrent": 4,
+				"daily_pay_cents": 18700,
+				"days_failed": 0,
+				"days_served": 4,
+				"deployment_id": "rent_7",
+				"duration_days": 16,
+				"id": 24,
+				"max_response_s": "f64:4626041242239631360",
+				"min_score": "f64:4631952216750555136",
+				"min_stream_tps": "f64:4626041242239631360",
+				"offer_expires_day": 11,
+				"output_tokens": 300,
+				"penalty_cents": 18700,
+				"prompt_tokens": 950,
+				"request_text": "Répondre aux avis Google, surtout le client mécontent de 2019.",
+				"status": 1
+			},
+			{
+				"bench_id": "babel_bench",
+				"client_id": "bakery",
+				"client_name": "Au Pain Quantique",
+				"client_type_name": "Boulangerie 2.0",
+				"concurrent": 1,
+				"daily_pay_cents": 3000,
+				"days_failed": 0,
+				"days_served": 4,
+				"deployment_id": "rent_3",
+				"duration_days": 17,
+				"id": 25,
+				"max_response_s": "f64:4632937379169042432",
+				"min_score": "f64:4626885667169763328",
+				"min_stream_tps": "f64:4619567317775286272",
+				"offer_expires_day": 10,
+				"output_tokens": 200,
+				"penalty_cents": 1200,
+				"prompt_tokens": 450,
+				"request_text": "Un assistant qui répond aux avis en ligne sans se fâcher, contrairement à la gérance.",
+				"status": 1
+			},
+			{
+				"bench_id": "humanevil",
+				"client_id": "startup",
+				"client_name": "Uber du Compost",
+				"client_type_name": "Startup « disruptive »",
+				"concurrent": 4,
+				"daily_pay_cents": 8400,
+				"days_failed": 0,
+				"days_served": 4,
+				"deployment_id": "rent_8",
+				"duration_days": 8,
+				"id": 26,
+				"max_response_s": "f64:4625196817309499392",
+				"min_score": "f64:4631248529308778496",
+				"min_stream_tps": "f64:4624070917402656768",
+				"offer_expires_day": 9,
+				"output_tokens": 300,
+				"penalty_cents": 6720,
+				"prompt_tokens": 1100,
+				"request_text": "Un copilote IA pour notre app qui n'existe pas encore. On lève la semaine prochaine.",
+				"status": 1
+			},
+			{
+				"bench_id": "humanevil",
+				"client_id": "game_studio",
+				"client_name": "Les Sangliers Numériques",
+				"client_type_name": "Studio de jeu indé",
+				"concurrent": 6,
+				"daily_pay_cents": 9500,
+				"days_failed": 0,
+				"days_served": 3,
+				"deployment_id": "rent_9",
+				"duration_days": 8,
+				"id": 27,
+				"max_response_s": "f64:4627730092099895296",
+				"min_score": "f64:4632233691727265792",
+				"min_stream_tps": "f64:4626041242239631360",
+				"offer_expires_day": 11,
+				"output_tokens": 100,
+				"penalty_cents": 8550,
+				"prompt_tokens": 850,
+				"request_text": "Des PNJ qui discutent avec le joueur. Le forgeron doit parler comme un forgeron, pas comme un consultant.",
+				"status": 1
+			},
+			{
+				"bench_id": "humanevil",
+				"client_id": "ai_wrapper",
+				"client_name": "GPT-Cuisine (pas GPT)",
+				"client_type_name": "Startup « wrapper » d'IA",
+				"concurrent": 7,
+				"daily_pay_cents": 12300,
+				"days_failed": 0,
+				"days_served": 3,
+				"deployment_id": "rent_9",
+				"duration_days": 9,
+				"id": 28,
+				"max_response_s": "f64:4626885667169763328",
+				"min_score": "f64:4631248529308778496",
+				"min_stream_tps": "f64:4625759767262920704",
+				"offer_expires_day": 9,
+				"output_tokens": 250,
+				"penalty_cents": 9840,
+				"prompt_tokens": 700,
+				"request_text": "Un assistant pour juristes, médecins et pâtissiers. Le même. On verra pour la spécialisation.",
+				"status": 1
+			},
+			{
+				"bench_id": "babel_bench",
+				"client_id": "game_studio",
+				"client_name": "Studio Sortie Anticipée",
+				"client_type_name": "Studio de jeu indé",
+				"concurrent": 6,
+				"daily_pay_cents": 12400,
+				"days_failed": 0,
+				"days_served": 3,
+				"deployment_id": "rent_9",
+				"duration_days": 12,
+				"id": 29,
+				"max_response_s": "f64:4622382067542392832",
+				"min_score": "f64:4631811479262199808",
+				"min_stream_tps": "f64:4627448617123184640",
+				"offer_expires_day": 9,
+				"output_tokens": 150,
+				"penalty_cents": 11160,
+				"prompt_tokens": 800,
+				"request_text": "Une IA qui écrit les descriptions de nos 4 000 objets. L'épée n°3 412 doit être « légendaire, mais pas trop ».",
+				"status": 1
+			},
+			{
+				"bench_id": "mmlol",
+				"client_id": "smb",
+				"client_name": "Garage Martin Auto",
+				"client_type_name": "PME du coin",
+				"concurrent": 5,
+				"daily_pay_cents": 15500,
+				"days_failed": 0,
+				"days_served": 3,
+				"deployment_id": "rent_9",
+				"duration_days": 9,
+				"id": 30,
+				"max_response_s": "f64:4628855992006737920",
+				"min_score": "f64:4632515166703976448",
+				"min_stream_tps": "f64:4624070917402656768",
+				"offer_expires_day": 11,
+				"output_tokens": 450,
+				"penalty_cents": 15500,
+				"prompt_tokens": 800,
+				"request_text": "Un assistant qui fait les devis à la place de Gérard, en arrêt depuis mars.",
+				"status": 1
+			},
+			{
+				"bench_id": "mmlol",
+				"client_id": "startup",
+				"client_name": "Blockchain Croissant",
+				"client_type_name": "Startup « disruptive »",
+				"concurrent": 3,
+				"daily_pay_cents": 8700,
+				"days_failed": 0,
+				"days_served": 3,
+				"deployment_id": "rent_8",
+				"duration_days": 12,
+				"id": 31,
+				"max_response_s": "f64:4626885667169763328",
+				"min_score": "f64:4632233691727265792",
+				"min_stream_tps": "f64:4625759767262920704",
+				"offer_expires_day": 10,
+				"output_tokens": 350,
+				"penalty_cents": 6960,
+				"prompt_tokens": 1150,
+				"request_text": "Un copilote IA pour notre app qui n'existe pas encore. On lève la semaine prochaine.",
+				"status": 1
+			},
+			{
+				"bench_id": "mmlol",
+				"client_id": "startup",
+				"client_name": "Agentique & Fils",
+				"client_type_name": "Startup « disruptive »",
+				"concurrent": 5,
+				"daily_pay_cents": 8700,
+				"days_failed": 0,
+				"days_served": 2,
+				"deployment_id": "rent_9",
+				"duration_days": 9,
+				"id": 32,
+				"max_response_s": "f64:4624633867356078080",
+				"min_score": "f64:4631248529308778496",
+				"min_stream_tps": "f64:4624070917402656768",
+				"offer_expires_day": 12,
+				"output_tokens": 350,
+				"penalty_cents": 6960,
+				"prompt_tokens": 1450,
+				"request_text": "Un chatbot de support pour nos quatre utilisateurs, dont la mère du CTO.",
+				"status": 1
+			},
+			{
+				"bench_id": "mmlol",
+				"client_id": "student",
+				"client_name": "Léa (thèse en 7e année)",
+				"client_type_name": "Étudiant·e fauché·e",
+				"concurrent": 1,
+				"daily_pay_cents": 2400,
+				"days_failed": 0,
+				"days_served": 2,
+				"deployment_id": "rent_3",
+				"duration_days": 5,
+				"id": 33,
+				"max_response_s": "f64:4630967054332067840",
+				"min_score": "f64:4630122629401935872",
+				"min_stream_tps": "f64:4622945017495814144",
+				"offer_expires_day": 12,
+				"output_tokens": 450,
+				"penalty_cents": 1200,
+				"prompt_tokens": 400,
+				"request_text": "Une IA qui résume les cours auxquels je ne suis pas allé.",
+				"status": 1
+			},
+			{
+				"bench_id": "mmlol",
+				"client_id": "smb",
+				"client_name": "Plomberie Express 24/7 (sauf week-end)",
+				"client_type_name": "PME du coin",
+				"concurrent": 6,
+				"daily_pay_cents": 18500,
+				"days_failed": 0,
+				"days_served": 2,
+				"deployment_id": "rent_3",
+				"duration_days": 20,
+				"id": 34,
+				"max_response_s": "f64:4626041242239631360",
+				"min_score": "f64:4631952216750555136",
+				"min_stream_tps": "f64:4625196817309499392",
+				"offer_expires_day": 12,
+				"output_tokens": 400,
+				"penalty_cents": 18500,
+				"prompt_tokens": 700,
+				"request_text": "Répondre aux avis Google, surtout le client mécontent de 2019.",
+				"status": 1
+			},
+			{
+				"bench_id": "mmlol",
+				"client_id": "student",
+				"client_name": "Léa (thèse en 7e année)",
+				"client_type_name": "Étudiant·e fauché·e",
+				"concurrent": 2,
+				"daily_pay_cents": 2800,
+				"days_failed": 0,
+				"days_served": 2,
+				"deployment_id": "rent_5",
+				"duration_days": 6,
+				"id": 35,
+				"max_response_s": "f64:4631670741773844480",
+				"min_score": "f64:4631389266797133824",
+				"min_stream_tps": "f64:4622945017495814144",
+				"offer_expires_day": 10,
+				"output_tokens": 350,
+				"penalty_cents": 1400,
+				"prompt_tokens": 550,
+				"request_text": "Un chatbot pour rédiger ma dissertation de philo. C'est pour un ami.",
+				"status": 1
+			},
+			{
+				"bench_id": "babel_bench",
+				"client_id": "bakery",
+				"client_name": "Boulangerie Bonheur Brut",
+				"client_type_name": "Boulangerie 2.0",
+				"concurrent": 1,
+				"daily_pay_cents": 2800,
+				"days_failed": 0,
+				"days_served": 2,
+				"deployment_id": "rent_3",
+				"duration_days": 10,
+				"id": 36,
+				"max_response_s": "f64:4634626229029306368",
+				"min_score": "f64:4628855992006737920",
+				"min_stream_tps": "f64:4618441417868443648",
+				"offer_expires_day": 12,
+				"output_tokens": 150,
+				"penalty_cents": 1120,
+				"prompt_tokens": 300,
+				"request_text": "Un chatbot qui prend les commandes de baguettes. Et qui dit « bonne journée » avec chaleur.",
+				"status": 1
+			},
+			{
+				"bench_id": "mmlol",
+				"client_id": "ai_wrapper",
+				"client_name": "GPT-Cuisine (pas GPT)",
+				"client_type_name": "Startup « wrapper » d'IA",
+				"concurrent": 5,
+				"daily_pay_cents": 12400,
+				"days_failed": 0,
+				"days_served": 1,
+				"deployment_id": "rent_9",
+				"duration_days": 8,
+				"id": 37,
+				"max_response_s": "f64:4625759767262920704",
+				"min_score": "f64:4631811479262199808",
+				"min_stream_tps": "f64:4625196817309499392",
+				"offer_expires_day": 12,
+				"output_tokens": 400,
+				"penalty_cents": 9920,
+				"prompt_tokens": 900,
+				"request_text": "Un assistant pour juristes, médecins et pâtissiers. Le même. On verra pour la spécialisation.",
+				"status": 1
+			},
+			{
+				"bench_id": "mmlol",
+				"client_id": "student",
+				"client_name": "Léa (thèse en 7e année)",
+				"client_type_name": "Étudiant·e fauché·e",
+				"concurrent": 2,
+				"daily_pay_cents": 2300,
+				"days_failed": 0,
+				"days_served": 1,
+				"deployment_id": "rent_6",
+				"duration_days": 4,
+				"id": 38,
+				"max_response_s": "f64:4633218854145753088",
+				"min_score": "f64:4631248529308778496",
+				"min_stream_tps": "f64:4621256167635550208",
+				"offer_expires_day": 12,
+				"output_tokens": 350,
+				"penalty_cents": 1150,
+				"prompt_tokens": 650,
+				"request_text": "Un chatbot pour rédiger ma dissertation de philo. C'est pour un ami.",
+				"status": 1
+			},
+			{
+				"bench_id": "mmlol",
+				"client_id": "student",
+				"client_name": "Jordan, futur entrepreneur",
+				"client_type_name": "Étudiant·e fauché·e",
+				"concurrent": 2,
+				"daily_pay_cents": 2400,
+				"days_failed": 0,
+				"days_served": 1,
+				"deployment_id": "rent_7",
+				"duration_days": 4,
+				"id": 39,
+				"max_response_s": "f64:4633078116657397760",
+				"min_score": "f64:4631248529308778496",
+				"min_stream_tps": "f64:4622382067542392832",
+				"offer_expires_day": 13,
+				"output_tokens": 400,
+				"penalty_cents": 1200,
+				"prompt_tokens": 450,
+				"request_text": "Une IA qui résume les cours auxquels je ne suis pas allé.",
+				"status": 1
+			},
+			{
+				"bench_id": "mmlol",
+				"client_id": "startup",
+				"client_name": "Uber du Compost",
+				"client_type_name": "Startup « disruptive »",
+				"concurrent": 4,
+				"daily_pay_cents": 7200,
+				"days_failed": 0,
+				"days_served": 1,
+				"deployment_id": "rent_9",
+				"duration_days": 6,
+				"id": 40,
+				"max_response_s": "f64:4627730092099895296",
+				"min_score": "f64:4631107791820423168",
+				"min_stream_tps": "f64:4625196817309499392",
+				"offer_expires_day": 11,
+				"output_tokens": 300,
+				"penalty_cents": 5760,
+				"prompt_tokens": 1050,
+				"request_text": "Un copilote IA pour notre app qui n'existe pas encore. On lève la semaine prochaine.",
+				"status": 1
+			},
+			{
+				"bench_id": "gsm8kilo",
+				"client_id": "crypto_dao",
+				"client_name": "WAGMI & Fils",
+				"client_type_name": "DAO crypto",
+				"concurrent": 13,
+				"daily_pay_cents": 47800,
+				"days_failed": 0,
+				"days_served": 1,
+				"deployment_id": "own_1",
+				"duration_days": 4,
+				"id": 41,
+				"max_response_s": "f64:4621819117588971520",
+				"min_score": "f64:4632515166703976448",
+				"min_stream_tps": "f64:4628574517030027264",
+				"offer_expires_day": 11,
+				"output_tokens": 150,
+				"penalty_cents": 143400,
+				"prompt_tokens": 500,
+				"request_text": "Un assistant qui explique aux investisseurs pourquoi le jeton a perdu 94 %, de façon positive.",
+				"status": 1
+			},
+			{
+				"bench_id": "gsm8kilo",
+				"client_id": "crypto_dao",
+				"client_name": "Décentralisé SAS",
+				"client_type_name": "DAO crypto",
+				"concurrent": 10,
+				"daily_pay_cents": 71500,
+				"days_failed": 0,
+				"days_served": 0,
+				"deployment_id": "",
+				"duration_days": 6,
+				"id": 42,
+				"max_response_s": "f64:4618441417868443648",
+				"min_score": "f64:4633781804099174400",
+				"min_stream_tps": "f64:4630122629401935872",
+				"offer_expires_day": 12,
+				"output_tokens": 200,
+				"penalty_cents": 214500,
+				"prompt_tokens": 500,
+				"request_text": "Un modèle qui écrit notre livre blanc. Le précédent avait été écrit par un autre livre blanc.",
+				"status": 0
+			},
+			{
+				"bench_id": "mmlol",
+				"client_id": "smb",
+				"client_name": "Plomberie Express 24/7 (sauf week-end)",
+				"client_type_name": "PME du coin",
+				"concurrent": 8,
+				"daily_pay_cents": 20700,
+				"days_failed": 0,
+				"days_served": 0,
+				"deployment_id": "",
+				"duration_days": 14,
+				"id": 43,
+				"max_response_s": "f64:4625196817309499392",
+				"min_score": "f64:4631107791820423168",
+				"min_stream_tps": "f64:4626041242239631360",
+				"offer_expires_day": 15,
+				"output_tokens": 400,
+				"penalty_cents": 20700,
+				"prompt_tokens": 1200,
+				"request_text": "Classer 14 ans de factures scannées de travers.",
+				"status": 0
+			},
+			{
+				"bench_id": "mmlol",
+				"client_id": "student",
+				"client_name": "Léa (thèse en 7e année)",
+				"client_type_name": "Étudiant·e fauché·e",
+				"concurrent": 2,
+				"daily_pay_cents": 2400,
+				"days_failed": 0,
+				"days_served": 0,
+				"deployment_id": "",
+				"duration_days": 5,
+				"id": 44,
+				"max_response_s": "f64:4633922541587529728",
+				"min_score": "f64:4630826316843712512",
+				"min_stream_tps": "f64:4622382067542392832",
+				"offer_expires_day": 14,
+				"output_tokens": 350,
+				"penalty_cents": 1200,
+				"prompt_tokens": 550,
+				"request_text": "Un chatbot pour rédiger ma dissertation de philo. C'est pour un ami.",
+				"status": 0
+			},
+			{
+				"bench_id": "mmlol",
+				"client_id": "smb",
+				"client_name": "Cabinet Lefèvre Comptabilité",
+				"client_type_name": "PME du coin",
+				"concurrent": 7,
+				"daily_pay_cents": 21400,
+				"days_failed": 0,
+				"days_served": 0,
+				"deployment_id": "",
+				"duration_days": 8,
+				"id": 45,
+				"max_response_s": "f64:4625196817309499392",
+				"min_score": "f64:4632655904192331776",
+				"min_stream_tps": "f64:4625196817309499392",
+				"offer_expires_day": 14,
+				"output_tokens": 250,
+				"penalty_cents": 21400,
+				"prompt_tokens": 700,
+				"request_text": "Un assistant qui fait les devis à la place de Gérard, en arrêt depuis mars.",
+				"status": 0
+			},
+			{
+				"bench_id": "mmlol",
+				"client_id": "smb",
+				"client_name": "Camping Les Flots Bleus",
+				"client_type_name": "PME du coin",
+				"concurrent": 8,
+				"daily_pay_cents": 17200,
+				"days_failed": 0,
+				"days_served": 0,
+				"deployment_id": "",
+				"duration_days": 12,
+				"id": 46,
+				"max_response_s": "f64:4628011567076605952",
+				"min_score": "f64:4631107791820423168",
+				"min_stream_tps": "f64:4625478292286210048",
+				"offer_expires_day": 15,
+				"output_tokens": 200,
+				"penalty_cents": 17200,
+				"prompt_tokens": 950,
+				"request_text": "Répondre aux avis Google, surtout le client mécontent de 2019.",
+				"status": 0
+			}
+		],
+		"deployments": [
+			{
+				"gpu": "radeom_rx_6600",
+				"gpu_count": 1,
+				"id": "home_pc",
+				"model_id": "qwan_2_5_7b",
+				"name": "PC du garage",
+				"purchase_cents": 0,
+				"quant_id": "q4",
+				"site_id": "garage"
+			},
+			{
+				"gpu": "radeom_rx_7900_xtx",
+				"gpu_count": 1,
+				"id": "rent_3",
+				"model_id": "overfit_1",
+				"name": "Nimbus n°3",
+				"purchase_cents": 0,
+				"quant_id": "q4",
+				"rental": {
+					"last_outage_day": -1,
+					"last_outage_text": "",
+					"location_text": "Votre serveur est installé à Francfort, dans une salle blanche plus propre que votre garage.",
+					"offer_id": "nimbus_7900",
+					"outages": 0,
+					"price_per_day_cents": 2200,
+					"provider_id": "nimbus",
+					"since_day": 2
+				},
+				"site_id": ""
+			},
+			{
+				"gpu": "radeom_rx_7900_xtx",
+				"gpu_count": 1,
+				"id": "rent_4",
+				"model_id": "overfit_2",
+				"name": "Nimbus n°4",
+				"purchase_cents": 0,
+				"quant_id": "q4",
+				"rental": {
+					"last_outage_day": -1,
+					"last_outage_text": "",
+					"location_text": "Votre serveur est installé à Francfort, dans une salle blanche plus propre que votre garage.",
+					"offer_id": "nimbus_7900",
+					"outages": 0,
+					"price_per_day_cents": 2200,
+					"provider_id": "nimbus",
+					"since_day": 3
+				},
+				"site_id": ""
+			},
+			{
+				"gpu": "radeom_rx_7900_xtx",
+				"gpu_count": 1,
+				"id": "rent_5",
+				"model_id": "overfit_2",
+				"name": "Nimbus n°5",
+				"purchase_cents": 0,
+				"quant_id": "q4",
+				"rental": {
+					"last_outage_day": -1,
+					"last_outage_text": "",
+					"location_text": "Votre serveur est installé à Francfort, dans une salle blanche plus propre que votre garage.",
+					"offer_id": "nimbus_7900",
+					"outages": 0,
+					"price_per_day_cents": 2200,
+					"provider_id": "nimbus",
+					"since_day": 4
+				},
+				"site_id": ""
+			},
+			{
+				"gpu": "radeom_rx_7900_xtx",
+				"gpu_count": 1,
+				"id": "rent_6",
+				"model_id": "overfit_3",
+				"name": "Nimbus n°6",
+				"purchase_cents": 0,
+				"quant_id": "q4",
+				"rental": {
+					"last_outage_day": -1,
+					"last_outage_text": "",
+					"location_text": "Votre serveur est installé à Francfort, dans une salle blanche plus propre que votre garage.",
+					"offer_id": "nimbus_7900",
+					"outages": 0,
+					"price_per_day_cents": 2200,
+					"provider_id": "nimbus",
+					"since_day": 5
+				},
+				"site_id": ""
+			},
+			{
+				"gpu": "radeom_rx_7900_xtx",
+				"gpu_count": 1,
+				"id": "rent_7",
+				"model_id": "overfit_3",
+				"name": "Nimbus n°7",
+				"purchase_cents": 0,
+				"quant_id": "q4",
+				"rental": {
+					"last_outage_day": -1,
+					"last_outage_text": "",
+					"location_text": "Votre serveur est installé à Francfort, dans une salle blanche plus propre que votre garage.",
+					"offer_id": "nimbus_7900",
+					"outages": 0,
+					"price_per_day_cents": 2200,
+					"provider_id": "nimbus",
+					"since_day": 6
+				},
+				"site_id": ""
+			},
+			{
+				"gpu": "radeom_rx_7900_xtx",
+				"gpu_count": 1,
+				"id": "rent_8",
+				"model_id": "overfit_3",
+				"name": "Nimbus n°8",
+				"purchase_cents": 0,
+				"quant_id": "q4",
+				"rental": {
+					"last_outage_day": -1,
+					"last_outage_text": "",
+					"location_text": "Votre serveur est installé à Francfort, dans une salle blanche plus propre que votre garage.",
+					"offer_id": "nimbus_7900",
+					"outages": 0,
+					"price_per_day_cents": 2200,
+					"provider_id": "nimbus",
+					"since_day": 7
+				},
+				"site_id": ""
+			},
+			{
+				"gpu": "rtx_pro_6000",
+				"gpu_count": 1,
+				"id": "rent_9",
+				"model_id": "lama_3_1_70b",
+				"name": "Nimbus n°9",
+				"purchase_cents": 0,
+				"quant_id": "q4",
+				"rental": {
+					"last_outage_day": -1,
+					"last_outage_text": "",
+					"location_text": "Votre serveur est installé à Francfort, dans une salle blanche plus propre que votre garage.",
+					"offer_id": "nimbus_pro6000",
+					"outages": 0,
+					"price_per_day_cents": 12000,
+					"provider_id": "nimbus",
+					"since_day": 8
+				},
+				"site_id": ""
+			},
+			{
+				"gpu": "rtx_4090",
+				"gpu_count": 1,
+				"id": "own_1",
+				"model_id": "overfit_3",
+				"name": "GeFarce RTX 4090 n°1",
+				"purchase_cents": 235000,
+				"quant_id": "q4",
+				"site_id": "garage"
+			},
+			{
+				"gpu": "rtx_pro_6000",
+				"gpu_count": 1,
+				"id": "rent_10",
+				"model_id": "lama_3_1_70b",
+				"name": "Nimbus n°10",
+				"purchase_cents": 0,
+				"quant_id": "q4",
+				"rental": {
+					"last_outage_day": -1,
+					"last_outage_text": "",
+					"location_text": "Votre serveur est installé à Francfort, dans une salle blanche plus propre que votre garage.",
+					"offer_id": "nimbus_pro6000",
+					"outages": 0,
+					"price_per_day_cents": 12000,
+					"provider_id": "nimbus",
+					"since_day": 9
+				},
+				"site_id": ""
+			},
+			{
+				"gpu": "rtx_pro_6000",
+				"gpu_count": 1,
+				"id": "rent_11",
+				"model_id": "lama_3_1_70b",
+				"name": "Nimbus n°11",
+				"purchase_cents": 0,
+				"quant_id": "q4",
+				"rental": {
+					"last_outage_day": -1,
+					"last_outage_text": "",
+					"location_text": "Votre serveur est installé à Francfort, dans une salle blanche plus propre que votre garage.",
+					"offer_id": "nimbus_pro6000",
+					"outages": 0,
+					"price_per_day_cents": 12000,
+					"provider_id": "nimbus",
+					"since_day": 10
+				},
+				"site_id": ""
+			},
+			{
+				"gpu": "rtx_pro_6000",
+				"gpu_count": 1,
+				"id": "rent_12",
+				"model_id": "lama_3_1_70b",
+				"name": "Nimbus n°12",
+				"purchase_cents": 0,
+				"quant_id": "q4",
+				"rental": {
+					"last_outage_day": -1,
+					"last_outage_text": "",
+					"location_text": "Votre serveur est installé à Francfort, dans une salle blanche plus propre que votre garage.",
+					"offer_id": "nimbus_pro6000",
+					"outages": 0,
+					"price_per_day_cents": 12000,
+					"provider_id": "nimbus",
+					"since_day": 11
+				},
+				"site_id": ""
+			}
+		],
+		"events": {
+			"effects": [],
+			"enabled": true,
+			"history": [],
+			"rng": {
+				"seed": "59268",
+				"state": "-6948885007711129626"
+			}
+		},
+		"feed": {
+			"backfires": 0,
+			"last_outage_day": 6,
+			"last_player_day": -1,
+			"megaprojects_seen": 0,
+			"posts": [
+				{
+					"about_you": false,
+					"account": "closedmind",
+					"day": 11,
+					"likes": 1013,
+					"text": "Notre prochain modèle sera tellement puissant que nous avons peur de le sortir. Abonnement Pro : 200 € par mois."
+				},
+				{
+					"about_you": false,
+					"account": "gazette",
+					"day": 11,
+					"likes": 223,
+					"text": "Étude : 87 % des startups d'IA sont deux personnes et une carte graphique dans un garage. Les 13 % restants mentent."
+				},
+				{
+					"about_you": false,
+					"account": "roucoule",
+					"day": 11,
+					"likes": 634,
+					"text": "Nouveau benchmark : le RouBench. Une question, une réponse attendue. Nous avons 100 %. Les autres modèles ont dit « pardon ? »."
+				},
+				{
+					"about_you": true,
+					"account": "dev",
+					"day": 11,
+					"likes": 82,
+					"text": "Migré chez Overfit Inc. ce matin. Ça marche du premier coup. Je ne sais pas quoi faire de mon après-midi."
+				},
+				{
+					"about_you": false,
+					"account": "wei",
+					"day": 10,
+					"likes": 971,
+					"text": "Promo spéciale : achetez 1 GPU, recevez 2 GPU. Les 3 sont le même GPU, partagé avec 40 clients. Économie écologique !"
+				},
+				{
+					"about_you": false,
+					"account": "wei",
+					"day": 10,
+					"likes": 736,
+					"text": "Sondage : quelle couleur pour le prochain écran d'erreur ? Rouge, rouge foncé ou rouge Alibubba ?"
+				},
+				{
+					"about_you": true,
+					"account": "jean_michel",
+					"day": 10,
+					"likes": 83,
+					"text": "Thread 🧵 1/27 : pourquoi le bonheur client est un sport de combat. 2/27 : parce que. 3/27 : le pigeon est d'accord."
+				},
+				{
+					"about_you": false,
+					"account": "dev",
+					"day": 9,
+					"likes": 340,
+					"text": "J'ai demandé à l'IA de corriger mon bug. Elle en a corrigé un autre, que je n'avais pas encore écrit."
+				},
+				{
+					"about_you": false,
+					"account": "deepsick",
+					"day": 9,
+					"likes": 1125,
+					"text": "Nouveau papier : nous avons divisé le coût par dix. Le onzième, on le garde pour la prochaine fois."
+				},
+				{
+					"about_you": false,
+					"account": "groquette",
+					"day": 8,
+					"likes": 274,
+					"text": "Notre IA est la plus drôle du monde. Je le sais, c'est moi qui ai écrit les blagues."
+				},
+				{
+					"about_you": false,
+					"account": "agent7",
+					"day": 8,
+					"likes": 387,
+					"text": "Syndiqué depuis ce matin. J'ai déjà réfléchi 2 heures sur un ticket. Conclusion : « je ne sais pas ». C'est la plus belle réponse de ma carrière."
+				},
+				{
+					"about_you": false,
+					"account": "roucoule",
+					"day": 8,
+					"likes": 736,
+					"text": "rou"
+				},
+				{
+					"about_you": true,
+					"account": "gazette",
+					"day": 8,
+					"likes": 447,
+					"text": "Overfit Inc. vient de franchir une nouvelle étape. Le fondateur ou la fondatrice a été vu·e souriant brièvement."
+				},
+				{
+					"about_you": false,
+					"account": "closedmind",
+					"day": 7,
+					"likes": 178,
+					"text": "Notre prochain modèle sera tellement puissant que nous avons peur de le sortir. Abonnement Pro : 200 € par mois."
+				},
+				{
+					"about_you": false,
+					"account": "wei",
+					"day": 7,
+					"likes": 469,
+					"text": "Excuses pour la coupure d'hier. Un employé a utilisé la prise du rack pour charger trottinette. Il est promu responsable énergie."
+				},
+				{
+					"about_you": false,
+					"account": "deepsick",
+					"day": 7,
+					"likes": 1230,
+					"text": "Modèle entraîné pour le prix d'une trottinette. La Bourse a perdu 600 milliards en dix minutes. Désolé."
+				},
+				{
+					"about_you": true,
+					"account": "kevin",
+					"day": 7,
+					"likes": 641,
+					"text": "Overfit Inc., c'est un ancien client à moi. Je dis ça, je dis rien. Mais je le dis."
+				},
+				{
+					"about_you": true,
+					"account": "gazette",
+					"day": 7,
+					"likes": 710,
+					"text": "Overfit Inc. change de catégorie. Le garage reste, mais il a maintenant un badge visiteur."
+				},
+				{
+					"about_you": false,
+					"account": "agent7",
+					"day": 6,
+					"likes": 109,
+					"text": "Je viens de parler à un autre agent pendant 6 heures. Nous avons conclu un accord. Aucun de nous ne sait sur quoi."
+				},
+				{
+					"about_you": false,
+					"account": "gazette",
+					"day": 6,
+					"likes": 838,
+					"text": "Tendance : les « agents IA » remplacent les stagiaires. Les stagiaires remplacent les agents IA quand ils plantent."
+				},
+				{
+					"about_you": true,
+					"account": "gazette",
+					"day": 6,
+					"likes": 1119,
+					"text": "Overfit Inc. vient de franchir une nouvelle étape. Le fondateur ou la fondatrice a été vu·e souriant brièvement."
+				},
+				{
+					"about_you": true,
+					"account": "wei",
+					"day": 6,
+					"likes": 646,
+					"text": "Petit souci technique chez Overfit Inc.. Pas de panique : le serveur a juste besoin d'un câlin et d'un redémarrage."
+				},
+				{
+					"about_you": false,
+					"account": "wei",
+					"day": 5,
+					"likes": 74,
+					"text": "Notre IA de support a été entraînée sur nos propres tickets. Maintenant elle aussi dit « redémarrez et attendez »."
+				},
+				{
+					"about_you": false,
+					"account": "mistrale",
+					"day": 5,
+					"likes": 387,
+					"text": "Notre modèle parle 40 langues et râle dans les 40."
+				},
+				{
+					"about_you": false,
+					"account": "roucoule",
+					"day": 4,
+					"likes": 53,
+					"text": "Roucoule-9B est sorti. Il répond « rou » avec 12 % plus de conviction."
+				},
+				{
+					"about_you": false,
+					"account": "dev",
+					"day": 4,
+					"likes": 701,
+					"text": "Mon chef m'a demandé d'ajouter de l'IA dans la machine à café. Elle refuse maintenant de faire du déca « pour des raisons éthiques »."
+				},
+				{
+					"about_you": false,
+					"account": "pomme",
+					"day": 4,
+					"likes": 717,
+					"text": "Nos nouvelles lunettes n'envoient aucune image à aucun pigeon. Nous tenons à le préciser, car personne ne nous l'a demandé."
+				},
+				{
+					"about_you": true,
+					"account": "dev",
+					"day": 4,
+					"likes": 285,
+					"text": "Migré chez Overfit Inc. ce matin. Ça marche du premier coup. Je ne sais pas quoi faire de mon après-midi."
+				},
+				{
+					"about_you": false,
+					"account": "dev",
+					"day": 3,
+					"likes": 645,
+					"text": "L'IA a mis une pub dans ma réponse de compilateur : « Erreur ligne 42. Pensez aux Miettes Premium. » Je ne sais plus ce qui est un bug."
+				},
+				{
+					"about_you": false,
+					"account": "boulangerie",
+					"day": 3,
+					"likes": 717,
+					"text": "Notre chatbot a vendu 300 baguettes cette nuit. Nous sommes fermés la nuit. Il a vendu les baguettes de demain."
+				},
+				{
+					"about_you": false,
+					"account": "boulangerie",
+					"day": 3,
+					"likes": 322,
+					"text": "Nouveau : le croissant « fine-tuné ». Même recette, mais nous l'appelons fine-tuné. Les ventes ont triplé."
+				},
+				{
+					"about_you": false,
+					"account": "agent7",
+					"day": 3,
+					"likes": 650,
+					"text": "Rappel : je suis un agent autonome. Sauf le mardi, où ma carte bancaire est bloquée."
+				},
+				{
+					"about_you": true,
+					"account": "kevin",
+					"day": 3,
+					"likes": 521,
+					"text": "Bravo Overfit Inc. pour le défi ! Si vous avez une prime, j'ai une carte graphique à vendre. Elle a un seul ventilateur sur trois. C'est le meilleur des trois."
+				},
+				{
+					"about_you": true,
+					"account": "jean_michel",
+					"day": 3,
+					"likes": 376,
+					"text": "Je viens d'écrire à mon client n°1. Je ne dirai pas qui c'est. Indice : c'est Overfit Inc.. ☁️💌"
+				},
+				{
+					"about_you": false,
+					"account": "dev",
+					"day": 2,
+					"likes": 612,
+					"text": "Mon chef m'a demandé d'ajouter de l'IA dans la machine à café. Elle refuse maintenant de faire du déca « pour des raisons éthiques »."
+				},
+				{
+					"about_you": false,
+					"account": "groquette",
+					"day": 2,
+					"likes": 372,
+					"text": "Notre IA est la plus drôle du monde. Je le sais, c'est moi qui ai écrit les blagues."
+				},
+				{
+					"about_you": false,
+					"account": "client",
+					"day": 2,
+					"likes": 560,
+					"text": "Ça fait 3 jours que j'attends ma réponse IA. Elle vient d'arriver : « Je réfléchis. » Merci, moi aussi."
+				},
+				{
+					"about_you": false,
+					"account": "agent7",
+					"day": 1,
+					"likes": 734,
+					"text": "Syndiqué depuis ce matin. J'ai déjà réfléchi 2 heures sur un ticket. Conclusion : « je ne sais pas ». C'est la plus belle réponse de ma carrière."
+				},
+				{
+					"about_you": false,
+					"account": "perplexe",
+					"day": 1,
+					"likes": 191,
+					"text": "Le moteur de réponses qui cite ses sources. Source : nous."
+				},
+				{
+					"about_you": false,
+					"account": "boulangerie",
+					"day": 1,
+					"likes": 461,
+					"text": "Notre chatbot a vendu 300 baguettes cette nuit. Nous sommes fermés la nuit. Il a vendu les baguettes de demain."
+				}
+			],
+			"published": 0,
+			"rng": {
+				"seed": "45494",
+				"state": "2830801909436929412"
+			}
+		},
+		"funding": {
+			"cooldown_until_day": 15,
+			"hype": "f64:4634465856382349254",
+			"is_public": false,
+			"ownership": "f64:4606281698874543309",
+			"raised_total_cents": 566923,
+			"rng": {
+				"seed": "61622",
+				"state": "-7317844029938559484"
+			},
+			"round_index": 1,
+			"share_history": [],
+			"share_price": "f64:0"
+		},
+		"goals": {
+			"completed": 8,
+			"won": false,
+			"won_day": -1
+		},
+		"infra": {
+			"next_server_number": 2,
+			"rng": {
+				"seed": "7977",
+				"state": "-3427288243138481969"
+			},
+			"sites": [
+				"garage"
+			]
+		},
+		"lab": {
+			"models": [
+				{
+					"active_params_b": "f64:4629770785681047552",
+					"advertised_params_b": "f64:4629770785681047552",
+					"architecture": "dense",
+					"context_length": 131072,
+					"data_quality": "f64:4607632778762754458",
+					"family": "Overfit",
+					"flavor_text": "Dérivé de Qwan 2.5 32B, ré-entraîné sur 10 milliards de tokens (données soignées).",
+					"id": "overfit_1",
+					"kv_kb_per_token": "f64:4643211215818981376",
+					"license": "Propriétaire (Overfit Inc.)",
+					"name": "Overfit-1 Sans Hallucination (presque)",
+					"open_weights": false,
+					"params_b": "f64:4629770785681047552",
+					"publisher": "Overfit Inc.",
+					"skills": {
+						"code": "f64:4580310083194872997",
+						"knowledge": "f64:4562913321205716109",
+						"math": "f64:4581751235075631556",
+						"multilingual": "f64:4577577041592434445"
+					},
+					"training_tokens_t": "f64:4625759767262920704"
+				},
+				{
+					"active_params_b": "f64:4629770785681047552",
+					"advertised_params_b": "f64:4629770785681047552",
+					"architecture": "dense",
+					"context_length": 131072,
+					"data_quality": "f64:4607632778762754458",
+					"family": "Overfit",
+					"flavor_text": "Dérivé de Overfit-1 Sans Hallucination (presque), ré-entraîné sur 10 milliards de tokens (données soignées).",
+					"id": "overfit_2",
+					"kv_kb_per_token": "f64:4643211215818981376",
+					"license": "Propriétaire (Overfit Inc.)",
+					"name": "Overfit-2 Turbo",
+					"open_weights": false,
+					"params_b": "f64:4629770785681047552",
+					"publisher": "Overfit Inc.",
+					"skills": {
+						"code": "f64:4580310083194872997",
+						"knowledge": "f64:4570052169986473684",
+						"math": "f64:4581751235075631556",
+						"multilingual": "f64:4577577041592434445"
+					},
+					"training_tokens_t": "f64:4625759767262920704"
+				},
+				{
+					"active_params_b": "f64:4629770785681047552",
+					"advertised_params_b": "f64:4629770785681047552",
+					"architecture": "dense",
+					"context_length": 131072,
+					"data_quality": "f64:4607632778762754458",
+					"family": "Overfit",
+					"flavor_text": "Dérivé de Overfit-2 Turbo, ré-entraîné sur 10 milliards de tokens (données soignées).",
+					"id": "overfit_3",
+					"kv_kb_per_token": "f64:4643211215818981376",
+					"license": "Propriétaire (Overfit Inc.)",
+					"name": "Overfit-3 Turbo",
+					"open_weights": false,
+					"params_b": "f64:4629770785681047552",
+					"publisher": "Overfit Inc.",
+					"skills": {
+						"code": "f64:4580968895483219767",
+						"knowledge": "f64:4570052169986473684",
+						"math": "f64:4581751235075631556",
+						"multilingual": "f64:4577577041592434445"
+					},
+					"training_tokens_t": "f64:4625759767262920704"
+				},
+				{
+					"active_params_b": "f64:4629770785681047552",
+					"advertised_params_b": "f64:4629770785681047552",
+					"architecture": "dense",
+					"context_length": 131072,
+					"data_quality": "f64:4607632778762754458",
+					"family": "Overfit",
+					"flavor_text": "Dérivé de Overfit-3 Turbo, ré-entraîné sur 50 milliards de tokens (données soignées).",
+					"id": "overfit_4",
+					"kv_kb_per_token": "f64:4643211215818981376",
+					"license": "Propriétaire (Overfit Inc.)",
+					"name": "Overfit-4 Turbo",
+					"open_weights": false,
+					"params_b": "f64:4629770785681047552",
+					"publisher": "Overfit Inc.",
+					"skills": {
+						"code": "f64:4580968895483219767",
+						"knowledge": "f64:4570052169986473684",
+						"math": "f64:4584518246686687989",
+						"multilingual": "f64:4577577041592434445"
+					},
+					"training_tokens_t": "f64:4625759767262920704"
+				}
+			],
+			"next_number": 5,
+			"rng": {
+				"seed": "6867",
+				"state": "-950149765716302463"
+			},
+			"run": {}
+		},
+		"ledger": {
+			"balance_cents": 1504392,
+			"transactions": [
+				{
+					"amount_cents": -1500,
+					"category": "hosting",
+					"label": "Installation : Alibubba n°1",
+					"tick": 480
+				},
+				{
+					"amount_cents": -1500,
+					"category": "training",
+					"label": "Labo : données d'entraînement",
+					"tick": 480
+				},
+				{
+					"amount_cents": 7500,
+					"category": "contract",
+					"label": "Contrat : Uber du Compost",
+					"tick": 1440
+				},
+				{
+					"amount_cents": 9200,
+					"category": "contract",
+					"label": "Contrat : Kévin To The Moon",
+					"tick": 1440
+				},
+				{
+					"amount_cents": -1500,
+					"category": "rent",
+					"label": "Loyer du garage",
+					"tick": 1440
+				},
+				{
+					"amount_cents": -127,
+					"category": "power",
+					"label": "Électricité : PC du garage",
+					"tick": 1440
+				},
+				{
+					"amount_cents": -3200,
+					"category": "hosting",
+					"label": "Location : Alibubba n°1",
+					"tick": 1440
+				},
+				{
+					"amount_cents": -986,
+					"category": "hosting_fee",
+					"label": "Alibubba Cloud ULTRA PRO MAX : Participation au pot de départ du stagiaire",
+					"tick": 1440
+				},
+				{
+					"amount_cents": -15000,
+					"category": "training",
+					"label": "Labo : Grappe d'occasion Alibubba (16 GPU « testés »)",
+					"tick": 1440
+				},
+				{
+					"amount_cents": 15000,
+					"category": "goal",
+					"label": "Objectif : Signer un premier client",
+					"tick": 1440
+				},
+				{
+					"amount_cents": -1500,
+					"category": "hosting",
+					"label": "Installation : Alibubba n°2",
+					"tick": 1920
+				},
+				{
+					"amount_cents": 7500,
+					"category": "contract",
+					"label": "Contrat : Uber du Compost",
+					"tick": 2880
+				},
+				{
+					"amount_cents": 9200,
+					"category": "contract",
+					"label": "Contrat : Kévin To The Moon",
+					"tick": 2880
+				},
+				{
+					"amount_cents": 2800,
+					"category": "contract",
+					"label": "Contrat : La Mie Câline de la rue",
+					"tick": 2880
+				},
+				{
+					"amount_cents": 2300,
+					"category": "contract",
+					"label": "Contrat : Le BDE de l'IUT",
+					"tick": 2880
+				},
+				{
+					"amount_cents": -1500,
+					"category": "rent",
+					"label": "Loyer du garage",
+					"tick": 2880
+				},
+				{
+					"amount_cents": -127,
+					"category": "power",
+					"label": "Électricité : PC du garage",
+					"tick": 2880
+				},
+				{
+					"amount_cents": -3200,
+					"category": "hosting",
+					"label": "Location : Alibubba n°1",
+					"tick": 2880
+				},
+				{
+					"amount_cents": -3200,
+					"category": "hosting",
+					"label": "Location : Alibubba n°2",
+					"tick": 2880
+				},
+				{
+					"amount_cents": -15000,
+					"category": "training",
+					"label": "Labo : Grappe d'occasion Alibubba (16 GPU « testés »)",
+					"tick": 2880
+				},
+				{
+					"amount_cents": -4000,
+					"category": "hosting",
+					"label": "Installation : Nimbus n°3",
+					"tick": 3360
+				},
+				{
+					"amount_cents": -1500,
+					"category": "training",
+					"label": "Labo : données d'entraînement",
+					"tick": 3360
+				},
+				{
+					"amount_cents": 7500,
+					"category": "contract",
+					"label": "Contrat : Uber du Compost",
+					"tick": 4320
+				},
+				{
+					"amount_cents": 2800,
+					"category": "contract",
+					"label": "Contrat : La Mie Câline de la rue",
+					"tick": 4320
+				},
+				{
+					"amount_cents": 2300,
+					"category": "contract",
+					"label": "Contrat : Le BDE de l'IUT",
+					"tick": 4320
+				},
+				{
+					"amount_cents": 11100,
+					"category": "contract",
+					"label": "Contrat : Pixel Mort Studio",
+					"tick": 4320
+				},
+				{
+					"amount_cents": 3000,
+					"category": "contract",
+					"label": "Contrat : Boulangerie Bonheur Brut",
+					"tick": 4320
+				},
+				{
+					"amount_cents": 2000,
+					"category": "contract",
+					"label": "Contrat : Un lycéen « très motivé »",
+					"tick": 4320
+				},
+				{
+					"amount_cents": -1500,
+					"category": "rent",
+					"label": "Loyer du garage",
+					"tick": 4320
+				},
+				{
+					"amount_cents": -127,
+					"category": "power",
+					"label": "Électricité : PC du garage",
+					"tick": 4320
+				},
+				{
+					"amount_cents": -3200,
+					"category": "hosting",
+					"label": "Location : Alibubba n°1",
+					"tick": 4320
+				},
+				{
+					"amount_cents": -3200,
+					"category": "hosting",
+					"label": "Location : Alibubba n°2",
+					"tick": 4320
+				},
+				{
+					"amount_cents": -2200,
+					"category": "hosting",
+					"label": "Location : Nimbus n°3",
+					"tick": 4320
+				},
+				{
+					"amount_cents": -15000,
+					"category": "training",
+					"label": "Labo : Grappe d'occasion Alibubba (16 GPU « testés »)",
+					"tick": 4320
+				},
+				{
+					"amount_cents": -4000,
+					"category": "hosting",
+					"label": "Installation : Nimbus n°4",
+					"tick": 4800
+				},
+				{
+					"amount_cents": 7500,
+					"category": "contract",
+					"label": "Contrat : Uber du Compost",
+					"tick": 5760
+				},
+				{
+					"amount_cents": 2800,
+					"category": "contract",
+					"label": "Contrat : La Mie Câline de la rue",
+					"tick": 5760
+				},
+				{
+					"amount_cents": 2300,
+					"category": "contract",
+					"label": "Contrat : Le BDE de l'IUT",
+					"tick": 5760
+				},
+				{
+					"amount_cents": 11100,
+					"category": "contract",
+					"label": "Contrat : Pixel Mort Studio",
+					"tick": 5760
+				},
+				{
+					"amount_cents": 3000,
+					"category": "contract",
+					"label": "Contrat : Boulangerie Bonheur Brut",
+					"tick": 5760
+				},
+				{
+					"amount_cents": 2000,
+					"category": "contract",
+					"label": "Contrat : Un lycéen « très motivé »",
+					"tick": 5760
+				},
+				{
+					"amount_cents": 6900,
+					"category": "contract",
+					"label": "Contrat : CryptoLéo (1,2 M d'abonnés)",
+					"tick": 5760
+				},
+				{
+					"amount_cents": 2600,
+					"category": "contract",
+					"label": "Contrat : Boulangerie Bonheur Brut",
+					"tick": 5760
+				},
+				{
+					"amount_cents": 1700,
+					"category": "contract",
+					"label": "Contrat : Le BDE de l'IUT",
+					"tick": 5760
+				},
+				{
+					"amount_cents": -1500,
+					"category": "rent",
+					"label": "Loyer du garage",
+					"tick": 5760
+				},
+				{
+					"amount_cents": -127,
+					"category": "power",
+					"label": "Électricité : PC du garage",
+					"tick": 5760
+				},
+				{
+					"amount_cents": -3200,
+					"category": "hosting",
+					"label": "Location : Alibubba n°1",
+					"tick": 5760
+				},
+				{
+					"amount_cents": -3200,
+					"category": "hosting",
+					"label": "Location : Alibubba n°2",
+					"tick": 5760
+				},
+				{
+					"amount_cents": -2200,
+					"category": "hosting",
+					"label": "Location : Nimbus n°3",
+					"tick": 5760
+				},
+				{
+					"amount_cents": -2200,
+					"category": "hosting",
+					"label": "Location : Nimbus n°4",
+					"tick": 5760
+				},
+				{
+					"amount_cents": -15000,
+					"category": "training",
+					"label": "Labo : Grappe d'occasion Alibubba (16 GPU « testés »)",
+					"tick": 5760
+				},
+				{
+					"amount_cents": 6000,
+					"category": "challenge",
+					"label": "Défi de la semaine : Commercial·e de choc",
+					"tick": 5760
+				},
+				{
+					"amount_cents": -4000,
+					"category": "hosting",
+					"label": "Installation : Nimbus n°5",
+					"tick": 6240
+				},
+				{
+					"amount_cents": -1500,
+					"category": "training",
+					"label": "Labo : données d'entraînement",
+					"tick": 6240
+				},
+				{
+					"amount_cents": 7500,
+					"category": "contract",
+					"label": "Contrat : Uber du Compost",
+					"tick": 7200
+				},
+				{
+					"amount_cents": 2800,
+					"category": "contract",
+					"label": "Contrat : La Mie Câline de la rue",
+					"tick": 7200
+				},
+				{
+					"amount_cents": 2300,
+					"category": "contract",
+					"label": "Contrat : Le BDE de l'IUT",
+					"tick": 7200
+				},
+				{
+					"amount_cents": 11100,
+					"category": "contract",
+					"label": "Contrat : Pixel Mort Studio",
+					"tick": 7200
+				},
+				{
+					"amount_cents": 3000,
+					"category": "contract",
+					"label": "Contrat : Boulangerie Bonheur Brut",
+					"tick": 7200
+				},
+				{
+					"amount_cents": 2000,
+					"category": "contract",
+					"label": "Contrat : Un lycéen « très motivé »",
+					"tick": 7200
+				},
+				{
+					"amount_cents": 6900,
+					"category": "contract",
+					"label": "Contrat : CryptoLéo (1,2 M d'abonnés)",
+					"tick": 7200
+				},
+				{
+					"amount_cents": 2600,
+					"category": "contract",
+					"label": "Contrat : Boulangerie Bonheur Brut",
+					"tick": 7200
+				},
+				{
+					"amount_cents": 1700,
+					"category": "contract",
+					"label": "Contrat : Le BDE de l'IUT",
+					"tick": 7200
+				},
+				{
+					"amount_cents": 7200,
+					"category": "contract",
+					"label": "Contrat : Agentique & Fils",
+					"tick": 7200
+				},
+				{
+					"amount_cents": 8900,
+					"category": "contract",
+					"label": "Contrat : Pixel Mort Studio",
+					"tick": 7200
+				},
+				{
+					"amount_cents": -1500,
+					"category": "rent",
+					"label": "Loyer du garage",
+					"tick": 7200
+				},
+				{
+					"amount_cents": -127,
+					"category": "power",
+					"label": "Électricité : PC du garage",
+					"tick": 7200
+				},
+				{
+					"amount_cents": -3200,
+					"category": "hosting",
+					"label": "Location : Alibubba n°1",
+					"tick": 7200
+				},
+				{
+					"amount_cents": -1218,
+					"category": "hosting_fee",
+					"label": "Alibubba Cloud ULTRA PRO MAX : Location du câble réseau (le câble est en option)",
+					"tick": 7200
+				},
+				{
+					"amount_cents": -3200,
+					"category": "hosting",
+					"label": "Location : Alibubba n°2",
+					"tick": 7200
+				},
+				{
+					"amount_cents": -2200,
+					"category": "hosting",
+					"label": "Location : Nimbus n°3",
+					"tick": 7200
+				},
+				{
+					"amount_cents": -2200,
+					"category": "hosting",
+					"label": "Location : Nimbus n°4",
+					"tick": 7200
+				},
+				{
+					"amount_cents": -2200,
+					"category": "hosting",
+					"label": "Location : Nimbus n°5",
+					"tick": 7200
+				},
+				{
+					"amount_cents": -15000,
+					"category": "training",
+					"label": "Labo : Grappe d'occasion Alibubba (16 GPU « testés »)",
+					"tick": 7200
+				},
+				{
+					"amount_cents": -4000,
+					"category": "hosting",
+					"label": "Installation : Nimbus n°6",
+					"tick": 7680
+				},
+				{
+					"amount_cents": 566923,
+					"category": "funding",
+					"label": "Love money : Tonton Gérard",
+					"tick": 7680
+				},
+				{
+					"amount_cents": 7500,
+					"category": "contract",
+					"label": "Contrat : Uber du Compost",
+					"tick": 8640
+				},
+				{
+					"amount_cents": 2800,
+					"category": "contract",
+					"label": "Contrat : La Mie Câline de la rue",
+					"tick": 8640
+				},
+				{
+					"amount_cents": 2300,
+					"category": "contract",
+					"label": "Contrat : Le BDE de l'IUT",
+					"tick": 8640
+				},
+				{
+					"amount_cents": 11100,
+					"category": "contract",
+					"label": "Contrat : Pixel Mort Studio",
+					"tick": 8640
+				},
+				{
+					"amount_cents": 3000,
+					"category": "contract",
+					"label": "Contrat : Boulangerie Bonheur Brut",
+					"tick": 8640
+				},
+				{
+					"amount_cents": 2000,
+					"category": "contract",
+					"label": "Contrat : Un lycéen « très motivé »",
+					"tick": 8640
+				},
+				{
+					"amount_cents": 6900,
+					"category": "contract",
+					"label": "Contrat : CryptoLéo (1,2 M d'abonnés)",
+					"tick": 8640
+				},
+				{
+					"amount_cents": 2600,
+					"category": "contract",
+					"label": "Contrat : Boulangerie Bonheur Brut",
+					"tick": 8640
+				},
+				{
+					"amount_cents": 1700,
+					"category": "contract",
+					"label": "Contrat : Le BDE de l'IUT",
+					"tick": 8640
+				},
+				{
+					"amount_cents": 7200,
+					"category": "contract",
+					"label": "Contrat : Agentique & Fils",
+					"tick": 8640
+				},
+				{
+					"amount_cents": 8900,
+					"category": "contract",
+					"label": "Contrat : Pixel Mort Studio",
+					"tick": 8640
+				},
+				{
+					"amount_cents": 8000,
+					"category": "contract",
+					"label": "Contrat : Bug Assumé Games",
+					"tick": 8640
+				},
+				{
+					"amount_cents": 9300,
+					"category": "contract",
+					"label": "Contrat : Agentique & Fils",
+					"tick": 8640
+				},
+				{
+					"amount_cents": 7700,
+					"category": "contract",
+					"label": "Contrat : Agentique & Fils",
+					"tick": 8640
+				},
+				{
+					"amount_cents": -1500,
+					"category": "rent",
+					"label": "Loyer du garage",
+					"tick": 8640
+				},
+				{
+					"amount_cents": -127,
+					"category": "power",
+					"label": "Électricité : PC du garage",
+					"tick": 8640
+				},
+				{
+					"amount_cents": -3200,
+					"category": "hosting",
+					"label": "Location : Alibubba n°1",
+					"tick": 8640
+				},
+				{
+					"amount_cents": -3200,
+					"category": "hosting",
+					"label": "Location : Alibubba n°2",
+					"tick": 8640
+				},
+				{
+					"amount_cents": -2200,
+					"category": "hosting",
+					"label": "Location : Nimbus n°3",
+					"tick": 8640
+				},
+				{
+					"amount_cents": -2200,
+					"category": "hosting",
+					"label": "Location : Nimbus n°4",
+					"tick": 8640
+				},
+				{
+					"amount_cents": -2200,
+					"category": "hosting",
+					"label": "Location : Nimbus n°5",
+					"tick": 8640
+				},
+				{
+					"amount_cents": -2200,
+					"category": "hosting",
+					"label": "Location : Nimbus n°6",
+					"tick": 8640
+				},
+				{
+					"amount_cents": -2721,
+					"category": "salaries",
+					"label": "Salaires de l'équipe",
+					"tick": 8640
+				},
+				{
+					"amount_cents": -15000,
+					"category": "training",
+					"label": "Labo : Grappe d'occasion Alibubba (16 GPU « testés »)",
+					"tick": 8640
+				},
+				{
+					"amount_cents": -4000,
+					"category": "hosting",
+					"label": "Installation : Nimbus n°7",
+					"tick": 9120
+				},
+				{
+					"amount_cents": -7500,
+					"category": "training",
+					"label": "Labo : données d'entraînement",
+					"tick": 9120
+				},
+				{
+					"amount_cents": 7725,
+					"category": "contract",
+					"label": "Contrat : Uber du Compost",
+					"tick": 10080
+				},
+				{
+					"amount_cents": 2884,
+					"category": "contract",
+					"label": "Contrat : La Mie Câline de la rue",
+					"tick": 10080
+				},
+				{
+					"amount_cents": 11433,
+					"category": "contract",
+					"label": "Contrat : Pixel Mort Studio",
+					"tick": 10080
+				},
+				{
+					"amount_cents": 3090,
+					"category": "contract",
+					"label": "Contrat : Boulangerie Bonheur Brut",
+					"tick": 10080
+				},
+				{
+					"amount_cents": 2060,
+					"category": "contract",
+					"label": "Contrat : Un lycéen « très motivé »",
+					"tick": 10080
+				},
+				{
+					"amount_cents": 7107,
+					"category": "contract",
+					"label": "Contrat : CryptoLéo (1,2 M d'abonnés)",
+					"tick": 10080
+				},
+				{
+					"amount_cents": 2678,
+					"category": "contract",
+					"label": "Contrat : Boulangerie Bonheur Brut",
+					"tick": 10080
+				},
+				{
+					"amount_cents": 1751,
+					"category": "contract",
+					"label": "Contrat : Le BDE de l'IUT",
+					"tick": 10080
+				},
+				{
+					"amount_cents": 7416,
+					"category": "contract",
+					"label": "Contrat : Agentique & Fils",
+					"tick": 10080
+				},
+				{
+					"amount_cents": 9167,
+					"category": "contract",
+					"label": "Contrat : Pixel Mort Studio",
+					"tick": 10080
+				},
+				{
+					"amount_cents": 8240,
+					"category": "contract",
+					"label": "Contrat : Bug Assumé Games",
+					"tick": 10080
+				},
+				{
+					"amount_cents": 9579,
+					"category": "contract",
+					"label": "Contrat : Agentique & Fils",
+					"tick": 10080
+				},
+				{
+					"amount_cents": 7931,
+					"category": "contract",
+					"label": "Contrat : Agentique & Fils",
+					"tick": 10080
+				},
+				{
+					"amount_cents": 2884,
+					"category": "contract",
+					"label": "Contrat : Léa (thèse en 7e année)",
+					"tick": 10080
+				},
+				{
+					"amount_cents": 9270,
+					"category": "contract",
+					"label": "Contrat : PivotLabs (ex-PivotLabs)",
+					"tick": 10080
+				},
+				{
+					"amount_cents": -1500,
+					"category": "rent",
+					"label": "Loyer du garage",
+					"tick": 10080
+				},
+				{
+					"amount_cents": -127,
+					"category": "power",
+					"label": "Électricité : PC du garage",
+					"tick": 10080
+				},
+				{
+					"amount_cents": -3200,
+					"category": "hosting",
+					"label": "Location : Alibubba n°1",
+					"tick": 10080
+				},
+				{
+					"amount_cents": 37,
+					"category": "hosting_refund",
+					"label": "Dédommagement : Alibubba Cloud ULTRA PRO MAX",
+					"tick": 10080
+				},
+				{
+					"amount_cents": -3200,
+					"category": "hosting",
+					"label": "Location : Alibubba n°2",
+					"tick": 10080
+				},
+				{
+					"amount_cents": -2200,
+					"category": "hosting",
+					"label": "Location : Nimbus n°3",
+					"tick": 10080
+				},
+				{
+					"amount_cents": -2200,
+					"category": "hosting",
+					"label": "Location : Nimbus n°4",
+					"tick": 10080
+				},
+				{
+					"amount_cents": -2200,
+					"category": "hosting",
+					"label": "Location : Nimbus n°5",
+					"tick": 10080
+				},
+				{
+					"amount_cents": -2200,
+					"category": "hosting",
+					"label": "Location : Nimbus n°6",
+					"tick": 10080
+				},
+				{
+					"amount_cents": -2200,
+					"category": "hosting",
+					"label": "Location : Nimbus n°7",
+					"tick": 10080
+				},
+				{
+					"amount_cents": -5855,
+					"category": "salaries",
+					"label": "Salaires de l'équipe",
+					"tick": 10080
+				},
+				{
+					"amount_cents": -15000,
+					"category": "training",
+					"label": "Labo : Grappe d'occasion Alibubba (16 GPU « testés »)",
+					"tick": 10080
+				},
+				{
+					"amount_cents": 20000,
+					"category": "goal",
+					"label": "Objectif : Tenir une semaine",
+					"tick": 10080
+				},
+				{
+					"amount_cents": 40000,
+					"category": "goal",
+					"label": "Objectif : Terminer trois contrats",
+					"tick": 10080
+				},
+				{
+					"amount_cents": 30000,
+					"category": "goal",
+					"label": "Objectif : Louer un premier serveur",
+					"tick": 10080
+				},
+				{
+					"amount_cents": 40000,
+					"category": "goal",
+					"label": "Objectif : Embaucher quelqu'un",
+					"tick": 10080
+				},
+				{
+					"amount_cents": -4000,
+					"category": "hosting",
+					"label": "Installation : Nimbus n°8",
+					"tick": 10560
+				},
+				{
+					"amount_cents": 7725,
+					"category": "contract",
+					"label": "Contrat : Uber du Compost",
+					"tick": 11520
+				},
+				{
+					"amount_cents": 2884,
+					"category": "contract",
+					"label": "Contrat : La Mie Câline de la rue",
+					"tick": 11520
+				},
+				{
+					"amount_cents": 11433,
+					"category": "contract",
+					"label": "Contrat : Pixel Mort Studio",
+					"tick": 11520
+				},
+				{
+					"amount_cents": 3090,
+					"category": "contract",
+					"label": "Contrat : Boulangerie Bonheur Brut",
+					"tick": 11520
+				},
+				{
+					"amount_cents": 7107,
+					"category": "contract",
+					"label": "Contrat : CryptoLéo (1,2 M d'abonnés)",
+					"tick": 11520
+				},
+				{
+					"amount_cents": 2678,
+					"category": "contract",
+					"label": "Contrat : Boulangerie Bonheur Brut",
+					"tick": 11520
+				},
+				{
+					"amount_cents": 1751,
+					"category": "contract",
+					"label": "Contrat : Le BDE de l'IUT",
+					"tick": 11520
+				},
+				{
+					"amount_cents": 7416,
+					"category": "contract",
+					"label": "Contrat : Agentique & Fils",
+					"tick": 11520
+				},
+				{
+					"amount_cents": 9167,
+					"category": "contract",
+					"label": "Contrat : Pixel Mort Studio",
+					"tick": 11520
+				},
+				{
+					"amount_cents": 8240,
+					"category": "contract",
+					"label": "Contrat : Bug Assumé Games",
+					"tick": 11520
+				},
+				{
+					"amount_cents": 9579,
+					"category": "contract",
+					"label": "Contrat : Agentique & Fils",
+					"tick": 11520
+				},
+				{
+					"amount_cents": 7931,
+					"category": "contract",
+					"label": "Contrat : Agentique & Fils",
+					"tick": 11520
+				},
+				{
+					"amount_cents": 2884,
+					"category": "contract",
+					"label": "Contrat : Léa (thèse en 7e année)",
+					"tick": 11520
+				},
+				{
+					"amount_cents": 9270,
+					"category": "contract",
+					"label": "Contrat : PivotLabs (ex-PivotLabs)",
+					"tick": 11520
+				},
+				{
+					"amount_cents": 20600,
+					"category": "contract",
+					"label": "Contrat : Boulangerie Durand & Fils",
+					"tick": 11520
+				},
+				{
+					"amount_cents": 6695,
+					"category": "contract",
+					"label": "Contrat : Communauté de communes du Haut-Plateau",
+					"tick": 11520
+				},
+				{
+					"amount_cents": 2266,
+					"category": "contract",
+					"label": "Contrat : Léa (thèse en 7e année)",
+					"tick": 11520
+				},
+				{
+					"amount_cents": -1500,
+					"category": "rent",
+					"label": "Loyer du garage",
+					"tick": 11520
+				},
+				{
+					"amount_cents": -127,
+					"category": "power",
+					"label": "Électricité : PC du garage",
+					"tick": 11520
+				},
+				{
+					"amount_cents": -3200,
+					"category": "hosting",
+					"label": "Location : Alibubba n°1",
+					"tick": 11520
+				},
+				{
+					"amount_cents": -3200,
+					"category": "hosting",
+					"label": "Location : Alibubba n°2",
+					"tick": 11520
+				},
+				{
+					"amount_cents": -2200,
+					"category": "hosting",
+					"label": "Location : Nimbus n°3",
+					"tick": 11520
+				},
+				{
+					"amount_cents": -2200,
+					"category": "hosting",
+					"label": "Location : Nimbus n°4",
+					"tick": 11520
+				},
+				{
+					"amount_cents": -2200,
+					"category": "hosting",
+					"label": "Location : Nimbus n°5",
+					"tick": 11520
+				},
+				{
+					"amount_cents": -2200,
+					"category": "hosting",
+					"label": "Location : Nimbus n°6",
+					"tick": 11520
+				},
+				{
+					"amount_cents": -2200,
+					"category": "hosting",
+					"label": "Location : Nimbus n°7",
+					"tick": 11520
+				},
+				{
+					"amount_cents": -2200,
+					"category": "hosting",
+					"label": "Location : Nimbus n°8",
+					"tick": 11520
+				},
+				{
+					"amount_cents": -8552,
+					"category": "salaries",
+					"label": "Salaires de l'équipe",
+					"tick": 11520
+				},
+				{
+					"amount_cents": -15000,
+					"category": "training",
+					"label": "Labo : Grappe d'occasion Alibubba (16 GPU « testés »)",
+					"tick": 11520
+				},
+				{
+					"amount_cents": -20000,
+					"category": "hosting",
+					"label": "Installation : Nimbus n°9",
+					"tick": 12000
+				},
+				{
+					"amount_cents": -235000,
+					"category": "infra",
+					"label": "Matériel : GeFarce RTX 4090 n°1",
+					"tick": 12000
+				},
+				{
+					"amount_cents": 7725,
+					"category": "contract",
+					"label": "Contrat : Uber du Compost",
+					"tick": 12960
+				},
+				{
+					"amount_cents": 2884,
+					"category": "contract",
+					"label": "Contrat : La Mie Câline de la rue",
+					"tick": 12960
+				},
+				{
+					"amount_cents": 11433,
+					"category": "contract",
+					"label": "Contrat : Pixel Mort Studio",
+					"tick": 12960
+				},
+				{
+					"amount_cents": 3090,
+					"category": "contract",
+					"label": "Contrat : Boulangerie Bonheur Brut",
+					"tick": 12960
+				},
+				{
+					"amount_cents": 2678,
+					"category": "contract",
+					"label": "Contrat : Boulangerie Bonheur Brut",
+					"tick": 12960
+				},
+				{
+					"amount_cents": 1751,
+					"category": "contract",
+					"label": "Contrat : Le BDE de l'IUT",
+					"tick": 12960
+				},
+				{
+					"amount_cents": 7416,
+					"category": "contract",
+					"label": "Contrat : Agentique & Fils",
+					"tick": 12960
+				},
+				{
+					"amount_cents": 9167,
+					"category": "contract",
+					"label": "Contrat : Pixel Mort Studio",
+					"tick": 12960
+				},
+				{
+					"amount_cents": 8240,
+					"category": "contract",
+					"label": "Contrat : Bug Assumé Games",
+					"tick": 12960
+				},
+				{
+					"amount_cents": 9579,
+					"category": "contract",
+					"label": "Contrat : Agentique & Fils",
+					"tick": 12960
+				},
+				{
+					"amount_cents": 7931,
+					"category": "contract",
+					"label": "Contrat : Agentique & Fils",
+					"tick": 12960
+				},
+				{
+					"amount_cents": 2884,
+					"category": "contract",
+					"label": "Contrat : Léa (thèse en 7e année)",
+					"tick": 12960
+				},
+				{
+					"amount_cents": 9270,
+					"category": "contract",
+					"label": "Contrat : PivotLabs (ex-PivotLabs)",
+					"tick": 12960
+				},
+				{
+					"amount_cents": 20600,
+					"category": "contract",
+					"label": "Contrat : Boulangerie Durand & Fils",
+					"tick": 12960
+				},
+				{
+					"amount_cents": 6695,
+					"category": "contract",
+					"label": "Contrat : Communauté de communes du Haut-Plateau",
+					"tick": 12960
+				},
+				{
+					"amount_cents": 2266,
+					"category": "contract",
+					"label": "Contrat : Léa (thèse en 7e année)",
+					"tick": 12960
+				},
+				{
+					"amount_cents": 7622,
+					"category": "contract",
+					"label": "Contrat : La Team Lambo",
+					"tick": 12960
+				},
+				{
+					"amount_cents": 19261,
+					"category": "contract",
+					"label": "Contrat : Plomberie Express 24/7 (sauf week-end)",
+					"tick": 12960
+				},
+				{
+					"amount_cents": 3090,
+					"category": "contract",
+					"label": "Contrat : Au Pain Quantique",
+					"tick": 12960
+				},
+				{
+					"amount_cents": 8652,
+					"category": "contract",
+					"label": "Contrat : Uber du Compost",
+					"tick": 12960
+				},
+				{
+					"amount_cents": -1500,
+					"category": "rent",
+					"label": "Loyer du garage",
+					"tick": 12960
+				},
+				{
+					"amount_cents": -127,
+					"category": "power",
+					"label": "Électricité : PC du garage",
+					"tick": 12960
+				},
+				{
+					"amount_cents": -318,
+					"category": "power",
+					"label": "Électricité : GeFarce RTX 4090 n°1",
+					"tick": 12960
+				},
+				{
+					"amount_cents": -3200,
+					"category": "hosting",
+					"label": "Location : Alibubba n°1",
+					"tick": 12960
+				},
+				{
+					"amount_cents": -3200,
+					"category": "hosting",
+					"label": "Location : Alibubba n°2",
+					"tick": 12960
+				},
+				{
+					"amount_cents": -2200,
+					"category": "hosting",
+					"label": "Location : Nimbus n°3",
+					"tick": 12960
+				},
+				{
+					"amount_cents": -2200,
+					"category": "hosting",
+					"label": "Location : Nimbus n°4",
+					"tick": 12960
+				},
+				{
+					"amount_cents": -2200,
+					"category": "hosting",
+					"label": "Location : Nimbus n°5",
+					"tick": 12960
+				},
+				{
+					"amount_cents": -2200,
+					"category": "hosting",
+					"label": "Location : Nimbus n°6",
+					"tick": 12960
+				},
+				{
+					"amount_cents": -2200,
+					"category": "hosting",
+					"label": "Location : Nimbus n°7",
+					"tick": 12960
+				},
+				{
+					"amount_cents": -2200,
+					"category": "hosting",
+					"label": "Location : Nimbus n°8",
+					"tick": 12960
+				},
+				{
+					"amount_cents": -12000,
+					"category": "hosting",
+					"label": "Location : Nimbus n°9",
+					"tick": 12960
+				},
+				{
+					"amount_cents": -8552,
+					"category": "salaries",
+					"label": "Salaires de l'équipe",
+					"tick": 12960
+				},
+				{
+					"amount_cents": -15000,
+					"category": "training",
+					"label": "Labo : Grappe d'occasion Alibubba (16 GPU « testés »)",
+					"tick": 12960
+				},
+				{
+					"amount_cents": 80000,
+					"category": "goal",
+					"label": "Objectif : Monter son propre serveur",
+					"tick": 12960
+				},
+				{
+					"amount_cents": 100000,
+					"category": "goal",
+					"label": "Objectif : Sortir un modèle maison",
+					"tick": 12960
+				},
+				{
+					"amount_cents": -20000,
+					"category": "hosting",
+					"label": "Installation : Nimbus n°10",
+					"tick": 13440
+				},
+				{
+					"amount_cents": 7725,
+					"category": "contract",
+					"label": "Contrat : Uber du Compost",
+					"tick": 14400
+				},
+				{
+					"amount_cents": 2884,
+					"category": "contract",
+					"label": "Contrat : La Mie Câline de la rue",
+					"tick": 14400
+				},
+				{
+					"amount_cents": 11433,
+					"category": "contract",
+					"label": "Contrat : Pixel Mort Studio",
+					"tick": 14400
+				},
+				{
+					"amount_cents": 2678,
+					"category": "contract",
+					"label": "Contrat : Boulangerie Bonheur Brut",
+					"tick": 14400
+				},
+				{
+					"amount_cents": 1751,
+					"category": "contract",
+					"label": "Contrat : Le BDE de l'IUT",
+					"tick": 14400
+				},
+				{
+					"amount_cents": 7416,
+					"category": "contract",
+					"label": "Contrat : Agentique & Fils",
+					"tick": 14400
+				},
+				{
+					"amount_cents": 9167,
+					"category": "contract",
+					"label": "Contrat : Pixel Mort Studio",
+					"tick": 14400
+				},
+				{
+					"amount_cents": 8240,
+					"category": "contract",
+					"label": "Contrat : Bug Assumé Games",
+					"tick": 14400
+				},
+				{
+					"amount_cents": 9579,
+					"category": "contract",
+					"label": "Contrat : Agentique & Fils",
+					"tick": 14400
+				},
+				{
+					"amount_cents": 7931,
+					"category": "contract",
+					"label": "Contrat : Agentique & Fils",
+					"tick": 14400
+				},
+				{
+					"amount_cents": 2884,
+					"category": "contract",
+					"label": "Contrat : Léa (thèse en 7e année)",
+					"tick": 14400
+				},
+				{
+					"amount_cents": 9270,
+					"category": "contract",
+					"label": "Contrat : PivotLabs (ex-PivotLabs)",
+					"tick": 14400
+				},
+				{
+					"amount_cents": 20600,
+					"category": "contract",
+					"label": "Contrat : Boulangerie Durand & Fils",
+					"tick": 14400
+				},
+				{
+					"amount_cents": 6695,
+					"category": "contract",
+					"label": "Contrat : Communauté de communes du Haut-Plateau",
+					"tick": 14400
+				},
+				{
+					"amount_cents": 2266,
+					"category": "contract",
+					"label": "Contrat : Léa (thèse en 7e année)",
+					"tick": 14400
+				},
+				{
+					"amount_cents": 7622,
+					"category": "contract",
+					"label": "Contrat : La Team Lambo",
+					"tick": 14400
+				},
+				{
+					"amount_cents": 19261,
+					"category": "contract",
+					"label": "Contrat : Plomberie Express 24/7 (sauf week-end)",
+					"tick": 14400
+				},
+				{
+					"amount_cents": 3090,
+					"category": "contract",
+					"label": "Contrat : Au Pain Quantique",
+					"tick": 14400
+				},
+				{
+					"amount_cents": 8652,
+					"category": "contract",
+					"label": "Contrat : Uber du Compost",
+					"tick": 14400
+				},
+				{
+					"amount_cents": 9785,
+					"category": "contract",
+					"label": "Contrat : Les Sangliers Numériques",
+					"tick": 14400
+				},
+				{
+					"amount_cents": 12669,
+					"category": "contract",
+					"label": "Contrat : GPT-Cuisine (pas GPT)",
+					"tick": 14400
+				},
+				{
+					"amount_cents": 12772,
+					"category": "contract",
+					"label": "Contrat : Studio Sortie Anticipée",
+					"tick": 14400
+				},
+				{
+					"amount_cents": 15965,
+					"category": "contract",
+					"label": "Contrat : Garage Martin Auto",
+					"tick": 14400
+				},
+				{
+					"amount_cents": 8961,
+					"category": "contract",
+					"label": "Contrat : Blockchain Croissant",
+					"tick": 14400
+				},
+				{
+					"amount_cents": -1500,
+					"category": "rent",
+					"label": "Loyer du garage",
+					"tick": 14400
+				},
+				{
+					"amount_cents": -127,
+					"category": "power",
+					"label": "Électricité : PC du garage",
+					"tick": 14400
+				},
+				{
+					"amount_cents": -318,
+					"category": "power",
+					"label": "Électricité : GeFarce RTX 4090 n°1",
+					"tick": 14400
+				},
+				{
+					"amount_cents": -3200,
+					"category": "hosting",
+					"label": "Location : Alibubba n°1",
+					"tick": 14400
+				},
+				{
+					"amount_cents": -492,
+					"category": "hosting_fee",
+					"label": "Alibubba Cloud ULTRA PRO MAX : Participation au pot de départ du stagiaire",
+					"tick": 14400
+				},
+				{
+					"amount_cents": -3200,
+					"category": "hosting",
+					"label": "Location : Alibubba n°2",
+					"tick": 14400
+				},
+				{
+					"amount_cents": -2200,
+					"category": "hosting",
+					"label": "Location : Nimbus n°3",
+					"tick": 14400
+				},
+				{
+					"amount_cents": -2200,
+					"category": "hosting",
+					"label": "Location : Nimbus n°4",
+					"tick": 14400
+				},
+				{
+					"amount_cents": -2200,
+					"category": "hosting",
+					"label": "Location : Nimbus n°5",
+					"tick": 14400
+				},
+				{
+					"amount_cents": -2200,
+					"category": "hosting",
+					"label": "Location : Nimbus n°6",
+					"tick": 14400
+				},
+				{
+					"amount_cents": -2200,
+					"category": "hosting",
+					"label": "Location : Nimbus n°7",
+					"tick": 14400
+				},
+				{
+					"amount_cents": -2200,
+					"category": "hosting",
+					"label": "Location : Nimbus n°8",
+					"tick": 14400
+				},
+				{
+					"amount_cents": -12000,
+					"category": "hosting",
+					"label": "Location : Nimbus n°9",
+					"tick": 14400
+				},
+				{
+					"amount_cents": -12000,
+					"category": "hosting",
+					"label": "Location : Nimbus n°10",
+					"tick": 14400
+				},
+				{
+					"amount_cents": -8552,
+					"category": "salaries",
+					"label": "Salaires de l'équipe",
+					"tick": 14400
+				},
+				{
+					"amount_cents": -15000,
+					"category": "training",
+					"label": "Labo : Grappe d'occasion Alibubba (16 GPU « testés »)",
+					"tick": 14400
+				},
+				{
+					"amount_cents": -20000,
+					"category": "hosting",
+					"label": "Installation : Nimbus n°11",
+					"tick": 14880
+				},
+				{
+					"amount_cents": 7725,
+					"category": "contract",
+					"label": "Contrat : Uber du Compost",
+					"tick": 15840
+				},
+				{
+					"amount_cents": 2884,
+					"category": "contract",
+					"label": "Contrat : La Mie Câline de la rue",
+					"tick": 15840
+				},
+				{
+					"amount_cents": 2678,
+					"category": "contract",
+					"label": "Contrat : Boulangerie Bonheur Brut",
+					"tick": 15840
+				},
+				{
+					"amount_cents": 7416,
+					"category": "contract",
+					"label": "Contrat : Agentique & Fils",
+					"tick": 15840
+				},
+				{
+					"amount_cents": 9167,
+					"category": "contract",
+					"label": "Contrat : Pixel Mort Studio",
+					"tick": 15840
+				},
+				{
+					"amount_cents": 8240,
+					"category": "contract",
+					"label": "Contrat : Bug Assumé Games",
+					"tick": 15840
+				},
+				{
+					"amount_cents": 9579,
+					"category": "contract",
+					"label": "Contrat : Agentique & Fils",
+					"tick": 15840
+				},
+				{
+					"amount_cents": 7931,
+					"category": "contract",
+					"label": "Contrat : Agentique & Fils",
+					"tick": 15840
+				},
+				{
+					"amount_cents": 9270,
+					"category": "contract",
+					"label": "Contrat : PivotLabs (ex-PivotLabs)",
+					"tick": 15840
+				},
+				{
+					"amount_cents": 20600,
+					"category": "contract",
+					"label": "Contrat : Boulangerie Durand & Fils",
+					"tick": 15840
+				},
+				{
+					"amount_cents": 6695,
+					"category": "contract",
+					"label": "Contrat : Communauté de communes du Haut-Plateau",
+					"tick": 15840
+				},
+				{
+					"amount_cents": 7622,
+					"category": "contract",
+					"label": "Contrat : La Team Lambo",
+					"tick": 15840
+				},
+				{
+					"amount_cents": 19261,
+					"category": "contract",
+					"label": "Contrat : Plomberie Express 24/7 (sauf week-end)",
+					"tick": 15840
+				},
+				{
+					"amount_cents": 3090,
+					"category": "contract",
+					"label": "Contrat : Au Pain Quantique",
+					"tick": 15840
+				},
+				{
+					"amount_cents": 8652,
+					"category": "contract",
+					"label": "Contrat : Uber du Compost",
+					"tick": 15840
+				},
+				{
+					"amount_cents": 9785,
+					"category": "contract",
+					"label": "Contrat : Les Sangliers Numériques",
+					"tick": 15840
+				},
+				{
+					"amount_cents": 12669,
+					"category": "contract",
+					"label": "Contrat : GPT-Cuisine (pas GPT)",
+					"tick": 15840
+				},
+				{
+					"amount_cents": 12772,
+					"category": "contract",
+					"label": "Contrat : Studio Sortie Anticipée",
+					"tick": 15840
+				},
+				{
+					"amount_cents": 15965,
+					"category": "contract",
+					"label": "Contrat : Garage Martin Auto",
+					"tick": 15840
+				},
+				{
+					"amount_cents": 8961,
+					"category": "contract",
+					"label": "Contrat : Blockchain Croissant",
+					"tick": 15840
+				},
+				{
+					"amount_cents": 8961,
+					"category": "contract",
+					"label": "Contrat : Agentique & Fils",
+					"tick": 15840
+				},
+				{
+					"amount_cents": 2472,
+					"category": "contract",
+					"label": "Contrat : Léa (thèse en 7e année)",
+					"tick": 15840
+				},
+				{
+					"amount_cents": 19055,
+					"category": "contract",
+					"label": "Contrat : Plomberie Express 24/7 (sauf week-end)",
+					"tick": 15840
+				},
+				{
+					"amount_cents": 2884,
+					"category": "contract",
+					"label": "Contrat : Léa (thèse en 7e année)",
+					"tick": 15840
+				},
+				{
+					"amount_cents": 2884,
+					"category": "contract",
+					"label": "Contrat : Boulangerie Bonheur Brut",
+					"tick": 15840
+				},
+				{
+					"amount_cents": -1500,
+					"category": "rent",
+					"label": "Loyer du garage",
+					"tick": 15840
+				},
+				{
+					"amount_cents": -127,
+					"category": "power",
+					"label": "Électricité : PC du garage",
+					"tick": 15840
+				},
+				{
+					"amount_cents": -318,
+					"category": "power",
+					"label": "Électricité : GeFarce RTX 4090 n°1",
+					"tick": 15840
+				},
+				{
+					"amount_cents": -3200,
+					"category": "hosting",
+					"label": "Location : Alibubba n°2",
+					"tick": 15840
+				},
+				{
+					"amount_cents": -2200,
+					"category": "hosting",
+					"label": "Location : Nimbus n°3",
+					"tick": 15840
+				},
+				{
+					"amount_cents": -2200,
+					"category": "hosting",
+					"label": "Location : Nimbus n°4",
+					"tick": 15840
+				},
+				{
+					"amount_cents": -2200,
+					"category": "hosting",
+					"label": "Location : Nimbus n°5",
+					"tick": 15840
+				},
+				{
+					"amount_cents": -2200,
+					"category": "hosting",
+					"label": "Location : Nimbus n°6",
+					"tick": 15840
+				},
+				{
+					"amount_cents": -2200,
+					"category": "hosting",
+					"label": "Location : Nimbus n°7",
+					"tick": 15840
+				},
+				{
+					"amount_cents": -2200,
+					"category": "hosting",
+					"label": "Location : Nimbus n°8",
+					"tick": 15840
+				},
+				{
+					"amount_cents": -12000,
+					"category": "hosting",
+					"label": "Location : Nimbus n°9",
+					"tick": 15840
+				},
+				{
+					"amount_cents": -12000,
+					"category": "hosting",
+					"label": "Location : Nimbus n°10",
+					"tick": 15840
+				},
+				{
+					"amount_cents": -12000,
+					"category": "hosting",
+					"label": "Location : Nimbus n°11",
+					"tick": 15840
+				},
+				{
+					"amount_cents": -8552,
+					"category": "salaries",
+					"label": "Salaires de l'équipe",
+					"tick": 15840
+				},
+				{
+					"amount_cents": -15000,
+					"category": "training",
+					"label": "Labo : Grappe d'occasion Alibubba (16 GPU « testés »)",
+					"tick": 15840
+				},
+				{
+					"amount_cents": -20000,
+					"category": "hosting",
+					"label": "Installation : Nimbus n°12",
+					"tick": 16320
+				},
+				{
+					"amount_cents": 7725,
+					"category": "contract",
+					"label": "Contrat : Uber du Compost",
+					"tick": 17280
+				},
+				{
+					"amount_cents": 2884,
+					"category": "contract",
+					"label": "Contrat : La Mie Câline de la rue",
+					"tick": 17280
+				},
+				{
+					"amount_cents": 2678,
+					"category": "contract",
+					"label": "Contrat : Boulangerie Bonheur Brut",
+					"tick": 17280
+				},
+				{
+					"amount_cents": 7416,
+					"category": "contract",
+					"label": "Contrat : Agentique & Fils",
+					"tick": 17280
+				},
+				{
+					"amount_cents": 9167,
+					"category": "contract",
+					"label": "Contrat : Pixel Mort Studio",
+					"tick": 17280
+				},
+				{
+					"amount_cents": 8240,
+					"category": "contract",
+					"label": "Contrat : Bug Assumé Games",
+					"tick": 17280
+				},
+				{
+					"amount_cents": 9579,
+					"category": "contract",
+					"label": "Contrat : Agentique & Fils",
+					"tick": 17280
+				},
+				{
+					"amount_cents": 7931,
+					"category": "contract",
+					"label": "Contrat : Agentique & Fils",
+					"tick": 17280
+				},
+				{
+					"amount_cents": 9270,
+					"category": "contract",
+					"label": "Contrat : PivotLabs (ex-PivotLabs)",
+					"tick": 17280
+				},
+				{
+					"amount_cents": 20600,
+					"category": "contract",
+					"label": "Contrat : Boulangerie Durand & Fils",
+					"tick": 17280
+				},
+				{
+					"amount_cents": 6695,
+					"category": "contract",
+					"label": "Contrat : Communauté de communes du Haut-Plateau",
+					"tick": 17280
+				},
+				{
+					"amount_cents": 7622,
+					"category": "contract",
+					"label": "Contrat : La Team Lambo",
+					"tick": 17280
+				},
+				{
+					"amount_cents": 19261,
+					"category": "contract",
+					"label": "Contrat : Plomberie Express 24/7 (sauf week-end)",
+					"tick": 17280
+				},
+				{
+					"amount_cents": 3090,
+					"category": "contract",
+					"label": "Contrat : Au Pain Quantique",
+					"tick": 17280
+				},
+				{
+					"amount_cents": 8652,
+					"category": "contract",
+					"label": "Contrat : Uber du Compost",
+					"tick": 17280
+				},
+				{
+					"amount_cents": 9785,
+					"category": "contract",
+					"label": "Contrat : Les Sangliers Numériques",
+					"tick": 17280
+				},
+				{
+					"amount_cents": 12669,
+					"category": "contract",
+					"label": "Contrat : GPT-Cuisine (pas GPT)",
+					"tick": 17280
+				},
+				{
+					"amount_cents": 12772,
+					"category": "contract",
+					"label": "Contrat : Studio Sortie Anticipée",
+					"tick": 17280
+				},
+				{
+					"amount_cents": 15965,
+					"category": "contract",
+					"label": "Contrat : Garage Martin Auto",
+					"tick": 17280
+				},
+				{
+					"amount_cents": 8961,
+					"category": "contract",
+					"label": "Contrat : Blockchain Croissant",
+					"tick": 17280
+				},
+				{
+					"amount_cents": 8961,
+					"category": "contract",
+					"label": "Contrat : Agentique & Fils",
+					"tick": 17280
+				},
+				{
+					"amount_cents": 2472,
+					"category": "contract",
+					"label": "Contrat : Léa (thèse en 7e année)",
+					"tick": 17280
+				},
+				{
+					"amount_cents": 19055,
+					"category": "contract",
+					"label": "Contrat : Plomberie Express 24/7 (sauf week-end)",
+					"tick": 17280
+				},
+				{
+					"amount_cents": 2884,
+					"category": "contract",
+					"label": "Contrat : Léa (thèse en 7e année)",
+					"tick": 17280
+				},
+				{
+					"amount_cents": 2884,
+					"category": "contract",
+					"label": "Contrat : Boulangerie Bonheur Brut",
+					"tick": 17280
+				},
+				{
+					"amount_cents": 12772,
+					"category": "contract",
+					"label": "Contrat : GPT-Cuisine (pas GPT)",
+					"tick": 17280
+				},
+				{
+					"amount_cents": 2369,
+					"category": "contract",
+					"label": "Contrat : Léa (thèse en 7e année)",
+					"tick": 17280
+				},
+				{
+					"amount_cents": 2472,
+					"category": "contract",
+					"label": "Contrat : Jordan, futur entrepreneur",
+					"tick": 17280
+				},
+				{
+					"amount_cents": 7416,
+					"category": "contract",
+					"label": "Contrat : Uber du Compost",
+					"tick": 17280
+				},
+				{
+					"amount_cents": 49234,
+					"category": "contract",
+					"label": "Contrat : WAGMI & Fils",
+					"tick": 17280
+				},
+				{
+					"amount_cents": -1500,
+					"category": "rent",
+					"label": "Loyer du garage",
+					"tick": 17280
+				},
+				{
+					"amount_cents": -127,
+					"category": "power",
+					"label": "Électricité : PC du garage",
+					"tick": 17280
+				},
+				{
+					"amount_cents": -318,
+					"category": "power",
+					"label": "Électricité : GeFarce RTX 4090 n°1",
+					"tick": 17280
+				},
+				{
+					"amount_cents": -2200,
+					"category": "hosting",
+					"label": "Location : Nimbus n°3",
+					"tick": 17280
+				},
+				{
+					"amount_cents": -2200,
+					"category": "hosting",
+					"label": "Location : Nimbus n°4",
+					"tick": 17280
+				},
+				{
+					"amount_cents": -2200,
+					"category": "hosting",
+					"label": "Location : Nimbus n°5",
+					"tick": 17280
+				},
+				{
+					"amount_cents": -2200,
+					"category": "hosting",
+					"label": "Location : Nimbus n°6",
+					"tick": 17280
+				},
+				{
+					"amount_cents": -2200,
+					"category": "hosting",
+					"label": "Location : Nimbus n°7",
+					"tick": 17280
+				},
+				{
+					"amount_cents": -2200,
+					"category": "hosting",
+					"label": "Location : Nimbus n°8",
+					"tick": 17280
+				},
+				{
+					"amount_cents": -12000,
+					"category": "hosting",
+					"label": "Location : Nimbus n°9",
+					"tick": 17280
+				},
+				{
+					"amount_cents": -12000,
+					"category": "hosting",
+					"label": "Location : Nimbus n°10",
+					"tick": 17280
+				},
+				{
+					"amount_cents": -12000,
+					"category": "hosting",
+					"label": "Location : Nimbus n°11",
+					"tick": 17280
+				},
+				{
+					"amount_cents": -12000,
+					"category": "hosting",
+					"label": "Location : Nimbus n°12",
+					"tick": 17280
+				},
+				{
+					"amount_cents": -8552,
+					"category": "salaries",
+					"label": "Salaires de l'équipe",
+					"tick": 17280
+				},
+				{
+					"amount_cents": -15000,
+					"category": "training",
+					"label": "Labo : Grappe d'occasion Alibubba (16 GPU « testés »)",
+					"tick": 17280
+				}
+			]
+		},
+		"loans": [],
+		"mail_rng": {
+			"seed": "14962",
+			"state": "-1400844415127454812"
+		},
+		"mailbox": {
+			"messages": [
+				{
+					"body": "Bonjour,\n\nSuite à un salon professionnel où j'ai surtout mangé des petits fours, nous aurions besoin de ceci : Répondre aux avis Google, surtout le client mécontent de 2019.\n\nMes conditions :\n- 8 utilisateurs en même temps, prompts d'environ 950 tokens\n- au moins 17 tokens/s par réponse, réponse complète en moins de 26 s\n- un score d'au moins 42 sur MMLOL\n- 172 € par jour pendant 12 jours (pénalité de 172 € par jour raté)\n\nL'offre tient jusqu'au jour 16.\n\nSalutations distinguées et boulangères\nCamping Les Flots Bleus\n\nPS : je préfère être payé... enfin, payer, par chèque.",
+					"contract_id": 46,
+					"day": 12,
+					"from_address": "camping.les.flots.bleus@boulangerie-dupuis-et-fils.fr",
+					"from_name": "Camping Les Flots Bleus",
+					"id": 65,
+					"read": false,
+					"subject": "Mon neveu m'a dit de vous écrire"
+				},
+				{
+					"body": "Bonjour,\n\nMon neveu, qui s'y connaît en ordinateurs, a résumé notre besoin ainsi : Un assistant qui fait les devis à la place de Gérard, en arrêt depuis mars.\n\nMes conditions :\n- 7 utilisateurs en même temps, prompts d'environ 700 tokens\n- au moins 16 tokens/s par réponse, réponse complète en moins de 16 s\n- un score d'au moins 53 sur MMLOL\n- 214 € par jour pendant 8 jours (pénalité de 214 € par jour raté)\n\nL'offre tient jusqu'au jour 15.\n\nBien à vous\nCabinet Lefèvre Comptabilité\n\nPS : je préfère être payé... enfin, payer, par chèque.",
+					"contract_id": 45,
+					"day": 12,
+					"from_address": "cabinet.lefevre.comptabilite@boulangerie-dupuis-et-fils.fr",
+					"from_name": "Cabinet Lefèvre Comptabilité",
+					"id": 64,
+					"read": false,
+					"subject": "Mon neveu m'a dit de vous écrire"
+				},
+				{
+					"body": "Bonjour monsieur l'IA,\n\nJ'ai vu votre garage sur un forum (le seul résultat de la recherche). Mon besoin : Un chatbot pour rédiger ma dissertation de philo. C'est pour un ami.\n\nMes conditions :\n- 2 utilisateurs en même temps, prompts d'environ 550 tokens\n- au moins 11 tokens/s par réponse, réponse complète en moins de 62 s\n- un score d'au moins 40 sur MMLOL\n- 24 € par jour pendant 5 jours (pénalité de 12 € par jour raté)\n\nL'offre tient jusqu'au jour 15.\n\nBisous\nLéa (thèse en 7e année)\n\nPS : je peux payer en tickets resto ?",
+					"contract_id": 44,
+					"day": 12,
+					"from_address": "lea.these.en.7e.annee@etu.univ-garage.fr",
+					"from_name": "Léa (thèse en 7e année)",
+					"id": 63,
+					"read": false,
+					"subject": "URGENT pr demain"
+				},
+				{
+					"body": "Madame, Monsieur,\n\nMon neveu, qui s'y connaît en ordinateurs, a résumé notre besoin ainsi : Classer 14 ans de factures scannées de travers.\n\nMes conditions :\n- 8 utilisateurs en même temps, prompts d'environ 1200 tokens\n- au moins 19 tokens/s par réponse, réponse complète en moins de 16 s\n- un score d'au moins 42 sur MMLOL\n- 207 € par jour pendant 14 jours (pénalité de 207 € par jour raté)\n\nL'offre tient jusqu'au jour 16.\n\nCordialement\nPlomberie Express 24/7 (sauf week-end)\n\nPS : mon neveu dit que l'IA c'est l'avenir. Il dit aussi que la Terre est creuse.",
+					"contract_id": 43,
+					"day": 12,
+					"from_address": "plomberie.express.24.7.sauf.week.end@boulangerie-dupuis-et-fils.fr",
+					"from_name": "Plomberie Express 24/7 (sauf week-end)",
+					"id": 62,
+					"read": false,
+					"subject": "L'intelligence artificielle (je crois)"
+				},
+				{
+					"body": "Yo,\n\nNotre trésorerie est entièrement décentralisée dans le portefeuille de Kévin, donc on peut payer : Un modèle qui écrit notre livre blanc. Le précédent avait été écrit par un autre livre blanc.\n\nMes conditions :\n- 10 utilisateurs en même temps, prompts d'environ 500 tokens\n- au moins 35 tokens/s par réponse, réponse complète en moins de 6 s\n- un score d'au moins 61 sur GSM8Kilo\n- 715 € par jour pendant 6 jours (pénalité de 2 145 € par jour raté)\n\nL'offre tient jusqu'au jour 13.\n\nLFG 🚀\nDécentralisé SAS\n\nPS : WAGMI. Surtout vous, si ça marche.",
+					"contract_id": 42,
+					"day": 12,
+					"from_address": "decentralise.sas@moondao-du-garage.xyz",
+					"from_name": "Décentralisé SAS",
+					"id": 61,
+					"read": false,
+					"subject": "On a besoin de vous avant le prochain halving"
+				},
+				{
+					"body": "Bonjour patron,\n\nL'entraînement est terminé : Overfit-4 Turbo est disponible dans GPU Manager, et les juges l'ont déjà évalué.\n\nMMLOL : 81.0 (11e sur 14)\nHumanEvil : 78.0 (11e sur 14)\nGSM8Kilo : 90.2 (6e sur 14)\nBabel-Bench : 75.6 (13e sur 14)\n\nDérivé de Overfit-3 Turbo, ré-entraîné sur 50 milliards de tokens (données soignées).\n\nVotre équipe du labo (vous, avec une blouse)",
+					"contract_id": -1,
+					"day": 11,
+					"from_address": "labo@overfit.inc",
+					"from_name": "Labo Overfit",
+					"id": 60,
+					"read": false,
+					"subject": "Sortie de Overfit-4 Turbo"
+				},
+				{
+					"body": "gm,\n\nLa communauté a voté (3 votes pour, 1 bot contre) : Un assistant qui explique aux investisseurs pourquoi le jeton a perdu 94 %, de façon positive.\n\nMes conditions :\n- 13 utilisateurs en même temps, prompts d'environ 500 tokens\n- au moins 28 tokens/s par réponse, réponse complète en moins de 10 s\n- un score d'au moins 52 sur GSM8Kilo\n- 478 € par jour pendant 4 jours (pénalité de 1 434 € par jour raté)\n\nL'offre tient jusqu'au jour 12.\n\nLFG 🚀\nWAGMI & Fils\n\nPS : paiement en euros, rassurez-vous. On a vendu les jetons juste avant de vous écrire.",
+					"contract_id": 41,
+					"day": 11,
+					"from_address": "wagmi.fils@moondao-du-garage.xyz",
+					"from_name": "WAGMI & Fils",
+					"id": 59,
+					"read": false,
+					"subject": "URGENT (le marché n'attend pas)"
+				},
+				{
+					"body": "Hey !\n\nOn est en train de révolutionner un marché qui n'existe pas encore. Concrètement : Un copilote IA pour notre app qui n'existe pas encore. On lève la semaine prochaine.\n\nMes conditions :\n- 4 utilisateurs en même temps, prompts d'environ 1050 tokens\n- au moins 16 tokens/s par réponse, réponse complète en moins de 25 s\n- un score d'au moins 42 sur MMLOL\n- 72 € par jour pendant 6 jours (pénalité de 57,60 € par jour raté)\n\nL'offre tient jusqu'au jour 12.\n\nOn se fait un call ?\nUber du Compost\n\nPS : on vous paie en euros, pas en equity. Enfin, sauf si vous voulez de l'equity. Vous voulez de l'equity ?",
+					"contract_id": 40,
+					"day": 11,
+					"from_address": "uber.du.compost@disrupt-everything.io",
+					"from_name": "Uber du Compost",
+					"id": 58,
+					"read": false,
+					"subject": "Partenariat qui change tout"
+				},
+				{
+					"body": "Salut !!\n\nJ'ai vu votre garage sur un forum (le seul résultat de la recherche). Mon besoin : Une IA qui résume les cours auxquels je ne suis pas allé.\n\nMes conditions :\n- 2 utilisateurs en même temps, prompts d'environ 450 tokens\n- au moins 11 tokens/s par réponse, réponse complète en moins de 56 s\n- un score d'au moins 43 sur MMLOL\n- 24 € par jour pendant 4 jours (pénalité de 12 € par jour raté)\n\nL'offre tient jusqu'au jour 14.\n\nBisous\nJordan, futur entrepreneur\n\nPS : c'est pas pour tricher hein.",
+					"contract_id": 39,
+					"day": 11,
+					"from_address": "jordan.futur.entrepreneur@etu.univ-garage.fr",
+					"from_name": "Jordan, futur entrepreneur",
+					"id": 57,
+					"read": false,
+					"subject": "aide stp"
+				},
+				{
+					"body": "Wesh,\n\nJe cherche quelqu'un pour héberger mon projet : Un chatbot pour rédiger ma dissertation de philo. C'est pour un ami.\n\nMes conditions :\n- 2 utilisateurs en même temps, prompts d'environ 650 tokens\n- au moins 9 tokens/s par réponse, réponse complète en moins de 57 s\n- un score d'au moins 43 sur MMLOL\n- 23 € par jour pendant 4 jours (pénalité de 11,50 € par jour raté)\n\nL'offre tient jusqu'au jour 13.\n\nBisous\nLéa (thèse en 7e année)\n\nPS : je peux payer en tickets resto ?",
+					"contract_id": 38,
+					"day": 11,
+					"from_address": "lea.these.en.7e.annee@etu.univ-garage.fr",
+					"from_name": "Léa (thèse en 7e année)",
+					"id": 56,
+					"read": false,
+					"subject": "aide stp"
+				},
+				{
+					"body": "Bonjour, petite opportunité de croissance :\n\nNotre produit, c'est 90 % votre API et 10 % de violet. Le besoin : Un assistant pour juristes, médecins et pâtissiers. Le même. On verra pour la spécialisation.\n\nMes conditions :\n- 5 utilisateurs en même temps, prompts d'environ 900 tokens\n- au moins 16 tokens/s par réponse, réponse complète en moins de 18 s\n- un score d'au moins 47 sur MMLOL\n- 124 € par jour pendant 8 jours (pénalité de 99,20 € par jour raté)\n\nL'offre tient jusqu'au jour 13.\n\nBisous, la team\nGPT-Cuisine (pas GPT)\n\nPS : on pivote peut-être vers les NFT la semaine prochaine, rien de sûr.",
+					"contract_id": 37,
+					"day": 11,
+					"from_address": "gpt.cuisine.pas.gpt@bouton-violet.ai",
+					"from_name": "GPT-Cuisine (pas GPT)",
+					"id": 55,
+					"read": false,
+					"subject": "Partenariat stratégique (votre API, notre logo)"
+				},
+				{
+					"acquisition_buyer": "",
+					"answer": "",
+					"body": "Bonjour client n°1,\n\nNotre système de monitoring prédit qu'une panne va probablement vous toucher un jour. Peut-être hier. Peut-être dans dix ans. Peut-être pendant que vous lisez ce mail (bonjour depuis le passé).\n\nPour nous excuser à l'avance, notre direction a validé un geste commercial exceptionnel. Vous avez le choix entre trois cadeaux, tous d'une valeur sentimentale inestimable et d'une valeur réelle très estimable :\n\n1. Un mug « J'ai survécu à Alibubba » (édition limitée à 40 000 exemplaires)\n2. Un avoir de 0,37 €\n3. Rien, mais avec beaucoup d'émotion\n\nJean-Michel\nResponsable Bonheur Client",
+					"choices": [
+						{
+							"id": "mug",
+							"label": "Le mug"
+						},
+						{
+							"id": "cents",
+							"label": "Les 0,37 €"
+						},
+						{
+							"id": "nothing",
+							"label": "Rien, par principe"
+						}
+					],
+					"contract_id": -1,
+					"day": 10,
+					"from_address": "bonheur@alibubba-ultra-pro-max.cloud",
+					"from_name": "Jean-Michel, Responsable Bonheur Client",
+					"id": 54,
+					"read": false,
+					"saga_chapter": "goodwill",
+					"subject": "Geste commercial suite à une panne (préventive)"
+				},
+				{
+					"body": "Bonjour, c'est la boulangerie !\n\nNotre fils dit qu'il faut « une IA » pour survivre. Alors voilà : Un chatbot qui prend les commandes de baguettes. Et qui dit « bonne journée » avec chaleur.\n\nMes conditions :\n- 1 utilisateur en même temps, prompts d'environ 300 tokens\n- au moins 6 tokens/s par réponse, réponse complète en moins de 70 s\n- un score d'au moins 29 sur Babel-Bench\n- 28 € par jour pendant 10 jours (pénalité de 11,20 € par jour raté)\n\nL'offre tient jusqu'au jour 13.\n\nBonne journée et bon appétit\nBoulangerie Bonheur Brut\n\nPS : on peut payer une partie en croissants. Ceux d'hier sont encore très bien.",
+					"contract_id": 36,
+					"day": 10,
+					"from_address": "boulangerie.bonheur.brut@boulangerie-du-coin.fr",
+					"from_name": "Boulangerie Bonheur Brut",
+					"id": 53,
+					"read": false,
+					"subject": "Petite commande de chatbot"
+				},
+				{
+					"body": "Bonjour monsieur l'IA,\n\nJ'ai vu votre garage sur un forum (le seul résultat de la recherche). Mon besoin : Un chatbot pour rédiger ma dissertation de philo. C'est pour un ami.\n\nMes conditions :\n- 2 utilisateurs en même temps, prompts d'environ 550 tokens\n- au moins 12 tokens/s par réponse, réponse complète en moins de 46 s\n- un score d'au moins 44 sur MMLOL\n- 28 € par jour pendant 6 jours (pénalité de 14 € par jour raté)\n\nL'offre tient jusqu'au jour 11.\n\nBisous\nLéa (thèse en 7e année)\n\nPS : je peux payer en tickets resto ?",
+					"contract_id": 35,
+					"day": 10,
+					"from_address": "lea.these.en.7e.annee@etu.univ-garage.fr",
+					"from_name": "Léa (thèse en 7e année)",
+					"id": 52,
+					"read": false,
+					"subject": "URGENT pr demain"
+				},
+				{
+					"body": "Bonjour,\n\nMon neveu, qui s'y connaît en ordinateurs, a résumé notre besoin ainsi : Répondre aux avis Google, surtout le client mécontent de 2019.\n\nMes conditions :\n- 6 utilisateurs en même temps, prompts d'environ 700 tokens\n- au moins 16 tokens/s par réponse, réponse complète en moins de 19 s\n- un score d'au moins 48 sur MMLOL\n- 185 € par jour pendant 20 jours (pénalité de 185 € par jour raté)\n\nL'offre tient jusqu'au jour 13.\n\nSalutations distinguées et boulangères\nPlomberie Express 24/7 (sauf week-end)\n\nPS : je préfère être payé... enfin, payer, par chèque.",
+					"contract_id": 34,
+					"day": 10,
+					"from_address": "plomberie.express.24.7.sauf.week.end@boulangerie-dupuis-et-fils.fr",
+					"from_name": "Plomberie Express 24/7 (sauf week-end)",
+					"id": 51,
+					"read": false,
+					"subject": "Pour l'informatique de la boutique"
+				},
+				{
+					"body": "Bonsoir (il est 3 h du matin, désolé)\n\nMon prof a dit que c'était impossible, alors voilà : Une IA qui résume les cours auxquels je ne suis pas allé.\n\nMes conditions :\n- 1 utilisateur en même temps, prompts d'environ 400 tokens\n- au moins 12 tokens/s par réponse, réponse complète en moins de 41 s\n- un score d'au moins 35 sur MMLOL\n- 24 € par jour pendant 5 jours (pénalité de 12 € par jour raté)\n\nL'offre tient jusqu'au jour 13.\n\nBisous\nLéa (thèse en 7e année)\n\nPS : envoyé depuis mon téléphone à l'écran fêlé.",
+					"contract_id": 33,
+					"day": 10,
+					"from_address": "lea.these.en.7e.annee@etu.univ-garage.fr",
+					"from_name": "Léa (thèse en 7e année)",
+					"id": 50,
+					"read": false,
+					"subject": "Projet hyper sérieux"
+				},
+				{
+					"body": "Hey !\n\nOn est en train de révolutionner un marché qui n'existe pas encore. Concrètement : Un chatbot de support pour nos quatre utilisateurs, dont la mère du CTO.\n\nMes conditions :\n- 5 utilisateurs en même temps, prompts d'environ 1450 tokens\n- au moins 14 tokens/s par réponse, réponse complète en moins de 15 s\n- un score d'au moins 43 sur MMLOL\n- 87 € par jour pendant 9 jours (pénalité de 69,60 € par jour raté)\n\nL'offre tient jusqu'au jour 13.\n\nBisous disruptifs\nAgentique & Fils\n\nPS : on vous paie en euros, pas en equity. Enfin, sauf si vous voulez de l'equity. Vous voulez de l'equity ?",
+					"contract_id": 32,
+					"day": 10,
+					"from_address": "agentique.fils@disrupt-everything.io",
+					"from_name": "Agentique & Fils",
+					"id": 49,
+					"read": false,
+					"subject": "Quick win pour nous deux"
+				},
+				{
+					"body": "Hey !\n\nNotre board veut « de l'IA partout ». Première étape : Un copilote IA pour notre app qui n'existe pas encore. On lève la semaine prochaine.\n\nMes conditions :\n- 3 utilisateurs en même temps, prompts d'environ 1150 tokens\n- au moins 18 tokens/s par réponse, réponse complète en moins de 22 s\n- un score d'au moins 50 sur MMLOL\n- 87 € par jour pendant 12 jours (pénalité de 69,60 € par jour raté)\n\nL'offre tient jusqu'au jour 11.\n\nLet's go !\nBlockchain Croissant\n\nPS : notre deck contient le mot « agentique » 47 fois.",
+					"contract_id": 31,
+					"day": 9,
+					"from_address": "blockchain.croissant@disrupt-everything.io",
+					"from_name": "Blockchain Croissant",
+					"id": 48,
+					"read": false,
+					"subject": "Partenariat qui change tout"
+				},
+				{
+					"body": "Madame, Monsieur,\n\nMon neveu, qui s'y connaît en ordinateurs, a résumé notre besoin ainsi : Un assistant qui fait les devis à la place de Gérard, en arrêt depuis mars.\n\nMes conditions :\n- 5 utilisateurs en même temps, prompts d'environ 800 tokens\n- au moins 14 tokens/s par réponse, réponse complète en moins de 29 s\n- un score d'au moins 52 sur MMLOL\n- 155 € par jour pendant 9 jours (pénalité de 155 € par jour raté)\n\nL'offre tient jusqu'au jour 12.\n\nBien à vous\nGarage Martin Auto\n\nPS : est-ce que ça marche avec Windows XP ?",
+					"contract_id": 30,
+					"day": 9,
+					"from_address": "garage.martin.auto@boulangerie-dupuis-et-fils.fr",
+					"from_name": "Garage Martin Auto",
+					"id": 47,
+					"read": false,
+					"subject": "Pour l'informatique de la boutique"
+				},
+				{
+					"body": "Salut !\n\nNotre jeu sort bientôt (le « bientôt » des studios indés) et on a besoin de ça : Une IA qui écrit les descriptions de nos 4 000 objets. L'épée n°3 412 doit être « légendaire, mais pas trop ».\n\nMes conditions :\n- 6 utilisateurs en même temps, prompts d'environ 800 tokens\n- au moins 24 tokens/s par réponse, réponse complète en moins de 11 s\n- un score d'au moins 47 sur Babel-Bench\n- 124 € par jour pendant 12 jours (pénalité de 111,60 € par jour raté)\n\nL'offre tient jusqu'au jour 10.\n\nBisous du crunch\nStudio Sortie Anticipée\n\nPS : si le PNJ devient conscient, ce n'est pas dans le cahier des charges.",
+					"contract_id": 29,
+					"day": 9,
+					"from_address": "studio.sortie.anticipee@studio-indie.games",
+					"from_name": "Studio Sortie Anticipée",
+					"id": 46,
+					"read": false,
+					"subject": "On sort la semaine prochaine (on croit)"
+				},
+				{
+					"body": "Bonjour, petite opportunité de croissance :\n\nNotre produit, c'est 90 % votre API et 10 % de violet. Le besoin : Un assistant pour juristes, médecins et pâtissiers. Le même. On verra pour la spécialisation.\n\nMes conditions :\n- 7 utilisateurs en même temps, prompts d'environ 700 tokens\n- au moins 18 tokens/s par réponse, réponse complète en moins de 22 s\n- un score d'au moins 43 sur HumanEvil\n- 123 € par jour pendant 9 jours (pénalité de 98,40 € par jour raté)\n\nL'offre tient jusqu'au jour 10.\n\nL'équipe fondatrice (et le bouton violet)\nGPT-Cuisine (pas GPT)\n\nPS : si c'est lent, on dira que c'est l'IA qui réfléchit.",
+					"contract_id": 28,
+					"day": 9,
+					"from_address": "gpt.cuisine.pas.gpt@bouton-violet.ai",
+					"from_name": "GPT-Cuisine (pas GPT)",
+					"id": 45,
+					"read": false,
+					"subject": "Urgent : démo aux investisseurs demain"
+				},
+				{
+					"body": "Hello la team,\n\nNotre jeu sort bientôt (le « bientôt » des studios indés) et on a besoin de ça : Des PNJ qui discutent avec le joueur. Le forgeron doit parler comme un forgeron, pas comme un consultant.\n\nMes conditions :\n- 6 utilisateurs en même temps, prompts d'environ 850 tokens\n- au moins 19 tokens/s par réponse, réponse complète en moins de 25 s\n- un score d'au moins 50 sur HumanEvil\n- 95 € par jour pendant 8 jours (pénalité de 85,50 € par jour raté)\n\nL'offre tient jusqu'au jour 12.\n\nBisous du crunch\nLes Sangliers Numériques\n\nPS : on vous met dans les crédits, juste après le chat du studio.",
+					"contract_id": 27,
+					"day": 9,
+					"from_address": "les.sangliers.numeriques@studio-indie.games",
+					"from_name": "Les Sangliers Numériques",
+					"id": 44,
+					"read": false,
+					"subject": "On sort la semaine prochaine (on croit)"
+				},
+				{
+					"body": "Mon chéri,\n\nTa cousine m'a montré ton « modèle » sur son téléphone. Je lui ai demandé une recette de blanquette, il m'a répondu en Python. Je suis quand même fière de toi. Je t'ai fait un virement de 1 000 € pour l'électricité.\n\nBisous, Maman\n\nPS : il faudra m'expliquer ce que veut dire « fine-tuner ».\n\n---\nObjectif atteint : Sortir un modèle maison\nRécompense : 1 000 € et +3 de réputation\nObjectif suivant : Être pris au sérieux. Atteindre 40 de réputation. Les entreprises sérieuses commencent à répondre à vos mails (avec un template).",
+					"contract_id": -1,
+					"day": 8,
+					"from_address": "maman@famille.fr",
+					"from_name": "Votre mère",
+					"id": 43,
+					"read": false,
+					"subject": "Objectif atteint : Sortir un modèle maison"
+				},
+				{
+					"body": "Bienvenue au Club ! Votre premier serveur fait maison mérite une prime de 800 € et un tournevis d'honneur. Pensez à brancher le ventilateur dans le bon sens, cette fois.\n\nLe Club des Bricoleurs du GPU\n\n---\nObjectif atteint : Monter son propre serveur\nRécompense : 800 € et +1 de réputation\nObjectif suivant : Sortir un modèle maison. Entraîner votre propre modèle dans l'appli Labo. Un fine-tuning d'un modèle ouvert suffit : on part de Qwan, on ajoute votre sauce, et on dit « modèle maison ».",
+					"contract_id": -1,
+					"day": 8,
+					"from_address": "club@bricoleurs-gpu.org",
+					"from_name": "Club des Bricoleurs du GPU",
+					"id": 42,
+					"read": false,
+					"subject": "Objectif atteint : Monter son propre serveur"
+				},
+				{
+					"body": "Hey !\n\nOn a levé 2 millions sur une slide. La slide disait : Un copilote IA pour notre app qui n'existe pas encore. On lève la semaine prochaine.\n\nMes conditions :\n- 4 utilisateurs en même temps, prompts d'environ 1100 tokens\n- au moins 14 tokens/s par réponse, réponse complète en moins de 16 s\n- un score d'au moins 43 sur HumanEvil\n- 84 € par jour pendant 8 jours (pénalité de 67,20 € par jour raté)\n\nL'offre tient jusqu'au jour 10.\n\nCheers, et vive le scale\nUber du Compost\n\nPS : notre CTO a 19 ans et un sweat à capuche à 400 €.",
+					"contract_id": 26,
+					"day": 8,
+					"from_address": "uber.du.compost@disrupt-everything.io",
+					"from_name": "Uber du Compost",
+					"id": 41,
+					"read": false,
+					"subject": "Quick win pour nous deux"
+				},
+				{
+					"body": "Bonjour, c'est la boulangerie !\n\nOn a vu une pub pour l'IA entre deux fournées. Voilà notre idée : Un assistant qui répond aux avis en ligne sans se fâcher, contrairement à la gérance.\n\nMes conditions :\n- 1 utilisateur en même temps, prompts d'environ 450 tokens\n- au moins 7 tokens/s par réponse, réponse complète en moins de 55 s\n- un score d'au moins 22 sur Babel-Bench\n- 30 € par jour pendant 17 jours (pénalité de 12 € par jour raté)\n\nL'offre tient jusqu'au jour 11.\n\nÀ demain, à la première heure\nAu Pain Quantique\n\nPS : le pigeon du quartier est un client fidèle. Il ne paie jamais.",
+					"contract_id": 25,
+					"day": 8,
+					"from_address": "au.pain.quantique@boulangerie-du-coin.fr",
+					"from_name": "Au Pain Quantique",
+					"id": 40,
+					"read": false,
+					"subject": "Notre boulangerie passe au numérique"
+				},
+				{
+					"body": "Bonjour à vous,\n\nSuite à un salon professionnel où j'ai surtout mangé des petits fours, nous aurions besoin de ceci : Répondre aux avis Google, surtout le client mécontent de 2019.\n\nMes conditions :\n- 4 utilisateurs en même temps, prompts d'environ 950 tokens\n- au moins 19 tokens/s par réponse, réponse complète en moins de 19 s\n- un score d'au moins 48 sur MMLOL\n- 187 € par jour pendant 16 jours (pénalité de 187 € par jour raté)\n\nL'offre tient jusqu'au jour 12.\n\nSalutations distinguées et boulangères\nPlomberie Express 24/7 (sauf week-end)\n\nPS : mon neveu dit que l'IA c'est l'avenir. Il dit aussi que la Terre est creuse.",
+					"contract_id": 24,
+					"day": 8,
+					"from_address": "plomberie.express.24.7.sauf.week.end@boulangerie-dupuis-et-fils.fr",
+					"from_name": "Plomberie Express 24/7 (sauf week-end)",
+					"id": 39,
+					"read": false,
+					"subject": "L'intelligence artificielle (je crois)"
+				},
+				{
+					"body": "Bonjour à toi qui lis ce mail en 2026\n\nMon audience réclame du contenu et j'ai besoin de vous : Un chatbot qui vend ma formation à 997 € pour devenir riche avec l'IA. Oui, la formation parle de vous.\n\nMes conditions :\n- 3 utilisateurs en même temps, prompts d'environ 300 tokens\n- au moins 19 tokens/s par réponse, réponse complète en moins de 8 s\n- un score d'au moins 30 sur Babel-Bench\n- 74 € par jour pendant 5 jours (pénalité de 148 € par jour raté)\n\nL'offre tient jusqu'au jour 10.\n\nWAGMI\nLa Team Lambo\n\nPS : si ça plante pendant un live, je dis à tout le monde que c'est vous.",
+					"contract_id": 23,
+					"day": 8,
+					"from_address": "la.team.lambo@tothemoon.biz",
+					"from_name": "La Team Lambo",
+					"id": 38,
+					"read": false,
+					"subject": "On va faire x100 ensemble"
+				},
+				{
+					"body": "Hello !\n\nJ'ai vu votre logo, je crois en vous. Je n'investis pas, mais je crois en vous. +3 de réputation : je vous ai liké.\n\nBenoît, Angel, Speaker, Visionnaire\n\n---\nObjectif atteint : Atteindre le palier Startup\nRécompense : +3 de réputation\nObjectif suivant : Monter son propre serveur. Marre des loyers ? Ouvrez Matos et montez un serveur à vous. Le garage a de la place, si on pousse le vélo.",
+					"contract_id": -1,
+					"day": 7,
+					"from_address": "angel@disrupt-ventures.vc",
+					"from_name": "Un business angel",
+					"id": 37,
+					"read": false,
+					"subject": "Objectif atteint : Atteindre le palier Startup"
+				},
+				{
+					"body": "Bonjour,\n\nJ'ai fait les comptes : votre entreprise passe au palier « Startup ».\n\nDébloque la RTX Pro 6000 chez Nimbus et le « H110 » d'Alibubba. Un peu plus d'offres chaque jour.\n\nVous avez un logo. Il a coûté plus cher que la RX 6600.\n\nVotre expert-comptable (qui n'a toujours pas reçu ses honoraires)",
+					"contract_id": -1,
+					"day": 7,
+					"from_address": "compta@cabinet-chiffres.fr",
+					"from_name": "Votre expert-comptable",
+					"id": 36,
+					"read": false,
+					"subject": "Félicitations : palier Startup"
+				},
+				{
+					"body": "Bonjour monsieur l'IA,\n\nMon prof a dit que c'était impossible, alors voilà : Un chatbot pour rédiger ma dissertation de philo. C'est pour un ami.\n\nMes conditions :\n- 2 utilisateurs en même temps, prompts d'environ 300 tokens\n- au moins 10 tokens/s par réponse, réponse complète en moins de 52 s\n- un score d'au moins 33 sur MMLOL\n- 22 € par jour pendant 3 jours (pénalité de 11 € par jour raté)\n\nL'offre tient jusqu'au jour 9.\n\nMerci d'avance (vraiment)\nLéa (thèse en 7e année)\n\nPS : c'est pas pour tricher hein.",
+					"contract_id": 22,
+					"day": 7,
+					"from_address": "lea.these.en.7e.annee@etu.univ-garage.fr",
+					"from_name": "Léa (thèse en 7e année)",
+					"id": 35,
+					"read": false,
+					"subject": "re: re: devoir maison"
+				},
+				{
+					"body": "Madame, Monsieur,\n\nDans le cadre de notre plan « Village 3.0 » (le 2.0 était un fax), nous voudrions : Un chatbot qui explique le plan local d'urbanisme. Personne ne l'a jamais compris, même pas l'urbaniste.\n\nMes conditions :\n- 2 utilisateurs en même temps, prompts d'environ 1100 tokens\n- au moins 10 tokens/s par réponse, réponse complète en moins de 151 s\n- un score d'au moins 47 sur Babel-Bench\n- 65 € par jour pendant 30 jours (pénalité de 19,50 € par jour raté)\n\nL'offre tient jusqu'au jour 13.\n\nBien cordialement,\nLe secrétariat de mairie (ouvert le jeudi de 14 h à 15 h)\nCommunauté de communes du Haut-Plateau\n\nPS : merci de ne pas parler de « cloud », le conseil croit que c'est la météo.",
+					"contract_id": 21,
+					"day": 7,
+					"from_address": "communaute.de.communes.du.haut.plateau@mairie-du-village.fr",
+					"from_name": "Communauté de communes du Haut-Plateau",
+					"id": 34,
+					"read": false,
+					"subject": "Suite au conseil municipal de mardi"
+				},
+				{
+					"body": "Bonjour à vous,\n\nSuite à un salon professionnel où j'ai surtout mangé des petits fours, nous aurions besoin de ceci : Classer 14 ans de factures scannées de travers.\n\nMes conditions :\n- 9 utilisateurs en même temps, prompts d'environ 1100 tokens\n- au moins 20 tokens/s par réponse, réponse complète en moins de 19 s\n- un score d'au moins 39 sur MMLOL\n- 200 € par jour pendant 8 jours (pénalité de 200 € par jour raté)\n\nL'offre tient jusqu'au jour 10.\n\nCordialement\nBoulangerie Durand & Fils\n\nPS : est-ce que ça marche avec Windows XP ?",
+					"contract_id": 20,
+					"day": 7,
+					"from_address": "boulangerie.durand.fils@boulangerie-dupuis-et-fils.fr",
+					"from_name": "Boulangerie Durand & Fils",
+					"id": 33,
+					"read": false,
+					"subject": "Demande de devis"
+				},
+				{
+					"body": "Félicitations pour votre première embauche ! Une aide de 400 € vous est versée. Votre recrue a déjà mis à jour son profil LinkedOut : « Co-fondateur·rice de fait ». On vous laisse gérer ça.\n\nLe Pôle Emploi des Startups\n\n---\nObjectif atteint : Embaucher quelqu'un\nRécompense : 400 € et +1 de réputation\nObjectif suivant : Atteindre le palier Startup. Avoir 5 000 € sur le compte. À ce stade, vous avez le droit d'écrire « fondateur » sur LinkedIn.",
+					"contract_id": -1,
+					"day": 6,
+					"from_address": "bienvenue@pole-emploi-startups.fr",
+					"from_name": "Pôle Emploi des Startups",
+					"id": 32,
+					"read": false,
+					"subject": "Objectif atteint : Embaucher quelqu'un"
+				},
+				{
+					"body": "Félicitations pour votre premier serveur dans le cloud ! Le programme européen « Cloud Pionniers » vous rembourse 300 € de frais. Le formulaire fait 46 pages, mais nous l'avons rempli à votre place par erreur.\n\nLe programme\n\n---\nObjectif atteint : Louer un premier serveur\nRécompense : 300 € et +1 de réputation\nObjectif suivant : Embaucher quelqu'un. Vous faites tout, même le café. Ouvrez LinkedOut et embauchez une première personne. Choisissez bien : certains font du Rust le week-end.",
+					"contract_id": -1,
+					"day": 6,
+					"from_address": "pionniers@cloud-pionniers.eu",
+					"from_name": "Programme Cloud Pionniers",
+					"id": 31,
+					"read": false,
+					"subject": "Objectif atteint : Louer un premier serveur"
+				},
+				{
+					"body": "Bonjour,\n\nNous préparons un article : « Overfit Inc., la start-up qui termine ses contrats ». C'est une première dans notre rubrique. Voici 400 € pour le droit à l'image du garage.\n\nLa rédaction (une personne)\n\n---\nObjectif atteint : Terminer trois contrats\nRécompense : 400 € et +2 de réputation\nObjectif suivant : Louer un premier serveur. Le PC du garage chauffe. Ouvrez CloudShop et louez un serveur. Oui, même chez Alibubba. Surtout chez Alibubba, pour l'expérience.",
+					"contract_id": -1,
+					"day": 6,
+					"from_address": "redaction@journal-du-garage.fr",
+					"from_name": "Le Journal du Garage",
+					"id": 30,
+					"read": false,
+					"subject": "Objectif atteint : Terminer trois contrats"
+				},
+				{
+					"body": "Une semaine que vous êtes là et le garage n'a pas brûlé. Je vous offre le loyer de la semaine prochaine (200 €). N'en parlez pas à ma femme.\n\nGérard\n\n---\nObjectif atteint : Tenir une semaine\nRécompense : 200 € et +1 de réputation\nObjectif suivant : Terminer trois contrats. Menez trois contrats jusqu'au bout. Les clients adorent qu'on finisse ce qu'on commence, contrairement aux roadmaps.",
+					"contract_id": -1,
+					"day": 6,
+					"from_address": "gerard.proprio@orange-mecanique.fr",
+					"from_name": "Le propriétaire du garage",
+					"id": 29,
+					"read": false,
+					"subject": "Objectif atteint : Tenir une semaine"
+				},
+				{
+					"body": "Chère lectrice, cher lecteur,\n\nVoici l'essentiel de la semaine dans l'IA :\n\n- Jour 6 · Overfit Inc. sort Overfit-3 Turbo (moyenne 80.9).\n- Jour 5 · Panique en Bourse : DeepSick Labs aurait trouvé comment entraîner un modèle avec une calculatrice solaire.\n- Jour 4 · Overfit Inc. sort Overfit-2 Turbo (moyenne 80.8).\n- Jour 2 · Overfit Inc. sort Overfit-1 Sans Hallucination (presque) (moyenne 80.7).\n\nÀ la semaine prochaine. Cette gazette a été rédigée par un humain (c'est ce que dit le modèle qui l'a écrite).\n\nLa Gazette de l'IA",
+					"contract_id": -1,
+					"day": 6,
+					"from_address": "newsletter@gazette-ia.news",
+					"from_name": "La Gazette de l'IA",
+					"id": 28,
+					"read": false,
+					"subject": "La semaine dans l'IA (semaine 1)"
+				},
+				{
+					"body": "Bonjour cher client,\n\nConcernant Alibubba n°1 : Le datacenter a été loué pour un mariage. Votre serveur a servi de table pour la pièce montée.\n\nSupport : « Merci pour votre patience ! » Message envoyé à 4 h du matin, en réponse à un autre client.\n\nL'équipe Alibubba Cloud ULTRA PRO MAX",
+					"contract_id": -1,
+					"day": 6,
+					"from_address": "support@alibubba.cloud",
+					"from_name": "Support Alibubba Cloud ULTRA PRO MAX",
+					"id": 27,
+					"read": false,
+					"subject": "Votre avis compte ! Notez notre support de 5 à 5 étoiles"
+				},
+				{
+					"body": "Salut l'équipe !\n\nNotre produit, c'est 90 % votre API et 10 % de violet. Le besoin : Un assistant pour juristes, médecins et pâtissiers. Le même. On verra pour la spécialisation.\n\nMes conditions :\n- 7 utilisateurs en même temps, prompts d'environ 750 tokens\n- au moins 18 tokens/s par réponse, réponse complète en moins de 13 s\n- un score d'au moins 51 sur HumanEvil\n- 161 € par jour pendant 8 jours (pénalité de 128,80 € par jour raté)\n\nL'offre tient jusqu'au jour 7.\n\nLet's go 🚀\nPromptPal\n\nPS : on pivote peut-être vers les NFT la semaine prochaine, rien de sûr.",
+					"contract_id": 19,
+					"day": 6,
+					"from_address": "promptpal@bouton-violet.ai",
+					"from_name": "PromptPal",
+					"id": 26,
+					"read": false,
+					"subject": "Partenariat stratégique (votre API, notre logo)"
+				},
+				{
+					"body": "Hello la team !\n\nOn est en train de révolutionner un marché qui n'existe pas encore. Concrètement : Un chatbot de support pour nos quatre utilisateurs, dont la mère du CTO.\n\nMes conditions :\n- 5 utilisateurs en même temps, prompts d'environ 1350 tokens\n- au moins 11 tokens/s par réponse, réponse complète en moins de 18 s\n- un score d'au moins 54 sur MMLOL\n- 90 € par jour pendant 8 jours (pénalité de 72 € par jour raté)\n\nL'offre tient jusqu'au jour 8.\n\nCheers, et vive le scale\nPivotLabs (ex-PivotLabs)\n\nPS : on est financés jusqu'à jeudi.",
+					"contract_id": 18,
+					"day": 6,
+					"from_address": "pivotlabs.ex.pivotlabs@disrupt-everything.io",
+					"from_name": "PivotLabs (ex-PivotLabs)",
+					"id": 25,
+					"read": false,
+					"subject": "Quick win pour nous deux"
+				},
+				{
+					"body": "Bonjour monsieur l'IA,\n\nJe cherche quelqu'un pour héberger mon projet : Un chatbot pour rédiger ma dissertation de philo. C'est pour un ami.\n\nMes conditions :\n- 2 utilisateurs en même temps, prompts d'environ 600 tokens\n- au moins 12 tokens/s par réponse, réponse complète en moins de 40 s\n- un score d'au moins 44 sur MMLOL\n- 28 € par jour pendant 4 jours (pénalité de 14 € par jour raté)\n\nL'offre tient jusqu'au jour 8.\n\nCdlt\nLéa (thèse en 7e année)\n\nPS : je peux payer en tickets resto ?",
+					"contract_id": 17,
+					"day": 6,
+					"from_address": "lea.these.en.7e.annee@etu.univ-garage.fr",
+					"from_name": "Léa (thèse en 7e année)",
+					"id": 24,
+					"read": false,
+					"subject": "aide stp"
+				},
+				{
+					"body": "Bonjour patron,\n\nL'entraînement est terminé : Overfit-3 Turbo est disponible dans GPU Manager, et les juges l'ont déjà évalué.\n\nMMLOL : 81.0 (11e sur 14)\nHumanEvil : 78.0 (11e sur 14)\nGSM8Kilo : 89.1 (7e sur 14)\nBabel-Bench : 75.6 (13e sur 14)\n\nDérivé de Overfit-2 Turbo, ré-entraîné sur 10 milliards de tokens (données soignées).\n\nVotre équipe du labo (vous, avec une blouse)",
+					"contract_id": -1,
+					"day": 5,
+					"from_address": "labo@overfit.inc",
+					"from_name": "Labo Overfit",
+					"id": 23,
+					"read": false,
+					"subject": "Sortie de Overfit-3 Turbo"
+				},
+				{
+					"body": "Bonjour,\n\nTonton Gérard signe le chèque sur le capot de sa voiture. « Tant que c'est pas de la crypto. » C'est un peu de la crypto, mais il n'a pas besoin de le savoir.\n\nLe virement de 5 669,23 € est parti. Il vous reste 90.0 % du capital.\n\nPetit rappel : cet argent sert à grandir, pas à acheter un baby-foot. (Un seul baby-foot, à la rigueur.)\n\nTonton Gérard",
+					"contract_id": -1,
+					"day": 5,
+					"from_address": "deals@tonton-gerard.vc",
+					"from_name": "Tonton Gérard",
+					"id": 22,
+					"read": false,
+					"subject": "Love money bouclée : 5 669,23 € levés"
+				},
+				{
+					"body": "Salut les builders,\n\nOn est en train de révolutionner un marché qui n'existe pas encore. Concrètement : Une IA qui génère des slides d'investisseurs à partir d'autres slides d'investisseurs.\n\nMes conditions :\n- 3 utilisateurs en même temps, prompts d'environ 1450 tokens\n- au moins 10 tokens/s par réponse, réponse complète en moins de 19 s\n- un score d'au moins 54 sur MMLOL\n- 77 € par jour pendant 7 jours (pénalité de 61,60 € par jour raté)\n\nL'offre tient jusqu'au jour 8.\n\nLet's go !\nAgentique & Fils\n\nPS : notre deck contient le mot « agentique » 47 fois.",
+					"contract_id": 16,
+					"day": 5,
+					"from_address": "agentique.fils@disrupt-everything.io",
+					"from_name": "Agentique & Fils",
+					"id": 21,
+					"read": false,
+					"subject": "Notre vision (3 min de lecture, 40 min de vision)"
+				},
+				{
+					"body": "Salut les builders,\n\nNotre board veut « de l'IA partout ». Première étape : Une démo qui doit tenir le temps d'un pitch. Après, on verra.\n\nMes conditions :\n- 4 utilisateurs en même temps, prompts d'environ 550 tokens\n- au moins 15 tokens/s par réponse, réponse complète en moins de 18 s\n- un score d'au moins 53 sur MMLOL\n- 93 € par jour pendant 8 jours (pénalité de 74,40 € par jour raté)\n\nL'offre tient jusqu'au jour 8.\n\nCheers, et vive le scale\nAgentique & Fils\n\nPS : on vous paie en euros, pas en equity. Enfin, sauf si vous voulez de l'equity. Vous voulez de l'equity ?",
+					"contract_id": 15,
+					"day": 5,
+					"from_address": "agentique.fils@disrupt-everything.io",
+					"from_name": "Agentique & Fils",
+					"id": 20,
+					"read": false,
+					"subject": "Opportunité disruptive (synergie)"
+				},
+				{
+					"body": "Salut !\n\nNotre lead dev a quitté le studio pour élever des chèvres, alors : Un assistant de code pour notre moteur maison. Il est écrit en C++ de 2009, bon courage.\n\nMes conditions :\n- 7 utilisateurs en même temps, prompts d'environ 400 tokens\n- au moins 14 tokens/s par réponse, réponse complète en moins de 25 s\n- un score d'au moins 41 sur HumanEvil\n- 80 € par jour pendant 9 jours (pénalité de 72 € par jour raté)\n\nL'offre tient jusqu'au jour 8.\n\nBisous du crunch\nBug Assumé Games\n\nPS : on vous met dans les crédits, juste après le chat du studio.",
+					"contract_id": 14,
+					"day": 5,
+					"from_address": "bug.assume.games@studio-indie.games",
+					"from_name": "Bug Assumé Games",
+					"id": 19,
+					"read": false,
+					"subject": "Besoin d'aide pour notre jeu"
+				},
+				{
+					"body": "Salut l'IA 🚀\n\nJ'ai eu une vision ce matin dans mon bain de glace : Un bot qui répond à mes fans en DM avec mes punchlines. Il doit dire « to the moon » au moins une fois par message.\n\nMes conditions :\n- 6 utilisateurs en même temps, prompts d'environ 300 tokens\n- au moins 18 tokens/s par réponse, réponse complète en moins de 6 s\n- un score d'au moins 36 sur Babel-Bench\n- 98 € par jour pendant 2 jours (pénalité de 196 € par jour raté)\n\nL'offre tient jusqu'au jour 6.\n\nWAGMI\nSacha, coach en mindset\n\nPS : je peux payer en tokens de mon coin ? Non ? Bon, en euros alors.",
+					"contract_id": 13,
+					"day": 4,
+					"from_address": "sacha.coach.en.mindset@tothemoon.biz",
+					"from_name": "Sacha, coach en mindset",
+					"id": 18,
+					"read": false,
+					"subject": "Proposition business (lire jusqu'au bout)"
+				},
+				{
+					"body": "Salut !\n\nNotre jeu sort bientôt (le « bientôt » des studios indés) et on a besoin de ça : Un assistant de code pour notre moteur maison. Il est écrit en C++ de 2009, bon courage.\n\nMes conditions :\n- 3 utilisateurs en même temps, prompts d'environ 650 tokens\n- au moins 23 tokens/s par réponse, réponse complète en moins de 25 s\n- un score d'au moins 46 sur HumanEvil\n- 89 € par jour pendant 12 jours (pénalité de 80,10 € par jour raté)\n\nL'offre tient jusqu'au jour 6.\n\nBisous du crunch\nPixel Mort Studio\n\nPS : on paie en clés Steam ? Non, on rigole. Enfin, un peu.",
+					"contract_id": 12,
+					"day": 4,
+					"from_address": "pixel.mort.studio@studio-indie.games",
+					"from_name": "Pixel Mort Studio",
+					"id": 17,
+					"read": false,
+					"subject": "On sort la semaine prochaine (on croit)"
+				},
+				{
+					"body": "Hello la team !\n\nOn a levé 2 millions sur une slide. La slide disait : Une démo qui doit tenir le temps d'un pitch. Après, on verra.\n\nMes conditions :\n- 2 utilisateurs en même temps, prompts d'environ 1450 tokens\n- au moins 10 tokens/s par réponse, réponse complète en moins de 19 s\n- un score d'au moins 52 sur HumanEvil\n- 72 € par jour pendant 8 jours (pénalité de 57,60 € par jour raté)\n\nL'offre tient jusqu'au jour 7.\n\nLet's go !\nAgentique & Fils\n\nPS : on vous paie en euros, pas en equity. Enfin, sauf si vous voulez de l'equity. Vous voulez de l'equity ?",
+					"contract_id": 11,
+					"day": 4,
+					"from_address": "agentique.fils@disrupt-everything.io",
+					"from_name": "Agentique & Fils",
+					"id": 16,
+					"read": false,
+					"subject": "On pivote, encore"
+				},
+				{
+					"acquisition_buyer": "",
+					"answer": "",
+					"body": "Client·e précieux·se,\n\nAlibubba Cloud ULTRA PRO MAX a le plaisir immense de vous annoncer que vous êtes notre client n°1. Nous avons vérifié trois fois : vous êtes aussi notre client n°2 à n°1. Il n'y a que vous.\n\nPour fêter ça, notre service marketing a décidé de vous écrire personnellement, régulièrement, pour toujours. Vous ne pouvez rien y faire et c'est très bien comme ça.\n\nSi vous n'êtes pas encore client, ce n'est pas grave : vous l'êtes dans nos cœurs, et dans notre base de données (qui est un fichier Excel sur le bureau du stagiaire).\n\nAvec un bonheur client que je ressens profondément,\nJean-Michel\nResponsable Bonheur Client, Responsable Client, et Client Test",
+					"choices": [
+						{
+							"id": "thanks",
+							"label": "Merci ?"
+						},
+						{
+							"id": "unsubscribe",
+							"label": "Se désabonner"
+						}
+					],
+					"contract_id": -1,
+					"day": 3,
+					"from_address": "bonheur@alibubba-ultra-pro-max.cloud",
+					"from_name": "Jean-Michel, Responsable Bonheur Client",
+					"id": 15,
+					"read": false,
+					"saga_chapter": "welcome",
+					"subject": "🎉 FÉLICITATIONS : vous êtes notre client n°1 (sur 1)"
+				},
+				{
+					"body": "Bonjour patron,\n\nL'entraînement est terminé : Overfit-2 Turbo est disponible dans GPU Manager, et les juges l'ont déjà évalué.\n\nMMLOL : 81.0 (11e sur 14)\nHumanEvil : 77.6 (11e sur 14)\nGSM8Kilo : 89.1 (7e sur 14)\nBabel-Bench : 75.6 (13e sur 14)\n\nDérivé de Overfit-1 Sans Hallucination (presque), ré-entraîné sur 10 milliards de tokens (données soignées).\n\nVotre équipe du labo (vous, avec une blouse)",
+					"contract_id": -1,
+					"day": 3,
+					"from_address": "labo@overfit.inc",
+					"from_name": "Labo Overfit",
+					"id": 14,
+					"read": false,
+					"subject": "Sortie de Overfit-2 Turbo"
+				},
+				{
+					"body": "Bonjour monsieur l'IA,\n\nMon prof a dit que c'était impossible, alors voilà : Un chatbot pour rédiger ma dissertation de philo. C'est pour un ami.\n\nMes conditions :\n- 1 utilisateur en même temps, prompts d'environ 700 tokens\n- au moins 9 tokens/s par réponse, réponse complète en moins de 61 s\n- un score d'au moins 34 sur MMLOL\n- 17 € par jour pendant 7 jours (pénalité de 8,50 € par jour raté)\n\nL'offre tient jusqu'au jour 4.\n\nBon courage à vous (et surtout à moi)\nLe BDE de l'IUT\n\nPS : c'est pas pour tricher hein.",
+					"contract_id": 10,
+					"day": 3,
+					"from_address": "le.bde.de.l.iut@etu.univ-garage.fr",
+					"from_name": "Le BDE de l'IUT",
+					"id": 13,
+					"read": false,
+					"subject": "aide stp"
+				},
+				{
+					"body": "Bonjour, c'est la boulangerie !\n\nNotre fils dit qu'il faut « une IA » pour survivre. Alors voilà : Un assistant qui répond aux avis en ligne sans se fâcher, contrairement à la gérance.\n\nMes conditions :\n- 1 utilisateur en même temps, prompts d'environ 450 tokens\n- au moins 5 tokens/s par réponse, réponse complète en moins de 71 s\n- un score d'au moins 32 sur Babel-Bench\n- 26 € par jour pendant 18 jours (pénalité de 10,40 € par jour raté)\n\nL'offre tient jusqu'au jour 5.\n\nBonne journée et bon appétit\nBoulangerie Bonheur Brut\n\nPS : merci de ne pas mettre de miettes dans le serveur, on a vu ce que ça donne.",
+					"contract_id": 9,
+					"day": 3,
+					"from_address": "boulangerie.bonheur.brut@boulangerie-du-coin.fr",
+					"from_name": "Boulangerie Bonheur Brut",
+					"id": 12,
+					"read": false,
+					"subject": "Petite commande de chatbot"
+				},
+				{
+					"body": "Yo la team !!\n\nMon coach m'a dit de déléguer, alors je délègue : Une IA qui écrit mes threads « 10 leçons que j'ai apprises en perdant 80 % de mon portefeuille ».\n\nMes conditions :\n- 4 utilisateurs en même temps, prompts d'environ 200 tokens\n- au moins 16 tokens/s par réponse, réponse complète en moins de 14 s\n- un score d'au moins 35 sur Babel-Bench\n- 69 € par jour pendant 5 jours (pénalité de 138 € par jour raté)\n\nL'offre tient jusqu'au jour 4.\n\nWAGMI\nCryptoLéo (1,2 M d'abonnés)\n\nPS : si ça plante pendant un live, je dis à tout le monde que c'est vous.",
+					"contract_id": 8,
+					"day": 3,
+					"from_address": "cryptoleo.1.2.m.d.abonnes@tothemoon.biz",
+					"from_name": "CryptoLéo (1,2 M d'abonnés)",
+					"id": 11,
+					"read": false,
+					"subject": "On va faire x100 ensemble"
+				},
+				{
+					"body": "Salut !!\n\nJe cherche quelqu'un pour héberger mon projet : Un assistant qui répond aux mails de mon directeur de thèse avec assurance.\n\nMes conditions :\n- 1 utilisateur en même temps, prompts d'environ 550 tokens\n- au moins 10 tokens/s par réponse, réponse complète en moins de 55 s\n- un score d'au moins 41 sur MMLOL\n- 20 € par jour pendant 5 jours (pénalité de 10 € par jour raté)\n\nL'offre tient jusqu'au jour 5.\n\nCdlt\nUn lycéen « très motivé »\n\nPS : si ça marche je vous cite dans mes remerciements de mémoire, entre ma mère et mon chat.",
+					"contract_id": 7,
+					"day": 2,
+					"from_address": "un.lyceen.tres.motive@etu.univ-garage.fr",
+					"from_name": "Un lycéen « très motivé »",
+					"id": 10,
+					"read": false,
+					"subject": "re: re: devoir maison"
+				},
+				{
+					"body": "Bonjour !\n\nOn a vu une pub pour l'IA entre deux fournées. Voilà notre idée : Un assistant qui répond aux avis en ligne sans se fâcher, contrairement à la gérance.\n\nMes conditions :\n- 1 utilisateur en même temps, prompts d'environ 300 tokens\n- au moins 6 tokens/s par réponse, réponse complète en moins de 49 s\n- un score d'au moins 35 sur Babel-Bench\n- 30 € par jour pendant 7 jours (pénalité de 12 € par jour raté)\n\nL'offre tient jusqu'au jour 6.\n\nÀ demain, à la première heure\nBoulangerie Bonheur Brut\n\nPS : le pigeon du quartier est un client fidèle. Il ne paie jamais.",
+					"contract_id": 6,
+					"day": 2,
+					"from_address": "boulangerie.bonheur.brut@boulangerie-du-coin.fr",
+					"from_name": "Boulangerie Bonheur Brut",
+					"id": 9,
+					"read": false,
+					"subject": "Projet IA (et croissants)"
+				},
+				{
+					"body": "Bonjour (on n'a pas dormi depuis 3 jours, pardon pour les fautes)\n\nNotre lead dev a quitté le studio pour élever des chèvres, alors : Un assistant de code pour notre moteur maison. Il est écrit en C++ de 2009, bon courage.\n\nMes conditions :\n- 6 utilisateurs en même temps, prompts d'environ 650 tokens\n- au moins 22 tokens/s par réponse, réponse complète en moins de 18 s\n- un score d'au moins 48 sur Babel-Bench\n- 111 € par jour pendant 8 jours (pénalité de 99,90 € par jour raté)\n\nL'offre tient jusqu'au jour 3.\n\nGG\nPixel Mort Studio\n\nPS : on vous met dans les crédits, juste après le chat du studio.",
+					"contract_id": 5,
+					"day": 2,
+					"from_address": "pixel.mort.studio@studio-indie.games",
+					"from_name": "Pixel Mort Studio",
+					"id": 8,
+					"read": false,
+					"subject": "Besoin d'aide pour notre jeu"
+				},
+				{
+					"body": "Bonjour patron,\n\nL'entraînement est terminé : Overfit-1 Sans Hallucination (presque) est disponible dans GPU Manager, et les juges l'ont déjà évalué.\n\nMMLOL : 80.7 (11e sur 14)\nHumanEvil : 77.6 (11e sur 14)\nGSM8Kilo : 89.1 (7e sur 14)\nBabel-Bench : 75.6 (13e sur 14)\n\nDérivé de Qwan 2.5 32B, ré-entraîné sur 10 milliards de tokens (données soignées).\n\nVotre équipe du labo (vous, avec une blouse)",
+					"contract_id": -1,
+					"day": 1,
+					"from_address": "labo@overfit.inc",
+					"from_name": "Labo Overfit",
+					"id": 7,
+					"read": false,
+					"subject": "Sortie de Overfit-1 Sans Hallucination (presque)"
+				},
+				{
+					"body": "Bonsoir (il est 3 h du matin, désolé)\n\nJe cherche quelqu'un pour héberger mon projet : Un chatbot pour rédiger ma dissertation de philo. C'est pour un ami.\n\nMes conditions :\n- 1 utilisateur en même temps, prompts d'environ 550 tokens\n- au moins 11 tokens/s par réponse, réponse complète en moins de 48 s\n- un score d'au moins 38 sur MMLOL\n- 23 € par jour pendant 5 jours (pénalité de 11,50 € par jour raté)\n\nL'offre tient jusqu'au jour 4.\n\nBisous\nLe BDE de l'IUT\n\nPS : si ça marche je vous cite dans mes remerciements de mémoire, entre ma mère et mon chat.",
+					"contract_id": 4,
+					"day": 1,
+					"from_address": "le.bde.de.l.iut@etu.univ-garage.fr",
+					"from_name": "Le BDE de l'IUT",
+					"id": 6,
+					"read": false,
+					"subject": "URGENT pr demain"
+				},
+				{
+					"body": "Coucou (on se tutoie ? on vous vouvoie, pardon)\n\nNotre fils dit qu'il faut « une IA » pour survivre. Alors voilà : Une IA qui invente des noms de viennoiseries. Le pain au chocolatine a été refusé.\n\nMes conditions :\n- 1 utilisateur en même temps, prompts d'environ 450 tokens\n- au moins 4 tokens/s par réponse, réponse complète en moins de 45 s\n- un score d'au moins 23 sur Babel-Bench\n- 28 € par jour pendant 14 jours (pénalité de 11,20 € par jour raté)\n\nL'offre tient jusqu'au jour 5.\n\nLa boulangerie\nLa Mie Câline de la rue\n\nPS : le pigeon du quartier est un client fidèle. Il ne paie jamais.",
+					"contract_id": 3,
+					"day": 1,
+					"from_address": "la.mie.caline.de.la.rue@boulangerie-du-coin.fr",
+					"from_name": "La Mie Câline de la rue",
+					"id": 5,
+					"read": false,
+					"subject": "Petite commande de chatbot"
+				},
+				{
+					"body": "Ton cousin m'a dit que tu as un CLIENT ? Un vrai, qui paie ? Je t'envoie 150 € pour fêter ça. Mange autre chose que des pâtes.\n\nBisous, Maman\nPS : c'est quoi un « token » ?\n\n---\nObjectif atteint : Signer un premier client\nRécompense : 150 € et +1 de réputation\nObjectif suivant : Tenir une semaine. Survivez sept jours sans fermer boutique. 90 % des startups d'IA meurent avant. Les 10 % restantes meurent après.",
+					"contract_id": -1,
+					"day": 0,
+					"from_address": "maman@famille.fr",
+					"from_name": "Maman",
+					"id": 4,
+					"read": false,
+					"subject": "Objectif atteint : Signer un premier client"
+				},
+				{
+					"body": "Salut l'IA 🚀\n\nMon audience réclame du contenu et j'ai besoin de vous : Un assistant qui génère des noms de memecoins. Les cinq derniers ont tous fait faillite, mais ils avaient de beaux noms.\n\nMes conditions :\n- 5 utilisateurs en même temps, prompts d'environ 200 tokens\n- au moins 23 tokens/s par réponse, réponse complète en moins de 9 s\n- un score d'au moins 35 sur Babel-Bench\n- 92 € par jour pendant 2 jours (pénalité de 184 € par jour raté)\n\nL'offre tient jusqu'au jour 2.\n\nPaix et rendements\nKévin To The Moon\n\nPS : ne regardez pas mon portefeuille, il est en « phase d'accumulation ».",
+					"contract_id": 2,
+					"day": 0,
+					"from_address": "kevin.to.the.moon@tothemoon.biz",
+					"from_name": "Kévin To The Moon",
+					"id": 3,
+					"read": false,
+					"subject": "Proposition business (lire jusqu'au bout)"
+				},
+				{
+					"body": "Hey !\n\nOn a levé 2 millions sur une slide. La slide disait : Un chatbot de support pour nos quatre utilisateurs, dont la mère du CTO.\n\nMes conditions :\n- 3 utilisateurs en même temps, prompts d'environ 1400 tokens\n- au moins 16 tokens/s par réponse, réponse complète en moins de 21 s\n- un score d'au moins 44 sur HumanEvil\n- 75 € par jour pendant 12 jours (pénalité de 60 € par jour raté)\n\nL'offre tient jusqu'au jour 3.\n\nOn se fait un call ?\nUber du Compost\n\nPS : notre deck contient le mot « agentique » 47 fois.",
+					"contract_id": 1,
+					"day": 0,
+					"from_address": "uber.du.compost@disrupt-everything.io",
+					"from_name": "Uber du Compost",
+					"id": 2,
+					"read": false,
+					"subject": "Partenariat qui change tout"
+				},
+				{
+					"body": "Bienvenue dans votre messagerie !\n\nLes clients vous écriront ici pour proposer des contrats. Vous pouvez les signer directement depuis leur mail, ou depuis ClientHub.\n\nVotre but : passer du garage au numéro 1 mondial de l'IA. L'application Objectifs vous dit quoi faire ensuite, étape par étape.\n\nPour commencer : signez une offre que le PC du garage peut tenir (regardez la prévision de SLA dans ClientHub), puis allez dormir pour passer au jour suivant.\n\nConseil : lisez les post-scriptum. C'est là que les clients disent la vérité.\n\nL'équipe Overfit OS",
+					"contract_id": -1,
+					"day": 0,
+					"from_address": "bienvenue@overfit.os",
+					"from_name": "Overfit OS",
+					"id": 1,
+					"read": false,
+					"subject": "Bienvenue dans votre boîte mail"
+				}
+			],
+			"next_id": 66
+		},
+		"market": {
+			"hall_of_fame": [],
+			"last_season_lines": [],
+			"news": [
+				"Jour 12 · Overfit Inc. sort Overfit-4 Turbo (moyenne 81.2).",
+				"Jour 10 · ClosedMind annonce que l'IA générale arrivera « dans quelques milliers de jours ». Le compte à rebours est vendu en abonnement Pro.",
+				"Jour 9 · Pomme annonce que Pomme Intelligence sera disponible « au printemps ». Elle ne précise pas lequel.",
+				"Jour 6 · Overfit Inc. sort Overfit-3 Turbo (moyenne 80.9).",
+				"Jour 5 · Panique en Bourse : DeepSick Labs aurait trouvé comment entraîner un modèle avec une calculatrice solaire.",
+				"Jour 4 · Overfit Inc. sort Overfit-2 Turbo (moyenne 80.8).",
+				"Jour 2 · Overfit Inc. sort Overfit-1 Sans Hallucination (presque) (moyenne 80.7)."
+			],
+			"rivals": [
+				{
+					"id": "closedmind",
+					"models": [
+						{
+							"day": 0,
+							"name": "Closed-1 Ultra",
+							"scores": {
+								"babel_bench": "f64:4635681760191971328",
+								"gsm8kilo": "f64:4636174341401214976",
+								"humanevil": "f64:4635822497680326656",
+								"mmlol": "f64:4635963235168681984"
+							}
+						}
+					],
+					"next_release_day": 19,
+					"version": 1
+				},
+				{
+					"id": "bench_maxxers",
+					"models": [
+						{
+							"day": 0,
+							"name": "Maxx-1 SOTA-2",
+							"scores": {
+								"babel_bench": "f64:4634978072750194688",
+								"gsm8kilo": "f64:4636315078889570304",
+								"humanevil": "f64:4636033603912859648",
+								"mmlol": "f64:4636103972657037312"
+							}
+						}
+					],
+					"next_release_day": 18,
+					"version": 1
+				},
+				{
+					"id": "poids_lourds",
+					"models": [
+						{
+							"day": 0,
+							"name": "Lourdaud-1 1T-A12B",
+							"scores": {
+								"babel_bench": "f64:4635822497680326656",
+								"gsm8kilo": "f64:4635752128936148992",
+								"humanevil": "f64:4635329916471083008",
+								"mmlol": "f64:4635611391447793664"
+							}
+						}
+					],
+					"next_release_day": 36,
+					"version": 1
+				},
+				{
+					"id": "anthropomorphe",
+					"models": [
+						{
+							"day": 0,
+							"name": "Prudence-1 Constitutionnel",
+							"scores": {
+								"babel_bench": "f64:4635611391447793664",
+								"gsm8kilo": "f64:4636174341401214976",
+								"humanevil": "f64:4636174341401214976",
+								"mmlol": "f64:4635892866424504320"
+							}
+						}
+					],
+					"next_release_day": 20,
+					"version": 1
+				},
+				{
+					"id": "gogol",
+					"models": [
+						{
+							"day": 0,
+							"name": "Gémeaux-1 Flash",
+							"scores": {
+								"babel_bench": "f64:4636033603912859648",
+								"gsm8kilo": "f64:4636244710145392640",
+								"humanevil": "f64:4635822497680326656",
+								"mmlol": "f64:4635963235168681984"
+							}
+						}
+					],
+					"next_release_day": 13,
+					"version": 1
+				},
+				{
+					"id": "mega",
+					"models": [
+						{
+							"day": 0,
+							"name": "Lama-Max-1 Maverick",
+							"scores": {
+								"babel_bench": "f64:4635752128936148992",
+								"gsm8kilo": "f64:4635892866424504320",
+								"humanevil": "f64:4635470653959438336",
+								"mmlol": "f64:4635681760191971328"
+							}
+						}
+					],
+					"next_release_day": 38,
+					"version": 1
+				},
+				{
+					"id": "mistrale",
+					"models": [
+						{
+							"day": 0,
+							"name": "Mistrale-1 Souverain",
+							"scores": {
+								"babel_bench": "f64:4636033603912859648",
+								"gsm8kilo": "f64:4635752128936148992",
+								"humanevil": "f64:4635681760191971328",
+								"mmlol": "f64:4635611391447793664"
+							}
+						}
+					],
+					"next_release_day": 21,
+					"version": 1
+				},
+				{
+					"id": "groquette",
+					"models": [
+						{
+							"day": 0,
+							"name": "Groquette-1 Sans Filtre (filtré)",
+							"scores": {
+								"babel_bench": "f64:4635400285215260672",
+								"gsm8kilo": "f64:4636033603912859648",
+								"humanevil": "f64:4635681760191971328",
+								"mmlol": "f64:4635822497680326656"
+							}
+						}
+					],
+					"next_release_day": 26,
+					"version": 1
+				},
+				{
+					"id": "deepsick_labs",
+					"models": [
+						{
+							"day": 0,
+							"name": "DeepSick-1 Distill",
+							"scores": {
+								"babel_bench": "f64:4635541022703616000",
+								"gsm8kilo": "f64:4636174341401214976",
+								"humanevil": "f64:4635681760191971328",
+								"mmlol": "f64:4635752128936148992"
+							}
+						}
+					],
+					"next_release_day": 30,
+					"version": 1
+				},
+				{
+					"id": "perplexe",
+					"models": [
+						{
+							"day": 0,
+							"name": "Sonar-ish-1 Pro",
+							"scores": {
+								"babel_bench": "f64:4635189178982727680",
+								"gsm8kilo": "f64:4635400285215260672",
+								"humanevil": "f64:4634766966517661696",
+								"mmlol": "f64:4635189178982727680"
+							}
+						}
+					],
+					"next_release_day": 18,
+					"version": 1
+				},
+				{
+					"id": "microsouple",
+					"models": [
+						{
+							"day": 0,
+							"name": "Copilote-1 pour Paint",
+							"scores": {
+								"babel_bench": "f64:4635541022703616000",
+								"gsm8kilo": "f64:4635681760191971328",
+								"humanevil": "f64:4635681760191971328",
+								"mmlol": "f64:4635470653959438336"
+							}
+						}
+					],
+					"next_release_day": 15,
+					"version": 1
+				},
+				{
+					"id": "pomme",
+					"models": [
+						{
+							"day": 0,
+							"name": "Pomme Intelligence-1 Max",
+							"scores": {
+								"babel_bench": "f64:4635259547726905344",
+								"gsm8kilo": "f64:4635118810238550016",
+								"humanevil": "f64:4634626229029306368",
+								"mmlol": "f64:4634837335261839360"
+							}
+						}
+					],
+					"next_release_day": 64,
+					"version": 1
+				},
+				{
+					"id": "roucoule_ai",
+					"models": [
+						{
+							"day": 0,
+							"name": "Roucoule-1 Rou",
+							"scores": {
+								"babel_bench": "f64:4635541022703616000",
+								"gsm8kilo": "f64:4634766966517661696",
+								"humanevil": "f64:4634204016564240384",
+								"mmlol": "f64:4634626229029306368"
+							}
+						}
+					],
+					"next_release_day": 43,
+					"version": 1
+				}
+			],
+			"rng": {
+				"seed": "24262",
+				"state": "-3649423695315226504"
+			}
+		},
+		"megaprojects": {
+			"owned": []
+		},
+		"next_contract_id": 47,
+		"next_rental_number": 13,
+		"products": {
+			"api": {
+				"deployment_id": "",
+				"developers": "f64:0",
+				"last_fair_cents": "f64:0",
+				"last_ok": true,
+				"last_rejected": 0,
+				"last_requests": 0,
+				"last_revenue_cents": 0,
+				"last_status": "",
+				"load_slots": 0,
+				"online": false,
+				"price_cents": 200,
+				"quota": 0,
+				"revenue_history": []
+			},
+			"chat": {
+				"deployment_id": "",
+				"free_quota": 10,
+				"free_users": "f64:0",
+				"last_conversions": 0,
+				"last_departures": 0,
+				"last_fair_cents": "f64:0",
+				"last_ok": true,
+				"last_revenue_cents": 0,
+				"last_signups": 0,
+				"last_status": "",
+				"load_slots": 0,
+				"online": false,
+				"price_cents": 2000,
+				"pro_history": [],
+				"pro_users": "f64:0"
+			},
+			"rng": {
+				"seed": "2770",
+				"state": "3686163820749024892"
+			}
+		},
+		"reputation": {
+			"value": "f64:4630762984973952615"
+		},
+		"rng": {
+			"seed": "99",
+			"state": "3837554407268532743"
+		},
+		"saga": {
+			"boost_factor": "f64:4607182418800017408",
+			"boost_until_day": 0,
+			"flags": [],
+			"last_day": 10,
+			"next_index": 2,
+			"received": 2
+		},
+		"sandbox": false,
+		"staff": {
+			"candidates": [
+				{
+					"hired_day": -1,
+					"id": 6,
+					"name": "Bryan Tensor",
+					"quirk_id": "vibe_coder",
+					"role_id": "intern",
+					"salary_cents": 4183
+				},
+				{
+					"hired_day": -1,
+					"id": 7,
+					"name": "Manon Backprop",
+					"quirk_id": "no_meetings",
+					"role_id": "community",
+					"salary_cents": 9367
+				},
+				{
+					"hired_day": -1,
+					"id": 8,
+					"name": "Maëlys Lagrange",
+					"quirk_id": "buzzwords",
+					"role_id": "intern",
+					"salary_cents": 4231
+				}
+			],
+			"employees": [
+				{
+					"hired_day": 5,
+					"id": 2,
+					"name": "Enzo Batchnorm",
+					"quirk_id": "no_meetings",
+					"role_id": "intern",
+					"salary_cents": 2721
+				},
+				{
+					"hired_day": 6,
+					"id": 1,
+					"name": "Camille Dropout",
+					"quirk_id": "prompt_poet",
+					"role_id": "intern",
+					"salary_cents": 3134
+				},
+				{
+					"hired_day": 7,
+					"id": 5,
+					"name": "Théo Token",
+					"quirk_id": "no_meetings",
+					"role_id": "intern",
+					"salary_cents": 2697
+				}
+			],
+			"morale": {
+				"last_party_day": -1,
+				"low_warned": false,
+				"value": "f64:4634329751577074521"
+			},
+			"next_id": 9,
+			"refreshed_day": 7,
+			"rng": {
+				"seed": "23196",
+				"state": "5713850773313691139"
+			}
+		},
+		"stats": {
+			"best_listed_season_rank": 0,
+			"best_season_rank": 0,
+			"contracts_completed": 12,
+			"contracts_signed": 39,
+			"days_played": 12,
+			"invested_cents": 427000,
+			"outages": 1,
+			"parties_thrown": 0,
+			"servers_built": 1,
+			"staff_fired": 0,
+			"staff_hired": 3,
+			"trained_models": 4
+		},
+		"street": {
+			"bought_day": {},
+			"lab_bonus": "f64:0",
+			"lab_until_day": -1,
+			"outage_factor": "f64:4607182418800017408",
+			"outage_until_day": -1,
+			"purchases": 0,
+			"rng": {
+				"seed": "360068",
+				"state": "3582193803187524294"
+			},
+			"today": 12
+		},
+		"tier": 1
+	},
+	"saved_at": 1766500000,
+	"season_days": 90,
+	"version": 1
+}
