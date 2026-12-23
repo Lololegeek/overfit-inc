@@ -11,7 +11,7 @@ const MAX_OPTIONS: int = 3
 # --- Actions du joueur --------------------------------------------------------
 
 static func design(company: Company, name: String, form_id: StringName, options: Array[StringName],
-		assistant_id: int, price_cents: int, tick: int) -> String:
+		assistant_id: int, price_cents: int, tick: int, day: int = 0) -> String:
 	var settings: GadgetSettings = company.data.consumer.gadgets
 	var store: ConsumerStore = company.store
 	if company.is_bankrupt():
@@ -50,6 +50,8 @@ static func design(company: Company, name: String, form_id: StringName, options:
 	gadget.assistant_id = assistant_id
 	gadget.price_cents = price_cents
 	store.gadgets.append(gadget)
+	if gadget.id == 1:
+		company.mailbox.add(ConsumerMail.first_gadget(clean, settings.factory, day))
 	return ""
 
 

@@ -161,3 +161,10 @@ func test_old_saves_without_store_still_load() -> void:
 	var copy: Company = CompanyCodec.decode(raw, _data)
 	assert_not_null(copy.store)
 	assert_eq(copy.store.assistants.size(), 0)
+
+
+func test_first_launches_bring_mails() -> void:
+	var before: int = _company.mailbox.messages().size()
+	var assistant: ConsumerAssistant = _launch()
+	_gadget(assistant)
+	assert_eq(_company.mailbox.messages().size(), before + 2, "Mega écrit, puis l'usine.")

@@ -11,7 +11,7 @@ const MAX_SKILLS: int = 4
 # --- Actions du joueur --------------------------------------------------------
 
 static func launch(company: Company, name: String, persona_id: StringName, skills: Array[StringName],
-		deployment_id: StringName, price_cents: int, tick: int) -> String:
+		deployment_id: StringName, price_cents: int, tick: int, day: int = 0) -> String:
 	var settings: AssistantSettings = company.data.consumer.assistants
 	var store: ConsumerStore = company.store
 	if company.is_bankrupt():
@@ -48,6 +48,8 @@ static func launch(company: Company, name: String, persona_id: StringName, skill
 	assistant.deployment_id = deployment_id
 	assistant.price_cents = price_cents
 	store.assistants.append(assistant)
+	if assistant.id == 1:
+		company.mailbox.add(ConsumerMail.first_assistant(clean, day))
 	return ""
 
 

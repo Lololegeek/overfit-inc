@@ -175,7 +175,8 @@ func remove_agent(agent_id: int) -> String:
 
 func launch_assistant(name: String, persona_id: StringName, skills: Array[StringName], deployment_id: StringName,
 		price_cents: int) -> String:
-	return _notify(AssistantDesk.launch(company, name, persona_id, skills, deployment_id, price_cents, time.clock.tick()))
+	return _notify(AssistantDesk.launch(company, name, persona_id, skills, deployment_id, price_cents, time.clock.tick(),
+			time.clock.day()))
 
 
 func set_assistant_price(assistant_id: int, price_cents: int) -> String:
@@ -196,7 +197,8 @@ func remove_assistant(assistant_id: int) -> String:
 
 func design_gadget(name: String, form_id: StringName, options: Array[StringName], assistant_id: int,
 		price_cents: int) -> String:
-	return _notify(GadgetDesk.design(company, name, form_id, options, assistant_id, price_cents, time.clock.tick()))
+	return _notify(GadgetDesk.design(company, name, form_id, options, assistant_id, price_cents, time.clock.tick(),
+			time.clock.day()))
 
 
 func order_gadgets(gadget_id: int, units: int) -> String:
