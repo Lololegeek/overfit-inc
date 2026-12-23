@@ -104,25 +104,7 @@ func _fly(delta: float) -> void:
 
 
 func _animate() -> void:
-	match look:
-		&"drone":
-			for rotor: Node in _body.find_children("Rotor", "MeshInstance3D", true, false):
-				(rotor as Node3D).rotation.y = _clock * 40.0
-			_body.rotation.z = sin(_clock * 1.3) * 0.06
-		&"wheels":
-			_body.position.y = absf(sin(_clock * 9.0)) * 0.005
-		&"arm":
-			var arm: Node3D = _body.get_node_or_null("Arm") as Node3D
-			if arm != null:
-				arm.rotation.y = sin(_clock * 0.8) * 0.9
-				arm.rotation.x = sin(_clock * 1.1) * 0.25
-		_:
-			var swing: float = 0.0 if _talk_timer > 0.0 else sin(_clock * _speed * 5.0) * 0.45
-			for leg: Node in _body.find_children("Leg*", "Node3D", true, false):
-				(leg as Node3D).rotation.x = swing if leg.name.begins_with("LegL") else -swing
-			for arm: Node in _body.find_children("Arm?", "Node3D", true, false):
-				(arm as Node3D).rotation.x = -swing * 0.6 if arm.name == "ArmL" else swing * 0.6
-			_body.position.y = absf(sin(_clock * _speed * 5.0)) * 0.03
+	RobotMotion.animate(_body, look, _clock, _speed, _talk_timer > 0.0)
 
 
 func _face(motion: Vector2, delta: float) -> void:
