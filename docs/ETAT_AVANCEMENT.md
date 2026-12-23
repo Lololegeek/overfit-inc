@@ -44,7 +44,7 @@ Décisions de design complètes, jalons et arborescence : `docs/PLAN_MVP.md`. Fo
    godot --headless --path . -s addons/gut/gut_cmdln.gd
    ```
 
-   Résultat attendu : **plus de 600 tests, tous verts** (607 le 23/12), et aucune ligne `SCRIPT ERROR`. GUT 9.7.1 est inclus dans `addons/gut`. Pendant `--import`, une erreur « No loader found for resource Inter-Medium.otf » peut apparaître : elle est sans gravité (la police n'est pas encore importée à ce moment-là).
+   Résultat attendu : **plus de 600 tests, tous verts** (610 le 23/12), et aucune ligne `SCRIPT ERROR`. GUT 9.7.1 est inclus dans `addons/gut`. Pendant `--import`, une erreur « No loader found for resource Inter-Medium.otf » peut apparaître : elle est sans gravité (la police n'est pas encore importée à ce moment-là).
 4. Lancer le jeu : `godot --path .`. La scène principale est `src/game/boot.tscn` (écran titre), qui charge ensuite `src/game/main.tscn`.
 5. Équilibrage des contrats en console :
 
@@ -388,6 +388,9 @@ Piège : un script lancé avec `-s` n'a pas les autoloads (`EventBus`). Pour tes
 - Contenu : 13 trophées (robots, agents, assistants, gadgets), 16 posts Pioupiou, compte parodique « Méga · Muze », réactions au lancement d'un assistant ou d'un gadget, mails de Méga et de l'usine.
 - Outils de capture locaux : `tools/app_shots.tscn` (applis du PC, partie de démo `AppShotsDemo`), `tools/robot_shots.tscn`, `tools/gadget_shots.tscn`.
 - Équilibrage indicatif (partie test, palier Startup, RX 6600) : un assistant plafonne vers 900 abonnés (la VRAM sature), environ 300 € par jour ; une breloque se vend environ 8 par jour, 36 au palier Licorne.
+- **Passe de finition du 23/12** : étiquettes de l'étagère sur le bord de la planche, formes lisses (`MeshCache.smooth()`), robots refaits en formes arrondies, camionnette à kebab régénérée (`tools/assets/food_truck_v2.py`), 21 noms trop proches de vrais personnages ou marques remplacés (ChatGPT → ClosedChat, OpenAI → ClosedMind…), « Méga » partout avec l'accent, plus de candidats en double sur LinkedOut, fenêtres du PC qui s'ouvrent à droite des icônes, assistant en panne de SLA sans recette ce jour-là. Bot d'équilibrage grand public (`tests/sim/balance/test_consumer_balance.gd`, 240 jours, 3 seeds) : assistants et gadgets font 35 à 39 % des recettes, pas de faillite.
+- **Charte « néon de nuit » d'Overfit OS** : `OsStyle` (tailles HERO 34, TITLE 23, BODY 17), boutons lumineux, pastilles à cocher `OsStyle.chip()` (aussi pour le tactile), en-têtes d'appli en dégradé (`HeroGlow`), icônes dessinées (`OsGlyphs`, `OsIcon`) sur le bureau, les fenêtres, le menu et la barre des tâches, aperçu 3D qui tourne (`ModelPreview`) dans RoboFab et Bidule, visage de l'assistant (`AssistantAvatar`) dans Persona. HUD agrandi avec un liseré lumineux ; au tactile, la carte de l'heure passe sous les boutons pause, vitesse et menu.
+- Outils de capture locaux en plus (ignorés par git, à recréer au besoin) : HUD et menu pause, et mode téléphone (tactile émulé, `ui_scale` 1,5, fenêtres en plein écran).
 
 ## 5. Tâche en cours
 
@@ -396,7 +399,7 @@ Publier la grosse mise à jour du 23/12 dès que GitHub Actions remarche (factur
 - Persona, Bidule, RoboFab et AgentOps : vérifiés par les tests et des captures, pas encore en jouant (équilibrage à sentir) ;
 - prendre et lancer un objet : testé par GUT seulement, pas encore manette en main ni au tactile ;
 
-- le nouveau HUD, l'écran titre, le bureau du PC, les paramètres graphiques, les commandes tactiles et les applications (Labo compris) n'ont été vérifiés que par les tests, jamais à l'écran ;
+- le HUD, l'écran titre, le bureau du PC et les applications ont été vérifiés par captures (PC et format téléphone émulé), pas encore en jouant ni sur un vrai écran tactile ;
 - l'APK n'a jamais été installé sur un vrai téléphone (performances, taille des boutons, lisibilité du bureau sur petit écran) ;
 - la rue, les bureaux 3D et la conduite n'ont été vérifiés que par les tests et des captures ; les boutiques, le squat, les halls des locaux, les passants et les pigeons l'ont été par captures, pas manette en main ; les sons n'ont jamais été écoutés en jeu (volumes à régler à l'oreille) : à régler à l'œil (hauteur des textes, couleurs du ciel la nuit, sensation de conduite, sortie de voiture contre un mur), et à mesurer en FPS sur téléphone, surtout dans le datacenter du lac (60 baies).
 
