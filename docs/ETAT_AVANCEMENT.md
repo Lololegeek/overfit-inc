@@ -44,7 +44,7 @@ Décisions de design complètes, jalons et arborescence : `docs/PLAN_MVP.md`. Fo
    godot --headless --path . -s addons/gut/gut_cmdln.gd
    ```
 
-   Résultat attendu : **plus de 600 tests, tous verts** (653 le 24/12), et aucune ligne `SCRIPT ERROR`. GUT 9.7.1 est inclus dans `addons/gut`. Pendant `--import`, une erreur « No loader found for resource Inter-Medium.otf » peut apparaître : elle est sans gravité (la police n'est pas encore importée à ce moment-là).
+   Résultat attendu : **plus de 600 tests, tous verts** (690 le 24/12), et aucune ligne `SCRIPT ERROR`. GUT 9.7.1 est inclus dans `addons/gut`. Pendant `--import`, une erreur « No loader found for resource Inter-Medium.otf » peut apparaître : elle est sans gravité (la police n'est pas encore importée à ce moment-là).
 4. Lancer le jeu : `godot --path .`. La scène principale est `src/game/boot.tscn` (écran titre), qui charge ensuite `src/game/main.tscn`.
 5. Équilibrage des contrats en console :
 
@@ -412,6 +412,21 @@ Piège : un script lancé avec `-s` n'a pas les autoloads (`EventBus`). Pour tes
 - **Mesure, sans changement** (`tools/_no_raise.gd`, local) : sans aucune levée de fonds, le bot passe les paliers presque aussi vite (palier 4 au jour 104 ou 216 selon la graine) mais finit avec ~0,8 à 2 M€ au lieu de 28 à 37 M€, et ne gagne pas en 240 jours (la Bourse demande des levées). Les levées font donc l'essentiel de la trésorerie de fin de partie : à décider en jouant.
 - Outils locaux de la nuit (ignorés par git) : `_playthrough` (partie complète jouée par un bot), `_ending_shot` (notifs, boutique, fins, défi), `_showcase_shot`, `_old_save_play`, `_topdown`.
 
+#### Deuxième moitié de la nuit (24/12, 1 h à 4 h)
+
+- **Le hasard, pas le contenu** : la 4e partie de contrôle ne gagnait plus avant le jour 200. Sur 8 graines, avant et après la nuit : avant, toutes gagnent au jour 180 ; après, 5 au jour 180, 2 au jour 90 et une sans victoire. Avec les nouveaux événements réglés à zéro effet, les résultats ne bougent pas : c'est le tirage décalé par les événements en plus, pas leur effet. Avant la nuit, d'autres graines donnaient déjà 90 ou pas de victoire. Rien changé.
+- **Version web vérifiée en local, sans rien déployer** : modèles d'export Godot 4.8 installés sur la machine de test, export « Web » avec textures à 512 px (`index.pck` 58 Mo, 53 Mo compressé ; `index.wasm` 32 Mo, 9,5 Mo compressé). Le pack se lance dans Godot (900 images, aucune erreur de script). Pas de navigateur disponible sur la machine de test : le jeu web n'a pas été joué dans un navigateur.
+- **Perfs en réglage téléphone** (outil local `_draw_audit`, rendu compatible, logiciel : les FPS ne veulent rien dire ici, seul le nombre d'appels de dessin compte, et ça ne remplace pas un vrai téléphone) :
+  - robots : les pièces fixes d'un robot sont fusionnées en un maillage par matière (`RobotModel._merge_static`), et les robots de la rue utilisent des formes moins détaillées (`MeshCache.smooth(..., light)`). Rue ouest : robots 176 → 111 surfaces, 144 000 → 29 000 triangles ;
+  - ombre du soleil : hors du réglage haut, deux tranches et 45 m de portée au lieu de quatre tranches et 80 m (`GraphicsApplier._shape_sun`), et les intérieurs des boutiques ne projettent plus d'ombre. Rue ouest en réglage moyen (celui des téléphones) : **2 655 → 1 376 appels de dessin**. Garage en moyen : 548. Mémoire vidéo du build PC : ~1 Go, surtout des textures (le web et l'APK les plafonnent à 512 px).
+- **Débuts de partie** : au jour 1, le bureau du PC ne montre plus que Mail, Objectifs, ClientHub, GPU Manager, Banque et Sauvegardes. Les autres applis arrivent avec les objectifs et les paliers (`AppUnlocks`, règles en tête du fichier), annoncées par une notification et une étiquette NOUVEAU (`AppArrivals`, `AppUnlockWatcher`). Rien n'est sauvegardé : une vieille partie retrouve chaque appli dont elle se sert, le Sandbox montre tout. Les 9 premiers objectifs disent où aller sous l'objectif du HUD (champ `how` de `data/goals.json`). Correctif : le menu Démarrer dépassait de l'écran une fois toutes les applis là, il défile maintenant.
+- **Sons** (synthétisés par `tools/make_sounds.py`, les anciens inchangés) : clic, fenêtre qui s'ouvre et se ferme, notification, encaissement, objectif, trophée, erreur, appli débloquée, pas sur béton, souffle des serveurs du garage. `FeedbackSounds` choisit le son de chaque notification et message d'appli, `PlayerFootsteps` fait un pas tous les 0,72 m. Volumes réglés à la mesure (crête et niveau moyen), **pas encore écoutés**.
+- **Commandes de flotte RoboFab** (`FleetOrders`, `FleetOrder`, `FleetSettings`, section `fleet` de `data/robots.json`, carte `FleetOrderCard`) : dès la première gamme, un client écrit tous les 5 jours pour louer des dizaines de robots d'un métier pendant 7 à 14 jours (plus au fil des paliers). On accepte avec une gamme qui a assez de robots libres et un cerveau assez bon ; les robots loués quittent le marché libre, sont payés 1,5 fois le métier, une prime tombe à la fin (et de la réputation). Deux jours sans les robots promis : pénalité. Bot de contrôle : 24 à 26 commandes en 200 jours, 275 à 310 k€, victoire toujours au jour 180. Seule la première offre arrive aussi par mail (les suivantes sont dans le bilan du soir). Corrigé après la partie de contrôle : le client demandait un cerveau hors de portée en milieu de partie (marge 8 → 4, et les offres visent un métier qu'une gamme atteint).
+- **Commandes de revendeurs Bidule** (`RetailOrders`, `RetailOrder`, `RetailSettings`, section `retail` des gadgets dans `data/consumer.json`, carte `RetailOrderCard`) : dès qu'un gadget se vend, une enseigne propose tous les 10 jours de prendre un lot (2 jours de ventes, 250 au plus) au prix de gros (moitié du prix public, jamais sous 1,3 fois le coût d'usine), à livrer avant une date. Le lot part tout seul dès que le stock suffit, avant les ventes du jour ; en retard, 15 % de pénalité. Bot de contrôle : 18 lots en 200 jours, environ 320 k€.
+- **Partie de contrôle dans la vraie scène** (graine 7, 130 jours, avec commandes de flotte) : 0 erreur de script, Hyperscaler au jour 130, 21 commandes de flotte livrées, aucune ratée.
+- **Meubles en blocs biseautés** : les 61 décors sans modèle (bureaux, canapés, baies, frigos…) ont des arêtes chanfreinées (`RoundedBox`, `MeshCache.part()`).
+- Outils locaux en plus : `_draw_audit` (surfaces et triangles par groupe), `_first_minutes` (premières minutes), `_fleet_shot`, `_fleet_balance`, `_unlock_days`, `_props_gallery`.
+
 ## 5. Tâche en cours
 
 Publier la grosse mise à jour du 23/12 dès que GitHub Actions remarche (facturation du compte à régler par le propriétaire). Pour la sortir en 1.0.0, ajouter le footer `Release-As: 1.0.0` au commit voulu (voir `docs/VERSIONING.md`). Points à vérifier en jouant :
@@ -432,7 +447,8 @@ Publier la grosse mise à jour du 23/12 dès que GitHub Actions remarche (factur
 5. Mesurer les FPS sur un vrai téléphone (l'outil `tools/street_fps.tscn` existe, les chiffres RX 6600 sont en section 4).
 6. Dette connue :
    - le zip Windows pèse environ 108 Mo (textures complètes) ; l'APK et le build web sont plus légers depuis la v0.97.1 ;
-   - la version web n'a été vérifiée qu'en rendu logiciel (FPS et son à tester dans un vrai navigateur).
+   - la version web n'a été vérifiée qu'en rendu logiciel et en export local lancé dans Godot (jamais jouée dans un navigateur ; FPS et son à tester dans un vrai navigateur) ;
+   - les sons d'interface et les pas (nuit du 24/12) n'ont jamais été écoutés : volumes à régler à l'oreille dans `FeedbackSounds.VOLUMES` et `PlayerFootsteps.VOLUME_DB`.
 
 ## 7. Carte rapide du code
 
