@@ -103,6 +103,8 @@ func test_the_whole_prologue_plays_through() -> void:
 	await wait_process_frames(3)
 	assert_eq((_main.get_node("World") as WorldController).zone(), WorldZones.STREET, (_main.get_node("GameHud") as GameHud).last_toast())
 	assert_eq(_step_id(), &"night")
+	await wait_process_frames(2)
+	assert_true(_director().marker().visible, "dans la rue, la flèche montre la porte du garage")
 	_time().skip_to(7)
 	await wait_process_frames(3)
 	assert_false(_session().company.prologue.is_active())

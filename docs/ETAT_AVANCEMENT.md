@@ -44,7 +44,7 @@ Décisions de design complètes, jalons et arborescence : `docs/PLAN_MVP.md`. Fo
    godot --headless --path . -s addons/gut/gut_cmdln.gd
    ```
 
-   Résultat attendu : **plus de 600 tests, tous verts** (695 le 24/12), et aucune ligne `SCRIPT ERROR`. GUT 9.7.1 est inclus dans `addons/gut`. Pendant `--import`, une erreur « No loader found for resource Inter-Medium.otf » peut apparaître : elle est sans gravité (la police n'est pas encore importée à ce moment-là).
+   Résultat attendu : **plus de 600 tests, tous verts** (727 le 24/12), et aucune ligne `SCRIPT ERROR`. GUT 9.7.1 est inclus dans `addons/gut`. Pendant `--import`, une erreur « No loader found for resource Inter-Medium.otf » peut apparaître : elle est sans gravité (la police n'est pas encore importée à ce moment-là).
 4. Lancer le jeu : `godot --path .`. La scène principale est `src/game/boot.tscn` (écran titre), qui charge ensuite `src/game/main.tscn`.
 5. Équilibrage des contrats en console :
 
@@ -432,6 +432,20 @@ Piège : un script lancé avec `-s` n'a pas les autoloads (`EventBus`). Pour tes
 - **Partie de contrôle dans la vraie scène** (graine 7, 130 jours, avec commandes de flotte) : 0 erreur de script, Hyperscaler au jour 130, 21 commandes de flotte livrées, aucune ratée. Vieille sauvegarde v0.164.3 du jour 90 rechargée à nouveau dans le vrai jeu en fin de nuit : 6 jours joués, applis ouvertes, resauvegardée, aucune erreur.
 - **Meubles en blocs biseautés** : les 61 décors sans modèle (bureaux, canapés, baies, frigos…) ont des arêtes chanfreinées (`RoundedBox`, `MeshCache.part()`).
 - Outils locaux en plus : `_draw_audit` (surfaces et triangles par groupe), `_first_minutes` (premières minutes), `_fleet_shot`, `_fleet_balance`, `_unlock_days`, `_props_gallery`.
+
+### Matin du 24/12/2026 : prologue, niveaux et todo du tableau (pas encore publié)
+
+Demande de Loévan : un vrai tutoriel prologue comme dans les vrais jeux, le todo bien posé sur le tableau (il flottait), et des niveaux avec des choses à débloquer pour qu'il y en ait moins au début.
+
+- **Niveaux de l'entreprise** (`data/levels.json`, `LevelCatalog`, `LevelDef`, `CompanyLevel` dans `src/sim/progression/`) : 15 niveaux aux titres drôles. L'XP se déduit de ce que l'entreprise a fait (contrat signé +15, terminé +25, objectif +60 et plus, trophée +20, défi +50, journée +5) : **rien n'est sauvegardé**, une ancienne partie retrouve son niveau d'elle-même (sauvegarde v0.164.3 du jour 12 : niveau 7, du jour 90 : niveau 13). Un objectif qui devient l'objectif en cours accorde d'office le niveau dont son appli a besoin (champ `goal`), un objectif n'attend donc jamais son appli (test).
+  - Niveau 1 : le garage, le PC et ses 6 applis du premier objectif. Niveau 2 (premier client) : la rue, CloudShop, Pioupiou. 3 : Overfit Cloud et les défis de la semaine. 4 : LinkedOut et la voiture. Puis Matos, Labo, Classements et AgentOps, Persona, Pitchr, RoboFab, Bidule, Folies (niveau 12). 13 à 15 : titres seulement.
+  - Bot de contrôle (graines 7, 22, 33) : niveau 5 vers le jour 9, 10 vers le jour 45, 15 vers le jour 150 ; victoire toujours au jour 180.
+  - `AppUnlocks` suit les niveaux (au lieu des paliers et objectifs) et garde toujours les applis dont une vieille partie se sert. La porte de la rue et la voiture refusent avec la phrase de `LevelGate` (« La rue arrive au niveau 2. Atteignez l'objectif … »). Les défis de la semaine ne commencent qu'au niveau 3.
+  - Écran « Niveau supérieur ! » (`src/ui/levels/level_up_card.gd`) avec chaque nouveauté et son icône (`LevelFeatures`, pictogrammes rue, voiture, défis et niveau dans `OsGlyphs`), notification et son. `LevelArrivals` remplace `AppArrivals`. Barre d'XP sous le nom de l'entreprise dans le HUD. Section « Niveaux et déblocages » dans Objectifs (`LevelLadder`).
+- **Prologue** (`data/prologue.json`, `Prologue` et `PrologueCatalog` dans la simulation, `PrologueDirector` dans `src/game/prologue/`, `PrologueIntro` et `PrologueCard` dans `src/ui/prologue/`, `PrologueMarker` dans `src/world3d/interaction/`) : une nouvelle partie s'ouvre sur l'histoire (écran noir, phrases une à une, clic pour accélérer), puis « Jouer le prologue » ou « Passer ». Huit étapes : lire le tableau, s'asseoir au PC, lire le mail de Mamie, lancer un modèle, signer un premier client, se lever, sortir dans la rue, finir la journée. Carte en haut de l'écran (à droite au PC), flèche lumineuse au-dessus du tableau, du PC, de la porte ou du lit (de la porte du garage depuis la rue), icône à ouvrir qui clignote sur le PC avec « ICI », le temps en pause jusqu'au premier client, les étapes faites en avance comptent, l'objectif du HUD se cache pendant le prologue. On le passe depuis l'histoire, la carte ou le menu pause. L'avancée est dans la sauvegarde (`prologue`) ; une sauvegarde d'avant ne le rejoue pas. Joué de bout en bout dans la vraie scène (outil local `_prologue_shot`, `_prologue_mobile`).
+- **Todo du tableau** (`ChalkTodo`, `src/world3d/machines/chalk_todo.gd`) : l'étiquette qui flottait devant le chevalet (dans `garage.tscn`) est remplacée par de la craie posée à plat sur l'ardoise penchée. Pendant le prologue, elle coche ses étapes ; ensuite : objectif en cours, prochain niveau, et les corvées (loyer de Mamie, RX 6600 de Kévin, AGI vendredi).
+- Tests : 727 verts. Captures dans `/mnt/project-files/overfit-inc/prologue_*.jpg`.
+- Pas vérifié : jouer le prologue manette en main ou au doigt sur un vrai téléphone ; le rythme des niveaux pour un humain (le bot va plus vite qu'un joueur).
 
 ## 5. Tâche en cours
 
