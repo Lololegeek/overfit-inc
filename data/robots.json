@@ -196,7 +196,7 @@
       "tier_units": [0.4, 0.45, 0.6, 1.2, 2.0],
       "pay_factor": 1.5,
       "bonus_days": 3,
-      "quality_margin": 8,
+      "quality_margin": 4,
       "done_reputation": 2,
       "failed_reputation": -3,
       "max_strikes": 2,

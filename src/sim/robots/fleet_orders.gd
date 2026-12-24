@@ -12,6 +12,9 @@ const RNG_SALT: int = 0xF1EE7
 ## Une offre arrive deux jours après la première gamme conçue.
 const FIRST_OFFER_DELAY: int = 2
 const MAX_QUALITY: float = 95.0
+## Écart de qualité qu'on peut combler en flashant un meilleur cerveau : un
+## métier un peu au-dessus du meilleur robot reste proposé.
+const REACH: float = 6.0
 
 var orders: Array[FleetOrder] = []
 var rng: RngService
@@ -187,16 +190,26 @@ func _fail(company: Company, order: FleetOrder, tick: int, report: DayReport) ->
 func _new_offer(company: Company, day: int) -> FleetOrder:
 	var settings: RobotSettings = company.data.robots
 	var fleet: FleetSettings = settings.fleet
-	var jobs: Array[StringName] = []
+	# Métiers que les gammes savent faire, avec le meilleur cerveau qui peut
+	# s'y mettre : on préfère ceux à portée (le client demande au moins
+	# la qualité minimale du métier, plus une marge).
+	var best: Dictionary[StringName, float] = {}
 	for line: RobotLine in company.robots.lines:
 		var chassis: RobotChassis = settings.find_chassis(line.chassis_id)
 		if chassis == null:
 			continue
+		var quality: float = company.robots.quality_of(company, line)
 		for job_id: StringName in chassis.jobs:
-			if not jobs.has(job_id) and settings.find_job(job_id) != null:
-				jobs.append(job_id)
-	if jobs.is_empty():
+			if settings.find_job(job_id) != null:
+				best[job_id] = maxf(float(best.get(job_id, 0.0)), quality)
+	if best.is_empty():
 		return null
+	var jobs: Array[StringName] = []
+	for job_id: StringName in best:
+		if settings.find_job(job_id).min_quality + fleet.quality_margin <= best[job_id] + REACH:
+			jobs.append(job_id)
+	if jobs.is_empty():
+		jobs.assign(best.keys())
 	var job: RobotJob = settings.find_job(jobs[rng.next_int_range(0, jobs.size() - 1)])
 	var order: FleetOrder = FleetOrder.new()
 	order.id = next_id

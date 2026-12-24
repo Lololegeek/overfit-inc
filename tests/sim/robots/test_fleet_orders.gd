@@ -123,3 +123,14 @@ func test_orders_survive_a_save_and_old_saves_load() -> void:
 	var from_old: Company = Company.create(_data, 41)
 	from_old.robots.load_dict(old)
 	assert_eq(from_old.robots.fleet.orders.size(), 0, "une ancienne sauvegarde n'a pas de commande")
+
+
+func test_offers_stay_within_reach_of_the_robots_brains() -> void:
+	var line: RobotLine = _line(0)
+	var reach: float = _company.robots.quality_of(_company, line) + FleetOrders.REACH
+	for round: int in 12:
+		_company.robots.fleet.orders.clear()
+		_company.robots.fleet.next_offer_day = 0
+		_company.robots.end_day(_company, round, 0, DayReport.new())
+		var order: FleetOrder = _company.robots.fleet.offers()[0]
+		assert_lte(order.min_quality, reach, "%s demande un cerveau hors de portée" % order.job_id)
