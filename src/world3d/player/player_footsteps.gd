@@ -5,7 +5,9 @@ extends Node
 
 const STEP_LENGTH: float = 0.72
 const SOUNDS: Array[StringName] = [&"step_a", &"step_b", &"step_c"]
-const VOLUME_DB: float = -13.0
+## Réglé pour sonner au niveau de la rumeur de la rue (StreetBuilder.AMBIENCE_DB),
+## le claquement du talon passant au-dessus.
+const VOLUME_DB: float = -8.0
 
 var _player: AudioStreamPlayer
 var _walked: float = 0.0
