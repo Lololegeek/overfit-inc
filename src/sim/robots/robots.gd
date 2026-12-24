@@ -16,11 +16,14 @@ var rng: RngService
 var _next_id: int = 1
 var built_total: int = 0
 var incidents_total: int = 0
+## Commandes de flotte des grandes entreprises.
+var fleet: FleetOrders
 
 
 static func create(seed_value: int) -> Robots:
 	var robots: Robots = Robots.new()
 	robots.rng = RngService.new(seed_value ^ RNG_SALT)
+	robots.fleet = FleetOrders.create(seed_value)
 	return robots
 
 
@@ -64,13 +67,19 @@ func quality_of(company: Company, line: RobotLine) -> float:
 	return RobotBrain.quality(company.find_model(line.model_id), company.data.quantizations.find(line.quant_id), company.data)
 
 
-## Robots de tout l'atelier qui font ce métier (pour partager le marché).
+## Robots de tout l'atelier qui font ce métier sur le marché libre (pour le
+## partager) : ceux loués par une commande de flotte n'y sont pas.
 func units_on_job(job_id: StringName) -> int:
 	var total: int = 0
 	for line: RobotLine in lines:
 		if line.job_id == job_id:
-			total += line.units
+			total += market_units(line)
 	return total
+
+
+## Robots d'une gamme qui travaillent sur le marché libre.
+func market_units(line: RobotLine) -> int:
+	return maxi(0, line.units - fleet.reserved_on(line.id))
 
 
 ## Ce qu'une gamme rapporterait par jour et par robot, marché libre.
@@ -190,6 +199,7 @@ func end_day(company: Company, day: int, tick: int, report: DayReport) -> void:
 	var settings: RobotSettings = company.data.robots
 	for line: RobotLine in lines:
 		_deliver(line, day + 1, settings, report)
+	fleet.end_day(company, day, tick, report)
 	for line: RobotLine in lines.duplicate():
 		if line.units > 0:
 			_work(company, line, tick, report)
@@ -219,7 +229,7 @@ func _work(company: Company, line: RobotLine, tick: int, report: DayReport) -> v
 	var success: float = job.success(quality)
 	var crowd: int = units_on_job(job.id)
 	var share: float = minf(1.0, float(job.market) / float(maxi(crowd, 1)))
-	var revenue: int = roundi(job.pay_cents * line.units * success * share)
+	var revenue: int = roundi(job.pay_cents * market_units(line) * success * share)
 	var upkeep: int = roundi(revenue * settings.upkeep_share)
 	line.last_success = success
 	line.last_revenue_cents = revenue - upkeep
@@ -271,7 +281,7 @@ func to_dict() -> Dictionary:
 	for line: RobotLine in lines:
 		raw.append(line.to_dict())
 	return {"lines": raw, "next_id": _next_id, "rng": rng.to_dict(), "built_total": built_total,
-			"incidents_total": incidents_total}
+			"incidents_total": incidents_total, "fleet": fleet.to_dict()}
 
 
 func load_dict(data: Dictionary) -> void:
@@ -283,3 +293,5 @@ func load_dict(data: Dictionary) -> void:
 		rng = RngService.from_dict(SaveRead.dict(data, "rng"))
 	built_total = SaveRead.int_of(data, "built_total")
 	incidents_total = SaveRead.int_of(data, "incidents_total")
+	if data.has("fleet"):
+		fleet.load_dict(SaveRead.dict(data, "fleet"))

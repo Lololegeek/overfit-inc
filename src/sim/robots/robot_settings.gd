@@ -14,6 +14,7 @@ var names: PackedStringArray
 var chatter: PackedStringArray
 var chassis: Array[RobotChassis] = []
 var jobs: Array[RobotJob] = []
+var fleet: FleetSettings = FleetSettings.new()
 
 
 static func load_file(reader: DataReader, path: String = DEFAULT_PATH) -> RobotSettings:
@@ -35,6 +36,8 @@ static func from_dict(data: Dictionary, context: String, reader: DataReader) -> 
 			if settings.find_job(job_id) == null:
 				reader.add_error(context, "le robot « %s » fait un métier inconnu « %s »" % [body.id, job_id])
 		settings.chassis.append(body)
+	if data.has("fleet") and data["fleet"] is Dictionary:
+		settings.fleet = FleetSettings.from_dict(data["fleet"], "%s.fleet" % context, reader)
 	return settings
 
 

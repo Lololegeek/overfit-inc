@@ -26,11 +26,27 @@ func refresh() -> void:
 		_form.message.connect(func(text: String, is_error: bool) -> void: message.emit(text, is_error))
 	add_child(_form)
 	_form.rebuild()
+	_add_fleet(robots)
 	add_child(OsStyle.section("Vos gammes (%d / %d)" % [robots.lines.size(), _session.data.robots.max_lines]))
 	if robots.lines.is_empty():
 		add_child(OsStyle.label("Aucun robot pour l'instant. Le garage est calme. Trop calme.", OsStyle.SIZE_SMALL, OsStyle.TEXT_MUTED))
 	for line: RobotLine in robots.lines:
 		add_child(RobotLineCard.create(_session, line, func(text: String, is_error: bool) -> void: message.emit(text, is_error)))
+
+
+## Commandes de flotte : offres à prendre et commandes en cours.
+func _add_fleet(robots: Robots) -> void:
+	if robots.lines.is_empty():
+		return
+	var fleet: FleetOrders = robots.fleet
+	add_child(OsStyle.section("Commandes de flotte (%d en cours)" % fleet.active().size()))
+	if fleet.orders.is_empty():
+		var hint: String = "Les grandes entreprises louent des robots par dizaines, payés au-dessus du marché, avec une prime à la fin."
+		if fleet.next_offer_day >= 0:
+			hint += " Prochaine offre vers le jour %d." % (fleet.next_offer_day + 1)
+		add_child(OsStyle.label(hint, OsStyle.SIZE_SMALL, OsStyle.TEXT_MUTED, true))
+	for order: FleetOrder in fleet.offers() + fleet.active():
+		add_child(FleetOrderCard.create(_session, order, func(text: String, is_error: bool) -> void: message.emit(text, is_error)))
 
 
 func _exit_tree() -> void:

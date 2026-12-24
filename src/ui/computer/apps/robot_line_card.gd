@@ -26,6 +26,9 @@ static func create(session: GameSession, line: RobotLine, on_message: Callable) 
 			OsStyle.SUCCESS if line.last_revenue_cents > 0 else OsStyle.TEXT_MUTED))
 	rows.add_child(header)
 	var fleet: String = "%d au travail" % line.units
+	var leased: int = company.robots.fleet.reserved_on(line.id)
+	if leased > 0:
+		fleet += " (dont %d loués en commande de flotte)" % leased
 	if line.building() > 0:
 		fleet += " · %d en fabrication" % line.building()
 	if line.lost > 0:

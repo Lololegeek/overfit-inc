@@ -44,3 +44,26 @@ func test_design_then_build_a_robot() -> void:
 	assert_not_null(build)
 	build.pressed.emit()
 	assert_eq(line.building(), 1, "Un robot part en fabrication.")
+
+
+func test_fleet_order_offer_can_be_accepted_from_robofab() -> void:
+	var company: Company = _session().company
+	company.ledger.credit(10_000_000, &"test", "test", 0)
+	var window: OsWindow = _overlay().open_app(OsApps.ROBOFAB)
+	await wait_process_frames(2)
+	(window.find_child("Create", true, false) as Button).pressed.emit()
+	await wait_process_frames(2)
+	var line: RobotLine = company.robots.lines[0]
+	line.units = 40
+	for day: int in 4:
+		company.robots.fleet.end_day(company, day, 0, DayReport.new())
+	var order: FleetOrder = company.robots.fleet.offers()[0]
+	order.min_quality = 1.0
+	_session().changed.emit()
+	await wait_process_frames(2)
+	var accept: Button = window.find_child("FleetAccept_%d" % order.id, true, false) as Button
+	assert_not_null(accept, "l'offre s'affiche avec un bouton Accepter")
+	accept.pressed.emit()
+	assert_false(order.is_offer(), "commande acceptée avec la gamme proposée")
+	await wait_process_frames(2)
+	assert_not_null(window.find_child("Fleet_%d" % order.id, true, false), "la commande en cours reste affichée")

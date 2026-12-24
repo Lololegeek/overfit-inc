@@ -186,6 +186,39 @@
           {"chance": 0.04, "effect": "reputation", "value": -2.0, "lines": ["{robot} a annoncé en direct que l'AGI était prévue pour jeudi. Les actionnaires appellent toutes les cinq minutes.", "{robot} a révélé en direct les codes du Wi-Fi presse, puis la date de sortie de votre prochain modèle. Les deux étaient faux."]}
         ]
       }
-    ]
+    ],
+    "fleet": {
+      "every_days": 5,
+      "offer_days": 4,
+      "min_days": 7,
+      "max_days": 14,
+      "max_active": 3,
+      "tier_units": [0.4, 0.45, 0.6, 1.2, 2.0],
+      "pay_factor": 1.5,
+      "bonus_days": 3,
+      "quality_margin": 8,
+      "done_reputation": 2,
+      "failed_reputation": -3,
+      "max_strikes": 2,
+      "clients": [
+        "Gogol",
+        "Pomme",
+        "Méga",
+        "Alibubba",
+        "ClosedMind",
+        "Hôtels Ritzy",
+        "Ministère de la Simplification",
+        "Kebab Prompt Franchise",
+        "Groupe Hypermarché Lambda",
+        "Salon VivaTek"
+      ],
+      "pitches": [
+        "Bonjour,\n\n{client} équipe tout son campus et cherche {count} robots pour « {job} » pendant {days} jours. Notre seule exigence : pas de bêtises devant la presse.",
+        "Bonjour,\n\nNous avons vu vos robots sur Pioupiou. {client} veut en louer {count} pour « {job} », {days} jours, payés à la journée.",
+        "Bonjour,\n\nAppel d'offres express de {client} : {count} robots « {job} » pendant {days} jours. Notre précédent prestataire s'est fait syndiquer.",
+        "Bonjour,\n\nLe conseil d'administration de {client} a voté « plus de robots ». Personne ne sait pourquoi. Il nous en faut {count} pour « {job} » pendant {days} jours.",
+        "Bonjour,\n\n{client} lance un « mois de l'innovation » qui durera {days} jours. Il nous faut {count} robots « {job} » pour les photos du rapport annuel."
+      ]
+    }
   }
 }
