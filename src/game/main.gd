@@ -397,6 +397,7 @@ func _setup_feedback_sounds() -> void:
 	_computer.taskbar().start_pressed.connect(func() -> void: _sounds.play(&"ui_click"))
 	EventBus.interaction_requested.connect(func(_action: StringName, _source: Node3D) -> void: _sounds.play(&"ui_click"))
 	_computer.windows().window_closed.connect(func(_app_id: StringName) -> void: _sounds.play(&"ui_close"))
+	_world.bench.sounded.connect(_sounds.play)
 	_world.shop_panel.purchased.connect(func(_shop: StringName, _item: StringName, outcome: StreetOutcome) -> void:
 		_sounds.play(&"error" if not outcome.error.is_empty() else &"cash"))
 	var rack: Node3D = _garage.get_node_or_null("ServerRack") as Node3D

@@ -1,0 +1,594 @@
+{
+ "version": 1,
+ "workshop": {
+  "max_orders": 3,
+  "delegate_fee_eur": 150,
+  "delegate_fail": 1.15,
+  "cancel_ratio": 0.6,
+  "paste_ideal": [
+   0.3,
+   0.72
+  ],
+  "paste_fail_low": 1.15,
+  "paste_fail_high": 1.08,
+  "base_watts": 80,
+  "psu_margin": 1.15,
+  "gpu_models": {
+   "Nvidio": "parts/gpu_green",
+   "AMB": "parts/gpu_red",
+   "Intol": "parts/gpu_blue",
+   "default": "parts/gpu_gold",
+   "datacenter": "parts/gpu_server"
+  },
+  "dead_lines": [
+   "{part} : mort à l'arrivée. Le SAV en renvoie un autre, avec un bon de réduction de 4 %.",
+   "{part} a fait « pof ». Un tout petit « pof ». Le SAV l'échange sans poser de questions, il a l'habitude.",
+   "{part} ne répond plus. Le voyant clignote en morse : « désolé ». Échange sous garantie."
+  ],
+  "success_lines": [
+   "Ça démarre ! Personne ne touche à rien. Personne ne respire.",
+   "Il s'allume du premier coup. C'est suspect, mais on prend.",
+   "Bip. Un seul bip. Le plus beau bip du monde.",
+   "Tout tourne. Il reste trois vis sur l'établi : elles sont décoratives."
+  ],
+  "robot_success_lines": [
+   "Il ouvre les yeux. Il demande où sont ses congés.",
+   "Premiers mots du robot : « Mise à jour disponible ».",
+   "Il s'est levé, a regardé le garage, et a soupiré. Tout fonctionne.",
+   "Le robot vous a reconnu. Il a quand même demandé un justificatif."
+  ],
+  "paste_high_lines": [
+   "Trop de pâte thermique : ça déborde sur le socket. Un classique."
+  ],
+  "paste_low_lines": [
+   "Il y a si peu de pâte thermique que c'est presque homéopathique."
+  ],
+  "delegate_lines": [
+   "Le stagiaire a tout monté. Il demande si le câble en trop est important.",
+   "Monté par le stagiaire en 40 minutes, dont 35 de vidéo tuto.",
+   "Serveur monté. Le stagiaire a gardé le papier bulle, c'était dans son contrat."
+  ],
+  "finish_lines": [
+   "Machine livrée, câblée, et déjà jalousée par le PC du garage.",
+   "Et une machine de plus. Le disjoncteur a envoyé ses condoléances.",
+   "Livré ! Vous avez de la pâte thermique sur le front."
+  ],
+  "robot_finish_lines": [
+   "Prototype validé. La chaîne peut le copier, avec ou sans ses défauts.",
+   "Le prototype part au travail. Il a déjà un badge et une opinion."
+  ],
+  "components": [
+   {
+    "id": "case_mid",
+    "kind": "case",
+    "form": "pc",
+    "name": "Boîtier « Courant d'Air »",
+    "price_eur": 50,
+    "model": "parts/case_mid",
+    "flavor_text": "De la tôle honnête. Les bords coupent un peu, c'est le mode sans échec."
+   },
+   {
+    "id": "case_shoebox",
+    "kind": "case",
+    "form": "pc",
+    "name": "Boîtier « Boîte à Chaussures »",
+    "price_eur": 14,
+    "model": "parts/case_mid",
+    "fail": 1.2,
+    "doa": 0.02,
+    "flavor_text": "Pointure 44. L'aération a été faite au tournevis par l'ancien propriétaire."
+   },
+   {
+    "id": "case_silence",
+    "kind": "case",
+    "form": "pc",
+    "name": "Boîtier « Silence, Ça Tourne »",
+    "price_eur": 130,
+    "model": "parts/case_mid",
+    "fail": 0.93,
+    "flavor_text": "Tellement silencieux que vous vérifierez trois fois s'il est allumé."
+   },
+   {
+    "id": "board_z404",
+    "kind": "motherboard",
+    "form": "pc",
+    "name": "Carte mère Z404 Not Found",
+    "price_eur": 90,
+    "model": "parts/motherboard",
+    "socket": "AM404",
+    "ram": "DDR5",
+    "flavor_text": "Le manuel est introuvable. Forcément."
+   },
+   {
+    "id": "board_h61",
+    "kind": "motherboard",
+    "form": "pc",
+    "name": "Carte mère H61 « Reconditionnée »",
+    "price_eur": 35,
+    "model": "parts/motherboard",
+    "socket": "LGA1337",
+    "ram": "DDR3",
+    "fail": 1.25,
+    "doa": 0.12,
+    "flavor_text": "Sent un peu le grille-pain. Le vendeur dit que c'est l'odeur du neuf."
+   },
+   {
+    "id": "board_godlike",
+    "kind": "motherboard",
+    "form": "pc",
+    "name": "Carte mère Godlike Ultra Max Pro+",
+    "price_eur": 420,
+    "model": "parts/motherboard",
+    "socket": "AM404",
+    "ram": "DDR5",
+    "fail": 0.85,
+    "flavor_text": "24 phases d'alimentation, 6 écrans OLED, 1 seul utile."
+   },
+   {
+    "id": "cpu_ryzon5",
+    "kind": "cpu",
+    "form": "pc",
+    "name": "Ryzon 5 « Suffisant »",
+    "price_eur": 110,
+    "model": "parts/cpu",
+    "socket": "AM404",
+    "watts": 65,
+    "flavor_text": "Six cœurs. Dont un qui bat pour vous."
+   },
+   {
+    "id": "cpu_ryzon9",
+    "kind": "cpu",
+    "form": "pc",
+    "name": "Ryzon 9 « Pour quoi faire ? »",
+    "price_eur": 480,
+    "model": "parts/cpu",
+    "socket": "AM404",
+    "watts": 170,
+    "fail": 0.95,
+    "flavor_text": "Seize cœurs pour lancer un navigateur et regarder les GPU travailler."
+   },
+   {
+    "id": "cpu_coeur",
+    "kind": "cpu",
+    "form": "pc",
+    "name": "Intol Cœur i5 « Vintage »",
+    "price_eur": 25,
+    "model": "parts/cpu",
+    "socket": "LGA1337",
+    "watts": 95,
+    "fail": 1.12,
+    "doa": 0.05,
+    "flavor_text": "Processeur de 2013, élevé en fût de chêne. Notes de poussière et de regret."
+   },
+   {
+    "id": "paste_grey",
+    "kind": "paste",
+    "form": "any",
+    "name": "Pâte Grise Standard",
+    "price_eur": 6,
+    "model": "workshop/paste_tube",
+    "flavor_text": "Conduit la chaleur. Ne pas mettre sur une tartine."
+   },
+   {
+    "id": "paste_nutelo",
+    "kind": "paste",
+    "form": "any",
+    "name": "Nutelo 400 g",
+    "price_eur": 3,
+    "model": "workshop/paste_tube",
+    "fail": 1.35,
+    "flavor_text": "Conductivité thermique : non. Goût noisette : oui."
+   },
+   {
+    "id": "paste_liquid",
+    "kind": "paste",
+    "form": "any",
+    "name": "Métal Liquide « Fais Gaffe »",
+    "price_eur": 24,
+    "model": "workshop/paste_tube",
+    "fail": 0.86,
+    "doa": 0.02,
+    "flavor_text": "Performances incroyables. Une goutte à côté et tout est incroyable aussi, mais en fumée."
+   },
+   {
+    "id": "cooler_tower",
+    "kind": "cooler",
+    "form": "pc",
+    "name": "Ventirad « Petite Tour »",
+    "price_eur": 24,
+    "model": "parts/cooler",
+    "flavor_text": "Fait le travail sans se plaindre. Tout l'inverse du stagiaire."
+   },
+   {
+    "id": "cooler_stock",
+    "kind": "cooler",
+    "form": "pc",
+    "name": "Ventirad fourni avec un autre PC",
+    "price_eur": 6,
+    "model": "parts/cooler",
+    "fail": 1.2,
+    "flavor_text": "Il manque une patte. Les trois autres sont motivées."
+   },
+   {
+    "id": "cooler_noctuo",
+    "kind": "cooler",
+    "form": "pc",
+    "name": "Noctuo NH-Beige",
+    "price_eur": 95,
+    "model": "parts/cooler",
+    "fail": 0.88,
+    "flavor_text": "Couleur « salon de mamie 1974 ». Le meilleur du marché, hélas pour les yeux."
+   },
+   {
+    "id": "ram_ddr5",
+    "kind": "ram",
+    "form": "pc",
+    "name": "2 × 16 Go DDR5 « Sobre »",
+    "price_eur": 60,
+    "model": "parts/ram",
+    "ram": "DDR5",
+    "flavor_text": "Pas de RGB. Votre facture vous remercie, vos amis moins."
+   },
+   {
+    "id": "ram_rgb",
+    "kind": "ram",
+    "form": "pc",
+    "name": "2 × 16 Go DDR5 RGB « Discothèque »",
+    "price_eur": 110,
+    "model": "parts/ram_rgb",
+    "ram": "DDR5",
+    "fail": 0.97,
+    "flavor_text": "Les LED ajoutent 10 % de vitesse. Étude financée par les LED."
+   },
+   {
+    "id": "ram_ddr3",
+    "kind": "ram",
+    "form": "pc",
+    "name": "2 × 8 Go DDR3 de vide-grenier",
+    "price_eur": 12,
+    "model": "parts/ram",
+    "ram": "DDR3",
+    "fail": 1.1,
+    "doa": 0.08,
+    "flavor_text": "Contient encore des morceaux de Windows 7."
+   },
+   {
+    "id": "nvme_1to",
+    "kind": "nvme",
+    "form": "pc",
+    "name": "SSD M.2 1 To",
+    "price_eur": 40,
+    "model": "parts/nvme",
+    "flavor_text": "Assez pour un modèle, un jeu et 40 000 captures d'écran."
+   },
+   {
+    "id": "nvme_wish",
+    "kind": "nvme",
+    "form": "pc",
+    "name": "SSD M.2 « 16 To »*",
+    "price_eur": 9,
+    "model": "parts/nvme",
+    "fail": 1.22,
+    "doa": 0.12,
+    "flavor_text": "*Contient 32 Go et beaucoup d'optimisme."
+   },
+   {
+    "id": "nvme_pro",
+    "kind": "nvme",
+    "form": "pc",
+    "name": "SSD M.2 « Turbo Fromage » 4 To",
+    "price_eur": 190,
+    "model": "parts/nvme",
+    "fail": 0.94,
+    "flavor_text": "Si rapide que vos données arrivent avant vous."
+   },
+   {
+    "id": "psu_750",
+    "kind": "psu",
+    "form": "pc",
+    "name": "Alimentation 850 W Bronze",
+    "price_eur": 55,
+    "model": "parts/psu",
+    "power": 850,
+    "flavor_text": "Bronze, comme la médaille : sur le podium, mais sans fierté."
+   },
+   {
+    "id": "psu_1200",
+    "kind": "psu",
+    "form": "pc",
+    "name": "Alimentation 1200 W Or",
+    "price_eur": 140,
+    "model": "parts/psu",
+    "power": 1200,
+    "fail": 0.92,
+    "flavor_text": "Fait tourner deux GPU ou un petit village."
+   },
+   {
+    "id": "psu_1600",
+    "kind": "psu",
+    "form": "pc",
+    "name": "Alimentation 1600 W Platine",
+    "price_eur": 280,
+    "model": "parts/psu",
+    "power": 1600,
+    "fail": 0.88,
+    "flavor_text": "EDF vous enverra une carte à Noël."
+   },
+   {
+    "id": "psu_boom",
+    "kind": "psu",
+    "form": "pc",
+    "name": "Alimentation « 1500 W »* sans marque",
+    "price_eur": 19,
+    "model": "parts/psu_cheap",
+    "power": 800,
+    "fail": 1.5,
+    "doa": 0.28,
+    "flavor_text": "*1500 W cumulés sur sa durée de vie. Pèse 400 grammes, câbles compris."
+   },
+   {
+    "id": "fan_std",
+    "kind": "fan",
+    "form": "pc",
+    "name": "Trio de ventilateurs",
+    "price_eur": 12,
+    "model": "parts/fan",
+    "flavor_text": "Ils tournent. On ne leur en demande pas plus."
+   },
+   {
+    "id": "fan_rgb",
+    "kind": "fan",
+    "form": "pc",
+    "name": "Trio de ventilateurs RGB",
+    "price_eur": 45,
+    "model": "parts/fan_rgb",
+    "fail": 0.96,
+    "flavor_text": "Refroidissent pareil, mais en rose."
+   },
+   {
+    "id": "srv_case",
+    "kind": "case",
+    "form": "server",
+    "name": "Châssis 4U « Tiroir à Milliards »",
+    "price_eur": 70,
+    "model": "parts/chassis_4u",
+    "flavor_text": "On y range des GPU et ses économies."
+   },
+   {
+    "id": "srv_case_gold",
+    "kind": "case",
+    "form": "server",
+    "name": "Châssis 4U « Conseil d'Administration »",
+    "price_eur": 320,
+    "model": "parts/chassis_4u",
+    "fail": 0.92,
+    "flavor_text": "Glissières silencieuses, pour licencier un GPU en toute discrétion."
+   },
+   {
+    "id": "srv_board",
+    "kind": "motherboard",
+    "form": "server",
+    "name": "Carte mère bi-socket « Deux Têtes »",
+    "price_eur": 100,
+    "model": "parts/server_board",
+    "socket": "SP404",
+    "ram": "ECC",
+    "flavor_text": "Deux processeurs qui ne sont jamais d'accord."
+   },
+   {
+    "id": "srv_board_used",
+    "kind": "motherboard",
+    "form": "server",
+    "name": "Carte mère de datacenter « tombée du camion »",
+    "price_eur": 40,
+    "model": "parts/server_board",
+    "socket": "SP404",
+    "ram": "ECC",
+    "fail": 1.28,
+    "doa": 0.14,
+    "flavor_text": "Le camion roulait vite."
+   },
+   {
+    "id": "srv_cpu",
+    "kind": "cpu",
+    "form": "server",
+    "name": "2 × Épique 7002 d'occasion",
+    "price_eur": 90,
+    "model": "parts/cpu_server",
+    "socket": "SP404",
+    "watts": 310,
+    "flavor_text": "Ont servi trois ans à afficher des bannières de cookies."
+   },
+   {
+    "id": "srv_cpu_new",
+    "kind": "cpu",
+    "form": "server",
+    "name": "2 × Épique 9004 « Mythologique »",
+    "price_eur": 900,
+    "model": "parts/cpu_server",
+    "socket": "SP404",
+    "watts": 560,
+    "fail": 0.9,
+    "flavor_text": "192 cœurs. Vos applications en utiliseront un."
+   },
+   {
+    "id": "srv_sink",
+    "kind": "cooler",
+    "form": "server",
+    "name": "2 × radiateurs passifs",
+    "price_eur": 24,
+    "model": "parts/server_heatsink",
+    "flavor_text": "Passifs. Comme agressifs, mais avec des ailettes."
+   },
+   {
+    "id": "srv_sink_cu",
+    "kind": "cooler",
+    "form": "server",
+    "name": "2 × radiateurs tout cuivre",
+    "price_eur": 120,
+    "model": "parts/server_heatsink",
+    "fail": 0.9,
+    "flavor_text": "À revendre au poids si la boîte coule."
+   },
+   {
+    "id": "srv_ram",
+    "kind": "ram",
+    "form": "server",
+    "name": "4 × 32 Go ECC",
+    "price_eur": 60,
+    "model": "parts/ram",
+    "ram": "ECC",
+    "flavor_text": "Corrige ses erreurs toute seule. Prenez-en de la graine."
+   },
+   {
+    "id": "srv_ram_fake",
+    "kind": "ram",
+    "form": "server",
+    "name": "4 × 128 Go ECC (stickers)",
+    "price_eur": 22,
+    "model": "parts/ram",
+    "ram": "ECC",
+    "fail": 1.25,
+    "doa": 0.16,
+    "flavor_text": "Les stickers sont de très bonne qualité."
+   },
+   {
+    "id": "srv_fan",
+    "kind": "fan",
+    "form": "server",
+    "name": "3 × modules ventilateurs 8000 tr/min",
+    "price_eur": 20,
+    "model": "parts/fan_module",
+    "flavor_text": "Bruit d'avion au décollage. Écharpe conseillée."
+   },
+   {
+    "id": "srv_fan_quiet",
+    "kind": "fan",
+    "form": "server",
+    "name": "3 × modules « Chuchotement »",
+    "price_eur": 90,
+    "model": "parts/fan_module",
+    "fail": 0.92,
+    "flavor_text": "« Seulement » 71 décibels."
+   },
+   {
+    "id": "srv_psu_2000",
+    "kind": "psu",
+    "form": "server",
+    "name": "2 × 2000 W redondantes",
+    "price_eur": 75,
+    "model": "parts/server_psu",
+    "power": 2000,
+    "flavor_text": "Si l'une meurt, l'autre prend le relais et vous le reproche."
+   },
+   {
+    "id": "srv_psu_4000",
+    "kind": "psu",
+    "form": "server",
+    "name": "2 × 4000 W Titane",
+    "price_eur": 210,
+    "model": "parts/server_psu",
+    "power": 4000,
+    "fail": 0.95,
+    "flavor_text": "Le compteur Linky a demandé une mutation."
+   },
+   {
+    "id": "srv_psu_8000",
+    "kind": "psu",
+    "form": "server",
+    "name": "2 × 8000 W « Centrale »",
+    "price_eur": 560,
+    "model": "parts/server_psu",
+    "power": 8000,
+    "fail": 0.92,
+    "flavor_text": "Livrées avec un petit nuage de vapeur et un ingénieur."
+   },
+   {
+    "id": "vis_std",
+    "kind": "fasteners",
+    "form": "any",
+    "name": "Sachet de vis standard",
+    "price_eur": 3,
+    "flavor_text": "Il en restera trois à la fin. Il en reste toujours trois."
+   },
+   {
+    "id": "vis_tiroir",
+    "kind": "fasteners",
+    "form": "any",
+    "name": "Vis du tiroir de la cuisine",
+    "price_eur": 0,
+    "fail": 1.12,
+    "flavor_text": "Mélange de M3, de M4 et d'une vis de lunettes."
+   },
+   {
+    "id": "vis_titane",
+    "kind": "fasteners",
+    "form": "any",
+    "name": "Vis en titane anodisé violet",
+    "price_eur": 35,
+    "fail": 0.95,
+    "flavor_text": "Aéronautiques. Le boîtier vole mieux, c'est prouvé."
+   },
+   {
+    "id": "bat_std",
+    "kind": "battery",
+    "form": "robot",
+    "name": "Batterie 48 V certifiée",
+    "price_eur": 0,
+    "model": "robots/battery_pack",
+    "flavor_text": "Comprise dans le kit. Tient la journée, pause café incluse."
+   },
+   {
+    "id": "bat_wish",
+    "kind": "battery",
+    "form": "robot",
+    "name": "Batterie « 9999 Ah »*",
+    "price_eur": -20,
+    "model": "robots/battery_pack_cheap",
+    "fail": 1.35,
+    "doa": 0.22,
+    "flavor_text": "*Selon l'étiquette. L'étiquette pèse la moitié du poids. 20 € de remise."
+   },
+   {
+    "id": "bat_graphene",
+    "kind": "battery",
+    "form": "robot",
+    "name": "Batterie au graphène (probablement)",
+    "price_eur": 160,
+    "model": "robots/battery_pack",
+    "fail": 0.8,
+    "flavor_text": "Le vendeur a dit « graphène » onze fois. Elle marche très bien, ceci dit."
+   },
+   {
+    "id": "brain_std",
+    "kind": "brain",
+    "form": "robot",
+    "name": "Module Cerveau Standard",
+    "price_eur": 0,
+    "model": "robots/brain_module",
+    "flavor_text": "Compris dans le kit. Pense, donc il chauffe."
+   },
+   {
+    "id": "brain_ecc",
+    "kind": "brain",
+    "form": "robot",
+    "name": "Module Cerveau à Remords",
+    "price_eur": 220,
+    "model": "robots/brain_module",
+    "fail": 0.72,
+    "flavor_text": "Relit trois fois ses décisions. Fait beaucoup moins de bêtises."
+   },
+   {
+    "id": "brain_toaster",
+    "kind": "brain",
+    "form": "robot",
+    "name": "Module Cerveau de grille-pain",
+    "price_eur": -30,
+    "model": "robots/brain_module",
+    "fail": 1.45,
+    "doa": 0.12,
+    "flavor_text": "Très décidé. Surtout sur le pain. 30 € de remise."
+   }
+  ]
+ }
+}

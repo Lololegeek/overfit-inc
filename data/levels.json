@@ -61,7 +61,8 @@
         "goal": "first_server",
         "text": "Assez de cash pour acheter du vrai matériel.",
         "unlocks": [
-          "matos"
+          "matos",
+          "monte_tout"
         ]
       },
       {

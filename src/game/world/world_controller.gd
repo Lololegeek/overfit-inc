@@ -62,6 +62,8 @@ var _machine_board: MachineBoard = MachineBoard.new()
 var _garage_robots: GarageRobots = GarageRobots.new()
 var _assistant_tv: AssistantTv = AssistantTv.new()
 var _chalk_todo: ChalkTodo = ChalkTodo.new()
+## Établi du garage, où l'on monte machines et robots.
+var bench: AssemblyBench = AssemblyBench.new()
 
 
 func setup(world_data: WorldData, session: GameSession, player: FirstPersonPlayer, hud: GameHud,
@@ -79,6 +81,10 @@ func setup(world_data: WorldData, session: GameSession, player: FirstPersonPlaye
 	garage.add_child(_garage_robots)
 	garage.add_child(_assistant_tv)
 	garage.add_child(_chalk_todo)
+	bench.setup(session)
+	garage.add_child(bench)
+	bench.closed.connect(_on_bench_closed)
+	bench.announced.connect(hud.show_toast)
 	if session.is_ready():
 		_gadget_shelf.sync(session.company)
 		_robot_showcase.sync(session.company)
@@ -86,6 +92,7 @@ func setup(world_data: WorldData, session: GameSession, player: FirstPersonPlaye
 		_garage_robots.sync(session.company)
 		_assistant_tv.sync(session.company)
 		_chalk_todo.sync(session.company)
+		bench.sync(session.company)
 	zones.built.connect(_on_zone_built)
 	add_child(zones)
 	look = OutdoorLook.create(environment)
@@ -162,7 +169,7 @@ func is_driving() -> bool:
 
 
 func is_busy() -> bool:
-	return _busy or shop_panel.visible
+	return _busy or shop_panel.visible or bench.is_open()
 
 
 ## La voiture de la rue (la rue est construite au besoin).
@@ -200,6 +207,8 @@ func handle_interaction(action: StringName, source: Node3D) -> bool:
 			start_driving()
 		&"grab_prop":
 			_player.grabber.grab(source.get_parent() as LooseProp)
+		AssemblyBench.ACTION:
+			open_bench()
 		&"use_computer":
 			return _refuse_foreign_computer(source)
 		_:
@@ -234,6 +243,27 @@ func open_shop(shop_id: StringName) -> void:
 	_hud.set_crosshair_visible(false)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	shop_panel.open(shop, _session, _rng)
+
+
+## Se met à l'établi, s'il y a quelque chose à monter.
+func open_bench() -> void:
+	if not _session.is_ready() or not _player.is_walking():
+		return
+	if not bench.open(get_viewport().get_camera_3d()):
+		_hud.show_toast(AssemblyBench.empty_line(_rng))
+		return
+	_player.set_locked(true)
+	_hud.set_crosshair_visible(false)
+	_hud.visible = false
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+
+func _on_bench_closed() -> void:
+	_hud.visible = true
+	_player.make_camera_current()
+	_player.set_locked(false)
+	_hud.set_crosshair_visible(true)
+	menu_closed.emit()
 
 
 func start_driving() -> void:
@@ -471,6 +501,7 @@ func _on_session_changed() -> void:
 		_garage_robots.sync(_session.company)
 		_assistant_tv.sync(_session.company)
 		_chalk_todo.sync(_session.company)
+		bench.sync(_session.company)
 	var robots: StreetRobots = street_robots()
 	if robots != null and _session.is_ready():
 		robots.sync(_session.company)

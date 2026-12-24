@@ -1,0 +1,2706 @@
+{
+ "version": 1,
+ "blueprints": {
+  "list": [
+   {
+    "id": "pc",
+    "name": "PC tour",
+    "form": "pc",
+    "base": {
+     "kind": "case"
+    },
+    "frame": {
+     "at": [
+      -0.24,
+      0.1085,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      -90
+     ],
+     "scale": 1.0
+    },
+    "mounts": [
+     {
+      "id": "board",
+      "label": "Carte mère",
+      "kind": "motherboard",
+      "at": [
+       0.079,
+       0.29,
+       -0.1
+      ],
+      "rot": [
+       90,
+       0,
+       90
+      ],
+      "verb": "Visser",
+      "points": [
+       [
+        0.114,
+        0.002,
+        0.1445
+       ],
+       [
+        -0.114,
+        0.002,
+        0.1445
+       ],
+       [
+        0.114,
+        0.002,
+        -0.1445
+       ],
+       [
+        -0.05,
+        0.002,
+        -0.1445
+       ]
+      ],
+      "hint": "Glissez la carte mère au fond du boîtier, puis vissez les quatre coins."
+     },
+     {
+      "id": "cpu",
+      "label": "Processeur",
+      "kind": "cpu",
+      "at": [
+       -0.03,
+       0.0066,
+       -0.075
+      ],
+      "in": "board",
+      "after": [
+       "board"
+      ],
+      "verb": "Rabattre le levier",
+      "points": [
+       [
+        0.031,
+        0.006,
+        0.03
+       ]
+      ],
+      "hint": "Posez le processeur dans son socket. Sans forcer. SANS FORCER."
+     },
+     {
+      "id": "paste",
+      "label": "Pâte thermique",
+      "kind": "paste",
+      "at": [
+       -0.03,
+       0.0107,
+       -0.075
+      ],
+      "placed": "parts/paste",
+      "work": "squeeze",
+      "in": "board",
+      "after": [
+       "cpu"
+      ],
+      "verb": "Presser la seringue",
+      "points": [
+       [
+        0,
+        0,
+        0
+       ]
+      ],
+      "forget": true,
+      "fault": "Le processeur a grimpé à 104 °C en trois secondes. Il manque la pâte thermique.",
+      "hint": "Une noisette de pâte thermique au centre. Une noisette, pas une tartine."
+     },
+     {
+      "id": "cooler",
+      "label": "Ventirad",
+      "kind": "cooler",
+      "at": [
+       -0.03,
+       0.0066,
+       -0.075
+      ],
+      "in": "board",
+      "after": [
+       "cpu"
+      ],
+      "over": [
+       "paste"
+      ],
+      "verb": "Visser",
+      "points": [
+       [
+        0.012,
+        0.012,
+        0.056
+       ],
+       [
+        0.012,
+        0.012,
+        -0.056
+       ]
+      ],
+      "hint": "Le ventirad se pose sur le processeur, puis se visse des deux côtés."
+     },
+     {
+      "id": "ram_1",
+      "label": "Barrette de RAM",
+      "kind": "ram",
+      "at": [
+       0.052,
+       0.0045,
+       -0.07
+      ],
+      "in": "board",
+      "after": [
+       "board"
+      ],
+      "verb": "Enfoncer",
+      "points": [
+       [
+        0,
+        0.038,
+        0.055
+       ],
+       [
+        0,
+        0.038,
+        -0.055
+       ]
+      ],
+      "hint": "Enfoncez la RAM jusqu'au clic. Oui, plus fort que ça."
+     },
+     {
+      "id": "ram_2",
+      "label": "Barrette de RAM",
+      "kind": "ram",
+      "at": [
+       0.072,
+       0.0045,
+       -0.07
+      ],
+      "in": "board",
+      "after": [
+       "board"
+      ],
+      "verb": "Enfoncer",
+      "points": [
+       [
+        0,
+        0.038,
+        0.055
+       ],
+       [
+        0,
+        0.038,
+        -0.055
+       ]
+      ],
+      "hint": "La deuxième barrette, un slot sur deux."
+     },
+     {
+      "id": "nvme",
+      "label": "SSD M.2",
+      "kind": "nvme",
+      "at": [
+       -0.02,
+       0.005,
+       0.012
+      ],
+      "in": "board",
+      "after": [
+       "board"
+      ],
+      "verb": "Visser",
+      "points": [
+       [
+        0.079,
+        0.003,
+        0
+       ]
+      ],
+      "hint": "Le SSD se glisse dans son slot, avec la plus petite vis du monde."
+     },
+     {
+      "id": "psu",
+      "label": "Alimentation",
+      "kind": "psu",
+      "at": [
+       0,
+       0.026,
+       -0.145
+      ],
+      "verb": "Visser",
+      "points": [
+       [
+        0.066,
+        0.076,
+        -0.073
+       ],
+       [
+        -0.066,
+        0.076,
+        -0.073
+       ]
+      ],
+      "hint": "L'alimentation va au fond, en bas du boîtier."
+     },
+     {
+      "id": "fan_1",
+      "label": "Ventilateur avant",
+      "kind": "fan",
+      "at": [
+       -0.01,
+       0.2,
+       0.2
+      ],
+      "rot": [
+       90,
+       0,
+       0
+      ],
+      "verb": "Visser",
+      "points": [
+       [
+        -0.052,
+        -0.013,
+        0.052
+       ],
+       [
+        -0.052,
+        -0.013,
+        -0.052
+       ]
+      ],
+      "hint": "Deux ventilateurs à l'avant : l'air entre."
+     },
+     {
+      "id": "fan_2",
+      "label": "Ventilateur avant",
+      "kind": "fan",
+      "at": [
+       -0.01,
+       0.335,
+       0.2
+      ],
+      "rot": [
+       90,
+       0,
+       0
+      ],
+      "verb": "Visser",
+      "points": [
+       [
+        -0.052,
+        -0.013,
+        0.052
+       ],
+       [
+        -0.052,
+        -0.013,
+        -0.052
+       ]
+      ],
+      "hint": "Deux ventilateurs à l'avant : l'air entre."
+     },
+     {
+      "id": "fan_3",
+      "label": "Ventilateur arrière",
+      "kind": "fan",
+      "at": [
+       -0.01,
+       0.365,
+       -0.208
+      ],
+      "rot": [
+       90,
+       0,
+       0
+      ],
+      "verb": "Visser",
+      "points": [
+       [
+        -0.052,
+        0.013,
+        0.052
+       ],
+       [
+        -0.052,
+        0.013,
+        -0.052
+       ]
+      ],
+      "hint": "Un ventilateur à l'arrière : l'air sort. En principe."
+     },
+     {
+      "id": "atx",
+      "label": "Câble de la carte mère",
+      "model": "parts/plug_atx",
+      "at": [
+       0.114,
+       0.0146,
+       -0.02
+      ],
+      "rot": [
+       0,
+       -90,
+       0
+      ],
+      "in": "board",
+      "after": [
+       "board",
+       "psu"
+      ],
+      "forget": true,
+      "fault": "Rien. Le néant. Le gros câble de la carte mère n'est pas branché.",
+      "hint": "Le gros câble 24 broches, sur le bord de la carte."
+     },
+     {
+      "id": "eps",
+      "label": "Câble du processeur",
+      "model": "parts/plug_pcie",
+      "at": [
+       -0.07,
+       0.0146,
+       -0.1445
+      ],
+      "in": "board",
+      "after": [
+       "board",
+       "psu"
+      ],
+      "forget": true,
+      "fault": "Les ventilateurs tournent, l'écran boude : le câble du processeur est resté dans la boîte.",
+      "hint": "Le petit câble du processeur, en haut à gauche. Tout le monde l'oublie."
+     },
+     {
+      "id": "side",
+      "label": "Vitre du boîtier",
+      "model": "parts/case_glass",
+      "at": [
+       -0.1055,
+       0.25,
+       0
+      ],
+      "last": true,
+      "lay": [
+       0,
+       0,
+       90
+      ],
+      "verb": "Visser",
+      "points": [
+       [
+        -0.004,
+        0.2,
+        -0.2
+       ],
+       [
+        -0.004,
+        -0.2,
+        -0.2
+       ]
+      ],
+      "hint": "On referme. Les traces de doigts sont comprises."
+     }
+    ],
+    "gpu": {
+     "in": "board",
+     "rot": [
+      0,
+      90,
+      0
+     ],
+     "after": [
+      "board"
+     ],
+     "slots": [
+      [
+       0.003,
+       0.0065,
+       0.046
+      ],
+      [
+       0.003,
+       0.0065,
+       0.106
+      ]
+     ],
+     "verb": "Visser",
+     "points": [
+      [
+       -0.01,
+       0.122,
+       -0.124
+      ]
+     ],
+     "hint": "La carte graphique dans le grand slot. Le reste du PC est là pour la servir.",
+     "cable": {
+      "model": "parts/plug_pcie",
+      "at": [
+       -0.0115,
+       0.1305,
+       0.057
+      ],
+      "rot": [
+       0,
+       90,
+       0
+      ],
+      "share": 1,
+      "fault": "La carte graphique clignote en rouge : son câble d'alimentation prend la poussière sur l'établi."
+     }
+    }
+   },
+   {
+    "id": "server",
+    "name": "Serveur 4U",
+    "form": "server",
+    "base": {
+     "kind": "case"
+    },
+    "frame": {
+     "at": [
+      0,
+      0.002,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "scale": 1.0
+    },
+    "mounts": [
+     {
+      "id": "board",
+      "label": "Carte mère serveur",
+      "kind": "motherboard",
+      "at": [
+       -0.0375,
+       0.004,
+       -0.138
+      ],
+      "rot": [
+       0,
+       180,
+       0
+      ],
+      "verb": "Visser",
+      "points": [
+       [
+        0.143,
+        0.002,
+        0.19
+       ],
+       [
+        -0.143,
+        0.002,
+        0.19
+       ],
+       [
+        0.143,
+        0.002,
+        -0.19
+       ],
+       [
+        -0.143,
+        0.002,
+        -0.19
+       ]
+      ],
+      "hint": "La carte mère au fond du châssis, puis les quatre vis."
+     },
+     {
+      "id": "cpu_a",
+      "label": "Processeur A",
+      "kind": "cpu",
+      "at": [
+       -0.055,
+       0.0066,
+       -0.11
+      ],
+      "in": "board",
+      "after": [
+       "board"
+      ],
+      "verb": "Verrouiller",
+      "points": [
+       [
+        0.031,
+        0.006,
+        0.03
+       ]
+      ],
+      "hint": "Deux processeurs, deux sockets. Le triangle doré indique le bon sens."
+     },
+     {
+      "id": "paste_a",
+      "label": "Pâte thermique A",
+      "kind": "paste",
+      "at": [
+       -0.055,
+       0.0107,
+       -0.11
+      ],
+      "placed": "parts/paste",
+      "work": "squeeze",
+      "in": "board",
+      "after": [
+       "cpu_a"
+      ],
+      "verb": "Presser la seringue",
+      "points": [
+       [
+        0,
+        0,
+        0
+       ]
+      ],
+      "forget": true,
+      "fault": "Le processeur A a atteint la température d'un four à pizza. Il manque la pâte thermique.",
+      "hint": "Une noisette de pâte thermique sur chaque processeur."
+     },
+     {
+      "id": "sink_a",
+      "label": "Radiateur A",
+      "kind": "cooler",
+      "at": [
+       -0.055,
+       0.0066,
+       -0.11
+      ],
+      "in": "board",
+      "after": [
+       "cpu_a"
+      ],
+      "over": [
+       "paste_a"
+      ],
+      "verb": "Visser",
+      "points": [
+       [
+        0.032,
+        0.064,
+        0.04
+       ],
+       [
+        -0.032,
+        0.064,
+        -0.04
+       ]
+      ],
+      "hint": "Le radiateur se pose sur le processeur, puis se visse en diagonale."
+     },
+     {
+      "id": "cpu_b",
+      "label": "Processeur B",
+      "kind": "cpu",
+      "at": [
+       0.055,
+       0.0066,
+       -0.11
+      ],
+      "in": "board",
+      "after": [
+       "board"
+      ],
+      "verb": "Verrouiller",
+      "points": [
+       [
+        0.031,
+        0.006,
+        0.03
+       ]
+      ],
+      "hint": "Deux processeurs, deux sockets. Le triangle doré indique le bon sens."
+     },
+     {
+      "id": "paste_b",
+      "label": "Pâte thermique B",
+      "kind": "paste",
+      "at": [
+       0.055,
+       0.0107,
+       -0.11
+      ],
+      "placed": "parts/paste",
+      "work": "squeeze",
+      "in": "board",
+      "after": [
+       "cpu_b"
+      ],
+      "verb": "Presser la seringue",
+      "points": [
+       [
+        0,
+        0,
+        0
+       ]
+      ],
+      "forget": true,
+      "fault": "Le processeur B a atteint la température d'un four à pizza. Il manque la pâte thermique.",
+      "hint": "Une noisette de pâte thermique sur chaque processeur."
+     },
+     {
+      "id": "sink_b",
+      "label": "Radiateur B",
+      "kind": "cooler",
+      "at": [
+       0.055,
+       0.0066,
+       -0.11
+      ],
+      "in": "board",
+      "after": [
+       "cpu_b"
+      ],
+      "over": [
+       "paste_b"
+      ],
+      "verb": "Visser",
+      "points": [
+       [
+        0.032,
+        0.064,
+        0.04
+       ],
+       [
+        -0.032,
+        0.064,
+        -0.04
+       ]
+      ],
+      "hint": "Le radiateur se pose sur le processeur, puis se visse en diagonale."
+     },
+     {
+      "id": "ram_1",
+      "label": "Barrette ECC",
+      "kind": "ram",
+      "at": [
+       -0.135,
+       0.0045,
+       -0.11
+      ],
+      "in": "board",
+      "after": [
+       "board"
+      ],
+      "verb": "Enfoncer",
+      "points": [
+       [
+        0,
+        0.038,
+        0.055
+       ],
+       [
+        0,
+        0.038,
+        -0.055
+       ]
+      ],
+      "hint": "Quatre barrettes, deux de chaque côté."
+     },
+     {
+      "id": "ram_2",
+      "label": "Barrette ECC",
+      "kind": "ram",
+      "at": [
+       -0.115,
+       0.0045,
+       -0.11
+      ],
+      "in": "board",
+      "after": [
+       "board"
+      ],
+      "verb": "Enfoncer",
+      "points": [
+       [
+        0,
+        0.038,
+        0.055
+       ],
+       [
+        0,
+        0.038,
+        -0.055
+       ]
+      ],
+      "hint": "Quatre barrettes, deux de chaque côté."
+     },
+     {
+      "id": "ram_3",
+      "label": "Barrette ECC",
+      "kind": "ram",
+      "at": [
+       0.115,
+       0.0045,
+       -0.11
+      ],
+      "in": "board",
+      "after": [
+       "board"
+      ],
+      "verb": "Enfoncer",
+      "points": [
+       [
+        0,
+        0.038,
+        0.055
+       ],
+       [
+        0,
+        0.038,
+        -0.055
+       ]
+      ],
+      "hint": "Quatre barrettes, deux de chaque côté."
+     },
+     {
+      "id": "ram_4",
+      "label": "Barrette ECC",
+      "kind": "ram",
+      "at": [
+       0.135,
+       0.0045,
+       -0.11
+      ],
+      "in": "board",
+      "after": [
+       "board"
+      ],
+      "verb": "Enfoncer",
+      "points": [
+       [
+        0,
+        0.038,
+        0.055
+       ],
+       [
+        0,
+        0.038,
+        -0.055
+       ]
+      ],
+      "hint": "Quatre barrettes, deux de chaque côté."
+     },
+     {
+      "id": "fan_1",
+      "label": "Module ventilateur",
+      "kind": "fan",
+      "at": [
+       -0.12,
+       0.002,
+       0.19
+      ],
+      "hint": "Les modules se glissent entre les cloisons. Clac."
+     },
+     {
+      "id": "fan_2",
+      "label": "Module ventilateur",
+      "kind": "fan",
+      "at": [
+       0,
+       0.002,
+       0.19
+      ],
+      "hint": "Les modules se glissent entre les cloisons. Clac."
+     },
+     {
+      "id": "fan_3",
+      "label": "Module ventilateur",
+      "kind": "fan",
+      "at": [
+       0.12,
+       0.002,
+       0.19
+      ],
+      "hint": "Les modules se glissent entre les cloisons. Clac."
+     },
+     {
+      "id": "psu_1",
+      "label": "Alimentation",
+      "kind": "psu",
+      "at": [
+       0.165,
+       0.004,
+       -0.255
+      ],
+      "hint": "Deux alimentations : une qui marche, une qui attend son heure."
+     },
+     {
+      "id": "psu_2",
+      "label": "Alimentation",
+      "kind": "psu",
+      "at": [
+       0.165,
+       0.047,
+       -0.255
+      ],
+      "hint": "Deux alimentations : une qui marche, une qui attend son heure."
+     },
+     {
+      "id": "atx",
+      "label": "Câble de la carte mère",
+      "model": "parts/plug_atx",
+      "at": [
+       0.1445,
+       0.0146,
+       -0.02
+      ],
+      "rot": [
+       0,
+       -90,
+       0
+      ],
+      "in": "board",
+      "after": [
+       "board",
+       "psu_1"
+      ],
+      "forget": true,
+      "fault": "Silence radio : le câble de la carte mère n'est pas branché.",
+      "hint": "Le gros câble 24 broches, sur le bord de la carte."
+     },
+     {
+      "id": "lid",
+      "label": "Capot",
+      "model": "parts/server_lid",
+      "at": [
+       0,
+       0.176,
+       0
+      ],
+      "last": true,
+      "verb": "Visser",
+      "points": [
+       [
+        0.21,
+        0.004,
+        0.33
+       ],
+       [
+        -0.21,
+        0.004,
+        0.33
+       ]
+      ],
+      "hint": "Le capot. Vérifiez qu'aucun tournevis n'est resté dedans."
+     }
+    ],
+    "gpu": {
+     "in": "board",
+     "rot": [
+      0,
+      180,
+      0
+     ],
+     "after": [
+      "board"
+     ],
+     "slots": [
+      [
+       0.133,
+       0.0065,
+       0.077
+      ],
+      [
+       0.09499999999999997,
+       0.0065,
+       0.077
+      ],
+      [
+       0.056999999999999995,
+       0.0065,
+       0.077
+      ],
+      [
+       0.01899999999999999,
+       0.0065,
+       0.077
+      ],
+      [
+       -0.019000000000000017,
+       0.0065,
+       0.077
+      ],
+      [
+       -0.05700000000000001,
+       0.0065,
+       0.077
+      ],
+      [
+       -0.095,
+       0.0065,
+       0.077
+      ],
+      [
+       -0.133,
+       0.0065,
+       0.077
+      ]
+     ],
+     "verb": "",
+     "points": [],
+     "hint": "Les GPU côte à côte, bien enfoncés. Ne comptez pas ce que ça coûte.",
+     "cable": {
+      "model": "parts/plug_pcie",
+      "at": [
+       0,
+       0.1265,
+       0.1
+      ],
+      "rot": [
+       0,
+       90,
+       0
+      ],
+      "share": 2,
+      "fault": "Un GPU sur deux répond « présent ». Un câble d'alimentation manque à l'appel."
+     }
+    }
+   },
+   {
+    "id": "robot_wheels",
+    "name": "Aspi-Rateur",
+    "form": "robot",
+    "look": "wheels",
+    "size": 1.0,
+    "base": {
+     "model": "robots/aspi_base",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    },
+    "frame": {
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "scale": 1.0
+    },
+    "mounts": [
+     {
+      "id": "brush",
+      "label": "Rouleau-brosse",
+      "model": "robots/aspi_brush",
+      "at": [
+       0,
+       0.05,
+       0.1
+      ],
+      "verb": "Clipser",
+      "points": [
+       [
+        -0.08,
+        0.03,
+        0
+       ],
+       [
+        0.08,
+        0.03,
+        0
+       ]
+      ],
+      "hint": "Le rouleau-brosse à l'avant. Il mangera des câbles, c'est sa passion."
+     },
+     {
+      "id": "battery",
+      "label": "Batterie",
+      "kind": "battery",
+      "at": [
+       0,
+       0.031,
+       -0.045
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "scale": 0.8,
+      "after": [],
+      "inside": true,
+      "hint": "La batterie dans son logement. L'étiquette « ne pas lécher » n'est pas une suggestion."
+     },
+     {
+      "id": "brain",
+      "label": "Cerveau",
+      "kind": "brain",
+      "at": [
+       0,
+       0.063,
+       -0.155
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "scale": 0.7,
+      "after": [],
+      "inside": true,
+      "verb": "Visser",
+      "points": [
+       [
+        0.045,
+        0.007,
+        -0.04
+       ],
+       [
+        -0.045,
+        0.007,
+        -0.04
+       ]
+      ],
+      "hint": "Le module qui fera tourner votre modèle. Manipulez-le comme un œuf qui coûte cher."
+     },
+     {
+      "id": "nerve",
+      "label": "Nappe du cerveau",
+      "model": "robots/signal_cable",
+      "at": [
+       -0.03,
+       0.017,
+       0.043
+      ],
+      "in": "brain",
+      "after": [
+       "brain",
+       "battery"
+      ],
+      "inside": true,
+      "forget": true,
+      "fault": "Le robot s'allume, ne bouge pas, et fixe le mur : la nappe du cerveau n'est pas branchée.",
+      "hint": "La nappe relie le cerveau au corps. Sans elle, c'est un presse-papiers."
+     },
+     {
+      "id": "cover",
+      "label": "Capot",
+      "model": "robots/aspi_cover",
+      "at": [
+       0,
+       0.062,
+       0
+      ],
+      "last": true,
+      "verb": "Visser",
+      "points": [
+       [
+        0.17,
+        0.03,
+        0.12
+       ],
+       [
+        -0.17,
+        0.03,
+        0.12
+       ],
+       [
+        0.17,
+        0.03,
+        -0.12
+       ],
+       [
+        -0.17,
+        0.03,
+        -0.12
+       ]
+      ],
+      "hint": "Le capot, quatre vis, et il a déjà l'air fier de lui."
+     },
+     {
+      "id": "lidar",
+      "label": "Tourelle laser",
+      "model": "robots/aspi_lidar",
+      "at": [
+       0,
+       0.088,
+       0
+      ],
+      "scale": 1.26,
+      "after": [
+       "cover"
+      ],
+      "last": true,
+      "verb": "Tourner d'un quart",
+      "points": [
+       [
+        0.03,
+        0.04,
+        0.02
+       ]
+      ],
+      "hint": "La tourelle laser, pour voir les murs juste avant de les toucher."
+     }
+    ]
+   },
+   {
+    "id": "robot_drone",
+    "name": "Pioupiou-Drone",
+    "form": "robot",
+    "look": "drone",
+    "size": 1.0,
+    "base": {
+     "model": "robots/drone_frame",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    },
+    "frame": {
+     "at": [
+      0,
+      0.138,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "scale": 1.0
+    },
+    "mounts": [
+     {
+      "id": "motor_1",
+      "label": "Moteur",
+      "model": "robots/drone_motor",
+      "at": [
+       0.27,
+       0.031,
+       0.25
+      ],
+      "verb": "Visser",
+      "points": [
+       [
+        0.02,
+        0.006,
+        0.012
+       ],
+       [
+        -0.02,
+        0.006,
+        -0.012
+       ]
+      ],
+      "hint": "Un moteur au bout de chaque bras."
+     },
+     {
+      "id": "motor_2",
+      "label": "Moteur",
+      "model": "robots/drone_motor",
+      "at": [
+       -0.27,
+       0.031,
+       0.25
+      ],
+      "verb": "Visser",
+      "points": [
+       [
+        0.02,
+        0.006,
+        0.012
+       ],
+       [
+        -0.02,
+        0.006,
+        -0.012
+       ]
+      ],
+      "hint": "Un moteur au bout de chaque bras."
+     },
+     {
+      "id": "motor_3",
+      "label": "Moteur",
+      "model": "robots/drone_motor",
+      "at": [
+       0.27,
+       0.031,
+       -0.25
+      ],
+      "verb": "Visser",
+      "points": [
+       [
+        0.02,
+        0.006,
+        0.012
+       ],
+       [
+        -0.02,
+        0.006,
+        -0.012
+       ]
+      ],
+      "hint": "Un moteur au bout de chaque bras."
+     },
+     {
+      "id": "motor_4",
+      "label": "Moteur",
+      "model": "robots/drone_motor",
+      "at": [
+       -0.27,
+       0.031,
+       -0.25
+      ],
+      "verb": "Visser",
+      "points": [
+       [
+        0.02,
+        0.006,
+        0.012
+       ],
+       [
+        -0.02,
+        0.006,
+        -0.012
+       ]
+      ],
+      "hint": "Un moteur au bout de chaque bras."
+     },
+     {
+      "id": "camera",
+      "label": "Nacelle caméra",
+      "model": "robots/drone_camera",
+      "at": [
+       0,
+       -0.003,
+       0.1
+      ],
+      "verb": "Visser",
+      "points": [
+       [
+        0.02,
+        0,
+        0.02
+       ],
+       [
+        -0.02,
+        0,
+        -0.02
+       ]
+      ],
+      "hint": "La caméra se fixe sous le nez. Elle filmera surtout des pigeons."
+     },
+     {
+      "id": "battery",
+      "label": "Batterie",
+      "kind": "battery",
+      "at": [
+       0,
+       -0.003,
+       -0.06
+      ],
+      "rot": [
+       0,
+       0,
+       180
+      ],
+      "scale": 0.8,
+      "after": [],
+      "inside": true,
+      "hint": "La batterie dans son logement. L'étiquette « ne pas lécher » n'est pas une suggestion."
+     },
+     {
+      "id": "brain",
+      "label": "Cerveau",
+      "kind": "brain",
+      "at": [
+       0,
+       0.053,
+       -0.01
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "scale": 0.9,
+      "after": [],
+      "inside": true,
+      "verb": "Visser",
+      "points": [
+       [
+        0.045,
+        0.007,
+        -0.04
+       ],
+       [
+        -0.045,
+        0.007,
+        -0.04
+       ]
+      ],
+      "hint": "Le module qui fera tourner votre modèle. Manipulez-le comme un œuf qui coûte cher."
+     },
+     {
+      "id": "nerve",
+      "label": "Nappe du cerveau",
+      "model": "robots/signal_cable",
+      "at": [
+       -0.03,
+       0.017,
+       0.043
+      ],
+      "in": "brain",
+      "after": [
+       "brain",
+       "battery"
+      ],
+      "inside": true,
+      "forget": true,
+      "fault": "Le robot s'allume, ne bouge pas, et fixe le mur : la nappe du cerveau n'est pas branchée.",
+      "hint": "La nappe relie le cerveau au corps. Sans elle, c'est un presse-papiers."
+     },
+     {
+      "id": "shell",
+      "label": "Coque",
+      "model": "robots/drone_shell",
+      "at": [
+       0,
+       0.052,
+       0
+      ],
+      "last": true,
+      "verb": "Visser",
+      "points": [
+       [
+        0.07,
+        0.03,
+        0.05
+       ],
+       [
+        -0.07,
+        0.03,
+        0.05
+       ],
+       [
+        0,
+        0.03,
+        -0.135
+       ]
+      ],
+      "hint": "La coque jaune. Le bec est aérodynamique, promis."
+     },
+     {
+      "id": "prop_1",
+      "label": "Hélice",
+      "model": "robots/drone_prop",
+      "at": [
+       0.27,
+       0.075,
+       0.25
+      ],
+      "after": [
+       "motor_1"
+      ],
+      "last": true,
+      "joint": "Rotor",
+      "verb": "Serrer l'écrou",
+      "points": [
+       [
+        0,
+        0.02,
+        0
+       ]
+      ],
+      "hint": "Les hélices en dernier : on tient à vos doigts."
+     },
+     {
+      "id": "prop_2",
+      "label": "Hélice",
+      "model": "robots/drone_prop",
+      "at": [
+       -0.27,
+       0.075,
+       0.25
+      ],
+      "after": [
+       "motor_2"
+      ],
+      "last": true,
+      "joint": "Rotor",
+      "verb": "Serrer l'écrou",
+      "points": [
+       [
+        0,
+        0.02,
+        0
+       ]
+      ],
+      "hint": "Les hélices en dernier : on tient à vos doigts."
+     },
+     {
+      "id": "prop_3",
+      "label": "Hélice",
+      "model": "robots/drone_prop",
+      "at": [
+       0.27,
+       0.075,
+       -0.25
+      ],
+      "after": [
+       "motor_3"
+      ],
+      "last": true,
+      "joint": "Rotor",
+      "verb": "Serrer l'écrou",
+      "points": [
+       [
+        0,
+        0.02,
+        0
+       ]
+      ],
+      "hint": "Les hélices en dernier : on tient à vos doigts."
+     },
+     {
+      "id": "prop_4",
+      "label": "Hélice",
+      "model": "robots/drone_prop",
+      "at": [
+       -0.27,
+       0.075,
+       -0.25
+      ],
+      "after": [
+       "motor_4"
+      ],
+      "last": true,
+      "joint": "Rotor",
+      "verb": "Serrer l'écrou",
+      "points": [
+       [
+        0,
+        0.02,
+        0
+       ]
+      ],
+      "hint": "Les hélices en dernier : on tient à vos doigts."
+     }
+    ]
+   },
+   {
+    "id": "robot_legs",
+    "name": "Chien-Chien GPT",
+    "form": "robot",
+    "look": "legs",
+    "size": 1.0,
+    "base": {
+     "model": "robots/dog_frame",
+     "at": [
+      0,
+      0.445,
+      0
+     ]
+    },
+    "frame": {
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "scale": 0.8
+    },
+    "mounts": [
+     {
+      "id": "battery",
+      "label": "Batterie",
+      "kind": "battery",
+      "at": [
+       0,
+       0.402,
+       -0.1
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "scale": 1.0,
+      "after": [],
+      "inside": true,
+      "hint": "La batterie dans son logement. L'étiquette « ne pas lécher » n'est pas une suggestion."
+     },
+     {
+      "id": "brain",
+      "label": "Cerveau",
+      "kind": "brain",
+      "at": [
+       0,
+       0.402,
+       0.1
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ],
+      "scale": 1.0,
+      "after": [],
+      "inside": true,
+      "verb": "Visser",
+      "points": [
+       [
+        0.045,
+        0.007,
+        -0.04
+       ],
+       [
+        -0.045,
+        0.007,
+        -0.04
+       ]
+      ],
+      "hint": "Le module qui fera tourner votre modèle. Manipulez-le comme un œuf qui coûte cher."
+     },
+     {
+      "id": "nerve",
+      "label": "Nappe du cerveau",
+      "model": "robots/signal_cable",
+      "at": [
+       -0.03,
+       0.017,
+       0.043
+      ],
+      "in": "brain",
+      "after": [
+       "brain",
+       "battery"
+      ],
+      "inside": true,
+      "forget": true,
+      "fault": "Le robot s'allume, ne bouge pas, et fixe le mur : la nappe du cerveau n'est pas branchée.",
+      "hint": "La nappe relie le cerveau au corps. Sans elle, c'est un presse-papiers."
+     },
+     {
+      "id": "leg_fl",
+      "label": "Patte avant gauche",
+      "model": "robots/dog_leg_l",
+      "at": [
+       -0.15,
+       0.425,
+       0.24
+      ],
+      "joint": "LegL",
+      "lay": [
+       0,
+       0,
+       -90
+      ],
+      "verb": "Visser",
+      "points": [
+       [
+        -0.05,
+        0.026,
+        0
+       ],
+       [
+        -0.05,
+        -0.026,
+        0
+       ]
+      ],
+      "hint": "Quatre pattes. Les gauches à gauche : un stagiaire a déjà essayé autre chose."
+     },
+     {
+      "id": "leg_fr",
+      "label": "Patte avant droite",
+      "model": "robots/dog_leg_r",
+      "at": [
+       0.15,
+       0.425,
+       0.24
+      ],
+      "joint": "LegR",
+      "lay": [
+       0,
+       0,
+       90
+      ],
+      "verb": "Visser",
+      "points": [
+       [
+        0.05,
+        0.026,
+        0
+       ],
+       [
+        0.05,
+        -0.026,
+        0
+       ]
+      ],
+      "hint": "Quatre pattes. Les gauches à gauche : un stagiaire a déjà essayé autre chose."
+     },
+     {
+      "id": "leg_bl",
+      "label": "Patte arrière gauche",
+      "model": "robots/dog_leg_l",
+      "at": [
+       -0.15,
+       0.425,
+       -0.24
+      ],
+      "joint": "LegR",
+      "lay": [
+       0,
+       0,
+       -90
+      ],
+      "verb": "Visser",
+      "points": [
+       [
+        -0.05,
+        0.026,
+        0
+       ],
+       [
+        -0.05,
+        -0.026,
+        0
+       ]
+      ],
+      "hint": "Quatre pattes. Les gauches à gauche : un stagiaire a déjà essayé autre chose."
+     },
+     {
+      "id": "leg_br",
+      "label": "Patte arrière droite",
+      "model": "robots/dog_leg_r",
+      "at": [
+       0.15,
+       0.425,
+       -0.24
+      ],
+      "joint": "LegL",
+      "lay": [
+       0,
+       0,
+       90
+      ],
+      "verb": "Visser",
+      "points": [
+       [
+        0.05,
+        0.026,
+        0
+       ],
+       [
+        0.05,
+        -0.026,
+        0
+       ]
+      ],
+      "hint": "Quatre pattes. Les gauches à gauche : un stagiaire a déjà essayé autre chose."
+     },
+     {
+      "id": "head",
+      "label": "Tête",
+      "model": "robots/dog_head",
+      "at": [
+       0,
+       0.47,
+       0.275
+      ],
+      "verb": "Visser",
+      "points": [
+       [
+        0.02,
+        0.01,
+        0
+       ],
+       [
+        -0.02,
+        0.01,
+        0
+       ]
+      ],
+      "hint": "La tête, avec ses oreilles purement décoratives."
+     },
+     {
+      "id": "shell",
+      "label": "Capot du dos",
+      "model": "robots/dog_shell",
+      "at": [
+       0,
+       0.485,
+       0
+      ],
+      "last": true,
+      "verb": "Visser",
+      "points": [
+       [
+        0.09,
+        0.06,
+        0.18
+       ],
+       [
+        -0.09,
+        0.06,
+        0.18
+       ],
+       [
+        0.09,
+        0.06,
+        -0.2
+       ],
+       [
+        -0.09,
+        0.06,
+        -0.2
+       ]
+      ],
+      "hint": "Le capot du dos. Les grattouilles sont détectées par capteur."
+     }
+    ],
+    "stand": {
+     "model": "robots/robot_stand",
+     "at": [
+      0,
+      0.384,
+      0
+     ],
+     "scale": 0.384
+    }
+   },
+   {
+    "id": "robot_arm",
+    "name": "Bras Cassé",
+    "form": "robot",
+    "look": "arm",
+    "size": 1.0,
+    "base": {
+     "model": "robots/arm_base",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    },
+    "frame": {
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "scale": 0.55
+    },
+    "mounts": [
+     {
+      "id": "turret",
+      "label": "Tourelle",
+      "model": "robots/arm_turret",
+      "at": [
+       0,
+       0.2,
+       0
+      ],
+      "verb": "Visser",
+      "points": [
+       [
+        0.15,
+        0.05,
+        0.15
+       ],
+       [
+        -0.15,
+        0.05,
+        0.15
+       ],
+       [
+        0.15,
+        0.05,
+        -0.12
+       ],
+       [
+        -0.15,
+        0.05,
+        -0.12
+       ]
+      ],
+      "hint": "La tourelle sur sa couronne. C'est lourd, utilisez les genoux."
+     },
+     {
+      "id": "lower",
+      "label": "Bras",
+      "model": "robots/arm_lower",
+      "at": [
+       0,
+       0.4,
+       0
+      ],
+      "after": [
+       "turret"
+      ],
+      "joint": "Arm",
+      "lay": [
+       90,
+       0,
+       0
+      ],
+      "verb": "Serrer",
+      "points": [
+       [
+        0.1,
+        0,
+        0
+       ],
+       [
+        -0.1,
+        0,
+        0
+       ]
+      ],
+      "hint": "Le bras s'emboîte dans l'épaule."
+     },
+     {
+      "id": "upper",
+      "label": "Avant-bras",
+      "model": "robots/arm_upper",
+      "at": [
+       0,
+       0.62,
+       0
+      ],
+      "in": "lower",
+      "after": [
+       "lower"
+      ],
+      "verb": "Serrer",
+      "points": [
+       [
+        0.09,
+        0,
+        0
+       ],
+       [
+        -0.09,
+        0,
+        0
+       ]
+      ],
+      "hint": "Puis l'avant-bras, au coude."
+     },
+     {
+      "id": "gripper",
+      "label": "Pince",
+      "model": "robots/arm_gripper",
+      "at": [
+       0,
+       0.157,
+       0.548
+      ],
+      "rot": [
+       70,
+       0,
+       0
+      ],
+      "in": "upper",
+      "after": [
+       "upper"
+      ],
+      "verb": "Visser",
+      "points": [
+       [
+        0.03,
+        0.03,
+        0.02
+       ],
+       [
+        -0.03,
+        0.03,
+        0.02
+       ]
+      ],
+      "hint": "La pince. Réglage « précis » par défaut, « oups » en option."
+     },
+     {
+      "id": "battery",
+      "label": "Batterie",
+      "kind": "battery",
+      "at": [
+       0.21,
+       0.02,
+       0.2
+      ],
+      "rot": [
+       0,
+       45,
+       0
+      ],
+      "scale": 0.8,
+      "after": [],
+      "hint": "La batterie dans son logement. L'étiquette « ne pas lécher » n'est pas une suggestion."
+     },
+     {
+      "id": "brain",
+      "label": "Cerveau",
+      "kind": "brain",
+      "at": [
+       -0.21,
+       0.02,
+       0.2
+      ],
+      "rot": [
+       0,
+       -45,
+       0
+      ],
+      "scale": 0.8,
+      "after": [],
+      "verb": "Visser",
+      "points": [
+       [
+        0.045,
+        0.007,
+        -0.04
+       ],
+       [
+        -0.045,
+        0.007,
+        -0.04
+       ]
+      ],
+      "hint": "Le module qui fera tourner votre modèle. Manipulez-le comme un œuf qui coûte cher."
+     },
+     {
+      "id": "nerve",
+      "label": "Nappe du cerveau",
+      "model": "robots/signal_cable",
+      "at": [
+       -0.03,
+       0.017,
+       0.043
+      ],
+      "in": "brain",
+      "after": [
+       "brain",
+       "battery"
+      ],
+      "forget": true,
+      "fault": "Le robot s'allume, ne bouge pas, et fixe le mur : la nappe du cerveau n'est pas branchée.",
+      "hint": "La nappe relie le cerveau au corps. Sans elle, c'est un presse-papiers."
+     }
+    ]
+   },
+   {
+    "id": "robot_humanoid",
+    "name": "Humanoïde Jean-Claude",
+    "form": "robot",
+    "look": "humanoid",
+    "size": 1.0,
+    "base": {
+     "model": "robots/human_pelvis",
+     "at": [
+      0,
+      0.94,
+      0
+     ]
+    },
+    "frame": {
+     "at": [
+      0,
+      0.02,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "scale": 0.55
+    },
+    "mounts": [
+     {
+      "id": "leg_l",
+      "label": "Jambe gauche",
+      "model": "robots/human_leg_l",
+      "at": [
+       -0.115,
+       0.84,
+       0
+      ],
+      "joint": "LegL",
+      "lay": [
+       90,
+       0,
+       0
+      ],
+      "verb": "Visser",
+      "points": [
+       [
+        -0.03,
+        0.028,
+        0
+       ],
+       [
+        -0.03,
+        -0.028,
+        0
+       ]
+      ],
+      "hint": "La jambe gauche va à gauche. Vue du robot. Bon courage."
+     },
+     {
+      "id": "leg_r",
+      "label": "Jambe droite",
+      "model": "robots/human_leg_r",
+      "at": [
+       0.115,
+       0.84,
+       0
+      ],
+      "joint": "LegR",
+      "lay": [
+       90,
+       0,
+       0
+      ],
+      "verb": "Visser",
+      "points": [
+       [
+        0.03,
+        0.028,
+        0
+       ],
+       [
+        0.03,
+        -0.028,
+        0
+       ]
+      ],
+      "hint": "La jambe droite, à droite. Toujours vue du robot."
+     },
+     {
+      "id": "torso",
+      "label": "Torse",
+      "model": "robots/human_torso",
+      "at": [
+       0,
+       0.945,
+       0
+      ],
+      "verb": "Visser",
+      "points": [
+       [
+        0.06,
+        0.02,
+        0.05
+       ],
+       [
+        -0.06,
+        0.02,
+        0.05
+       ]
+      ],
+      "hint": "Le torse sur le bassin, poitrine ouverte vers vous."
+     },
+     {
+      "id": "battery",
+      "label": "Batterie",
+      "kind": "battery",
+      "at": [
+       0,
+       0.171,
+       -0.02
+      ],
+      "rot": [
+       0,
+       90,
+       0
+      ],
+      "in": "torso",
+      "after": [
+       "torso"
+      ],
+      "inside": true,
+      "hint": "La batterie au fond du torse."
+     },
+     {
+      "id": "brain",
+      "label": "Cerveau",
+      "kind": "brain",
+      "at": [
+       0,
+       0.3,
+       -0.068
+      ],
+      "rot": [
+       90,
+       0,
+       0
+      ],
+      "in": "torso",
+      "after": [
+       "torso"
+      ],
+      "inside": true,
+      "verb": "Visser",
+      "points": [
+       [
+        0.045,
+        0.007,
+        -0.04
+       ],
+       [
+        -0.045,
+        0.007,
+        -0.04
+       ]
+      ],
+      "hint": "Son cerveau est dans la poitrine. Comme beaucoup de fondateurs."
+     },
+     {
+      "id": "nerve",
+      "label": "Nappe du cerveau",
+      "model": "robots/signal_cable",
+      "at": [
+       -0.03,
+       0.017,
+       0.043
+      ],
+      "in": "brain",
+      "after": [
+       "brain",
+       "battery"
+      ],
+      "inside": true,
+      "forget": true,
+      "fault": "Le robot s'allume, ne bouge pas, et fixe le mur : la nappe du cerveau n'est pas branchée.",
+      "hint": "La nappe relie le cerveau au corps. Sans elle, c'est un presse-papiers."
+     },
+     {
+      "id": "arm_l",
+      "label": "Bras gauche",
+      "model": "robots/human_arm_l",
+      "at": [
+       -0.218,
+       1.325,
+       -0.01
+      ],
+      "after": [
+       "torso"
+      ],
+      "joint": "ArmL",
+      "lay": [
+       90,
+       0,
+       0
+      ],
+      "verb": "Visser",
+      "points": [
+       [
+        -0.04,
+        0.03,
+        0.02
+       ],
+       [
+        -0.04,
+        -0.03,
+        0.02
+       ]
+      ],
+      "hint": "Le bras gauche. Il fait déjà coucou."
+     },
+     {
+      "id": "arm_r",
+      "label": "Bras droit",
+      "model": "robots/human_arm_r",
+      "at": [
+       0.218,
+       1.325,
+       -0.01
+      ],
+      "after": [
+       "torso"
+      ],
+      "joint": "ArmR",
+      "lay": [
+       90,
+       0,
+       0
+      ],
+      "verb": "Visser",
+      "points": [
+       [
+        0.04,
+        0.03,
+        0.02
+       ],
+       [
+        0.04,
+        -0.03,
+        0.02
+       ]
+      ],
+      "hint": "Le bras droit."
+     },
+     {
+      "id": "head",
+      "label": "Tête",
+      "model": "robots/human_head",
+      "at": [
+       0,
+       1.435,
+       -0.02
+      ],
+      "after": [
+       "torso"
+      ],
+      "verb": "Tourner d'un quart",
+      "points": [
+       [
+        0.03,
+        0.02,
+        0.03
+       ]
+      ],
+      "hint": "La tête, en dernier regard vers l'avant de préférence."
+     },
+     {
+      "id": "chest",
+      "label": "Plastron",
+      "model": "robots/human_chest",
+      "at": [
+       0,
+       0.945,
+       0
+      ],
+      "last": true,
+      "verb": "Visser",
+      "points": [
+       [
+        0.13,
+        0.38,
+        0.08
+       ],
+       [
+        -0.13,
+        0.38,
+        0.08
+       ],
+       [
+        0.1,
+        0.2,
+        0.085
+       ],
+       [
+        -0.1,
+        0.2,
+        0.085
+       ]
+      ],
+      "hint": "Le plastron referme le tout. Il s'allume : c'est bon signe."
+     }
+    ],
+    "stand": {
+     "model": "robots/robot_stand",
+     "at": [
+      0,
+      0.94,
+      -0.1
+     ],
+     "scale": 0.94
+    }
+   },
+   {
+    "id": "robot_mecha",
+    "name": "Méga-Mécha de Démo",
+    "form": "robot",
+    "look": "mecha",
+    "size": 1.9,
+    "base": {
+     "model": "robots/mecha_pelvis",
+     "at": [
+      0,
+      0.94,
+      0
+     ]
+    },
+    "frame": {
+     "at": [
+      0,
+      0.02,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "scale": 0.55
+    },
+    "mounts": [
+     {
+      "id": "leg_l",
+      "label": "Jambe gauche",
+      "model": "robots/mecha_leg_l",
+      "at": [
+       -0.15,
+       0.84,
+       0
+      ],
+      "joint": "LegL",
+      "lay": [
+       90,
+       0,
+       0
+      ],
+      "verb": "Visser",
+      "points": [
+       [
+        -0.03,
+        0.028,
+        0
+       ],
+       [
+        -0.03,
+        -0.028,
+        0
+       ]
+      ],
+      "hint": "La jambe gauche va à gauche. Vue du robot. Bon courage."
+     },
+     {
+      "id": "leg_r",
+      "label": "Jambe droite",
+      "model": "robots/mecha_leg_r",
+      "at": [
+       0.15,
+       0.84,
+       0
+      ],
+      "joint": "LegR",
+      "lay": [
+       90,
+       0,
+       0
+      ],
+      "verb": "Visser",
+      "points": [
+       [
+        0.03,
+        0.028,
+        0
+       ],
+       [
+        0.03,
+        -0.028,
+        0
+       ]
+      ],
+      "hint": "La jambe droite, à droite. Toujours vue du robot."
+     },
+     {
+      "id": "torso",
+      "label": "Torse",
+      "model": "robots/mecha_torso",
+      "at": [
+       0,
+       0.945,
+       0
+      ],
+      "verb": "Visser",
+      "points": [
+       [
+        0.06,
+        0.02,
+        0.05
+       ],
+       [
+        -0.06,
+        0.02,
+        0.05
+       ]
+      ],
+      "hint": "Le torse sur le bassin, poitrine ouverte vers vous."
+     },
+     {
+      "id": "battery",
+      "label": "Batterie",
+      "kind": "battery",
+      "at": [
+       0,
+       0.171,
+       -0.02
+      ],
+      "rot": [
+       0,
+       90,
+       0
+      ],
+      "in": "torso",
+      "after": [
+       "torso"
+      ],
+      "inside": true,
+      "hint": "La batterie au fond du torse."
+     },
+     {
+      "id": "brain",
+      "label": "Cerveau",
+      "kind": "brain",
+      "at": [
+       0,
+       0.3,
+       -0.068
+      ],
+      "rot": [
+       90,
+       0,
+       0
+      ],
+      "in": "torso",
+      "after": [
+       "torso"
+      ],
+      "inside": true,
+      "verb": "Visser",
+      "points": [
+       [
+        0.045,
+        0.007,
+        -0.04
+       ],
+       [
+        -0.045,
+        0.007,
+        -0.04
+       ]
+      ],
+      "hint": "Son cerveau est dans la poitrine. Comme beaucoup de fondateurs."
+     },
+     {
+      "id": "nerve",
+      "label": "Nappe du cerveau",
+      "model": "robots/signal_cable",
+      "at": [
+       -0.03,
+       0.017,
+       0.043
+      ],
+      "in": "brain",
+      "after": [
+       "brain",
+       "battery"
+      ],
+      "inside": true,
+      "forget": true,
+      "fault": "Le robot s'allume, ne bouge pas, et fixe le mur : la nappe du cerveau n'est pas branchée.",
+      "hint": "La nappe relie le cerveau au corps. Sans elle, c'est un presse-papiers."
+     },
+     {
+      "id": "arm_l",
+      "label": "Bras gauche",
+      "model": "robots/mecha_arm_l",
+      "at": [
+       -0.262,
+       1.325,
+       -0.01
+      ],
+      "after": [
+       "torso"
+      ],
+      "joint": "ArmL",
+      "lay": [
+       90,
+       0,
+       0
+      ],
+      "verb": "Visser",
+      "points": [
+       [
+        -0.04,
+        0.03,
+        0.02
+       ],
+       [
+        -0.04,
+        -0.03,
+        0.02
+       ]
+      ],
+      "hint": "Le bras gauche. Il fait déjà coucou."
+     },
+     {
+      "id": "arm_r",
+      "label": "Bras droit",
+      "model": "robots/mecha_arm_r",
+      "at": [
+       0.262,
+       1.325,
+       -0.01
+      ],
+      "after": [
+       "torso"
+      ],
+      "joint": "ArmR",
+      "lay": [
+       90,
+       0,
+       0
+      ],
+      "verb": "Visser",
+      "points": [
+       [
+        0.04,
+        0.03,
+        0.02
+       ],
+       [
+        0.04,
+        -0.03,
+        0.02
+       ]
+      ],
+      "hint": "Le bras droit."
+     },
+     {
+      "id": "head",
+      "label": "Tête",
+      "model": "robots/mecha_head",
+      "at": [
+       0,
+       1.435,
+       -0.02
+      ],
+      "after": [
+       "torso"
+      ],
+      "verb": "Tourner d'un quart",
+      "points": [
+       [
+        0.03,
+        0.02,
+        0.03
+       ]
+      ],
+      "hint": "La tête, en dernier regard vers l'avant de préférence."
+     },
+     {
+      "id": "pod_l",
+      "label": "Lance-confettis gauche",
+      "model": "robots/mecha_pod",
+      "at": [
+       -0.29,
+       1.41,
+       -0.02
+      ],
+      "after": [
+       "torso",
+       "arm_l"
+      ],
+      "verb": "Visser",
+      "points": [
+       [
+        0.05,
+        0.14,
+        0.05
+       ],
+       [
+        -0.05,
+        0.14,
+        -0.05
+       ]
+      ],
+      "hint": "Des confettis. L'armée a dit non au reste."
+     },
+     {
+      "id": "pod_r",
+      "label": "Lance-confettis droit",
+      "model": "robots/mecha_pod",
+      "at": [
+       0.29,
+       1.41,
+       -0.02
+      ],
+      "after": [
+       "torso",
+       "arm_r"
+      ],
+      "verb": "Visser",
+      "points": [
+       [
+        0.05,
+        0.14,
+        0.05
+       ],
+       [
+        -0.05,
+        0.14,
+        -0.05
+       ]
+      ],
+      "hint": "Des confettis. L'armée a dit non au reste."
+     },
+     {
+      "id": "chest",
+      "label": "Plastron",
+      "model": "robots/mecha_chest",
+      "at": [
+       0,
+       0.945,
+       0
+      ],
+      "last": true,
+      "verb": "Visser",
+      "points": [
+       [
+        0.13,
+        0.38,
+        0.08
+       ],
+       [
+        -0.13,
+        0.38,
+        0.08
+       ],
+       [
+        0.1,
+        0.2,
+        0.085
+       ],
+       [
+        -0.1,
+        0.2,
+        0.085
+       ]
+      ],
+      "hint": "Le plastron referme le tout. Il s'allume : c'est bon signe."
+     }
+    ],
+    "stand": {
+     "model": "robots/robot_stand",
+     "at": [
+      0,
+      0.94,
+      -0.1
+     ],
+     "scale": 0.94
+    }
+   }
+  ]
+ }
+}

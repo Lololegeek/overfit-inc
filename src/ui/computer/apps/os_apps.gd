@@ -22,6 +22,7 @@ const ROBOFAB: StringName = &"robofab"
 const AGENTOPS: StringName = &"agentops"
 const PERSONA: StringName = &"persona"
 const BIDULE: StringName = &"bidule"
+const MONTE_TOUT: StringName = &"monte_tout"
 
 
 static func all() -> Array[OsApp]:
@@ -52,6 +53,8 @@ static func all() -> Array[OsApp]:
 				Color(0.66, 0.5, 0.98), Vector2(980, 720), HostingPage),
 		OsApp.new(MATOS, "Matos", "Acheter son matériel, ses lieux, son datacenter", "HW",
 				Color(0.98, 0.56, 0.3), Vector2(980, 760), InfraPage),
+		OsApp.new(MONTE_TOUT, "Monte-Tout", "Le magasin de composants : PC, serveurs et robots à monter", "KIT",
+				Color(1.0, 0.82, 0.3), Vector2(1000, 800), BuildShopPage),
 		OsApp.new(LINKEDOUT, "LinkedOut", "Embaucher (et parfois regretter)", "in",
 				Color(0.36, 0.62, 1.0), Vector2(900, 760), StaffPage),
 		OsApp.new(PITCHR, "Pitchr", "Lever des fonds et entrer en Bourse", "$",

@@ -20,6 +20,8 @@ var rental: Rental = null
 var site_id: StringName = &""
 ## Prix payé pour un serveur acheté (0 pour le PC du garage et les locations).
 var purchase_cents: int = 0
+## Risque de panne selon les composants et le soin du montage (1 : normal).
+var fail_factor: float = 1.0
 ## Raison de la panne du jour (vide si la machine tourne). Posée pendant la
 ## clôture de la journée, avant le règlement des contrats.
 var down_reason: String = ""

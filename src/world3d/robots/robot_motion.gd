@@ -9,7 +9,7 @@ extends RefCounted
 static func animate(body: Node3D, look: StringName, clock: float, speed: float, still: bool = false) -> void:
 	match look:
 		&"drone":
-			for rotor: Node in body.find_children("Rotor", "MeshInstance3D", true, false):
+			for rotor: Node in body.find_children("Rotor*", "Node3D", true, false):
 				(rotor as Node3D).rotation.y = clock * 40.0
 			body.rotation.z = sin(clock * 1.3) * 0.06
 		&"wheels":

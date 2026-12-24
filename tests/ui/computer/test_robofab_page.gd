@@ -40,6 +40,12 @@ func test_design_then_build_a_robot() -> void:
 	var robots: Robots = _session().company.robots
 	assert_eq(robots.lines.size(), 1, "La gamme est créée avec le premier corps et le meilleur cerveau.")
 	var line: RobotLine = robots.lines[0]
+	assert_null(window.find_child("Build_%d_1" % line.id, true, false), "La chaîne attend un prototype.")
+	(window.find_child("Prototype_%d" % line.id, true, false) as Button).pressed.emit()
+	assert_not_null(_session().company.workshop.order_for_line(line.id), "Le kit part à l'établi.")
+	line.prototype = true
+	_session().changed.emit()
+	await wait_process_frames(2)
 	var build: Button = window.find_child("Build_%d_1" % line.id, true, false) as Button
 	assert_not_null(build)
 	build.pressed.emit()

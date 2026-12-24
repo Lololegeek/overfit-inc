@@ -17,6 +17,14 @@ const VOLUMES: Dictionary[StringName, float] = {
 	&"trophy": -5.0,
 	&"error": -16.0,
 	&"unlock": -6.0,
+	&"part_pick": -14.0,
+	&"part_snap": -7.0,
+	&"part_click": -9.0,
+	&"part_press": -9.0,
+	&"screw": -12.0,
+	&"paste": -12.0,
+	&"pc_on": -7.0,
+	&"pc_fail": -8.0,
 }
 const PLAYERS: int = 6
 const REPEAT_GAP_MS: int = 180

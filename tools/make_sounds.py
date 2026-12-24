@@ -2,7 +2,8 @@
 licence à suivre) dans assets/audio/ : ambiance de rue, feu qui crépite,
 boucle du DJ du squat, klaxon, moteur, cri de chute, choc au sol, alarme de voiture et envol de pigeons,
 plus les retours du jeu : clics et fenêtres du PC, notification, encaissement,
-objectif, trophée, erreur, appli débloquée, pas du joueur et souffle des serveurs.
+objectif, trophée, erreur, appli débloquée, pas du joueur et souffle des serveurs,
+et l'établi : pièces, vis, pâte thermique, mise sous tension.
 
     python tools/make_sounds.py
 
@@ -359,6 +360,96 @@ def hum() -> np.ndarray:
     return normalize(make_loop(mains + fans + whine, 0.5), 0.5)
 
 
+# --- Établi : pièces, vis, pâte thermique et mise sous tension -----------------
+
+def part_pick() -> np.ndarray:
+    """Pièce prise en main : léger frottement."""
+    local = np.random.default_rng(301)
+    t = seconds(0.12)
+    return normalize(bandpass(local.standard_normal(len(t)), 900.0, 4200.0) * np.hanning(len(t)), 0.4)
+
+
+def clack(seed: int, pitch: float, body: float) -> np.ndarray:
+    """Plastique et métal qui s'emboîtent : choc sec puis petite résonance."""
+    local = np.random.default_rng(seed)
+    t = seconds(0.18)
+    hit = highpass(local.standard_normal(len(t)), 1500.0) * np.exp(-t * 170.0)
+    ring = (np.sin(2 * np.pi * pitch * t) + 0.5 * np.sin(2 * np.pi * pitch * 2.31 * t)) * np.exp(-t * 60.0) * 0.5
+    low = np.sin(2 * np.pi * body * t) * np.exp(-t * 45.0) * 0.8
+    return hit + ring + low
+
+
+def part_snap() -> np.ndarray:
+    """Pièce en place : double « clac »."""
+    out = np.zeros(int(0.3 * RATE))
+    place(out, clack(302, 1250.0, 170.0) * 0.7, 0.0)
+    place(out, clack(303, 1650.0, 210.0), 0.055)
+    return normalize(out, 0.6)
+
+
+def part_click() -> np.ndarray:
+    """Point de fixation terminé : clic net."""
+    return normalize(clack(304, 2300.0, 320.0)[: int(0.1 * RATE)], 0.5)
+
+
+def part_press() -> np.ndarray:
+    """Pièce qu'on enfonce : grincement de connecteur."""
+    local = np.random.default_rng(305)
+    t = seconds(0.45)
+    grain = bandpass(local.standard_normal(len(t)), 500.0, 2600.0)
+    grain *= 0.4 + 0.6 * (signal.sawtooth(2 * np.pi * 34.0 * t) > 0)
+    return normalize(grain * envelope(len(t), 0.05, 0.15), 0.45)
+
+
+def screw() -> np.ndarray:
+    """Tournevis à cliquet : une rafale de petits crans."""
+    out = np.zeros(int(0.6 * RATE))
+    local = np.random.default_rng(306)
+    for index in range(13):
+        t = seconds(0.02)
+        tick = bandpass(local.standard_normal(len(t)), 1800.0, 6000.0) * np.exp(-t * 260.0)
+        place(out, tick * (0.7 + 0.3 * local.random()), 0.02 + index * 0.042)
+    return normalize(out, 0.5)
+
+
+def paste() -> np.ndarray:
+    """Seringue de pâte thermique : bruit humide, un peu gênant."""
+    local = np.random.default_rng(307)
+    t = seconds(0.7)
+    wobble = 500.0 + 350.0 * np.sin(2 * np.pi * 9.0 * t) * np.sin(2 * np.pi * 2.3 * t)
+    wet = np.sin(2 * np.pi * np.cumsum(wobble) / RATE) * 0.3
+    wet += bandpass(local.standard_normal(len(t)), 300.0, 1600.0) * 0.6
+    gate = 0.35 + 0.65 * np.abs(np.sin(2 * np.pi * 6.0 * t + np.sin(2 * np.pi * 1.7 * t) * 2.0))
+    return normalize(wet * gate * envelope(len(t), 0.05, 0.2), 0.45)
+
+
+def pc_on() -> np.ndarray:
+    """La machine démarre : relais, « bip » du BIOS, ventilateurs qui montent."""
+    local = np.random.default_rng(308)
+    out = np.zeros(int(2.2 * RATE))
+    place(out, clack(309, 700.0, 110.0) * 0.5, 0.0)
+    t = seconds(2.1)
+    spin = np.clip(t / 1.2, 0.0, 1.0)
+    fans = bandpass(local.standard_normal(len(t)), 220.0, 1900.0) * spin ** 2 * 0.35
+    fans += np.sin(2 * np.pi * np.cumsum(60.0 + 160.0 * spin) / RATE) * spin * 0.12
+    place(out, fans * envelope(len(t), 0.05, 0.7), 0.05)
+    beep = seconds(0.14)
+    place(out, np.sin(2 * np.pi * 1046.5 * beep) * envelope(len(beep), 0.004, 0.03) * 0.45, 0.55)
+    return normalize(out, 0.6)
+
+
+def pc_fail() -> np.ndarray:
+    """L'essai rate : claquement électrique, grésillement et silence gêné."""
+    local = np.random.default_rng(310)
+    out = np.zeros(int(1.1 * RATE))
+    place(out, highpass(local.standard_normal(int(0.03 * RATE)), 900.0) * 1.2, 0.0)
+    t = seconds(0.5)
+    buzz = signal.square(2 * np.pi * 100.0 * t) * bandpass(local.standard_normal(len(t)), 1200.0, 7000.0)
+    place(out, buzz * (local.random(len(t)) > 0.35) * np.exp(-t * 6.0) * 0.6, 0.03)
+    place(out, glide(520.0, 70.0, 0.5) * 0.35, 0.3)
+    return normalize(out, 0.55)
+
+
 if __name__ == "__main__":
     for sound_name, maker in [("city_loop", city), ("fire_loop", fire), ("dj_loop", dj), ("horn", horn),
                               ("engine_loop", engine), ("scream", scream), ("thud", thud), ("car_alarm", car_alarm),
@@ -366,5 +457,8 @@ if __name__ == "__main__":
                               ("ui_close", ui_close), ("notify", notify), ("cash", cash), ("goal", goal),
                               ("trophy", trophy), ("error", error), ("unlock", unlock),
                               ("step_a", lambda: step(201)), ("step_b", lambda: step(202)),
-                              ("step_c", lambda: step(203)), ("hum_loop", hum)]:
+                              ("step_c", lambda: step(203)), ("hum_loop", hum),
+                              ("part_pick", part_pick), ("part_snap", part_snap), ("part_click", part_click),
+                              ("part_press", part_press), ("screw", screw), ("paste", paste),
+                              ("pc_on", pc_on), ("pc_fail", pc_fail)]:
         write(sound_name, maker())

@@ -204,6 +204,15 @@ nouveaux abonnés = vendus × activation
 
 `q` est la qualité du modèle servi par la machine de l'assistant.
 
+## Atelier de montage (`BuildPlanner`, `WorkOrder`, `WorkshopDesk`, `data/components.json`, `data/blueprints.json`)
+
+- Prix d'une machine : `GPU × quantité × multiplicateur d'événement + somme des composants`. Le kit conseillé vaut 450 €, l'ancien prix du châssis.
+- Prix d'un prototype de robot : `prix du corps + écarts des composants` (batterie et module cerveau standard : 0 €).
+- Alimentation : `puissance ≥ (80 W + CPU + GPU × quantité) × 1,15`. Socket et type de RAM doivent être les mêmes partout.
+- Risque de panne de la machine : `risque du GPU × quantité × produit des « fail » des composants × pâte thermique`. Pâte : ×1,15 sous 30 % de la dose, ×1,08 au-dessus de 72 %. Pour un robot, ce produit multiplie les bêtises de toute la gamme.
+- Pièce morte à l'arrivée : tirage `doa` à la commande, découverte à l'essai, échangée sans frais.
+- Annulation : 60 % du prix rendu. Stagiaire : +150 € et risque ×1,15, seulement après un premier montage du même type à la main.
+
 ## Équilibrage vérifié (`tests/sim/balance/test_balance.gd`)
 
 Un joueur automatique prudent (il évite l'hébergeur qui tombe en panne, ne signe que ce qui tient, entraîne des fine-tunings) joue 360 jours sur trois graines. Il doit survivre, atteindre au moins Scale-up, sortir un modèle maison, valider 8 objectifs et ne pas gagner avant le jour 150. Relevé actuel : Hyperscaler vers le jour 120, victoire au jour 180 sur une graine, pas encore sur les deux autres au bout d'un an.

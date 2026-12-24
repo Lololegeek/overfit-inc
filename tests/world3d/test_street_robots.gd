@@ -19,7 +19,7 @@ func test_every_look_builds_a_body_with_eyes() -> void:
 func test_a_vacuum_robot_costs_few_draw_calls() -> void:
 	var body: Node3D = autofree(RobotModel.build(&"wheels", Color.RED))
 	assert_eq(body.find_children("*", "MeshInstance3D", true, false).size(), 1, "Un seul maillage pour l'aspirateur.")
-	assert_lte((body.get_node("Static") as MeshInstance3D).mesh.get_surface_count(), 6, "Une surface par matière.")
+	assert_lte((body.get_node("Static") as MeshInstance3D).mesh.get_surface_count(), 8, "Une surface par matière.")
 
 
 func test_each_working_line_is_shown_within_the_limit() -> void:

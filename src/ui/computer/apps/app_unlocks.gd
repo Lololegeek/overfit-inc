@@ -42,6 +42,8 @@ static func in_use(app_id: StringName, company: Company) -> bool:
 			return company.staff.size() > 0
 		&"matos":
 			return not company.bought_servers().is_empty()
+		&"monte_tout":
+			return in_use(&"matos", company) or in_use(&"robofab", company) or not company.workshop.orders.is_empty()
 		&"lab":
 			return company.lab.is_busy() or not company.lab.models.is_empty()
 		&"agentops":

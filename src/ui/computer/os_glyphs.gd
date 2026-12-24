@@ -36,6 +36,8 @@ static func draw(canvas: CanvasItem, glyph: StringName, s: float, tint: Color) -
 			_rack(canvas, s, shade)
 		&"matos":
 			_crate(canvas, s, shade)
+		&"monte_tout":
+			_screwdriver(canvas, s, shade)
 		&"linkedout":
 			_person(canvas, s)
 		&"pitchr":
@@ -193,6 +195,16 @@ static func _rack(canvas: CanvasItem, s: float, shade: Color) -> void:
 		_round_rect(canvas, Rect2(0.2, y, 0.6, 0.17), s, 0.04, INK)
 		canvas.draw_circle(P(0.3, y + 0.085, s), s * 0.03, shade)
 		_line(canvas, Vector2(0.45, y + 0.085), Vector2(0.7, y + 0.085), s, shade, 0.03)
+
+
+## Tournevis en diagonale et tête de vis.
+static func _screwdriver(canvas: CanvasItem, s: float, shade: Color) -> void:
+	canvas.draw_line(P(0.3, 0.7, s), P(0.55, 0.45, s), INK, s * 0.075, true)
+	canvas.draw_line(P(0.55, 0.45, s), P(0.78, 0.22, s), INK, s * 0.2, true)
+	canvas.draw_line(P(0.62, 0.38, s), P(0.72, 0.28, s), shade, s * 0.05, true)
+	canvas.draw_circle(P(0.27, 0.73, s), s * 0.13, INK)
+	canvas.draw_line(P(0.21, 0.79, s), P(0.33, 0.67, s), shade, s * 0.04, true)
+	canvas.draw_line(P(0.21, 0.67, s), P(0.33, 0.79, s), shade, s * 0.04, true)
 
 
 static func _crate(canvas: CanvasItem, s: float, shade: Color) -> void:

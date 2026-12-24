@@ -93,9 +93,9 @@
     },
     {
       "id": "first_server",
-      "how": "Au PC : Matos, montez un serveur dans le garage.",
+      "how": "Au PC : Monte-Tout. Puis montez la machine sur l'établi.",
       "title": "Monter son propre serveur",
-      "description": "Marre des loyers ? Ouvrez Matos et montez un serveur à vous. Le garage a de la place, si on pousse le vélo.",
+      "description": "Marre des loyers ? Commandez des pièces dans Monte-Tout et montez votre serveur sur l'établi. Le garage a de la place, si on pousse le vélo.",
       "condition": {
         "type": "servers_built",
         "value": 1

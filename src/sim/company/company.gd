@@ -46,6 +46,8 @@ var funding: Funding
 var products: Products
 ## Atelier de robots : gammes conçues par le joueur et leurs flottes.
 var robots: Robots
+## Établi du garage : machines et prototypes à monter soi-même.
+var workshop: Workshop
 ## Agents IA lancés depuis AgentOps.
 var agents: AgentTeam
 ## Assistants IA et gadgets IA vendus au grand public (Persona, Bidule).
@@ -89,6 +91,7 @@ static func create(game_data: GameData, seed_value: int) -> Company:
 	company.street = StreetMarket.create(seed_value)
 	company.products = Products.create(game_data.products, seed_value)
 	company.robots = Robots.create(seed_value)
+	company.workshop = Workshop.create(game_data.workshop, seed_value)
 	company.agents = AgentTeam.create(seed_value)
 	company.store = ConsumerStore.create(seed_value)
 	company.feed = Feed.create(seed_value)
@@ -257,7 +260,7 @@ func site_used(site_id: StringName) -> int:
 	for deployment: Deployment in _deployments:
 		if deployment.site_id == site_id and not deployment.is_rented():
 			count += 1
-	return count
+	return count + workshop.reserved_on(site_id)
 
 
 ## PUE du lieu d'une machine (1 pour une location : l'électricité est dans le loyer).
@@ -289,8 +292,8 @@ func buy_site(site_id: StringName, tick: int) -> String:
 	return ""
 
 
-## Achète et monte un serveur de `count` GPU dans un lieu possédé.
-func build_server(site_id: StringName, gpu_id: StringName, count: int, day: int, tick: int) -> String:
+## Pourquoi ce serveur ne peut pas aller dans ce lieu (vide si tout va bien).
+func server_refusal(site_id: StringName, gpu_id: StringName, count: int) -> String:
 	var site: SiteDef = data.infra.find_site(site_id)
 	if site == null or not infra.owns(site_id):
 		return "Il faut d'abord posséder ce lieu."
@@ -306,15 +309,32 @@ func build_server(site_id: StringName, gpu_id: StringName, count: int, day: int,
 		return "%s est réservé au palier « %s »." % [gpu.name, data.tiers.at(needed_tier).name]
 	if site_used(site_id) >= site.slots:
 		return "%s est plein (%d serveur%s)." % [site.name, site.slots, "s" if site.slots > 1 else ""]
+	return ""
+
+
+## Achète un serveur de `count` GPU déjà monté dans un lieu possédé. Le joueur,
+## lui, passe par l'atelier (`WorkshopDesk`).
+func build_server(site_id: StringName, gpu_id: StringName, count: int, day: int, tick: int) -> String:
+	var refusal: String = server_refusal(site_id, gpu_id, count)
+	if not refusal.is_empty():
+		return refusal
+	var gpu: GpuSpec = data.gpus.find(gpu_id)
 	var price: int = server_price_cents(gpu, count, day)
 	if not ledger.can_afford(price):
 		return "Pas assez d'argent : il faut %s." % Money.format(price)
-	var deployment: Deployment = ServerShop.build(infra, site, gpu, count, price)
+	var deployment: Deployment = add_server(site_id, gpu, count, price)
 	ledger.debit(price, &"infra", "Matériel : %s" % deployment.name, tick)
 	stats.invested_cents += price
+	return ""
+
+
+## Branche une machine finie (déjà payée) dans un lieu.
+func add_server(site_id: StringName, gpu: GpuSpec, count: int, price_cents: int, fail_factor: float = 1.0) -> Deployment:
+	var deployment: Deployment = ServerShop.build(infra, data.infra.find_site(site_id), gpu, count, price_cents)
+	deployment.fail_factor = fail_factor
 	_deployments.append(deployment)
 	stats.servers_built += 1
-	return ""
+	return deployment
 
 
 ## Revend un serveur acheté (à moitié prix, le marché de l'occasion est cruel).

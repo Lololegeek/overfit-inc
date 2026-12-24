@@ -18,6 +18,10 @@ var lost: int = 0
 var earned_cents: int = 0
 var last_revenue_cents: int = 0
 var last_success: float = 0.0
+## Prototype monté à l'établi : la chaîne peut le copier.
+var prototype: bool = false
+## Soin du prototype : multiplie les bêtises de toute la gamme (1 : normal).
+var care: float = 1.0
 
 
 func building() -> int:
@@ -29,7 +33,7 @@ func to_dict() -> Dictionary:
 		"id": id, "name": name, "chassis": String(chassis_id), "job": String(job_id),
 		"model": String(model_id), "quant": String(quant_id), "units": units, "pending": pending.duplicate(),
 		"lost": lost, "earned_cents": earned_cents, "last_revenue_cents": last_revenue_cents,
-		"last_success": last_success,
+		"last_success": last_success, "prototype": prototype, "care": care,
 	}
 
 
@@ -48,4 +52,8 @@ static func from_dict(data: Dictionary) -> RobotLine:
 	line.earned_cents = SaveRead.int_of(data, "earned_cents")
 	line.last_revenue_cents = SaveRead.int_of(data, "last_revenue_cents")
 	line.last_success = SaveRead.float_of(data, "last_success")
+	# Avant l'atelier, une gamme qui avait des robots était déjà au point.
+	var proven: bool = line.units > 0 or line.building() > 0 or line.lost > 0 or line.earned_cents > 0
+	line.prototype = SaveRead.bool_of(data, "prototype", proven)
+	line.care = SaveRead.float_of(data, "care", 1.0)
 	return line

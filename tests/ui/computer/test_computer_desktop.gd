@@ -289,15 +289,28 @@ func test_lab_starts_then_cancels_a_training_run() -> void:
 	assert_false(session.company.lab.is_busy())
 
 
-func test_matos_builds_a_server_in_the_garage() -> void:
+func test_monte_tout_sends_a_kit_to_the_workbench() -> void:
 	var session: GameSession = _main.get_node("GameSession") as GameSession
-	var window: OsWindow = _overlay().open_app(OsApps.MATOS)
-	var build: Button = window.find_child("Build", true, false) as Button
-	assert_not_null(build, "L'atelier propose de monter un serveur.")
-	build.pressed.emit()
-	assert_eq(session.company.bought_servers().size(), 1)
+	session.company.ledger.credit(1_000_000, &"test", "test", 0)
+	var matos: OsWindow = _overlay().open_app(OsApps.MATOS)
+	var link: Button = matos.find_child("OpenMonteTout", true, false) as Button
+	assert_not_null(link, "Matos renvoie vers Monte-Tout.")
+	link.pressed.emit()
 	await wait_process_frames(2)
-	assert_not_null(window.find_child("Site_garage", true, false))
+	var window: OsWindow = _overlay().open_app(OsApps.MONTE_TOUT)
+	(window.find_child("Open_psu", true, false) as Button).pressed.emit()
+	await wait_process_frames(2)
+	(window.find_child("Pick_psu_1200", true, false) as Button).pressed.emit()
+	await wait_process_frames(2)
+	var order: Button = window.find_child("Order", true, false) as Button
+	assert_false(order.disabled, "Le kit conseillé est compatible.")
+	order.pressed.emit()
+	assert_eq(session.company.workshop.orders.size(), 1)
+	assert_eq(session.company.workshop.active().picks[&"psu"], &"psu_1200", "Le choix du joueur est respecté.")
+	assert_eq(session.company.bought_servers().size(), 0, "Rien ne tourne avant le montage.")
+	await wait_process_frames(2)
+	assert_not_null(window.find_child("Order_%d" % session.company.workshop.active().id, true, false))
+	assert_true((window.find_child("Delegate", true, false) as Button).disabled, "Le stagiaire attend un exemple.")
 
 
 func test_linkedout_hires_a_candidate() -> void:

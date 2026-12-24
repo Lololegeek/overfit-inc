@@ -9,6 +9,7 @@ static func encode(deployment: Deployment) -> Dictionary:
 		"id": String(deployment.id), "name": deployment.name, "gpu": String(deployment.gpu.id),
 		"gpu_count": deployment.gpu_count, "model_id": String(deployment.model_id), "quant_id": String(deployment.quant_id),
 		"site_id": String(deployment.site_id), "purchase_cents": deployment.purchase_cents,
+		"fail_factor": deployment.fail_factor,
 	}
 	if deployment.rental != null:
 		var rental: Rental = deployment.rental
@@ -31,6 +32,7 @@ static func decode(data: Dictionary, gpus: GpuCatalog) -> Deployment:
 	deployment.quant_id = SaveRead.id(data, "quant_id")
 	deployment.site_id = SaveRead.id(data, "site_id")
 	deployment.purchase_cents = SaveRead.int_of(data, "purchase_cents")
+	deployment.fail_factor = SaveRead.float_of(data, "fail_factor", 1.0)
 	if data.has("rental"):
 		var raw: Dictionary = SaveRead.dict(data, "rental")
 		var rental: Rental = Rental.new(SaveRead.id(raw, "provider_id"), SaveRead.id(raw, "offer_id"),

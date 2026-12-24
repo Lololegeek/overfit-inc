@@ -59,7 +59,9 @@ static func _actions(session: GameSession, line: RobotLine, chassis: RobotChassi
 			on_message.call(error if not error.is_empty() else "« %s » change de métier." % line.name, not error.is_empty()))
 		footer.add_child(jobs)
 	footer.add_child(OsStyle.spacer())
-	for count: int in BATCHES:
+	if not line.prototype and not session.company.sandbox:
+		footer.add_child(_prototype_button(session, line, chassis, on_message))
+	for count: int in BATCHES if line.prototype or session.company.sandbox else [] as Array[int]:
 		var price: String = Money.format(chassis.price_cents * count) if chassis != null else ""
 		var build: Button = OsStyle.button("+%d (%s)" % [count, price], count == 1)
 		build.name = "Build_%d_%d" % [line.id, count]
@@ -75,3 +77,22 @@ static func _actions(session: GameSession, line: RobotLine, chassis: RobotChassi
 				not error.is_empty()))
 	footer.add_child(scrap)
 	return footer
+
+
+## Tant que le prototype n'est pas monté à l'établi, la chaîne n'a rien à copier.
+static func _prototype_button(session: GameSession, line: RobotLine, chassis: RobotChassis, on_message: Callable) -> Button:
+	var workshop: Workshop = session.company.workshop
+	var button: Button = OsStyle.button("Prototype en cours sur l'établi", true)
+	button.name = "Prototype_%d" % line.id
+	button.disabled = workshop.order_for_line(line.id) != null
+	var plan: BlueprintDef = workshop.settings.blueprint_for_look(chassis.look) if chassis != null else null
+	if button.disabled or plan == null:
+		return button
+	var picks: Dictionary[StringName, StringName] = BuildPlanner.default_picks(workshop.settings, plan, null, 0)
+	button.text = "Commander le prototype (%s)" % Money.format(WorkshopDesk.prototype_price_cents(session.company, chassis, picks))
+	button.tooltip_text = "Kit standard, livré sur l'établi du garage : à vous de le monter. Pour choisir les pièces, passez par Monte-Tout."
+	button.pressed.connect(func() -> void:
+		var error: String = session.order_prototype(line.id, picks)
+		on_message.call(error if not error.is_empty() else "Le kit de « %s » vous attend sur l'établi. Comptez les vis avant." % line.name,
+				not error.is_empty()))
+	return button

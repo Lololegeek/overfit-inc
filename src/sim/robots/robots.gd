@@ -248,7 +248,7 @@ func _work(company: Company, line: RobotLine, tick: int, report: DayReport) -> v
 
 func _maybe_incident(company: Company, line: RobotLine, job: RobotJob, chassis: RobotChassis,
 		success: float, tick: int, report: DayReport) -> void:
-	var weight: float = (1.0 + 2.0 * (1.0 - success)) * clampf(line.units / 5.0, 0.4, 2.0) * company.street.robot_factor()
+	var weight: float = (1.0 + 2.0 * (1.0 - success)) * clampf(line.units / 5.0, 0.4, 2.0) * company.street.robot_factor() * line.care
 	for incident: RobotIncident in job.incidents:
 		if not rng.chance(minf(0.6, incident.chance * weight)):
 			continue

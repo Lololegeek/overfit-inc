@@ -36,7 +36,8 @@ static func roll_failures(deployments: Array[Deployment], settings: InfraSetting
 	for deployment: Deployment in deployments:
 		if not deployment.is_bought():
 			continue
-		var chance: float = clampf(deployment.gpu.failure_rate_per_day * deployment.gpu_count * chance_multiplier, 0.0, 0.9)
+		var chance: float = clampf(deployment.gpu.failure_rate_per_day * deployment.gpu_count
+				* deployment.fail_factor * chance_multiplier, 0.0, 0.9)
 		if chance <= 0.0 or not infra.rng.chance(chance):
 			continue
 		var reason: String = Provider.pick_line(settings.failure_lines, infra.rng)

@@ -92,8 +92,29 @@ func buy_site(site_id: StringName) -> String:
 	return _notify(company.buy_site(site_id, time.clock.tick()))
 
 
-func build_server(site_id: StringName, gpu_id: StringName, count: int) -> String:
-	return _notify(company.build_server(site_id, gpu_id, count, time.clock.day(), time.clock.tick()))
+func order_machine(site_id: StringName, gpu_id: StringName, count: int, form: StringName, picks: Dictionary[StringName, StringName]) -> String:
+	return _notify(WorkshopDesk.order_machine(company, site_id, gpu_id, count, form, picks, time.clock.day(), time.clock.tick()))
+
+
+func order_prototype(line_id: int, picks: Dictionary[StringName, StringName]) -> String:
+	return _notify(WorkshopDesk.order_prototype(company, line_id, picks, time.clock.tick()))
+
+
+func deliver_order(order_id: int) -> String:
+	return _notify(WorkshopDesk.deliver(company, order_id))
+
+
+func cancel_order(order_id: int) -> String:
+	return _notify(WorkshopDesk.cancel(company, order_id, time.clock.tick()))
+
+
+func bring_order(order_id: int) -> void:
+	company.workshop.bring(order_id)
+	_notify("")
+
+
+func delegate_server(site_id: StringName, gpu_id: StringName, count: int) -> String:
+	return _notify(WorkshopDesk.delegate(company, site_id, gpu_id, count, time.clock.day(), time.clock.tick()))
 
 
 func sell_server(deployment_id: StringName) -> String:
@@ -137,7 +158,7 @@ func design_robot(name: String, chassis_id: StringName, job_id: StringName, mode
 
 
 func build_robots(line_id: int, count: int) -> String:
-	return _notify(company.robots.build(company, line_id, count, time.clock.day(), time.clock.tick()))
+	return _notify(WorkshopDesk.build_robots(company, line_id, count, time.clock.day(), time.clock.tick()))
 
 
 func set_robot_job(line_id: int, job_id: StringName) -> String:
