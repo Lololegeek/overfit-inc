@@ -3,6 +3,8 @@ extends GutTest
 ## de morceaux, mais les peintures, vitres et affiches restent à part.
 
 const CAR: String = "res://assets/models/street/parked_car.glb"
+## Modèle encore découpé en nombreux morceaux (boutons, grilles, porte).
+const STOVE: String = "res://assets/models/street/shop/kitchen_stove.glb"
 
 
 func _raw_pieces(path: String) -> int:
@@ -15,9 +17,13 @@ func _raw_pieces(path: String) -> int:
 	return count
 
 
-func test_a_parked_car_has_fewer_pieces_but_keeps_its_paint() -> void:
+func test_a_model_in_many_parts_ends_with_fewer_pieces() -> void:
+	assert_lt(ModelCache.pieces(STOVE).size(), _raw_pieces(STOVE), "les petits morceaux sont fusionnés")
+
+
+func test_a_parked_car_keeps_its_paint() -> void:
 	var pieces: Array = ModelCache.pieces(CAR)
-	assert_lt(pieces.size(), _raw_pieces(CAR), "les petits morceaux sont fusionnés")
+	assert_lte(pieces.size(), _raw_pieces(CAR), "la fusion n'ajoute pas de morceaux")
 	var painted: int = 0
 	for piece: ModelCache.Piece in pieces:
 		painted += piece.paint_surfaces.size()
