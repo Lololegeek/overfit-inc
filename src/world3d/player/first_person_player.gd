@@ -6,6 +6,8 @@ extends CharacterBody3D
 ## un point de vue) et être verrouillé pendant le sommeil ou un menu.
 
 signal focus_changed(prompt: String)
+## Le joueur vient d'être déplacé d'un coup (porte, sortie de voiture).
+signal teleported
 
 enum State { WALKING, SEATED, LOCKED, DRIVING }
 
@@ -33,6 +35,7 @@ var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var _bob_time: float = 0.0
 var _camera_rest: Vector3 = Vector3.ZERO
 var _tween: Tween = null
+var _anchor: Node3D = null
 var _look_enabled_frame: int = 0
 var _saved_layers: Vector2i = Vector2i(1, 1)
 ## Main du joueur : ramasser et lancer les objets libres.
@@ -87,6 +90,16 @@ func make_camera_current() -> void:
 	_camera.make_current()
 
 
+## En VR, la tête du joueur est celle du casque : le corps se tourne vers là où
+## il regarde et la caméra du jeu (visée, son, ce que voient les passants) suit.
+func see_through(headset: Transform3D) -> void:
+	if _state != State.DRIVING:
+		var ahead: Vector3 = -headset.basis.z
+		if absf(ahead.y) < 0.9:
+			rotation.y = atan2(-ahead.x, -ahead.z)
+	_camera.global_transform = headset
+
+
 ## Déplace le joueur d'un coup (passage d'une porte) et l'oriente : `yaw`
 ## en radians, 0 regarde vers -z.
 func teleport(target: Vector3, yaw: float) -> void:
@@ -95,6 +108,7 @@ func teleport(target: Vector3, yaw: float) -> void:
 	rotation.y = yaw
 	_head.rotation.x = 0.0
 	velocity = Vector3.ZERO
+	teleported.emit()
 
 
 ## À appeler quand la souris vient d'être capturée.
@@ -116,11 +130,17 @@ func sit_at(anchor: Node3D) -> void:
 	if _state != State.WALKING:
 		return
 	_state = State.SEATED
+	_anchor = anchor
 	_set_focus(null)
 	var start: Transform3D = _camera.global_transform
 	_camera.top_level = true
 	_camera.global_transform = start
 	_animate_camera_to(anchor.global_transform)
+
+
+## Point de vue où le joueur est assis.
+func seat_anchor() -> Node3D:
+	return _anchor if _state == State.SEATED else null
 
 
 ## Relève le joueur : la caméra revient dans la tête.

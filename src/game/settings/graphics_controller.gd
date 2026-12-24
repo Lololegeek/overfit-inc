@@ -33,7 +33,7 @@ func toggle_fullscreen() -> void:
 func setup(scene_root: Node, environment: Environment) -> void:
 	_scene_root = scene_root
 	_environment = environment
-	_settings = store.load_or_default(is_mobile())
+	_settings = store.load_or_default(is_mobile() or VrMode.active)
 	_apply()
 
 
@@ -62,4 +62,5 @@ func apply_to(root: Node) -> void:
 
 
 func _apply() -> void:
-	GraphicsApplier.apply(_settings, _scene_root.get_viewport(), _scene_root, _environment)
+	var viewport: Viewport = VrMode.eyes if VrMode.active else _scene_root.get_viewport()
+	GraphicsApplier.apply(_settings, viewport, _scene_root, _environment)

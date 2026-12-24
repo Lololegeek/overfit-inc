@@ -10,6 +10,8 @@ var intro: PackedStringArray = []
 var steps: Array[PrologueStep] = []
 var outro_title: String
 var outro_text: String
+## Le même, dans le casque.
+var outro_hand_text: String
 
 
 static func load_file(reader: DataReader, path: String = DEFAULT_PATH) -> PrologueCatalog:
@@ -26,6 +28,7 @@ static func load_file(reader: DataReader, path: String = DEFAULT_PATH) -> Prolog
 		catalog.steps.append(step)
 	catalog.outro_title = reader.read_string(data, "outro_title", path)
 	catalog.outro_text = reader.read_string(data, "outro_text", path)
+	catalog.outro_hand_text = reader.read_optional_string(data, "outro_hand_text", path, catalog.outro_text)
 	if catalog.steps.is_empty():
 		reader.add_error(path, "il faut au moins une étape")
 	return catalog

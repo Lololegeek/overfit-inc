@@ -29,6 +29,7 @@ var tools: BenchTools = BenchTools.new()
 var stage: AssemblyStage = null
 var _session: GameSession
 var _is_open: bool = false
+var _by_hand: bool = false
 var _shown_id: int = -1
 var _spot: Interactable = Interactable.new()
 var _lamp: SpotLight3D = SpotLight3D.new()
@@ -119,6 +120,17 @@ func open(from: Camera3D) -> bool:
 	return true
 
 
+## En VR, pas de caméra ni de souris : on est debout devant l'établi et les
+## mains travaillent directement (voir VrBench).
+func open_by_hand() -> void:
+	if _is_open or stage == null:
+		return
+	_is_open = true
+	_by_hand = true
+	hud.open()
+	hud.refresh(stage.order, _session.company.workshop.orders.size())
+
+
 func close() -> void:
 	if not _is_open:
 		return
@@ -127,6 +139,10 @@ func close() -> void:
 	controls.drop()
 	controls.enabled = false
 	hud.close()
+	if _by_hand:
+		_by_hand = false
+		tools.put_away()
+		return
 	closed.emit()
 
 
@@ -181,18 +197,18 @@ static func empty_line(rng: RandomNumberGenerator) -> String:
 
 
 func _input(event: InputEvent) -> void:
-	if _is_open and (event.is_action_pressed(InputActions.PAUSE_MENU) or event.is_action_pressed("ui_cancel")):
+	if _is_open and not _by_hand and (event.is_action_pressed(InputActions.PAUSE_MENU) or event.is_action_pressed("ui_cancel")):
 		get_viewport().set_input_as_handled()
 		close()
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if _is_open and controls.handle(event):
+	if _is_open and not _by_hand and controls.handle(event):
 		get_viewport().set_input_as_handled()
 
 
 func _process(delta: float) -> void:
-	if not _is_open:
+	if not _is_open or _by_hand:
 		return
 	camera.advance(delta)
 	controls.advance(delta)
@@ -208,7 +224,7 @@ func _show_order(order: WorkOrder) -> void:
 	stage.part_placed.connect(func(_mount: MountDef) -> void: sounded.emit(&"part_snap"))
 	stage.point_done.connect(func(_mount: MountDef) -> void: sounded.emit(&"part_click"))
 	stage.advanced.connect(_on_advanced)
-	if _is_open:
+	if _is_open and not _by_hand:
 		controls.bind(stage, camera, tools)
 		camera.frame(stage.to_global(stage.focus()), stage.radius(), camera.global_transform)
 

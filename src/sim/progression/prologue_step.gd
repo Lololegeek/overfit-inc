@@ -6,9 +6,10 @@ extends RefCounted
 var id: StringName
 var title: String
 var text: String
-## Touches à l'ordinateur et gestes au téléphone.
+## Touches à l'ordinateur, gestes au téléphone, mains dans le casque.
 var hint: String
 var touch_hint: String
+var hand_hint: String
 ## Ce qu'il faut montrer : `board`, `computer`, `door`, `bed`, `app:<appli>` ou `none`.
 var target: StringName
 ## Événement qui termine l'étape (voir `PrologueDirector.EVENTS`).
@@ -26,6 +27,7 @@ static func from_dict(data: Dictionary, context: String, reader: DataReader) -> 
 	step.text = reader.read_string(data, "text", context)
 	step.hint = reader.read_string(data, "hint", context)
 	step.touch_hint = reader.read_optional_string(data, "touch_hint", context, step.hint)
+	step.hand_hint = reader.read_optional_string(data, "hand_hint", context, step.touch_hint)
 	step.target = StringName(reader.read_string(data, "target", context))
 	step.done = StringName(reader.read_string(data, "done", context))
 	step.board = reader.read_string(data, "board", context)

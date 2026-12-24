@@ -94,7 +94,8 @@ func skip() -> void:
 	_card.visible = false
 	if _time.speed() == TimeScale.Speed.PAUSED:
 		_time.set_speed(TimeScale.Speed.X1)
-	_hud.show_toast("Prologue passé : votre objectif est en haut à gauche, les niveaux dans l'appli Objectifs.")
+	_hud.show_toast("Prologue passé : votre objectif est %s, les niveaux dans l'appli Objectifs." %
+			("à votre poignet gauche" if VrMode.active else "en haut à gauche"))
 	_session.changed.emit()
 
 
@@ -176,7 +177,7 @@ func _complete() -> void:
 	_session.changed.emit()
 	if finished:
 		_stop()
-		_card.show_outro(catalog.outro_title, catalog.outro_text)
+		_card.show_outro(catalog.outro_title, catalog.outro_hand_text if VrMode.active else catalog.outro_text)
 		if _computer.visible or TouchInput.is_enabled():
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		return

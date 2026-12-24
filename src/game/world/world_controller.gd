@@ -249,6 +249,11 @@ func open_shop(shop_id: StringName) -> void:
 func open_bench() -> void:
 	if not _session.is_ready() or not _player.is_walking():
 		return
+	if VrMode.active:
+		# Dans le casque, s'approcher suffit : les mains font le reste.
+		if bench.stage == null:
+			_hud.show_toast(AssemblyBench.empty_line(_rng))
+		return
 	if not bench.open(get_viewport().get_camera_3d()):
 		_hud.show_toast(AssemblyBench.empty_line(_rng))
 		return

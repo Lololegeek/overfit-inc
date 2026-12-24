@@ -24,6 +24,8 @@ const SCREW_VERBS: PackedStringArray = ["Visser", "Serrer", "Serrer l'écrou"]
 
 var order: WorkOrder
 var _tint: Color = Color.WHITE
+## Plateau tournant sous la machine : on peut la présenter sous un autre angle.
+var _pivot: Node3D = Node3D.new()
 var _frame: Node3D
 var _slots: Dictionary[StringName, Node3D] = {}
 var _parts: Array[AssemblyPart] = []
@@ -51,7 +53,9 @@ func setup(work: WorkOrder, tint: Color = Color.WHITE) -> void:
 	_frame = Node3D.new()
 	_frame.name = "Frame"
 	_frame.transform = order.plan.frame
-	add_child(_frame)
+	_pivot.name = "Pivot"
+	add_child(_pivot)
+	_pivot.add_child(_frame)
 	_loose = Node3D.new()
 	_loose.name = "Loose"
 	add_child(_loose)
@@ -240,6 +244,19 @@ func is_powered() -> bool:
 	return _powered
 
 
+## Fait tourner la machine sur elle-même. Les pièces en vrac ne bougent pas.
+func turn(angle: float) -> void:
+	var middle: Vector3 = focus()
+	middle.y = 0.0
+	var turned: Transform3D = Transform3D(Basis(Vector3.UP, _pivot.rotation.y + angle), Vector3.ZERO)
+	turned.origin = middle - turned.basis * middle
+	_pivot.transform = turned
+	for point: Dictionary in open_points():
+		var marker: Node3D = _markers.get(point["key"])
+		if marker != null:
+			marker.global_transform = _facing(point["at"], point["axis"], marker.scale.x)
+
+
 # --- Fantômes -------------------------------------------------------------------
 
 func show_ghosts(part: AssemblyPart) -> void:
@@ -360,7 +377,7 @@ func _machine_box(whole: bool = false) -> AABB:
 func _to_stage(node: Node3D) -> Transform3D:
 	var result: Transform3D = node.transform
 	var parent: Node3D = node.get_parent() as Node3D
-	while parent != null and parent != self:
+	while parent != null and parent != _pivot:
 		result = parent.transform * result
 		parent = parent.get_parent() as Node3D
 	return result

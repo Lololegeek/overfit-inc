@@ -100,7 +100,7 @@ func show_step(index: int, total: int, step: PrologueStep, touch: bool) -> void:
 	_step_label.text = "Étape %d sur %d" % [index + 1, total]
 	_title.text = step.title
 	_text.text = step.text
-	_hint.text = step.touch_hint if touch else step.hint
+	_hint.text = step.hand_hint if VrMode.active else step.touch_hint if touch else step.hint
 	_fill_dots(index, total)
 	visible = true
 	UiKit.reveal(_panel, 0.0, 0.97)
@@ -124,6 +124,10 @@ func show_outro(title: String, text: String) -> void:
 func set_docked(value: bool) -> void:
 	_docked = value
 	_layout()
+
+
+func panel() -> Control:
+	return _panel
 
 
 func title_text() -> String:

@@ -144,6 +144,11 @@ func set_dents(count: int) -> void:
 		_body.scale.y = maxf(MIN_BODY_SCALE, 1.0 - DENT_SQUASH * float(dents))
 
 
+## La carrosserie, que la VR remplace par un habitacle quand on est dedans.
+func body() -> Node3D:
+	return _body
+
+
 func honk() -> void:
 	SoundLibrary.play_at(self, &"horn", Vector3(0, 0.8, 1.6), -2.0, 50.0)
 

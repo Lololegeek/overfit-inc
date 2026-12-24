@@ -49,10 +49,22 @@ static func from_preset(value: Preset) -> GraphicsSettings:
 ## Réglages de départ : Élevé et plein écran sur ordinateur, Moyen et
 ## 30 images/s sur téléphone pour ménager la batterie et la chauffe.
 static func default_for(is_mobile: bool) -> GraphicsSettings:
+	if VrMode.active:
+		return for_headset()
 	var settings: GraphicsSettings = from_preset(Preset.MEDIUM if is_mobile else Preset.HIGH)
 	if is_mobile:
 		settings.max_fps = 30
 		settings.ui_scale = 1.5
+	return settings
+
+
+## Casque autonome : image nette et lissée, sans ombres ni lueur, qui coûtent
+## une passe de plus par œil.
+static func for_headset() -> GraphicsSettings:
+	var settings: GraphicsSettings = GraphicsSettings.new()
+	settings._set_quality(1.0, 2, Shadows.OFF, false, ScreenAA.OFF, false, false, false)
+	settings.preset = Preset.CUSTOM
+	settings.vsync = false
 	return settings
 
 

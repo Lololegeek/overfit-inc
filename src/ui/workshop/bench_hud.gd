@@ -123,6 +123,29 @@ func say(text: String, bad: bool = false) -> void:
 	_message_left = MESSAGE_SECONDS
 
 
+## Dans le casque, allumer et livrer sont de vrais boutons, et on quitte
+## l'établi en s'éloignant.
+func use_headset_layout() -> void:
+	for button: Button in [_power, _deliver, _root.find_child("Leave", true, false) as Button]:
+		button.modulate.a = 0.0
+		button.get_parent().move_child(button, -1)
+	_hint.custom_minimum_size.x = 520.0
+
+
+## Morceaux de l'affichage que la VR accroche séparément autour de l'établi.
+func steps_rect() -> Rect2:
+	return (_root.get_node("Steps") as Control).get_global_rect()
+
+
+func advice_rect() -> Rect2:
+	return (_message_panel if _message_panel.visible else _hint.get_parent() as Control).get_global_rect()
+
+
+func buttons_rect() -> Rect2:
+	var shown: Rect2 = _cancel.get_global_rect()
+	return (shown.merge(_next.get_global_rect()) if _next.visible else shown).grow(10.0)
+
+
 func message_text() -> String:
 	return _message.text if _message_panel.visible else ""
 

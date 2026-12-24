@@ -13,6 +13,8 @@ const DESIGNED_SUN_META: StringName = &"designed_sun_shadow"
 ## Ombres « soleil seul » (réglage moyen, téléphones) : moins de tranches et
 ## une portée plus courte, sinon chaque objet est redessiné jusqu'à quatre fois.
 const LIGHT_SUN_DISTANCE: float = 30.0
+## Casque autonome : deux yeux à dessiner 72 fois par seconde.
+const VR_LOD: float = 3.0
 const FORWARD_PLUS: String = "forward_plus"
 const DIRECTIONAL_ATLAS: Dictionary[GraphicsSettings.Shadows, int] = {
 	GraphicsSettings.Shadows.OFF: 1024,
@@ -72,13 +74,14 @@ static func apply(settings: GraphicsSettings, viewport: Viewport, scene_root: No
 	apply_shadows(settings.shadows, scene_root)
 	if environment != null:
 		apply_environment(settings, environment, advanced)
-	Engine.max_fps = settings.max_fps
+	# Le casque impose son rythme : le limiter ferait saccader la vue.
+	Engine.max_fps = settings.max_fps if not VrMode.active else 0
 	AudioVolume.apply(settings.volume)
 	var window: Window = viewport as Window
 	if window != null:
 		window.content_scale_factor = settings.ui_scale
 	DisplayServer.window_set_vsync_mode(
-			DisplayServer.VSYNC_ENABLED if settings.vsync else DisplayServer.VSYNC_DISABLED)
+			DisplayServer.VSYNC_ENABLED if settings.vsync and not VrMode.active else DisplayServer.VSYNC_DISABLED)
 	if window != null and controls_window():
 		apply_window_mode(settings.window_mode)
 
@@ -87,6 +90,8 @@ static func apply(settings: GraphicsSettings, viewport: Viewport, scene_root: No
 ## modèle lointain : plus large quand l'image 3D est déjà réduite (téléphone).
 ## Mesure rue ouest, Moyen : 1,40 → 1,27 million de triangles à 2 px.
 static func lod_threshold(settings: GraphicsSettings) -> float:
+	if VrMode.active:
+		return VR_LOD
 	if settings.render_scale >= 1.0:
 		return 1.0
 	return 2.0 if settings.render_scale >= 0.75 else 4.0

@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/vr/vr_game.gd" id="1_vr"]
+
+[node name="VrGame" type="Node3D"]
+script = ExtResource("1_vr")

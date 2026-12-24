@@ -172,6 +172,27 @@ func last_toast() -> String:
 	return _toasts.last_text()
 
 
+## Dans le casque, seuls les messages servent (la montre donne le reste). Ils
+## passent au milieu de l'écran virtuel, loin des morceaux des autres écrans.
+func use_headset_layout() -> void:
+	for card: CanvasItem in [_company_card, _status_card, _crosshair, _prompt, _hint, _build_label]:
+		card.modulate.a = 0.0
+	_toasts.offset_bottom = -300
+
+
+func toasts() -> HudToasts:
+	return _toasts
+
+
+func prompt_text() -> String:
+	return _prompt_label.text if _prompt.visible else ""
+
+
+## Noirceur du fondu en cours, de 0 à 1 (le casque a son propre rideau).
+func darkness() -> float:
+	return _fade.color.a
+
+
 ## Fondu vers le noir (`to_black`) ou depuis le noir. Attendre `finished`.
 func fade(to_black: bool) -> Tween:
 	var tween: Tween = create_tween()

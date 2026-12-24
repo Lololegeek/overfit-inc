@@ -4,10 +4,11 @@ extends RefCounted
 ## simuler une action du jeu (touche E, Échap...) depuis un doigt.
 
 
-## Commandes tactiles sur téléphone et tablette. Sur ordinateur, on peut les
-## essayer en activant « émuler le toucher avec la souris » dans le projet.
+## Commandes tactiles sur téléphone et tablette, et dans le casque, où un doigt
+## appuie aussi sur les écrans. Sur ordinateur, on peut les essayer en activant
+## « émuler le toucher avec la souris » dans le projet.
 static func is_enabled() -> bool:
-	return OS.has_feature("mobile") or bool(ProjectSettings.get_setting(
+	return VrMode.active or OS.has_feature("mobile") or bool(ProjectSettings.get_setting(
 			"input_devices/pointing/emulate_touch_from_mouse", false))
 
 

@@ -84,8 +84,4 @@ func _enter_game_if_ready() -> void:
 	if not _chosen or _packed == null:
 		return
 	set_process(false)
-	var game: Node = _packed.instantiate()
-	var tree: SceneTree = get_tree()
-	tree.root.add_child(game)
-	tree.current_scene = game
-	queue_free()
+	SceneHost.swap(self, _packed.instantiate())

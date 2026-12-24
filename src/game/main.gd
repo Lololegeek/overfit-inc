@@ -160,7 +160,7 @@ func _setup_graphics() -> void:
 
 
 func _setup_touch_controls() -> void:
-	if not TouchInput.is_enabled():
+	if not TouchInput.is_enabled() or VrMode.active:
 		return
 	_touch = TouchControls.new()
 	add_child(_touch)
@@ -209,7 +209,7 @@ func _on_bankrupted(report: DayReport) -> void:
 func _restart() -> void:
 	_skip_title_once = true
 	get_tree().paused = false
-	get_tree().reload_current_scene()
+	SceneHost.restart(self)
 
 
 func _is_blocked_by_overlay() -> bool:
