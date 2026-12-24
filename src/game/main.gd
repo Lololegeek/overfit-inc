@@ -369,6 +369,8 @@ func _setup_feedback_sounds() -> void:
 	_computer.app_message.connect(func(text: String, is_error: bool) -> void:
 		_sounds.play(FeedbackSounds.for_app_message(text, is_error)))
 	_computer.windows().window_opened.connect(func(_app_id: StringName) -> void: _sounds.play(&"ui_open"))
+	_computer.taskbar().start_pressed.connect(func() -> void: _sounds.play(&"ui_click"))
+	EventBus.interaction_requested.connect(func(_action: StringName, _source: Node3D) -> void: _sounds.play(&"ui_click"))
 	_computer.windows().window_closed.connect(func(_app_id: StringName) -> void: _sounds.play(&"ui_close"))
 	_world.shop_panel.purchased.connect(func(_shop: StringName, _item: StringName, outcome: StreetOutcome) -> void:
 		_sounds.play(&"error" if not outcome.error.is_empty() else &"cash"))

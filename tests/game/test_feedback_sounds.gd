@@ -51,6 +51,7 @@ func test_game_plays_sounds_for_toasts_and_windows() -> void:
 	(main.get_node("GameHud") as GameHud).show_toast("Trophée débloqué : test")
 	assert_has(sounds.history, &"trophy")
 	(main.get_node("Garage/Interactables/Computer") as Interactable).interact()
+	assert_has(sounds.history, &"ui_click", "un clic quand on interagit")
 	var overlay: ComputerOverlay = main.get_node("ComputerOverlay") as ComputerOverlay
 	var window: OsWindow = overlay.open_app(OsApps.BANK)
 	assert_has(sounds.history, &"ui_open")
