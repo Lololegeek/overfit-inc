@@ -36,6 +36,16 @@ func test_shadow_levels_follow_the_setting() -> void:
 	assert_false(_glow.shadow_enabled, "Une lumière sans ombre dans la scène n'en gagne pas.")
 
 
+func test_sun_shadow_is_lighter_outside_the_top_setting() -> void:
+	_sun.directional_shadow_max_distance = 80.0
+	GraphicsApplier.apply_shadows(GraphicsSettings.Shadows.SUN_ONLY, _root)
+	assert_eq(_sun.directional_shadow_mode, DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS)
+	assert_lte(_sun.directional_shadow_max_distance, GraphicsApplier.LIGHT_SUN_DISTANCE)
+	GraphicsApplier.apply_shadows(GraphicsSettings.Shadows.ALL, _root)
+	assert_eq(_sun.directional_shadow_mode, DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS, "le réglage haut retrouve l'ombre d'origine")
+	assert_eq(_sun.directional_shadow_max_distance, 80.0)
+
+
 func test_apply_sets_viewport_environment_and_frame_cap() -> void:
 	var viewport: SubViewport = SubViewport.new()
 	add_child_autofree(viewport)

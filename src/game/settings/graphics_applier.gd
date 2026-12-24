@@ -9,6 +9,10 @@ extends RefCounted
 ## Les lumières gardent en métadonnée l'ombre voulue dans la scène : couper puis
 ## rallumer les ombres ne doit pas en ajouter là où il n'y en avait pas.
 const DESIGNED_SHADOW_META: StringName = &"designed_shadow"
+const DESIGNED_SUN_META: StringName = &"designed_sun_shadow"
+## Ombres « soleil seul » (réglage moyen, téléphones) : moins de tranches et
+## une portée plus courte, sinon chaque objet est redessiné jusqu'à quatre fois.
+const LIGHT_SUN_DISTANCE: float = 45.0
 const FORWARD_PLUS: String = "forward_plus"
 const DIRECTIONAL_ATLAS: Dictionary[GraphicsSettings.Shadows, int] = {
 	GraphicsSettings.Shadows.OFF: 1024,
@@ -102,6 +106,21 @@ static func apply_shadows(shadows: GraphicsSettings.Shadows, scene_root: Node) -
 			light.set_meta(DESIGNED_SHADOW_META, light.shadow_enabled)
 		var designed: bool = light.get_meta(DESIGNED_SHADOW_META)
 		light.shadow_enabled = designed and _allows(shadows, light)
+		if light is DirectionalLight3D:
+			_shape_sun(light as DirectionalLight3D, shadows)
+
+
+## Allège l'ombre du soleil hors du réglage le plus haut, et la remet sinon.
+static func _shape_sun(sun: DirectionalLight3D, shadows: GraphicsSettings.Shadows) -> void:
+	if not sun.has_meta(DESIGNED_SUN_META):
+		sun.set_meta(DESIGNED_SUN_META, [sun.directional_shadow_mode, sun.directional_shadow_max_distance])
+	var designed: Array = sun.get_meta(DESIGNED_SUN_META)
+	if shadows == GraphicsSettings.Shadows.ALL:
+		sun.directional_shadow_mode = designed[0]
+		sun.directional_shadow_max_distance = designed[1]
+		return
+	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
+	sun.directional_shadow_max_distance = minf(float(designed[1]), LIGHT_SUN_DISTANCE)
 
 
 static func _allows(shadows: GraphicsSettings.Shadows, light: Light3D) -> bool:

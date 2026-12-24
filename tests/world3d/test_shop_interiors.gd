@@ -68,6 +68,8 @@ func test_interiors_are_not_drawn_from_afar() -> void:
 			var geometry: GeometryInstance3D = node as GeometryInstance3D
 			assert_between(geometry.visibility_range_end, 0.1, InteriorShell.DRAW_DISTANCE,
 					"%s : %s dessiné de trop loin" % [building.id, geometry.name])
+			assert_eq(geometry.cast_shadow, GeometryInstance3D.SHADOW_CASTING_SETTING_OFF,
+					"%s : %s projette une ombre que personne ne voit" % [building.id, geometry.name])
 		return
 
 

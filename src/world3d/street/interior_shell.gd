@@ -111,6 +111,8 @@ static func limit_draw_distance(interior: Node) -> void:
 		return
 	for node: Node in interior.find_children("*", "GeometryInstance3D", true, false):
 		var geometry: GeometryInstance3D = node as GeometryInstance3D
+		# Dedans, le soleil n'arrive pas : une ombre d'intérieur coûte sans se voir.
+		geometry.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		if geometry.visibility_range_end <= 0.0 or geometry.visibility_range_end > DRAW_DISTANCE:
 			geometry.visibility_range_end = DRAW_DISTANCE
 			geometry.visibility_range_end_margin = DRAW_MARGIN
