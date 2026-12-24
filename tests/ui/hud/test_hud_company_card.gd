@@ -31,6 +31,7 @@ func test_first_goals_say_where_to_go() -> void:
 	var card: HudCompanyCard = HudCompanyCard.new()
 	add_child_autofree(card)
 	card.show_company(company)
+	assert_string_contains(card.goal_how_text(), "GPU Manager", "d'abord lancer un modèle")
 	assert_string_contains(card.goal_how_text(), "ClientHub")
 	company.goals.completed = _data.goals.size() - 1
 	card.show_company(company)

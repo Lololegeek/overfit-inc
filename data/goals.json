@@ -3,7 +3,7 @@
   "goals": [
     {
       "id": "first_contract",
-      "how": "Asseyez-vous au bureau, puis ClientHub : signez une offre.",
+      "how": "Au PC : lancez un modèle dans GPU Manager, puis signez dans ClientHub.",
       "title": "Signer un premier client",
       "description": "Ouvrez Mail ou ClientHub et signez une offre que le PC du garage peut tenir. Un client, c'est déjà une entreprise. Deux clients, c'est une levée de fonds.",
       "condition": {

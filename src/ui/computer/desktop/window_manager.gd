@@ -48,6 +48,7 @@ func open_app(app_id: StringName) -> OsWindow:
 	var page: OsAppPage = app.create_page()
 	page.bind(_session)
 	page.message.connect(func(text: String, is_error: bool) -> void: message.emit(text, is_error))
+	page.app_requested.connect(func(other: StringName) -> void: open_app(other))
 	var window: OsWindow = OsWindow.build(app, page)
 	window.focus_requested.connect(focus)
 	window.minimize_requested.connect(minimize)

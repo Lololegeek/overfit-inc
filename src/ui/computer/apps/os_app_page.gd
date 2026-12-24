@@ -4,6 +4,8 @@ extends VBoxContainer
 ## une fois, puis se reconstruit entièrement à chaque `refresh`.
 
 signal message(text: String, is_error: bool)
+## La page propose d'ouvrir une autre appli (bouton « Ouvrir GPU Manager »…).
+signal app_requested(app_id: StringName)
 
 var _session: GameSession
 

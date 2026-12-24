@@ -57,6 +57,15 @@ func test_an_arriving_app_is_tagged_new_until_opened() -> void:
 	assert_false(icon.is_new())
 
 
+func test_clienthub_sends_a_new_player_to_gpu_manager_first() -> void:
+	var window: OsWindow = _overlay().open_app(OsApps.CLIENT_HUB)
+	await wait_process_frames(2)
+	var open: Button = window.find_child("OpenGpuManager", true, false) as Button
+	assert_not_null(open, "sans modèle lancé, ClientHub dit d'aller dans GPU Manager")
+	open.pressed.emit()
+	assert_has(_windows().open_apps(), OsApps.GPU_MANAGER)
+
+
 func test_double_click_on_an_icon_opens_its_window() -> void:
 	_overlay().icons().icon_of(OsApps.BANK).activate()
 	assert_true(_windows().is_open(OsApps.BANK))

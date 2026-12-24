@@ -89,7 +89,7 @@ static func lab_mail(model: ModelSpec, score_lines: Array[String], verdict: Stri
 
 
 static func welcome_mail() -> MailMessage:
-	var body: String = "Bienvenue dans votre messagerie !\n\nLes clients vous écriront ici pour proposer des contrats. Vous pouvez les signer directement depuis leur mail, ou depuis ClientHub.\n\nVotre but : passer du garage au numéro 1 mondial de l'IA. L'application Objectifs vous dit quoi faire ensuite, étape par étape, et les autres applis arrivent sur le bureau au fil de vos progrès.\n\nPour commencer : signez une offre que le PC du garage peut tenir (regardez la prévision de SLA dans ClientHub), puis allez dormir pour passer au jour suivant.\n\nConseil : lisez les post-scriptum. C'est là que les clients disent la vérité.\n\nL'équipe Overfit OS"
+	var body: String = "Bienvenue dans votre messagerie !\n\nLes clients vous écriront ici pour proposer des contrats. Vous pouvez les signer directement depuis leur mail, ou depuis ClientHub.\n\nVotre but : passer du garage au numéro 1 mondial de l'IA. L'application Objectifs vous dit quoi faire ensuite, étape par étape, et les autres applis arrivent sur le bureau au fil de vos progrès.\n\nPour commencer : lancez un modèle sur le PC du garage dans GPU Manager, signez une offre qu'il peut tenir (regardez la prévision de SLA dans ClientHub), puis allez dormir pour passer au jour suivant.\n\nConseil : lisez les post-scriptum. C'est là que les clients disent la vérité.\n\nL'équipe Overfit OS"
 	var message: MailMessage = MailMessage.new("Overfit OS", "bienvenue@overfit.os", "Bienvenue dans votre boîte mail", body, 0)
 	return message
 
