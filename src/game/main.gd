@@ -24,7 +24,7 @@ static var _skip_title_once: bool = false
 @onready var _pause_menu: PauseMenu = $PauseMenu
 @onready var _sun: DaylightCycle = $Garage/Lights/WindowSun
 @onready var _environment: WorldEnvironment = $WorldEnvironment
-@onready var _garage: Node3D = $Garage
+@onready var _garage: GarageRoom = $Garage
 
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var _graphics: GraphicsController = GraphicsController.new()
@@ -184,6 +184,7 @@ func _cycle_speed() -> void:
 func _on_time_advanced(clock: GameClock) -> void:
 	_hud.set_clock(clock)
 	_sun.apply_clock(clock)
+	_garage.apply_clock(clock)
 	_world.apply_clock(clock)
 	if _computer.visible:
 		_computer.set_clock(clock)
