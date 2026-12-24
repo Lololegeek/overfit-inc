@@ -142,6 +142,10 @@ func set_company(company: Company) -> void:
 	_company_card.show_company(company)
 
 
+func set_goal_hidden(value: bool) -> void:
+	_company_card.set_goal_hidden(value)
+
+
 func goal_text() -> String:
 	return _company_card.goal_text()
 

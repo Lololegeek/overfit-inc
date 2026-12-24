@@ -17,6 +17,7 @@ var _goal_title: Label
 var _goal_progress: Label
 var _goal_how: Label
 var _challenge: Label
+var _goal_hidden: bool = false
 
 
 func _init() -> void:
@@ -139,6 +140,12 @@ func _show_level(company: Company) -> void:
 		return
 	_level_bar.value = clampf(float(step.x) / float(step.y), 0.0, 1.0)
 	_level_points.text = "%d / %d XP" % [step.x, step.y]
+
+
+## Pendant le prologue, sa carte dit déjà quoi faire : l'objectif se cache.
+func set_goal_hidden(value: bool) -> void:
+	_goal_hidden = value
+	_goal_box.visible = not value
 
 
 func goal_how_text() -> String:

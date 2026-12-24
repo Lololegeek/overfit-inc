@@ -17,6 +17,7 @@ var competitors: CompetitorCatalog
 var events: EventCatalog
 var tiers: TierCatalog
 var levels: LevelCatalog
+var prologue: PrologueCatalog
 var mail: MailTemplateCatalog
 var goals: GoalCatalog
 var training: TrainingSettings
@@ -55,6 +56,7 @@ static func load_all() -> GameData:
 	data.events = EventCatalog.load_file(reader)
 	data.tiers = TierCatalog.load_file(reader)
 	data.levels = LevelCatalog.load_file(reader)
+	data.prologue = PrologueCatalog.load_file(reader)
 	data.mail = MailTemplateCatalog.load_file(reader, data.clients)
 	data.goals = GoalCatalog.load_file(reader)
 	data.training = TrainingSettings.load_file(reader)

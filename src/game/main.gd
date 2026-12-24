@@ -38,6 +38,7 @@ var _world_ready: bool = false
 var _arrivals: LevelArrivals = null
 var _level_card: LevelUpCard = LevelUpCard.new()
 var _sounds: FeedbackSounds = FeedbackSounds.new()
+var _prologue: PrologueDirector = PrologueDirector.new()
 
 
 func _ready() -> void:
@@ -52,6 +53,9 @@ func _ready() -> void:
 	_time.speed_changed.connect(_computer.set_speed)
 	_player.focus_changed.connect(_hud.set_prompt)
 	_pause_menu.resume_requested.connect(_close_pause_menu)
+	_pause_menu.skip_prologue_requested.connect(func() -> void:
+		_close_pause_menu()
+		_prologue.skip())
 	EventBus.interaction_requested.connect(_on_interaction_requested)
 	_session.day_closed.connect(_on_day_closed)
 	_session.bankrupted.connect(_on_bankrupted)
@@ -61,7 +65,7 @@ func _ready() -> void:
 	_victory.restart_requested.connect(_restart)
 	_victory.continue_requested.connect(_resume_play)
 	add_child(_title)
-	_title.new_game_requested.connect(_resume_play)
+	_title.new_game_requested.connect(_start_new_game)
 	_title.sandbox_requested.connect(_start_sandbox)
 	_title.load_requested.connect(_load_from_title)
 	_session.goal_completed.connect(_on_goal_completed)
@@ -73,6 +77,8 @@ func _ready() -> void:
 	add_child(_level_card)
 	_arrivals = LevelArrivals.connect_to(_session, _hud, _computer, _level_card)
 	_setup_feedback_sounds()
+	add_child(_prologue)
+	_prologue.setup(_session, _time, _player, _hud, _computer, _world, _garage, _sounds)
 	_computer.stand_up_requested.connect(_stand_up)
 	_update_cash()
 	_on_time_advanced(_time.clock)
@@ -84,6 +90,8 @@ func _ready() -> void:
 		_start_from_boot.call_deferred(boot_choice, BootHandoff.slot())
 	elif show_title and not _skip_title_once and _session.is_ready():
 		_open_title()
+	elif _skip_title_once:
+		_prologue.begin.call_deferred()
 	_skip_title_once = false
 
 
@@ -205,7 +213,7 @@ func _restart() -> void:
 
 
 func _is_blocked_by_overlay() -> bool:
-	return _game_over.visible or _victory.visible or _title.visible
+	return _game_over.visible or _victory.visible or _title.visible or _prologue.is_blocking()
 
 
 func _open_title() -> void:
@@ -224,6 +232,12 @@ func _resume_play() -> void:
 	_capture_mouse()
 
 
+## Nouvelle partie : le jeu reprend et le prologue s'ouvre sur l'histoire.
+func _start_new_game() -> void:
+	_resume_play()
+	_prologue.begin()
+
+
 ## Applique le choix fait sur l'écran titre de la scène de démarrage.
 func _start_from_boot(choice: StringName, slot: int) -> void:
 	if not _session.is_ready():
@@ -235,7 +249,7 @@ func _start_from_boot(choice: StringName, slot: int) -> void:
 		BootHandoff.LOAD:
 			_load_from_title(slot)
 		_:
-			_resume_play()
+			_start_new_game()
 
 
 func _start_sandbox() -> void:
@@ -248,6 +262,7 @@ func _load_from_title(slot: int) -> void:
 	var error: String = _session.load_game(slot)
 	_hud.show_toast(error if not error.is_empty() else "Partie chargée : on reprend là où vous en étiez.")
 	_resume_play()
+	_prologue.begin()
 
 
 func _on_goal_completed(goal: GoalDef) -> void:
@@ -359,6 +374,7 @@ func _open_pause_menu() -> void:
 	_player.set_locked(true)
 	_world.set_paused(true)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	_pause_menu.set_prologue_skippable(_prologue.is_running())
 	_pause_menu.open()
 
 

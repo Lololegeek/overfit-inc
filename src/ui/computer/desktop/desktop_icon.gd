@@ -13,6 +13,8 @@ const SIZE: Vector2 = Vector2(104, 108)
 var app_id: StringName
 var _badge: Label
 var _new_tag: Label
+var _hint_tag: Label
+var _hint_tween: Tween
 
 
 static func build(app: OsApp, group: ButtonGroup) -> DesktopIcon:
@@ -59,7 +61,31 @@ static func build(app: OsApp, group: ButtonGroup) -> DesktopIcon:
 	result._new_tag.position = Vector2(2, 2)
 	result._new_tag.visible = false
 	result.add_child(result._new_tag)
+	result._hint_tag = OsStyle.label("◀ ICI", 12, OsStyle.INK)
+	result._hint_tag.name = "HintTag"
+	result._hint_tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	result._hint_tag.add_theme_stylebox_override("normal", OsStyle.panel(UiKit.CYAN, Color(0, 0, 0, 0.3), 4))
+	result._hint_tag.position = Vector2(SIZE.x - 6, 22)
+	result._hint_tag.visible = false
+	result.add_child(result._hint_tag)
 	return result
+
+
+## Appli à ouvrir maintenant (prologue) : l'icône pulse et porte « ICI ».
+func set_hint(value: bool) -> void:
+	_hint_tag.visible = value
+	if _hint_tween != null:
+		_hint_tween.kill()
+		_hint_tween = null
+	modulate = Color.WHITE
+	if value and is_inside_tree():
+		_hint_tween = create_tween().set_loops()
+		_hint_tween.tween_property(self, "modulate", Color(1.35, 1.35, 1.6), 0.5)
+		_hint_tween.tween_property(self, "modulate", Color.WHITE, 0.5)
+
+
+func is_hinted() -> bool:
+	return _hint_tag.visible
 
 
 ## Appli arrivée pendant la partie et pas encore ouverte.

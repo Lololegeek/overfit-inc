@@ -131,6 +131,10 @@ func test_title_screen_pauses_until_a_new_game_starts() -> void:
 	assert_eq(_time().speed(), TimeScale.Speed.PAUSED)
 	(title.find_child("NewGameButton", true, false) as Button).pressed.emit()
 	assert_false(title.visible)
+	var prologue: PrologueDirector = _main.get_node("PrologueDirector") as PrologueDirector
+	assert_true(prologue.intro().visible, "une nouvelle partie s'ouvre sur l'histoire du prologue")
+	assert_eq(_time().speed(), TimeScale.Speed.PAUSED, "le temps attend la fin de l'histoire")
+	prologue.intro().choose(false)
 	assert_eq(_time().speed(), TimeScale.Speed.X1)
 
 

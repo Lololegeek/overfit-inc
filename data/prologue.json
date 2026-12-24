@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "prologue": {
+    "intro": [
+      "Un garage. 8 h du matin.",
+      "Vous avez 1 500 €, une RX 6600 empruntée à Kévin, et un plan : devenir le numéro 1 mondial de l'IA.",
+      "Mamie vous prête le garage. Le loyer, lui, n'est pas prêté.",
+      "Overfit Inc. commence aujourd'hui."
+    ],
+    "steps": [
+      {
+        "id": "board",
+        "title": "Lire le tableau",
+        "text": "Tout ce qu'il y a à faire est écrit à la craie. Regardez le tableau noir, au fond du garage.",
+        "hint": "ZQSD pour marcher, la souris pour regarder",
+        "touch_hint": "Joystick gauche pour marcher, glissez à droite pour regarder",
+        "target": "board",
+        "done": "looked_at_board",
+        "board": "Lire ce tableau"
+      },
+      {
+        "id": "computer",
+        "title": "S'installer au PC",
+        "text": "Le bureau est à droite du tableau. Approchez-vous de l'écran et interagissez pour vous asseoir.",
+        "hint": "E pour interagir",
+        "touch_hint": "Bouton main pour interagir",
+        "target": "computer",
+        "done": "sat_at_computer",
+        "board": "S'asseoir au PC"
+      },
+      {
+        "id": "mail",
+        "title": "Lire le mail de Mamie",
+        "text": "Ouvrez Mail, en haut à gauche du bureau : Mamie a des choses à vous dire (dont le loyer).",
+        "hint": "Double-clic sur l'icône Mail",
+        "touch_hint": "Touchez l'icône Mail",
+        "target": "app:mail",
+        "done": "opened_mail",
+        "board": "Lire le mail de Mamie"
+      },
+      {
+        "id": "model",
+        "title": "Faire tourner un modèle",
+        "text": "Ouvrez GPU Manager. Choisissez un modèle qui tient dans les 8 Go de la RX 6600, puis déployez-le.",
+        "hint": "Un petit modèle en Q4 tient sans problème",
+        "touch_hint": "Un petit modèle en Q4 tient sans problème",
+        "target": "app:gpu_manager",
+        "done": "model_running",
+        "board": "Lancer un modèle"
+      },
+      {
+        "id": "contract",
+        "title": "Signer un premier client",
+        "text": "Ouvrez ClientHub et acceptez une offre que votre modèle peut servir. Il paie à la fin du contrat.",
+        "hint": "Les offres en vert passent sur votre machine",
+        "touch_hint": "Les offres en vert passent sur votre machine",
+        "target": "app:client_hub",
+        "done": "contract_signed",
+        "board": "Signer un client"
+      },
+      {
+        "id": "stand",
+        "title": "Laisser tourner",
+        "text": "Le client est servi par votre RX 6600. Levez-vous : le temps repart quand vous quittez le PC.",
+        "hint": "Échap ou le bouton « Se lever »",
+        "touch_hint": "Bouton « Se lever » du PC",
+        "target": "none",
+        "done": "stood_up",
+        "board": "Se lever",
+        "resume_time": true
+      },
+      {
+        "id": "street",
+        "title": "Sortir dans la rue",
+        "text": "Premier client : vous êtes niveau 2, la porte du garage s'ouvre. Allez voir dehors, Kévin tient la boutique de GPU.",
+        "hint": "Espace met le temps en pause, 1, 2 et 3 changent sa vitesse",
+        "touch_hint": "Les boutons du haut mettent le temps en pause ou l'accélèrent",
+        "target": "door",
+        "done": "entered_street",
+        "board": "Sortir voir la rue"
+      },
+      {
+        "id": "night",
+        "title": "Finir la journée",
+        "text": "Rentrez au garage et dormez sur le lit en palettes (ou attendez le soir) : le bilan de la journée vous attend.",
+        "hint": "La porte du garage est juste derrière vous",
+        "touch_hint": "La porte du garage est juste derrière vous",
+        "target": "bed",
+        "done": "day_closed",
+        "board": "Dormir"
+      }
+    ],
+    "outro_title": "Prologue terminé !",
+    "outro_text": "Votre objectif du moment est en haut à gauche, sous votre niveau. Chaque niveau débloque une nouveauté : la liste est dans l'appli Objectifs. Et rendez la RX 6600 à Kévin."
+  }
+}

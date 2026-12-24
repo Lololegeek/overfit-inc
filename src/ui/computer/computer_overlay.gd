@@ -109,6 +109,14 @@ func windows() -> WindowManager:
 	return _windows
 
 
+## Met en avant une seule appli sur le bureau (prologue), ou aucune avec un id vide.
+func hint_app(app_id: StringName) -> void:
+	for app: OsApp in OsApps.all():
+		var icon: DesktopIcon = icons().icon_of(app.id)
+		if icon != null:
+			icon.set_hint(app.id == app_id)
+
+
 func icons() -> DesktopIcons:
 	return _icons
 

@@ -37,6 +37,7 @@ static func encode(company: Company) -> Dictionary:
 		"infra": company.infra.to_dict(),
 		"staff": company.staff.to_dict(),
 		"saga": company.saga.to_dict(),
+		"prologue": company.prologue.to_dict(),
 		"acquisitions": company.acquisitions.to_dict(),
 		"challenges": company.challenges.to_dict(),
 		"funding": company.funding.to_dict(),
@@ -93,6 +94,7 @@ static func decode(data: Dictionary, game_data: GameData) -> Company:
 	if data.has("staff"):
 		company.staff.load_dict(SaveRead.dict(data, "staff"))
 	company.saga.load_dict(SaveRead.dict(data, "saga"))
+	company.prologue.load_dict(SaveRead.dict(data, "prologue"))
 	if data.has("challenges"):
 		company.challenges.load_dict(SaveRead.dict(data, "challenges"))
 	if data.has("acquisitions"):

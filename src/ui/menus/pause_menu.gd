@@ -5,12 +5,14 @@ extends CanvasLayer
 
 signal resume_requested
 signal graphics_changed(settings: GraphicsSettings)
+signal skip_prologue_requested
 
 @onready var _card: PanelContainer = $Center/Card
 @onready var _resume_button: Button = %ResumeButton
 @onready var _quit_button: Button = %QuitButton
 
 var _graphics_button: Button
+var _skip_prologue_button: Button
 var _graphics_panel: GraphicsSettingsPanel
 
 
@@ -18,6 +20,7 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	visible = false
 	_add_graphics_entry()
+	_add_skip_prologue_entry()
 	_apply_style()
 	_resume_button.pressed.connect(func() -> void: resume_requested.emit())
 	_quit_button.pressed.connect(func() -> void: get_tree().quit())
@@ -47,6 +50,11 @@ func show_graphics() -> void:
 func show_main() -> void:
 	_graphics_panel.visible = false
 	_card.visible = true
+
+
+## Le bouton « Passer le prologue » n'apparaît que pendant le prologue.
+func set_prologue_skippable(value: bool) -> void:
+	_skip_prologue_button.visible = value
 
 
 func is_open() -> bool:
@@ -86,7 +94,7 @@ func _apply_style() -> void:
 	title.add_theme_font_override("font", UiKit.FONT_BLACK)
 	title.add_theme_font_size_override("font_size", 34)
 	($Center/Card/Rows/Subtitle as Label).add_theme_color_override("font_color", UiKit.TEXT_MUTED)
-	for button: Button in [_resume_button, _graphics_button, _quit_button]:
+	for button: Button in [_resume_button, _graphics_button, _skip_prologue_button, _quit_button]:
 		UiKit.style_button(button, button == _resume_button, 54)
 		# Le menu pause se pilote aussi au clavier et à la manette.
 		button.focus_mode = Control.FOCUS_ALL
@@ -107,3 +115,14 @@ func _add_graphics_entry() -> void:
 	_graphics_panel.settings_changed.connect(func(settings: GraphicsSettings) -> void: graphics_changed.emit(settings))
 	_graphics_panel.back_pressed.connect(show_main)
 	_card.get_parent().add_child(_graphics_panel)
+
+
+func _add_skip_prologue_entry() -> void:
+	_skip_prologue_button = _quit_button.duplicate() as Button
+	_skip_prologue_button.name = "SkipPrologueButton"
+	_skip_prologue_button.text = "Passer le prologue"
+	_skip_prologue_button.unique_name_in_owner = false
+	_skip_prologue_button.visible = false
+	_quit_button.add_sibling(_skip_prologue_button)
+	_quit_button.get_parent().move_child(_skip_prologue_button, _quit_button.get_index())
+	_skip_prologue_button.pressed.connect(func() -> void: skip_prologue_requested.emit())

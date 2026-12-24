@@ -52,6 +52,8 @@ var agents: AgentTeam
 var store: ConsumerStore
 ## Mégaprojets de fin de partie (effets permanents).
 var megaprojects: Megaprojects = Megaprojects.new()
+## Prologue guidé d'une nouvelle partie (fini d'office en Sandbox).
+var prologue: Prologue = Prologue.new()
 ## Trophées débloqués (succès drôles, hors campagne).
 var achievements: AchievementTracker = AchievementTracker.new()
 ## Fil du réseau social Pioupiou.
@@ -113,6 +115,7 @@ func tier_progress_cents() -> int:
 ## plus de faillite ni d'objectifs. On joue pour le plaisir de tout casser.
 func enable_sandbox(tick: int) -> void:
 	sandbox = true
+	prologue.finished = true
 	_top_up_sandbox(tick)
 	tier.check(ledger.balance_cents(), data.tiers, DayReport.new())
 

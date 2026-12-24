@@ -256,22 +256,6 @@ rotation = Vector3(0, 3.14159, 0)
 
 [node name="Wall" type="Node3D" parent="Furniture"]
 
-[node name="ChalkTodo" type="Label3D" parent="Furniture/Wall"]
-transform = Transform3D(1, 0, 0, 0, 0.9703, -0.2419, 0, 0.2419, 0.9703, -0.85, 1.06, -2.89)
-pixel_size = 0.0013
-modulate = Color(0.93, 0.93, 0.88, 0.92)
-outline_size = 0
-font = ExtResource("chalk_font")
-font_size = 40
-text = "TODO
-1. Signer un client
-2. Payer le loyer de Mamie
-3. Rendre la RX 6600 à Kévin
-4. AGI (vendredi)"
-horizontal_alignment = 0
-width = 470.0
-autowrap_mode = 3
-
 [node name="PosterOverfit" type="MeshInstance3D" parent="Furniture/Wall"]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -2.99, 1.75, 2.45)
 mesh = SubResource("mesh_poster")
