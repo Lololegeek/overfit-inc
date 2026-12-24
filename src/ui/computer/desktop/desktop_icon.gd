@@ -61,11 +61,12 @@ static func build(app: OsApp, group: ButtonGroup) -> DesktopIcon:
 	result._new_tag.position = Vector2(2, 2)
 	result._new_tag.visible = false
 	result.add_child(result._new_tag)
-	result._hint_tag = OsStyle.label("◀ ICI", 12, OsStyle.INK)
+	result._hint_tag = OsStyle.label("ICI", 12, OsStyle.INK)
 	result._hint_tag.name = "HintTag"
 	result._hint_tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	result._hint_tag.add_theme_stylebox_override("normal", OsStyle.panel(UiKit.CYAN, Color(0, 0, 0, 0.3), 4))
-	result._hint_tag.position = Vector2(SIZE.x - 6, 22)
+	result._hint_tag.position = Vector2(SIZE.x - 38, SIZE.y - 52)
+	result._hint_tag.z_index = 5
 	result._hint_tag.visible = false
 	result.add_child(result._hint_tag)
 	return result

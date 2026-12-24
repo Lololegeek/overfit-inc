@@ -73,7 +73,8 @@ func _ready() -> void:
 	_next.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_next.custom_minimum_size = Vector2(500, 0)
 	_rows.add_child(_next)
-	var hint: Label = UiKit.label("Cliquez ou appuyez sur E pour continuer", 13, UiKit.TEXT_FAINT)
+	var hint: Label = UiKit.label("Touchez pour continuer" if TouchInput.is_enabled() else "Cliquez ou appuyez sur E pour continuer",
+			13, UiKit.TEXT_FAINT)
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_rows.add_child(hint)
 
