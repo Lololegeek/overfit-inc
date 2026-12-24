@@ -51,7 +51,7 @@ func setup(line_name: String, chassis: RobotChassis, lanes: SidewalkLanes, spot:
 		lane = spot.y
 		position = Vector3(spot.x, 0.05, spot.y)
 	rotation.y = atan2(direction, 0.0)
-	_body = RobotModel.build(look, chassis.color)
+	_body = RobotModel.build(look, chassis.color, true)
 	add_child(_body)
 	_label = SpeechLabel.make(RobotModel.height(look))
 	add_child(_label)

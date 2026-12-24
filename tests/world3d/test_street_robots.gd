@@ -8,8 +8,18 @@ const MAIN_SCENE: PackedScene = preload("res://src/game/main.tscn")
 func test_every_look_builds_a_body_with_eyes() -> void:
 	for look: StringName in RobotChassis.LOOKS:
 		var body: Node3D = autofree(RobotModel.build(look, Color.RED))
-		assert_gt(body.find_children("*", "MeshInstance3D", true, false).size(), 3, "Corps de %s" % look)
+		var surfaces: int = 0
+		for mesh: Node in body.find_children("*", "MeshInstance3D", true, false):
+			surfaces += (mesh as MeshInstance3D).mesh.get_surface_count()
+		assert_gt(surfaces, 2, "Corps de %s" % look)
+		assert_not_null(body.get_node_or_null("Static"), "Pièces fixes de %s fusionnées" % look)
 		assert_gt(RobotModel.height(look), 0.3)
+
+
+func test_a_vacuum_robot_costs_few_draw_calls() -> void:
+	var body: Node3D = autofree(RobotModel.build(&"wheels", Color.RED))
+	assert_eq(body.find_children("*", "MeshInstance3D", true, false).size(), 1, "Un seul maillage pour l'aspirateur.")
+	assert_lte((body.get_node("Static") as MeshInstance3D).mesh.get_surface_count(), 6, "Une surface par matière.")
 
 
 func test_each_working_line_is_shown_within_the_limit() -> void:

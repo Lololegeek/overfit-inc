@@ -10,10 +10,16 @@ const METAL: Color = Color(0.62, 0.65, 0.7)
 const EYES: Color = Color(0.3, 0.95, 1.0)
 
 static var _paints: Dictionary[String, StandardMaterial3D] = {}
+## Pièces fixes fusionnées, par allure et couleur (une surface par matière).
+static var _merged: Dictionary[String, ArrayMesh] = {}
+## Version légère en cours de construction (moins de segments).
+static var _light: bool = false
 static var _rings: Dictionary[String, TorusMesh] = {}
 
 
-static func build(look: StringName, color: Color) -> Node3D:
+## `light` : version allégée pour les robots vus de loin (la rue, le téléphone).
+static func build(look: StringName, color: Color, light: bool = false) -> Node3D:
+	_light = light
 	var root: Node3D = Node3D.new()
 	root.name = "RobotBody"
 	match look:
@@ -32,7 +38,72 @@ static func build(look: StringName, color: Color) -> Node3D:
 			_mecha_armor(root, color)
 		_:
 			_vacuum(root, color)
+	_merge_static(root, "%s:%s:%s" % [look, color.to_html(), light])
+	_light = false
 	return root
+
+
+## Fusionne les pièces qui ne bougent pas en un seul maillage (une surface par
+## matière) : un robot coûte quelques appels de dessin au lieu d'une vingtaine.
+## Les pièces animées (Rotor, Leg*, Arm*) restent à part.
+static func _merge_static(root: Node3D, key: String) -> void:
+	var parts: Array[MeshInstance3D] = []
+	_collect_static(root, Transform3D.IDENTITY, parts)
+	_merge_groups(root, key)
+	if parts.size() < 2:
+		return
+	var mesh: ArrayMesh = _merged.get(key) as ArrayMesh
+	if mesh == null:
+		var by_material: Dictionary = {}
+		for part: MeshInstance3D in parts:
+			var material: Material = part.material_override
+			if not by_material.has(material):
+				by_material[material] = []
+			(by_material[material] as Array).append(part)
+		mesh = ArrayMesh.new()
+		for material: Material in by_material:
+			var tool: SurfaceTool = SurfaceTool.new()
+			for part: MeshInstance3D in by_material[material]:
+				tool.append_from(part.mesh, 0, part.get_meta(&"to_root") as Transform3D)
+			tool.commit(mesh)
+			mesh.surface_set_material(mesh.get_surface_count() - 1, material)
+		_merged[key] = mesh
+	for part: MeshInstance3D in parts:
+		part.get_parent().remove_child(part)
+		part.free()
+	var merged: MeshInstance3D = MeshInstance3D.new()
+	merged.name = "Static"
+	merged.mesh = mesh
+	root.add_child(merged)
+	root.move_child(merged, 0)
+
+
+## Fusionne aussi l'intérieur de chaque pièce animée (pattes, bras), où qu'elle soit.
+static func _merge_groups(node: Node3D, key: String) -> void:
+	for child: Node in node.get_children():
+		if not child is Node3D or child is MeshInstance3D:
+			continue
+		var name_text: String = String(child.name)
+		if name_text.begins_with("Leg") or name_text.begins_with("Arm"):
+			_merge_static(child as Node3D, "%s/%s" % [key, name_text])
+		else:
+			_merge_groups(child as Node3D, key)
+
+
+static func _collect_static(node: Node3D, to_root: Transform3D, parts: Array[MeshInstance3D]) -> void:
+	for child: Node in node.get_children():
+		var child_3d: Node3D = child as Node3D
+		if child_3d == null:
+			continue
+		var name_text: String = String(child.name)
+		if name_text.begins_with("Rotor") or name_text.begins_with("Leg") or name_text.begins_with("Arm"):
+			continue
+		var transform: Transform3D = to_root * child_3d.transform
+		if child is MeshInstance3D and (child as MeshInstance3D).mesh != null and child.get_child_count() == 0:
+			child.set_meta(&"to_root", transform)
+			parts.append(child as MeshInstance3D)
+		else:
+			_collect_static(child_3d, transform, parts)
 
 
 ## Hauteur de la tête (où placer la bulle de parole).
@@ -189,7 +260,7 @@ static func _mecha_armor(root: Node3D, color: Color) -> void:
 static func _part(parent: Node3D, shape: StringName, size: Vector3, at: Vector3, color: Color,
 		glow: float = 0.0) -> MeshInstance3D:
 	var instance: MeshInstance3D = MeshInstance3D.new()
-	instance.mesh = MeshCache.smooth(shape, size)
+	instance.mesh = MeshCache.smooth(shape, size, _light)
 	if (shape == &"sphere" or shape == &"capsule") and not is_equal_approx(size.z, size.x):
 		instance.scale.z = size.z / size.x
 	instance.position = at
@@ -200,13 +271,13 @@ static func _part(parent: Node3D, shape: StringName, size: Vector3, at: Vector3,
 
 ## Anneau plat (pare-chocs, garde d'hélice), couché à l'horizontale.
 static func _ring(parent: Node3D, inner: float, outer: float, at: Vector3, color: Color) -> MeshInstance3D:
-	var key: String = "ring:%.3f:%.3f" % [inner, outer]
+	var key: String = "ring:%.3f:%.3f:%s" % [inner, outer, _light]
 	if not _rings.has(key):
 		var torus: TorusMesh = TorusMesh.new()
 		torus.inner_radius = inner
 		torus.outer_radius = outer
-		torus.rings = 32
-		torus.ring_segments = 8
+		torus.rings = 14 if _light else 32
+		torus.ring_segments = 5 if _light else 8
 		_rings[key] = torus
 	var instance: MeshInstance3D = MeshInstance3D.new()
 	instance.mesh = _rings[key]

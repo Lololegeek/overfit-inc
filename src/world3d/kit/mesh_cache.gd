@@ -41,8 +41,9 @@ static func mesh(shape: StringName, size: Vector3) -> Mesh:
 ## Version lisse pour les petits objets vus de près (gadgets, robots) :
 ## plus de segments, sphère et gélule étirées en hauteur (`size.y`). Une
 ## profondeur différente (`size.z`) se fait par l'échelle de l'instance.
-static func smooth(shape: StringName, size: Vector3) -> Mesh:
-	var key: String = "smooth:%s:%.3f:%.3f" % [shape, size.x, size.y]
+## `light` : moins de segments, pour les objets vus de loin (robots de la rue).
+static func smooth(shape: StringName, size: Vector3, light: bool = false) -> Mesh:
+	var key: String = "smooth:%s:%.3f:%.3f:%s" % [shape, size.x, size.y, light]
 	if _meshes.has(key):
 		return _meshes[key]
 	var result: Mesh
@@ -52,22 +53,22 @@ static func smooth(shape: StringName, size: Vector3) -> Mesh:
 			cylinder.top_radius = size.x * 0.5 if shape == &"cylinder" else 0.0
 			cylinder.bottom_radius = size.x * 0.5
 			cylinder.height = size.y
-			cylinder.radial_segments = 32
+			cylinder.radial_segments = 12 if light else 32
 			cylinder.rings = 1
 			result = cylinder
 		&"sphere":
 			var sphere: SphereMesh = SphereMesh.new()
 			sphere.radius = size.x * 0.5
 			sphere.height = size.y
-			sphere.radial_segments = 32
-			sphere.rings = 16
+			sphere.radial_segments = 12 if light else 32
+			sphere.rings = 6 if light else 16
 			result = sphere
 		&"capsule":
 			var capsule: CapsuleMesh = CapsuleMesh.new()
 			capsule.radius = size.x * 0.5
 			capsule.height = maxf(size.y, size.x)
-			capsule.radial_segments = 24
-			capsule.rings = 6
+			capsule.radial_segments = 10 if light else 24
+			capsule.rings = 3 if light else 6
 			result = capsule
 		_:
 			result = mesh(shape, size)
