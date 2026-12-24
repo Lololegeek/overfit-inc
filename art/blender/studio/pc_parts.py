@@ -64,7 +64,7 @@ def fan(m, size: float, at=(0, 0, 0), rot=(0, 0, 0), color: str = BLACK, blades:
 
 def motherboard(m, server: bool = False) -> None:
     """Carte ATX : 0,244 (x) × 0,305 (z), E/S vers −x… pièces vers +y."""
-    w, d = (0.305, 0.33) if server else (0.244, 0.305)
+    w, d = (0.305, 0.4) if server else (0.244, 0.305)
     m.box((w, 0.0016, d), (0, 0.0008, 0), "OF_gloss", "#12301f" if server else PCB, r=0.0)
     y = 0.0016
     for sx in (-1, 0, 1):
@@ -77,7 +77,7 @@ def motherboard(m, server: bool = False) -> None:
         length = m.random.uniform(0.015, 0.06)
         flat = m.random.random() < 0.5
         m.tile(length if flat else 0.0006, 0.0006 if flat else length, (x, y + 0.0002, z), "OF_satin", "#1f5a3a" if server else "#26313a", rot=(-90, 0, 0))
-    sockets = ((-0.055, -0.07), (0.055, -0.07)) if server else ((-0.03, -0.075),)
+    sockets = ((-0.055, -0.11), (0.055, -0.11)) if server else ((-0.03, -0.075),)
     for sx, sz in sockets:
         m.box((0.056, 0.0045, 0.056), (sx, y + 0.0022, sz), "OF_satin", "#1d1f22", r=0.001)
         m.box((0.048, 0.001, 0.048), (sx, y + 0.0047, sz), "OF_metal", STEEL, r=0.0)
@@ -85,13 +85,14 @@ def motherboard(m, server: bool = False) -> None:
         m.tube([(sx + 0.031, y + 0.004, sz + 0.03), (sx + 0.031, y + 0.004, sz - 0.028), (sx + 0.022, y + 0.004, sz - 0.032)], 0.0009, "OF_metal", STEEL, seg=6)
     # Emplacements RAM (à droite du processeur), PCIe, M.2.
     slots = [0.052, 0.062, 0.072, 0.082] if not server else [-0.135, -0.125, -0.115, 0.115, 0.125, 0.135]
+    ram_z = -0.11 if server else -0.07
     for k, x in enumerate(slots):
-        m.box((0.0065, 0.0085, 0.139), (x, y + 0.0042, -0.07), "OF_satin", "#0e0f10" if k % 2 else "#34373c", r=0.0008, seg=1)
+        m.box((0.0065, 0.0085, 0.139), (x, y + 0.0042, ram_z), "OF_satin", "#0e0f10" if k % 2 else "#34373c", r=0.0008, seg=1)
         for s in (-1, 1):
-            m.box((0.0058, 0.012, 0.006), (x, y + 0.006, -0.07 + s * 0.0725), "OF_satin", "#c9ccd0", r=0.001, seg=1)
+            m.box((0.0058, 0.012, 0.006), (x, y + 0.006, ram_z + s * 0.0725), "OF_satin", "#c9ccd0", r=0.001, seg=1)
     if server:
         for k in range(8):
-            m.box((0.0075, 0.011, 0.089), (-0.133 + 0.038 * k, y + 0.0055, 0.09), "OF_satin", "#17181a", r=0.0008, seg=1)
+            m.box((0.0075, 0.011, 0.089), (-0.133 + 0.038 * k, y + 0.0055, 0.125), "OF_satin", "#17181a", r=0.0008, seg=1)
     else:
         for k, z in enumerate((0.035, 0.095)):
             m.box((0.089, 0.011, 0.0075), (-0.045, y + 0.0055, z), "OF_metal" if k == 0 else "OF_satin", "#8f959c" if k == 0 else "#17181a", r=0.0008, seg=1)
