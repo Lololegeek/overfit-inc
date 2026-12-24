@@ -145,15 +145,35 @@ def server_face(m, y: float, units: int, z: float, kind: int, detail: bool = Tru
 
 def rack_body(m, height: float, width: float = 0.6, depth: float = 1.0) -> None:
     for sx in (-1, 1):
-        m.box((0.004, height - 0.1, depth - 0.06), (sx * (width / 2 - 0.003), height / 2, 0), "OF_satin", "#1c1e21", r=0.0)
+        # Flanc en deux tôles amovibles, avec leur joint, leurs loquets et leurs ouïes.
+        m.box((0.004, height - 0.1, depth - 0.06), (sx * (width / 2 - 0.008), height / 2, 0), "OF_matte", "#0c0d0f", r=0.0)
+        half = (height - 0.13) / 2
+        for k in (0, 1):
+            y = 0.085 + half * (k + 0.5)
+            m.box((0.008, half - 0.008, depth - 0.112), (sx * (width / 2 - 0.004), y, 0), "OF_satin", "#43474e", r=0.002)
+            m.vents(0.5, 0.07, (sx * (width / 2 + 0.0005), y + (half * 0.36 if k else -half * 0.36), 0), 5, rot=(0, sx * 90, 0))
+            for sz in (-1, 1):
+                m.cyl(0.011, 0.006, (sx * (width / 2 + 0.001), y - half * 0.42 * (-1 if k else 1), sz * 0.36), "OF_metal", "#9aa0a6", axis="x", seg=14)
         for sz in (-1, 1):
-            m.box((0.05, height - 0.03, 0.05), (sx * (width / 2 - 0.026), height / 2, sz * (depth / 2 - 0.026)), "OF_satin", "#212327", r=0.004)
+            m.box((0.05, height - 0.03, 0.05), (sx * (width / 2 - 0.026), height / 2, sz * (depth / 2 - 0.026)), "OF_satin", "#34373d", r=0.004)
         m.box((0.022, height - 0.12, 0.022), (sx * 0.246, height / 2, depth / 2 - 0.07), "OF_metal", "#8f9499", r=0.001)
         for sz in (-1, 1):
             m.cyl(0.026, 0.03, (sx * (width / 2 - 0.06), 0.015, sz * (depth / 2 - 0.08)), "OF_rubber", "#101113")
     for y in (0.055, height - 0.03):
-        m.box((width, 0.055, depth), (0, y, 0), "OF_satin", "#212327", r=0.004)
-    m.box((width - 0.06, height - 0.14, 0.006), (0, height / 2, -depth / 2 + 0.012), "OF_satin", "#17181b", r=0.0)
+        m.box((width, 0.055, depth), (0, y, 0), "OF_satin", "#34373d", r=0.004)
+    # Porte arrière à deux battants perforés, avec sa poignée et son étiquette.
+    back = -depth / 2
+    m.box((width - 0.1, height - 0.12, 0.004), (0, height / 2, back + 0.02), "OF_matte", "#0a0b0c", r=0.0)
+    leaf = (width - 0.106) / 2
+    for sx in (-1, 1):
+        x = sx * (leaf / 2 + 0.002)
+        m.box((leaf, height - 0.12, 0.01), (x, height / 2, back + 0.01), "OF_satin", "#43474e", r=0.002)
+        for k in range(4):
+            m.vents(leaf - 0.06, (height - 0.3) / 4 - 0.03, (x, 0.15 + (height - 0.3) * (k + 0.5) / 4, back + 0.0045), 12, rot=(0, 180, 0))
+        for y in (0.3, height / 2, height - 0.3):
+            m.cyl(0.007, 0.06, (sx * (width / 2 - 0.047), y, back + 0.002), "OF_metal", "#9aa0a6", seg=10)
+    m.box((0.026, 0.16, 0.014), (0.03, height * 0.52, back - 0.002), "OF_metal", "#8f9499", r=0.005)
+    m.box((0.09, 0.05, 0.001), (-0.14, height - 0.115, back + 0.0045), "OF_satin", "#e8e4d8", r=0.0)
     m.box((0.49, height - 0.12, 0.004), (0, height / 2, depth / 2 - 0.1), "OF_matte", "#060607", r=0.0)
     m.vents(0.4, 0.4, (0, height - 0.0015, 0), 14, rot=(-90, 0, 0))
 

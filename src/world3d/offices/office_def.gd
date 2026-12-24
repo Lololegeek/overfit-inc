@@ -11,8 +11,7 @@ var wall_color: Color
 var ceiling_color: Color
 var light_color: Color
 var light_energy: float
-## Fenêtres lumineuses sur les murs de côté (couleur du ciel ou de l'eau).
-var window_color: Color
+var style: OfficeStyle = OfficeStyle.new()
 var computer_position: Vector3
 var computer_rotation: float
 var door_x: float
@@ -33,7 +32,7 @@ static func from_dict(data: Dictionary, context: String, reader: DataReader, pro
 	office.ceiling_color = KitReader.color(data, "ceiling", own, reader, Color(0.9, 0.9, 0.9))
 	office.light_color = KitReader.color(data, "light", own, reader, Color(1, 0.95, 0.85))
 	office.light_energy = reader.read_optional_float(data, "light_energy", own, 1.2, 0.0, 10.0)
-	office.window_color = KitReader.color(data, "window", own, reader, Color(0.55, 0.8, 1.0))
+	office.style = OfficeStyle.from_dict(data, own, reader)
 	var computer: Dictionary = data.get("computer", {}) if data.get("computer") is Dictionary else {}
 	office.computer_position = KitReader.vec3(computer, "pos", "%s.computer" % own, reader)
 	office.computer_rotation = reader.read_optional_float(computer, "rot", own, 0.0, -360.0, 360.0)

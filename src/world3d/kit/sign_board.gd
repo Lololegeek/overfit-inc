@@ -25,6 +25,32 @@ static func build(sign_def: SignDef) -> Node3D:
 	return board
 
 
+## Taille de l'affiche qui entoure ce texte, marges comprises (m).
+static func fit(sign_def: SignDef) -> Vector2:
+	var text: Vector2 = SceneKit.SIGN_FONT.get_multiline_string_size(sign_def.text, HORIZONTAL_ALIGNMENT_CENTER, -1,
+			sign_def.font_size) * SceneKit.SIGN_PIXEL_SIZE
+	return text + Vector2.ONE * float(sign_def.font_size) * SceneKit.SIGN_PIXEL_SIZE * 0.9
+
+
+## Accroche une affiche encadrée à un mur : le texte, sur un fond qui le rend
+## lisible quelle que soit la couleur du mur.
+static func hang(parent: Node3D, sign_def: SignDef) -> void:
+	var size: Vector2 = sign_def.panel_size if sign_def.has_panel() else fit(sign_def)
+	var bright: bool = sign_def.color.get_luminance() > 0.35
+	var paper: Color = sign_def.panel_color if sign_def.has_panel() else (
+			Color(0.09, 0.1, 0.13) if bright else Color(0.95, 0.93, 0.87))
+	var board: Node3D = Node3D.new()
+	board.name = "Poster"
+	board.position = sign_def.position
+	board.rotation_degrees.y = sign_def.rotation_y
+	board.add_child(_box(Vector3(size.x, size.y, 0.016), Vector3(0, 0, -0.012), paper))
+	board.add_child(_box(Vector3(size.x + 0.06, size.y + 0.06, 0.02), Vector3(0, 0, -0.018), paper.lerp(Color(0.45, 0.4, 0.34), 0.6)))
+	parent.add_child(board, true)
+	var label: Label3D = SceneKit.sign_label(sign_def)
+	label.outline_size = 0
+	parent.add_child(label, true)
+
+
 static func _box(size: Vector3, at: Vector3, color: Color) -> MeshInstance3D:
 	var instance: MeshInstance3D = MeshInstance3D.new()
 	var mesh: BoxMesh = BoxMesh.new()

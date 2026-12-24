@@ -1,12 +1,12 @@
 class_name OfficeBuilder
 extends RefCounted
-## Construit l'intérieur d'un lieu : sol, murs, plafond et leurs collisions,
-## fenêtres lumineuses, une ou deux lampes, le coin PC (bureau, écrans, chaise,
-## point de vue assis), la porte de sortie et tous les décors du lieu.
+## Aménage un lieu dans son gros œuvre (OfficeShell) : une ou deux lampes, le
+## coin PC (bureau, écrans, chaise, point de vue assis), la porte de sortie, les
+## panneaux encadrés et tous les décors du lieu.
 
-const WALL: float = 0.2
-const WINDOW_SPACING: float = 3.5
-const LAMP_SPACING: float = 4.0
+const WALL: float = OfficeShell.WALL
+const MAIN_LIGHT: float = 1.2
+const BOUNCE_LIGHT: float = 0.7
 const SEAT_OFFSET: Vector3 = Vector3(-0.05, 1.22, 0.65)
 const SEAT_PITCH: float = -0.15
 const SITE_META: StringName = &"site_id"
@@ -17,8 +17,7 @@ const COMPUTER_ACTION: StringName = &"use_computer"
 static func build(office: OfficeDef, site_name: String, props: PropCatalog) -> Node3D:
 	var root: Node3D = Node3D.new()
 	root.name = "Office_%s" % office.site_id
-	_shell(root, office)
-	_windows(root, office)
+	OfficeShell.build(root, office)
 	_lights(root, office, props)
 	_computer_corner(root, office, props)
 	_door(root, office, props)
@@ -26,15 +25,9 @@ static func build(office: OfficeDef, site_name: String, props: PropCatalog) -> N
 	decor.name = "Decor"
 	root.add_child(decor)
 	SceneKit.place_all(decor, office.placements, props)
-	var title: SignDef = SignDef.new()
-	title.text = site_name
-	title.position = Vector3(0.0, office.size.y - 0.6, -office.size.z * 0.5 + WALL * 0.5 + 0.02)
-	title.font_size = 96
-	# Crème sur les murs sombres, encre sur les murs clairs (datacenter, siège) :
-	# sinon le nom du lieu ne se lit pas.
-	title.color = Color(1.0, 0.95, 0.75) if office.wall_color.get_luminance() < 0.6 else Color(0.1, 0.13, 0.22)
-	decor.add_child(SceneKit.sign_label(title), true)
-	SceneKit.add_signs(decor, office.signs)
+	decor.add_child(_name_plate(office, site_name), true)
+	for sign_def: SignDef in office.signs:
+		SignBoard.hang(decor, sign_def)
 	var talks: Node3D = Node3D.new()
 	talks.name = "Talks"
 	root.add_child(talks)
@@ -42,37 +35,21 @@ static func build(office: OfficeDef, site_name: String, props: PropCatalog) -> N
 	return root
 
 
-static func _shell(root: Node3D, office: OfficeDef) -> void:
-	var shell: Node3D = Node3D.new()
-	shell.name = "Shell"
-	root.add_child(shell)
-	var half: Vector3 = office.size * 0.5
-	SceneKit.block(shell, Vector3(office.size.x, 0.1, office.size.z), Vector3(0, -0.05, 0), office.floor_color)
-	SceneKit.block(shell, Vector3(office.size.x, 0.1, office.size.z), Vector3(0, office.size.y + 0.05, 0),
-			office.ceiling_color)
-	SceneKit.block(shell, Vector3(office.size.x, office.size.y, WALL), Vector3(0, half.y, -half.z), office.wall_color)
-	SceneKit.block(shell, Vector3(office.size.x, office.size.y, WALL), Vector3(0, half.y, half.z), office.wall_color)
-	SceneKit.block(shell, Vector3(WALL, office.size.y, office.size.z), Vector3(-half.x, half.y, 0), office.wall_color)
-	SceneKit.block(shell, Vector3(WALL, office.size.y, office.size.z), Vector3(half.x, half.y, 0), office.wall_color)
-	# Plinthe sombre : elle détache les murs du sol sans ombres.
-	var trim: Color = office.wall_color.darkened(0.45)
-	SceneKit.block(shell, Vector3(office.size.x, 0.12, WALL + 0.02), Vector3(0, 0.06, -half.z), trim, false)
-	SceneKit.block(shell, Vector3(WALL + 0.02, 0.12, office.size.z), Vector3(-half.x, 0.06, 0), trim, false)
-	SceneKit.block(shell, Vector3(WALL + 0.02, 0.12, office.size.z), Vector3(half.x, 0.06, 0), trim, false)
-
-
-static func _windows(root: Node3D, office: OfficeDef) -> void:
-	var windows: Node3D = Node3D.new()
-	windows.name = "Windows"
-	root.add_child(windows)
-	var count: int = maxi(1, floori((office.size.z - 2.0) / WINDOW_SPACING))
-	var height: float = minf(1.3, office.size.y - 1.3)
-	for index: int in count:
-		var z: float = -office.size.z * 0.5 + 1.5 + WINDOW_SPACING * (float(index) + 0.5)
-		for side: float in [-1.0, 1.0]:
-			var x: float = side * (office.size.x * 0.5 - WALL * 0.5 - 0.01)
-			SceneKit.block(windows, Vector3(0.02, height, 1.8), Vector3(x, 0.9 + height * 0.5, z),
-					office.window_color, false, 1.2)
+## Plaque du lieu, à hauteur d'yeux à côté de la porte.
+static func _name_plate(office: OfficeDef, site_name: String) -> Node3D:
+	var plate: Node3D = Node3D.new()
+	plate.name = "NamePlate"
+	var title: SignDef = SignDef.new()
+	title.text = site_name
+	title.font_size = 34
+	title.color = Color(1.0, 0.95, 0.78)
+	title.rotation_y = 180.0
+	var reach: float = SignBoard.fit(title).x * 0.5 + 1.0
+	# Du côté de la porte où il reste le plus de mur.
+	var side: float = -1.0 if office.door_x > 0.0 else 1.0
+	title.position = Vector3(office.door_x + side * reach, 1.65, (office.size.z - WALL) * 0.5 - 0.03)
+	SignBoard.hang(plate, title)
+	return plate
 
 
 static func _lights(root: Node3D, office: OfficeDef, props: PropCatalog) -> void:
@@ -84,16 +61,27 @@ static func _lights(root: Node3D, office: OfficeDef, props: PropCatalog) -> void
 		var light: OmniLight3D = OmniLight3D.new()
 		light.position = Vector3(x, office.size.y - 0.4, 0.0)
 		light.light_color = office.light_color
-		light.light_energy = office.light_energy
+		light.light_energy = office.light_energy * MAIN_LIGHT
 		light.omni_range = maxf(office.size.x * (0.6 if big else 1.0), office.size.z) * 1.1
 		light.omni_attenuation = 0.6
-		light.shadow_enabled = false
+		# Des ombres au sol, sinon les meubles flottent.
+		light.shadow_enabled = true
 		lights.add_child(light)
+		# Clarté renvoyée par les murs, sans ombre : elle débouche les noirs.
+		var bounce: OmniLight3D = OmniLight3D.new()
+		bounce.position = Vector3(x, office.size.y * 0.45, 0.0)
+		bounce.light_color = office.light_color.lerp(Color.WHITE, 0.4)
+		bounce.light_energy = office.light_energy * BOUNCE_LIGHT
+		bounce.light_specular = 0.0
+		bounce.omni_range = light.omni_range
+		bounce.omni_attenuation = 0.4
+		lights.add_child(bounce)
 	var lamp: PropDef = props.find(&"ceiling_lamp")
 	if lamp == null:
 		return
-	var columns: int = maxi(1, floori(office.size.x / LAMP_SPACING))
-	var rows: int = maxi(1, floori(office.size.z / LAMP_SPACING))
+	var grid: Vector2i = OfficeShell.lamp_grid(office)
+	var columns: int = grid.x
+	var rows: int = grid.y
 	var spots: Array[Transform3D] = []
 	for column: int in columns:
 		for row: int in rows:

@@ -10,7 +10,7 @@
         "ceiling": "#fffaf3",
         "light": "#ffe8d6",
         "light_energy": 1.3,
-        "window": "#bde0fe",
+        "style": {"floor": "laminate", "wall": "painted_plaster", "back": "white_brick", "beams": 0.16, "beam_height": 0.2, "beam_color": "#5b6068", "view": "garden"},
         "computer": {
           "pos": [-5, 0, -3.6]
         },
@@ -124,7 +124,7 @@
           },
           {
             "text": "Réunion « synergie » tous les jours à 10h\nPrésence obligatoire, contenu facultatif",
-            "pos": [-6.88, 2.2, 0],
+            "pos": [-6.88, 2.66, 0],
             "size": 36,
             "rot": 90,
             "color": "#3a0ca3"
@@ -167,7 +167,7 @@
         "ceiling": "#f1faee",
         "light": "#e0fbfc",
         "light_energy": 1.1,
-        "window": "#90e0ef",
+        "style": {"floor": "checker_tiles", "wall": "painted_plaster", "wainscot": "subway_tiles", "view": "garden"},
         "computer": {
           "pos": [3.8, 0, -3.0]
         },
@@ -231,7 +231,7 @@
           },
           {
             "text": "Ne pas mettre de GPU\nen programme 90°C\n(merci Gérard)",
-            "pos": [-5.9, 1.9, 1.5],
+            "pos": [-5.88, 1.9, 1.5],
             "size": 34,
             "rot": 90,
             "color": "#d00000"
@@ -271,7 +271,7 @@
         "ceiling": "#b08968",
         "light": "#ffd6a5",
         "light_energy": 1.0,
-        "window": "#4cc9f0",
+        "style": {"floor": "parquet", "wall": "painted_plaster", "wainscot": "wood_panels", "beams": 0.14, "beam_height": 0.16, "beam_color": "#4a2f1d", "trim": "#4a2f1d", "view": "canal"},
         "computer": {
           "pos": [-5.0, 0, -1.4]
         },
@@ -369,7 +369,7 @@
         "ceiling": "#6c757d",
         "light": "#fff3b0",
         "light_energy": 1.6,
-        "window": "#bde0fe",
+        "style": {"floor": "worn_concrete", "wall": "corrugated", "back": "red_brick", "ceiling": "corrugated", "beams": 0.3, "beam_height": 0.45, "beam_color": "#8f2d20", "view": "garden"},
         "computer": {
           "pos": [-8.5, 0, 5.0],
           "rot": 0
@@ -464,7 +464,7 @@
           },
           {
             "text": "Vitesse max chariot : 6 km/h\nRecord actuel : 47 km/h (Kevin)",
-            "pos": [10.88, 2.6, 2.0],
+            "pos": [10.88, 3.9, 2.0],
             "size": 46,
             "rot": -90,
             "color": "#ffd60a"
@@ -497,7 +497,7 @@
         "ceiling": "#343a40",
         "light": "#ff8080",
         "light_energy": 1.0,
-        "window": "#d00000",
+        "style": {"floor": "dirty_concrete", "wall": "concrete", "ceiling": "concrete", "beams": 0.35, "beam_height": 0.3, "beam_color": "#5a5f63", "trim": "#c9a227", "view": "none"},
         "computer": {
           "pos": [0, 0, -4.4]
         },
@@ -571,14 +571,14 @@
           },
           {
             "text": "En cas d'AGI : rester calme\net renommer le dossier en « v2 »",
-            "pos": [-6.88, 1.8, 2.0],
+            "pos": [-6.88, 1.8, 4.1],
             "size": 36,
             "rot": 90,
             "color": "#ffd60a"
           },
           {
             "text": "Stock : 400 boîtes de raviolis\n2 GPU · 0 plan B",
-            "pos": [6.88, 2.3, 2.7],
+            "pos": [6.88, 2.1, 4.0],
             "size": 36,
             "rot": -90,
             "color": "#ffd60a"
@@ -611,7 +611,7 @@
         "ceiling": "#ffffff",
         "light": "#ffffff",
         "light_energy": 1.5,
-        "window": "#a2d2ff",
+        "style": {"floor": "floor_tiles", "wall": "painted_plaster", "back": "wood_panels", "view": "skyline"},
         "computer": {
           "pos": [0, 0, -6.5]
         },
@@ -739,7 +739,7 @@
           },
           {
             "text": "Mur des valeurs :\nAudace · Bienveillance · Clause de non-concurrence",
-            "pos": [-11.88, 3.0, 0],
+            "pos": [-11.88, 3.85, 0],
             "size": 46,
             "rot": 90,
             "color": "#3a0ca3"
@@ -778,7 +778,7 @@
         "ceiling": "#e9ecef",
         "light": "#e0fbfc",
         "light_energy": 1.5,
-        "window": "#48cae4",
+        "style": {"floor": "floor_tiles", "wall": "painted_plaster", "back": "subway_tiles", "beams": 0.2, "beam_height": 0.25, "beam_color": "#c9d3da", "view": "lake"},
         "computer": {
           "pos": [-10.5, 0, 7.5],
           "rot": 180
@@ -856,14 +856,14 @@
           },
           {
             "text": "Merci de ne pas nourrir les truites\navec des tokens",
-            "pos": [12.88, 2.8, 6.2],
+            "pos": [12.88, 3.85, 6.2],
             "size": 42,
             "rot": -90,
             "color": "#0077b6"
           },
           {
             "text": "Consommation : 1 lac / mois",
-            "pos": [-12.88, 3.2, 0],
+            "pos": [-12.88, 3.85, 0],
             "size": 46,
             "rot": 90,
             "color": "#0077b6"

@@ -71,6 +71,31 @@ func test_office_has_a_computer_and_a_way_out() -> void:
 	assert_gt(office.get_node("Talks").get_child_count(), 0)
 
 
+func test_every_office_has_its_walls_and_readable_posters() -> void:
+	for site_id: StringName in _world.offices.site_ids():
+		var def: OfficeDef = _world.offices.find(site_id)
+		var office: Node3D = OfficeBuilder.build(def, "Un lieu", _world.props)
+		add_child_autofree(office)
+		var windows: int = office.get_node("Windows").get_child_count()
+		if def.style.view == WindowView.NONE:
+			assert_eq(windows, 0, "%s n'a pas de fenêtre" % site_id)
+		else:
+			assert_gt(windows, 0, "%s a des fenêtres" % site_id)
+		for sign_def: SignDef in def.signs:
+			# Une affiche rentrée dans le mur ne se voit pas.
+			var inside: Vector3 = def.size * 0.5 - Vector3.ONE * (OfficeShell.WALL * 0.5 + 0.015)
+			assert_true(absf(sign_def.position.x) <= inside.x and absf(sign_def.position.z) <= inside.z,
+					"%s : « %s »" % [site_id, sign_def.text])
+
+
+func test_window_views_follow_the_day() -> void:
+	var view: ShaderMaterial = WindowView.material(&"lake")
+	WindowView.apply_hour(13.0)
+	assert_eq(float(view.get_shader_parameter("day_amount")), 1.0)
+	WindowView.apply_hour(23.0)
+	assert_eq(float(view.get_shader_parameter("day_amount")), 0.0)
+
+
 func test_street_builds_with_doors_counters_and_talks() -> void:
 	var street: Node3D = StreetBuilder.build(_world.street, _world.props)
 	add_child_autofree(street)

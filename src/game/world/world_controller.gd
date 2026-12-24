@@ -186,6 +186,7 @@ func set_paused(paused: bool) -> void:
 
 func apply_clock(clock: GameClock) -> void:
 	look.apply_clock(clock)
+	WindowView.apply_hour(clock.day_fraction() * GameClock.HOURS_PER_DAY)
 
 
 ## Renvoie vrai si l'action concerne le monde et a été traitée ici.
