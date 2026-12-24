@@ -1,0 +1,147 @@
+{
+  "version": 1,
+  "levels": {
+    "xp": {
+      "contract_signed": 15,
+      "contract_completed": 25,
+      "day_played": 5,
+      "goal_base": 60,
+      "goal_step": 15,
+      "achievement": 20,
+      "challenge_won": 50
+    },
+    "start": [
+      "mail",
+      "goals",
+      "client_hub",
+      "gpu_manager",
+      "bank",
+      "saves"
+    ],
+    "list": [
+      {
+        "title": "Stagiaire de soi-même",
+        "xp": 0,
+        "text": "Un garage, un PC, la RX 6600 de Kévin. Le reste viendra.",
+        "unlocks": []
+      },
+      {
+        "title": "Auto-entrepreneur",
+        "xp": 100,
+        "goal": "survive_week",
+        "text": "Premier client signé : la porte du garage s'ouvre sur la rue.",
+        "unlocks": [
+          "street",
+          "cloud_shop",
+          "pioupiou"
+        ]
+      },
+      {
+        "title": "Bricoleur de GPU",
+        "xp": 300,
+        "text": "On commence à vous croiser au kebab. Et sur le cloud.",
+        "unlocks": [
+          "overfit_cloud",
+          "challenges"
+        ]
+      },
+      {
+        "title": "Patron de soi-même",
+        "xp": 800,
+        "goal": "first_hire",
+        "text": "Vous pouvez embaucher. Et conduire la voiture de fonction (la vôtre).",
+        "unlocks": [
+          "linkedout",
+          "car"
+        ]
+      },
+      {
+        "title": "Monteur de racks",
+        "xp": 1300,
+        "goal": "first_server",
+        "text": "Assez de cash pour acheter du vrai matériel.",
+        "unlocks": [
+          "matos"
+        ]
+      },
+      {
+        "title": "Chercheur du dimanche",
+        "xp": 2000,
+        "goal": "first_model",
+        "text": "Le labo ouvre : vos propres modèles, vos propres bugs.",
+        "unlocks": [
+          "lab"
+        ]
+      },
+      {
+        "title": "Pris au sérieux",
+        "xp": 3000,
+        "goal": "reputation_forty",
+        "text": "Les classements vous regardent. Les agents IA aussi.",
+        "unlocks": [
+          "leaderboard",
+          "agentops"
+        ]
+      },
+      {
+        "title": "Dresseur d'assistants",
+        "xp": 4300,
+        "text": "Vendre un assistant IA au grand public. Qu'est-ce qui pourrait mal tourner ?",
+        "unlocks": [
+          "persona"
+        ]
+      },
+      {
+        "title": "Pitcheur professionnel",
+        "xp": 6000,
+        "goal": "first_raise",
+        "text": "Les investisseurs décrochent enfin le téléphone.",
+        "unlocks": [
+          "pitchr"
+        ]
+      },
+      {
+        "title": "Roboticien",
+        "xp": 8500,
+        "text": "Des robots qui tournent avec vos modèles. L'idée du pote, enfin.",
+        "unlocks": [
+          "robofab"
+        ]
+      },
+      {
+        "title": "Vendeur de bidules",
+        "xp": 11500,
+        "text": "Des gadgets IA dans les rayons. Avec ou sans bouton off.",
+        "unlocks": [
+          "bidule"
+        ]
+      },
+      {
+        "title": "Magnat du silicium",
+        "xp": 14500,
+        "text": "Assez d'argent pour des folies. Vraiment des folies.",
+        "unlocks": [
+          "folies"
+        ]
+      },
+      {
+        "title": "Licorne de garage",
+        "xp": 19000,
+        "text": "Tout est débloqué. Il ne reste qu'à gagner.",
+        "unlocks": []
+      },
+      {
+        "title": "Légende de la rue",
+        "xp": 26000,
+        "text": "Les passants vous reconnaissent. Certains vous évitent.",
+        "unlocks": []
+      },
+      {
+        "title": "Presque une AGI",
+        "xp": 33000,
+        "text": "Niveau maximum. Kévin veut toujours sa RX 6600.",
+        "unlocks": []
+      }
+    ]
+  }
+}

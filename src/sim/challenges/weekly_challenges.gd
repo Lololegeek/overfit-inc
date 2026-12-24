@@ -74,7 +74,7 @@ func end_day(catalog: ChallengeCatalog, company: Company, day: int, tick: int, r
 				failed += 1
 				report.lines.append("Défi de la semaine raté : %s. Un nouveau défi arrive demain." % def.title)
 			current = &""
-	if current.is_empty() and day + 1 >= catalog.first_day:
+	if current.is_empty() and day + 1 >= catalog.first_day and CompanyLevel.has(company, &"challenges"):
 		var started: ChallengeDef = _start(catalog, company, day + 1, previous)
 		if started != null:
 			report.lines.append("Nouveau défi de la semaine : %s (prime %s, à voir dans Objectifs)." % [started.title, Money.format(reward_cents(started, company))])

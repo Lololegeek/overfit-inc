@@ -35,7 +35,8 @@ var _victory: VictoryOverlay = VictoryOverlay.new()
 var _title: TitleScreen = TitleScreen.new()
 var _world: WorldController = WorldController.new()
 var _world_ready: bool = false
-var _arrivals: AppArrivals = null
+var _arrivals: LevelArrivals = null
+var _level_card: LevelUpCard = LevelUpCard.new()
 var _sounds: FeedbackSounds = FeedbackSounds.new()
 
 
@@ -69,7 +70,8 @@ func _ready() -> void:
 	_session.sold.connect(_on_sold)
 	_session.changed.connect(_update_cash)
 	_computer.bind(_session)
-	_arrivals = AppArrivals.connect_to(_session, _hud, _computer)
+	add_child(_level_card)
+	_arrivals = LevelArrivals.connect_to(_session, _hud, _computer, _level_card)
 	_setup_feedback_sounds()
 	_computer.stand_up_requested.connect(_stand_up)
 	_update_cash()
@@ -289,6 +291,10 @@ func _update_cash() -> void:
 
 
 func _on_interaction_requested(action: StringName, source: Node3D) -> void:
+	var refusal: String = LevelGate.refusal(action, _session.company if _session.is_ready() else null)
+	if not refusal.is_empty():
+		_hud.show_toast(refusal)
+		return
 	if _world_ready and _world.handle_interaction(action, source):
 		return
 	match action:
@@ -334,6 +340,9 @@ func _sit_at_computer(source: Interactable) -> void:
 func _open_app_from_garage(app_id: StringName) -> void:
 	var computer: Interactable = get_node_or_null("Garage/Interactables/Computer") as Interactable
 	if computer == null or app_id.is_empty():
+		return
+	if _session.is_ready() and not AppUnlocks.is_unlocked(app_id, _session.company):
+		_hud.show_toast(LevelGate.refusal_for(app_id, _session.company))
 		return
 	_sit_at_computer(computer)
 	_computer.open_app(app_id)

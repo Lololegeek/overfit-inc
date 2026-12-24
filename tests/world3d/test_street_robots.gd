@@ -46,6 +46,7 @@ func test_built_robots_walk_in_the_street() -> void:
 	company.ledger.credit(10_000_00, &"test", "test", 0)
 	assert_eq(session.design_robot("Robert", &"aspi", &"menage", &"gemmo_2_2b", &"q4"), "")
 	company.robots.lines[0].units = 5
+	company.stats.contracts_signed = 100000
 	var world: WorldController = main.get_node("World") as WorldController
 	world.fades = false
 	(main.get_node("Garage/Interactables/FrontDoor") as Interactable).interact()

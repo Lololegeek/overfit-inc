@@ -48,6 +48,14 @@ static func draw(canvas: CanvasItem, glyph: StringName, s: float, tint: Color) -
 			_trophy(canvas, s)
 		&"saves":
 			_floppy(canvas, s, shade)
+		&"street":
+			_storefront(canvas, s, shade)
+		&"car":
+			_car(canvas, s, shade)
+		&"challenges":
+			_calendar(canvas, s, shade)
+		&"level":
+			_chevrons(canvas, s)
 		_:
 			canvas.draw_circle(P(0.5, 0.5, s), s * 0.18, INK)
 
@@ -240,3 +248,42 @@ static func _floppy(canvas: CanvasItem, s: float, shade: Color) -> void:
 	_round_rect(canvas, Rect2(0.32, 0.2, 0.32, 0.18), s, 0.02, shade)
 	_round_rect(canvas, Rect2(0.52, 0.23, 0.07, 0.12), s, 0.01, INK)
 	_round_rect(canvas, Rect2(0.3, 0.52, 0.4, 0.24), s, 0.03, Color(shade, 0.35))
+
+
+## Vitrine avec auvent rayé (la rue).
+static func _storefront(canvas: CanvasItem, s: float, shade: Color) -> void:
+	_round_rect(canvas, Rect2(0.22, 0.4, 0.56, 0.38), s, 0.03, INK)
+	for i: int in 4:
+		var x: float = 0.2 + i * 0.15
+		_poly(canvas, [Vector2(x, 0.26), Vector2(x + 0.15, 0.26), Vector2(x + 0.15, 0.4), Vector2(x, 0.4)], s,
+				INK if i % 2 == 0 else shade)
+	_round_rect(canvas, Rect2(0.28, 0.48, 0.22, 0.18), s, 0.02, shade)
+	_round_rect(canvas, Rect2(0.56, 0.5, 0.14, 0.28), s, 0.02, shade)
+
+
+## Voiture vue de profil.
+static func _car(canvas: CanvasItem, s: float, shade: Color) -> void:
+	_poly(canvas, [Vector2(0.32, 0.46), Vector2(0.4, 0.32), Vector2(0.64, 0.32), Vector2(0.72, 0.46)], s, INK)
+	_round_rect(canvas, Rect2(0.16, 0.44, 0.68, 0.18), s, 0.06, INK)
+	_poly(canvas, [Vector2(0.42, 0.36), Vector2(0.5, 0.36), Vector2(0.5, 0.45), Vector2(0.37, 0.45)], s, shade)
+	_poly(canvas, [Vector2(0.54, 0.36), Vector2(0.62, 0.36), Vector2(0.67, 0.45), Vector2(0.54, 0.45)], s, shade)
+	for x: float in [0.32, 0.68]:
+		canvas.draw_circle(P(x, 0.63, s), s * 0.085, shade)
+		canvas.draw_circle(P(x, 0.63, s), s * 0.04, INK)
+
+
+## Calendrier avec une coche (défis de la semaine).
+static func _calendar(canvas: CanvasItem, s: float, shade: Color) -> void:
+	_round_rect(canvas, Rect2(0.22, 0.26, 0.56, 0.52), s, 0.06, INK)
+	_round_rect(canvas, Rect2(0.22, 0.26, 0.56, 0.12), s, 0.06, shade)
+	for x: float in [0.34, 0.66]:
+		_line(canvas, Vector2(x, 0.2), Vector2(x, 0.3), s, INK, 0.05)
+	_line(canvas, Vector2(0.36, 0.58), Vector2(0.46, 0.67), s, shade, 0.06)
+	_line(canvas, Vector2(0.46, 0.67), Vector2(0.65, 0.47), s, shade, 0.06)
+
+
+## Deux chevrons vers le haut (montée de niveau).
+static func _chevrons(canvas: CanvasItem, s: float) -> void:
+	for y: float in [0.3, 0.5]:
+		_line(canvas, Vector2(0.28, y + 0.18), Vector2(0.5, y), s, INK, 0.08)
+		_line(canvas, Vector2(0.5, y), Vector2(0.72, y + 0.18), s, INK, 0.08)

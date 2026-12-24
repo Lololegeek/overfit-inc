@@ -14,6 +14,7 @@ func test_the_weekly_challenge_shows_under_the_goal() -> void:
 	add_child_autofree(card)
 	card.show_company(company)
 	assert_eq(card.challenge_text(), "", "Pas de défi le premier jour.")
+	company.stats.contracts_signed = 40
 	company.challenges.end_day(_data.challenges, company, _data.challenges.first_day - 1, 0, DayReport.new())
 	card.show_company(company)
 	var def: ChallengeDef = _data.challenges.find(company.challenges.current)

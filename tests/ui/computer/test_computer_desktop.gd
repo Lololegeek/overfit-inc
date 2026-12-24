@@ -48,12 +48,12 @@ func test_a_new_game_desktop_only_shows_the_first_apps() -> void:
 
 func test_an_arriving_app_is_tagged_new_until_opened() -> void:
 	var session: GameSession = _main.get_node("GameSession") as GameSession
-	session.company.tier.index = 1
+	session.company.goals.completed = 1
 	session.changed.emit()
-	var icon: DesktopIcon = _overlay().icons().icon_of(OsApps.LAB)
+	var icon: DesktopIcon = _overlay().icons().icon_of(OsApps.CLOUD_SHOP)
 	assert_true(icon.visible)
 	assert_true(icon.is_new(), "étiquette NOUVEAU")
-	_overlay().open_app(OsApps.LAB)
+	_overlay().open_app(OsApps.CLOUD_SHOP)
 	assert_false(icon.is_new())
 
 

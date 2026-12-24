@@ -1,10 +1,15 @@
 class_name HudCompanyCard
 extends PanelContainer
 ## Carte de l'entreprise en haut à gauche du HUD : logo, palier, réputation,
-## mails non lus, objectif en cours de la campagne et défi de la semaine.
+## mails non lus, niveau et expérience, objectif en cours de la campagne et
+## défi de la semaine.
 
 var _tier_pill: PanelContainer
 var _mail_pill: PanelContainer
+var _level_row: HBoxContainer
+var _level_label: Label
+var _level_bar: ProgressBar
+var _level_points: Label
 var _reputation_bar: ProgressBar
 var _reputation_label: Label
 var _goal_box: VBoxContainer
@@ -47,6 +52,21 @@ func _init() -> void:
 	_mail_pill.name = "MailPill"
 	_mail_pill.visible = false
 	pills.add_child(_mail_pill)
+	_level_row = HBoxContainer.new()
+	_level_row.name = "LevelRow"
+	_level_row.add_theme_constant_override("separation", 8)
+	rows.add_child(_level_row)
+	_level_label = UiKit.label("Niveau 1", 15, UiKit.CYAN, UiKit.FONT_BOLD)
+	_level_label.name = "LevelLabel"
+	_level_row.add_child(_level_label)
+	_level_bar = UiKit.progress_bar(6, UiKit.CYAN)
+	_level_bar.name = "LevelBar"
+	_level_bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_level_bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_level_row.add_child(_level_bar)
+	_level_points = UiKit.label("", 13, UiKit.TEXT_MUTED, UiKit.FONT_BOLD)
+	_level_points.name = "LevelPoints"
+	_level_row.add_child(_level_points)
 	var reputation_row: HBoxContainer = HBoxContainer.new()
 	reputation_row.add_theme_constant_override("separation", 8)
 	rows.add_child(reputation_row)
@@ -97,8 +117,28 @@ func show_company(company: Company) -> void:
 	var reputation: float = company.reputation.value()
 	_reputation_bar.value = clampf(reputation / 100.0, 0.0, 1.0)
 	_reputation_label.text = "%d" % roundi(reputation)
+	_show_level(company)
 	_show_goal(company)
 	_show_challenge(company)
+
+
+func level_text() -> String:
+	return "%s %s" % [_level_label.text, _level_points.text] if _level_row.visible else ""
+
+
+func _show_level(company: Company) -> void:
+	_level_row.visible = not CompanyLevel.everything(company)
+	if not _level_row.visible:
+		return
+	var number: int = CompanyLevel.level(company)
+	_level_label.text = "Niveau %d" % number
+	var step: Vector2i = CompanyLevel.progress(company)
+	if step.y == 0:
+		_level_bar.value = 1.0
+		_level_points.text = "max"
+		return
+	_level_bar.value = clampf(float(step.x) / float(step.y), 0.0, 1.0)
+	_level_points.text = "%d / %d XP" % [step.x, step.y]
 
 
 func goal_how_text() -> String:

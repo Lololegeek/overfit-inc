@@ -164,7 +164,20 @@ func _world() -> WorldController:
 	return world
 
 
+## Tous les niveaux : la rue et les applis ne sont plus fermées.
+func _reach_every_level() -> void:
+	(_main.get_node("GameSession") as GameSession).company.stats.contracts_signed = 100000
+
+
+func test_the_street_door_stays_shut_at_level_one() -> void:
+	var world: WorldController = _world()
+	_interactable("FrontDoor").interact()
+	assert_eq(world.zone(), WorldZones.GARAGE)
+	assert_string_contains((_main.get_node("GameHud") as GameHud).last_toast(), "niveau 2")
+
+
 func test_front_door_leads_to_the_street_and_back() -> void:
+	_reach_every_level()
 	var world: WorldController = _world()
 	_interactable("FrontDoor").interact()
 	assert_eq(world.zone(), WorldZones.STREET)
@@ -247,6 +260,7 @@ func test_street_shop_sells_something_cheap() -> void:
 
 
 func test_world_place_is_saved_and_restored() -> void:
+	_reach_every_level()
 	var world: WorldController = _world()
 	_interactable("FrontDoor").interact()
 	var car: OverfitCar = world.car()
@@ -277,6 +291,7 @@ func _interactable_in_street_garage_door(world: WorldController) -> Interactable
 
 
 func test_a_garage_shortcut_seats_the_player_with_the_app_open() -> void:
+	_reach_every_level()
 	var shortcut: Interactable = AppShortcut.create(&"robofab", "Voir les robots dans RoboFab", Vector3.ZERO, Vector3.ONE)
 	_main.add_child(shortcut)
 	shortcut.interact()

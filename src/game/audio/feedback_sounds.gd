@@ -61,6 +61,8 @@ static func for_toast(text: String) -> StringName:
 	var lower: String = text.to_lower()
 	if lower.begins_with("nouvelle appli"):
 		return &"unlock"
+	if lower.begins_with("niveau "):
+		return &"trophy"
 	if lower.begins_with("objectif atteint"):
 		return &"goal"
 	if lower.begins_with("trophée"):

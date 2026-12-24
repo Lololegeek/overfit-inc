@@ -1,7 +1,8 @@
 class_name GoalsPage
 extends OsAppPage
 ## Page Objectifs : l'objectif en cours (avec sa progression et sa récompense),
-## puis la campagne complète, du garage au numéro 1 mondial, et les trophées.
+## les niveaux de l'entreprise et ce qu'ils débloquent, puis la campagne
+## complète, du garage au numéro 1 mondial, et les trophées.
 
 
 func refresh() -> void:
@@ -20,12 +21,15 @@ func refresh() -> void:
 	var goal: GoalDef = company.goals.current(catalog)
 	var trophies: AchievementCatalog = _session.data.achievements
 	var tiles: Array[Control] = [
+		OsStyle.stat_tile("niveau", "%d / %d" % [CompanyLevel.level(company), _session.data.levels.size()], UiKit.CYAN),
 		OsStyle.stat_tile("objectifs", "%d / %d" % [company.goals.completed, catalog.size()], OsStyle.WARNING),
 		OsStyle.stat_tile("trophées", "%d / %d" % [company.achievements.unlocked.size(), trophies.size()], OsStyle.ACCENT),
 	]
 	add_child(OsStyle.app_hero(OsApps.GOALS, "Du garage au numéro 1 mondial. Une étape à la fois, un café à la fois.", tiles))
 	add_child(_current_card(goal, company))
 	add_child(ChallengeCard.build(company, _session.data.challenges, _session.time.clock.day()))
+	add_child(OsStyle.section("Niveaux et déblocages"))
+	add_child(LevelLadder.build(company))
 	add_child(OsStyle.section("La campagne"))
 	var list: PanelContainer = OsStyle.card()
 	list.name = "Campaign"

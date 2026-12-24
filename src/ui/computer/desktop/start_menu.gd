@@ -68,8 +68,8 @@ func show_only(app_ids: Array[StringName]) -> void:
 	_upcoming.visible = hidden > 0
 	if visible:
 		fit()
-	_upcoming.text = "%d appli%s arriveront avec vos objectifs et vos paliers." % [hidden, "s" if hidden > 1 else ""] \
-			if hidden > 1 else "Encore une appli à venir, avec la progression."
+	_upcoming.text = "%d applis arriveront en montant de niveau (voir Objectifs)." % hidden \
+			if hidden > 1 else "Encore une appli à venir, au prochain niveau."
 
 
 func upcoming_text() -> String:
