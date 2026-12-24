@@ -35,6 +35,7 @@ var _victory: VictoryOverlay = VictoryOverlay.new()
 var _title: TitleScreen = TitleScreen.new()
 var _world: WorldController = WorldController.new()
 var _world_ready: bool = false
+var _arrivals: AppArrivals = null
 
 
 func _ready() -> void:
@@ -67,6 +68,7 @@ func _ready() -> void:
 	_session.sold.connect(_on_sold)
 	_session.changed.connect(_update_cash)
 	_computer.bind(_session)
+	_arrivals = AppArrivals.connect_to(_session, _hud, _computer)
 	_computer.stand_up_requested.connect(_stand_up)
 	_update_cash()
 	_on_time_advanced(_time.clock)

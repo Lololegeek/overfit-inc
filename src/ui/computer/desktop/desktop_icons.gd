@@ -40,6 +40,17 @@ func icon_of(app_id: StringName) -> DesktopIcon:
 	return _icons.get(app_id) as DesktopIcon
 
 
+## Ne montre que les applis débloquées (voir `AppUnlocks`).
+func show_only(app_ids: Array[StringName]) -> void:
+	for app_id: StringName in _icons:
+		_icons[app_id].visible = app_ids.has(app_id)
+
+
+func set_new(app_id: StringName, value: bool) -> void:
+	if _icons.has(app_id):
+		_icons[app_id].set_new(value)
+
+
 func set_badge(app_id: StringName, count: int) -> void:
 	if _icons.has(app_id):
 		_icons[app_id].set_badge(count)

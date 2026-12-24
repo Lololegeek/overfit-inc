@@ -39,6 +39,24 @@ func test_desktop_starts_empty_with_one_icon_per_app() -> void:
 		assert_not_null(_overlay().icons().icon_of(app.id), "Icône manquante : %s" % app.id)
 
 
+func test_a_new_game_desktop_only_shows_the_first_apps() -> void:
+	var icons: DesktopIcons = _overlay().icons()
+	assert_true(icons.icon_of(OsApps.CLIENT_HUB).visible)
+	assert_false(icons.icon_of(OsApps.ROBOFAB).visible, "RoboFab arrive plus tard")
+	assert_string_contains(_overlay().start_menu().upcoming_text(), "arriveront")
+
+
+func test_an_arriving_app_is_tagged_new_until_opened() -> void:
+	var session: GameSession = _main.get_node("GameSession") as GameSession
+	session.company.tier.index = 1
+	session.changed.emit()
+	var icon: DesktopIcon = _overlay().icons().icon_of(OsApps.LAB)
+	assert_true(icon.visible)
+	assert_true(icon.is_new(), "étiquette NOUVEAU")
+	_overlay().open_app(OsApps.LAB)
+	assert_false(icon.is_new())
+
+
 func test_double_click_on_an_icon_opens_its_window() -> void:
 	_overlay().icons().icon_of(OsApps.BANK).activate()
 	assert_true(_windows().is_open(OsApps.BANK))

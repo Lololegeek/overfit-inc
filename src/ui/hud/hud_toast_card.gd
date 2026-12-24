@@ -98,6 +98,10 @@ static func split(text: String) -> PackedStringArray:
 
 static func kind_of(text: String) -> Array:
 	var lower: String = text.to_lower()
+	if lower.begins_with("nouvelle appli"):
+		for app: OsApp in OsApps.all():
+			if text.contains(": %s." % app.title):
+				return [[], app.id, "", app.icon_color]
 	for kind: Array in KINDS:
 		for word: String in kind[0]:
 			if lower.contains(word):

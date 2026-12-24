@@ -8,6 +8,8 @@ const CENTS_PER_EURO: int = 100
 var id: StringName
 var title: String
 var description: String
+## Où aller et quoi faire, en une ligne, pour les premiers objectifs (HUD).
+var how: String = ""
 var condition: GoalCondition
 var reward_cash_cents: int
 var reward_reputation: float
@@ -23,6 +25,7 @@ static func from_dict(data: Dictionary, context: String, reader: DataReader) -> 
 	def.id = StringName(reader.read_string(data, "id", context))
 	def.title = reader.read_string(data, "title", context)
 	def.description = reader.read_string(data, "description", context)
+	def.how = reader.read_optional_string(data, "how", context)
 	var raw_condition: Variant = data.get("condition")
 	if raw_condition is Dictionary:
 		def.condition = GoalCondition.from_dict(raw_condition, context + ".condition", reader)

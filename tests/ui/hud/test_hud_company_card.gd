@@ -1,5 +1,5 @@
 extends GutTest
-## Carte de l'entreprise du HUD : la ligne du défi de la semaine.
+## Carte de l'entreprise du HUD : défi de la semaine et mode d'emploi des premiers objectifs.
 
 var _data: GameData
 
@@ -24,3 +24,24 @@ func test_the_weekly_challenge_shows_under_the_goal() -> void:
 	company.sandbox = true
 	card.show_company(company)
 	assert_eq(card.challenge_text(), "", "Rien en Sandbox.")
+
+
+func test_first_goals_say_where_to_go() -> void:
+	var company: Company = Company.create(_data, 6)
+	var card: HudCompanyCard = HudCompanyCard.new()
+	add_child_autofree(card)
+	card.show_company(company)
+	assert_string_contains(card.goal_how_text(), "ClientHub")
+	company.goals.completed = _data.goals.size() - 1
+	card.show_company(company)
+	assert_eq(card.goal_how_text(), "", "plus de mode d'emploi en fin de campagne")
+	company.sandbox = true
+	card.show_company(company)
+	assert_eq(card.goal_how_text(), "")
+
+
+func test_every_early_goal_has_a_short_how() -> void:
+	for i: int in 9:
+		var goal: GoalDef = _data.goals.at(i)
+		assert_false(goal.how.is_empty(), "%s sans mode d'emploi" % goal.id)
+		assert_lte(goal.how.length(), 70, "%s : ligne trop longue pour le HUD" % goal.id)

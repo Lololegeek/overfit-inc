@@ -10,6 +10,7 @@ var _reputation_label: Label
 var _goal_box: VBoxContainer
 var _goal_title: Label
 var _goal_progress: Label
+var _goal_how: Label
 var _challenge: Label
 
 
@@ -73,6 +74,12 @@ func _init() -> void:
 	_goal_progress.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_goal_progress.custom_minimum_size = Vector2(340, 0)
 	_goal_box.add_child(_goal_progress)
+	_goal_how = UiKit.label("", 14, UiKit.CYAN)
+	_goal_how.name = "GoalHow"
+	_goal_how.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_goal_how.custom_minimum_size = Vector2(340, 0)
+	_goal_how.visible = false
+	_goal_box.add_child(_goal_how)
 	_challenge = UiKit.label("", 15, UiKit.GOLD, UiKit.FONT_BOLD)
 	_challenge.name = "ChallengeLine"
 	_challenge.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -94,6 +101,10 @@ func show_company(company: Company) -> void:
 	_show_challenge(company)
 
 
+func goal_how_text() -> String:
+	return _goal_how.text if _goal_how.visible else ""
+
+
 func goal_text() -> String:
 	return _goal_title.text
 
@@ -113,6 +124,7 @@ func _show_challenge(company: Company) -> void:
 
 
 func _show_goal(company: Company) -> void:
+	_goal_how.visible = false
 	if company.sandbox:
 		_goal_title.text = "Mode Sandbox : tout est permis"
 		_goal_progress.text = "Aucun objectif, aucune faillite."
@@ -124,4 +136,6 @@ func _show_goal(company: Company) -> void:
 		_goal_progress.text = "Campagne terminée : %d / %d" % [catalog.size(), catalog.size()]
 		return
 	_goal_title.text = goal.title
+	_goal_how.text = goal.how
+	_goal_how.visible = not goal.how.is_empty()
 	_goal_progress.text = "Étape %d sur %d · %s" % [company.goals.completed + 1, catalog.size(), goal.condition.progress_text(company)]

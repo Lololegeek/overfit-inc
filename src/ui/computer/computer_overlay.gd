@@ -15,6 +15,8 @@ var _windows: WindowManager
 var _notifier: OsNotifier
 var _start_menu: StartMenu
 var _taskbar: Taskbar
+## Applis arrivées pendant la partie et pas encore ouvertes.
+var _new_apps: Dictionary[StringName, bool] = {}
 
 
 func _ready() -> void:
@@ -84,7 +86,15 @@ func set_speed(speed: TimeScale.Speed) -> void:
 ## Ouvre une application (ou la ramène au premier plan) et renvoie sa fenêtre.
 func open_app(app_id: StringName) -> OsWindow:
 	_start_menu.close()
+	if _new_apps.erase(app_id):
+		_icons.set_new(app_id, false)
 	return _windows.open_app(app_id)
+
+
+## Signale une appli qui vient d'arriver : étiquette « NOUVEAU » sur son icône.
+func mark_new(app_id: StringName) -> void:
+	_new_apps[app_id] = true
+	_icons.set_new(app_id, true)
 
 
 func notify(text: String, is_error: bool = false) -> void:
@@ -125,6 +135,9 @@ func _refresh() -> void:
 		return
 	var company: Company = _session.company
 	_taskbar.tray.set_company(company)
+	var unlocked: Array[StringName] = AppUnlocks.unlocked(company)
+	_icons.show_only(unlocked)
+	_start_menu.show_only(unlocked)
 	_icons.set_badge(OsApps.CLIENT_HUB, company.offers().size())
 	_icons.set_badge(OsApps.MAIL, company.mailbox.unread_count())
 	_windows.refresh_visible()

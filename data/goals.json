@@ -3,6 +3,7 @@
   "goals": [
     {
       "id": "first_contract",
+      "how": "Asseyez-vous au bureau, puis ClientHub : signez une offre.",
       "title": "Signer un premier client",
       "description": "Ouvrez Mail ou ClientHub et signez une offre que le PC du garage peut tenir. Un client, c'est déjà une entreprise. Deux clients, c'est une levée de fonds.",
       "condition": {
@@ -17,6 +18,7 @@
     },
     {
       "id": "survive_week",
+      "how": "Le soir, dormez sur le lit en palettes pour passer au jour suivant.",
       "title": "Tenir une semaine",
       "description": "Survivez sept jours sans fermer boutique. 90 % des startups d'IA meurent avant. Les 10 % restantes meurent après.",
       "condition": {
@@ -31,6 +33,7 @@
     },
     {
       "id": "complete_three",
+      "how": "Signez d'autres offres : le PC peut en tenir plusieurs.",
       "title": "Terminer trois contrats",
       "description": "Menez trois contrats jusqu'au bout. Les clients adorent qu'on finisse ce qu'on commence, contrairement aux roadmaps.",
       "condition": {
@@ -45,6 +48,7 @@
     },
     {
       "id": "first_rental",
+      "how": "Au PC : CloudShop, louez un serveur.",
       "title": "Louer un premier serveur",
       "description": "Le PC du garage chauffe. Ouvrez CloudShop et louez un serveur. Oui, même chez Alibubba. Surtout chez Alibubba, pour l'expérience.",
       "condition": {
@@ -59,6 +63,7 @@
     },
     {
       "id": "first_hire",
+      "how": "Au PC : LinkedOut, embauchez quelqu'un.",
       "title": "Embaucher quelqu'un",
       "description": "Vous faites tout, même le café. Ouvrez LinkedOut et embauchez une première personne. Choisissez bien : certains font du Rust le week-end.",
       "condition": {
@@ -73,6 +78,7 @@
     },
     {
       "id": "tier_startup",
+      "how": "Visez des contrats plus gros pour arriver à 5 000 €.",
       "title": "Atteindre le palier Startup",
       "description": "Avoir 5 000 € sur le compte. À ce stade, vous avez le droit d'écrire « fondateur » sur LinkedIn.",
       "condition": {
@@ -87,6 +93,7 @@
     },
     {
       "id": "first_server",
+      "how": "Au PC : Matos, montez un serveur dans le garage.",
       "title": "Monter son propre serveur",
       "description": "Marre des loyers ? Ouvrez Matos et montez un serveur à vous. Le garage a de la place, si on pousse le vélo.",
       "condition": {
@@ -101,6 +108,7 @@
     },
     {
       "id": "first_model",
+      "how": "Au PC : Labo, lancez un fine-tuning.",
       "title": "Sortir un modèle maison",
       "description": "Entraîner votre propre modèle dans l'appli Labo. Un fine-tuning d'un modèle ouvert suffit : on part de Qwan, on ajoute votre sauce, et on dit « modèle maison ».",
       "condition": {
@@ -115,6 +123,7 @@
     },
     {
       "id": "reputation_forty",
+      "how": "Finissez les contrats à temps, sans panne de SLA.",
       "title": "Être pris au sérieux",
       "description": "Atteindre 40 de réputation. Les entreprises sérieuses commencent à répondre à vos mails (avec un template).",
       "condition": {
