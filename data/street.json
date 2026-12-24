@@ -905,6 +905,26 @@
         "rot": 180
       },
       {
+        "prop": "lamp_post",
+        "pos": [-14.8, 0, -10.4],
+        "rot": 0
+      },
+      {
+        "prop": "lamp_post",
+        "pos": [7.3, 0, -10.2],
+        "rot": 0
+      },
+      {
+        "prop": "lamp_post",
+        "pos": [-10.2, 0, -21.2],
+        "rot": 180
+      },
+      {
+        "prop": "lamp_post",
+        "pos": [2.5, 0, -21.2],
+        "rot": 180
+      },
+      {
         "prop": "traffic_light",
         "pos": [-22, 0, -5.7]
       },
@@ -1192,9 +1212,11 @@
     "signs": [
       {
         "text": "Square Jean-Michel\n(inauguré par lui-même)",
-        "pos": [-1, 1.6, -9.6],
-        "size": 56,
-        "color": "#ffd60a"
+        "pos": [1.7, 1.45, -9.5],
+        "size": 44,
+        "color": "#ffe9a8",
+        "panel": [2.3, 0.72],
+        "panel_color": "#14392c"
       },
       {
         "text": "ClosedMind GPT-9\nMaintenant 3 % d'hallucinations en moins\n(et 40 % d'aplomb en plus)",

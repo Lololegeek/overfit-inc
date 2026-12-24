@@ -47,6 +47,8 @@ static func sign_label(sign_def: SignDef) -> Label3D:
 	label.position = sign_def.position
 	label.rotation_degrees.y = sign_def.rotation_y
 	label.width = 2400.0
+	# Vu de derrière, le texte se lirait à l'envers.
+	label.double_sided = false
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	return label
 

@@ -6,7 +6,7 @@ render_mode unshaded, blend_add, cull_disabled, shadows_disabled, depth_draw_nev
 
 global uniform float night_light;
 uniform vec3 tint : source_color = vec3(1.0, 0.72, 0.42);
-uniform float strength = 0.32;
+uniform float strength = 0.42;
 
 void fragment() {
 	float d = length(UV - vec2(0.5)) * 2.0;

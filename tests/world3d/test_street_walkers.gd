@@ -26,13 +26,16 @@ func test_lanes_are_on_the_sidewalks() -> void:
 
 
 func test_lamp_posts_block_their_lane_spot() -> void:
-	var lamp: Placement = null
-	for placement: Placement in _world.street.placements:
-		if placement.prop_id == &"lamp_post":
-			lamp = placement
-	assert_not_null(lamp)
-	assert_true(_lanes.blocked(lamp.position.x, lamp.position.z))
-	assert_false(_lanes.blocked(lamp.position.x + 3.0, lamp.position.z + 30.0))
+	var edge: float = _world.street.road_width * 0.5 + _world.street.sidewalk_width
+	var checked: int = 0
+	for spot: Vector3 in StreetLighting.lamp_spots(_world.street.placements):
+		# Ceux du square ne sont sur le chemin de personne.
+		if absf(spot.z) > edge:
+			continue
+		checked += 1
+		assert_true(_lanes.blocked(spot.x, spot.z), "lampadaire en %s" % spot)
+		assert_false(_lanes.blocked(spot.x + 3.0, spot.z + 30.0))
+	assert_gt(checked, 10)
 
 
 func test_walker_walks_turns_and_talks() -> void:

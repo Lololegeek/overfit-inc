@@ -14,8 +14,13 @@ const NIGHT_TOP: Color = Color(0.01, 0.015, 0.05)
 const NIGHT_HORIZON: Color = Color(0.06, 0.07, 0.16)
 const GROUND: Color = Color(0.18, 0.2, 0.17)
 const DAY_AMBIENT: Color = Color(0.75, 0.8, 0.9)
-const NIGHT_AMBIENT: Color = Color(0.3, 0.33, 0.55)
+const NIGHT_AMBIENT: Color = Color(0.36, 0.42, 0.66)
+const NIGHT_AMBIENT_ENERGY: float = 0.75
 const SUN_ENERGY: float = 2.1
+## La nuit, le même astre fait la lune : on doit voir où l'on marche.
+const MOON_COLOR: Color = Color(0.56, 0.68, 1.0)
+const MOON_ENERGY: float = 0.42
+const MOON_ANGLE: Vector3 = Vector3(-48.0, -28.0, 0.0)
 const FOG_DENSITY: float = 0.0022
 const FOG_AERIAL: float = 0.55
 const SUN_SHADOW_DISTANCE: float = 80.0
@@ -89,7 +94,7 @@ func set_outdoor(value: bool) -> void:
 		_environment.ambient_light_energy = _indoor_ambient_energy
 		_environment.ambient_light_source = _indoor_ambient_source
 		_environment.fog_enabled = _indoor_fog
-	sun.visible = value and DaylightCycle.intensity_at(_hour) > 0.0
+	sun.visible = value
 
 
 func apply_clock(clock: GameClock) -> void:
@@ -125,9 +130,14 @@ func _refresh(hour: float) -> void:
 		_sky.sky_material = _day_sky if light > 0.0 else _sky_material
 	_environment.ambient_light_color = NIGHT_AMBIENT.lerp(DAY_AMBIENT, day)
 	_environment.ambient_light_sky_contribution = lerpf(0.0, 1.0, day)
-	_environment.ambient_light_energy = lerpf(0.45, 1.0, day)
+	_environment.ambient_light_energy = lerpf(NIGHT_AMBIENT_ENERGY, 1.0, day)
 	_environment.fog_light_color = horizon
-	sun.visible = outdoors and light > 0.0
+	sun.visible = outdoors
+	if light <= 0.0:
+		sun.light_energy = MOON_ENERGY
+		sun.light_color = MOON_COLOR
+		sun.rotation_degrees = MOON_ANGLE
+		return
 	sun.light_energy = SUN_ENERGY * sqrt(light)
 	sun.light_color = DaylightCycle.DAWN_COLOR.lerp(DaylightCycle.NOON_COLOR, day)
 	# Le soleil tourne avec l'heure : lever à l'est, coucher à l'ouest.
