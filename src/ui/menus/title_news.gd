@@ -6,13 +6,13 @@ extends RefCounted
 const TITLE: String = "Nouveau dans le garage"
 ## Paires « appli dont l'icône s'affiche, ligne ». Une appli vide : pas d'icône.
 const LINES: Array[Array] = [
+	[&"monte_tout", "Monte-Tout : PC, serveurs et robots arrivent en pièces, à vous le tournevis"],
+	[&"", "Rue, boutiques, bureaux et garage refaits du sol au plafond"],
 	[&"persona", "Persona : vendez votre propre assistant IA au public"],
 	[&"robofab", "RoboFab : des robots, et de grandes boîtes qui les louent par dizaines"],
 	[&"bidule", "Bidule : des gadgets IA, et des enseignes qui en prennent des lots"],
 	[&"agentops", "AgentOps : des agents IA qui bossent (ou cassent tout)"],
 	[&"mail", "Saga : saisons 9 et 10, le pigeon consultant puis le film"],
-	[&"", "Début de partie plus clair : les applis arrivent au fil des objectifs, et le jeu a du son"],
-	[&"", "Garage : vitrine des robots, écran de bord en direct, objets à lancer"],
 ]
 const WIDTH: float = 400.0
 
