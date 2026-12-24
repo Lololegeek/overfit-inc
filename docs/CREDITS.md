@@ -165,7 +165,7 @@ Panoramas HDRI ramenés en JPEG par `tools/assets/fetch_polyhaven.py` (`assets/t
 
 ## Modèles du projet
 
-Modélisés pour Overfit Inc. par l'atelier Blender (`art/blender/studio/`, un script par famille) : mobilier et machines des bureaux (`assets/models/props/`), voitures et mobilier de rue (`assets/models/street/`), baie 42U et ses équipements, PC tour, écran, clavier et souris (`assets/models/hardware/`), chaise de bureau et lit sur palettes (`assets/models/furniture/`), composants de PC et de serveurs (`assets/models/parts/`). Certains intègrent un scan Poly Haven cité plus haut. Marbre, carton et cartes d'usure de `assets/textures/props/` sont calculés par `textures.py`. La coque du garage vient de `art/blender/garage.blend`. Les images d'écran sont générées par script.
+Modélisés pour Overfit Inc. par l'atelier Blender (`art/blender/studio/`, un script par famille) : mobilier et machines des bureaux (`assets/models/props/`), voitures et mobilier de rue (`assets/models/street/`), baie 42U et ses équipements, PC tour, écran, clavier et souris (`assets/models/hardware/`), chaise de bureau et lit sur palettes (`assets/models/furniture/`), composants de PC et de serveurs (`assets/models/parts/`), mobilier, comptoirs et étals des boutiques (`assets/models/shops/`), devantures, enseignes et vitrines (`assets/models/shopfronts/`). Certains intègrent un scan Poly Haven cité plus haut. Marbre, carton et cartes d'usure de `assets/textures/props/` sont calculés par `textures.py`. La coque du garage vient de `art/blender/garage.blend`. Les images d'écran sont générées par script.
 
 Décors de rue plus anciens (arbre, lampadaires...) : générés par `art/blender/street_models.py` avec `art/blender/street_kit.py`, exportés dans `assets/models/street/`.
 

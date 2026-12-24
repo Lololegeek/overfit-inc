@@ -40,91 +40,34 @@
         "ref": "kevin_gpu",
         "sign": "KÉVIN GPU · OCCAZ · PAS DE QUESTIONS",
         "kit": true,
-        "inside": {
-          "floor": "dirty_concrete",
-          "wall": "painted_brick"
+        "inside": {"floor": "dirty_concrete", "wall": "concrete", "counter": "kevin_counter", "light": "#e6f2ff"},
+        "front": {
+          "style": "metal",
+          "paint": "#2b3036",
+          "sign": "sign_kevin",
+          "items": [
+            {"prop": "blade_kevin", "pos": [-3.7, 3.75, 0.05]},
+            {"prop": "kevin_bargain_bins", "pos": [-2.5, 0, 0.75]},
+            {"prop": "cardboard_box", "pos": [-0.9, 0, 0.55], "rot": 15},
+            {"prop": "cardboard_box", "pos": [-0.95, 0.42, 0.55], "rot": -12}
+          ]
         },
         "interior": [
-          {
-            "prop": "shelf_tech",
-            "pos": [-2.9, 0, 0.3]
-          },
-          {
-            "prop": "shelf_tech",
-            "pos": [-1.75, 0, 0.3]
-          },
-          {
-            "prop": "shelf_tech",
-            "pos": [1.4, 0, 0.3]
-          },
-          {
-            "prop": "shelf_tech",
-            "pos": [2.55, 0, 0.3]
-          },
-          {
-            "prop": "steel_shelves",
-            "pos": [-3.65, 0, 4.6],
-            "rot": 90
-          },
-          {
-            "prop": "steel_shelves",
-            "pos": [-3.65, 0, 5.8],
-            "rot": 90
-          },
-          {
-            "prop": "cardboard_box",
-            "pos": [-3.65, 1.1, 4.6],
-            "rot": 80
-          },
-          {
-            "prop": "plastic_crate",
-            "pos": [-3.65, 0.6, 5.8],
-            "rot": 90
-          },
-          {
-            "prop": "tool_cart",
-            "pos": [3.2, 0, 4.6],
-            "rot": -90
-          },
-          {
-            "prop": "cardboard_box",
-            "pos": [3.3, 0, 1.5],
-            "rot": 20
-          },
-          {
-            "prop": "cardboard_box",
-            "pos": [3.0, 0, 2.0],
-            "rot": -10
-          },
-          {
-            "prop": "plastic_crate",
-            "pos": [-3.4, 0, 7.6],
-            "rot": 5
-          },
-          {
-            "prop": "potted_plant",
-            "pos": [3.4, 0, 8.9]
-          },
-          {
-            "prop": "boombox",
-            "pos": [2.0, 0, 7.4],
-            "rot": -30
-          },
-          {
-            "prop": "frame_small",
-            "pos": [3.91, 1.5, 6.2],
-            "rot": -90
-          },
-          {
-            "prop": "dartboard",
-            "pos": [-3.91, 1.5, 7.2],
-            "rot": 90
-          },
-          {
-            "prop": "security_camera",
-            "pos": [3.6, 2.5, 0.3],
-            "rot": -20
-          }
+          {"prop": "kevin_gpu_wall", "pos": [-0.6, 0, 0.05]},
+          {"prop": "kevin_mining_rig", "pos": [-3.15, 0, 0.42]},
+          {"prop": "shelf_tech", "pos": [1.95, 0, 0.3]},
+          {"prop": "shelf_tech", "pos": [3.1, 0, 0.3]},
+          {"prop": "kevin_bench", "pos": [-3.52, 0, 5.0], "rot": 90},
+          {"prop": "kevin_mining_rig", "pos": [3.62, 0, 4.4], "rot": -90},
+          {"prop": "kevin_window", "pos": [-1.75, 0, 9.35]},
+          {"prop": "kevin_neon", "pos": [3.92, 1.55, 2.4], "rot": -90},
+          {"prop": "kevin_bargain_bins", "pos": [-1.1, 0, 7.0], "rot": 8},
+          {"prop": "cardboard_box", "pos": [3.45, 0, 1.5], "rot": 20},
+          {"prop": "plastic_crate", "pos": [-3.5, 0, 7.0], "rot": 5},
+          {"prop": "plastic_crate", "pos": [3.5, 0, 6.0], "rot": -8},
+          {"prop": "boombox", "pos": [3.5, 0.42, 6.0], "rot": -90},
+          {"prop": "dartboard", "pos": [-3.91, 1.6, 7.2], "rot": 90},
+          {"prop": "security_camera", "pos": [3.6, 2.5, 0.3], "rot": -20}
         ],
         "people": [
           {
@@ -162,88 +105,34 @@
         "ref": "kebab_prompt",
         "sign": "KEBAB DU PROMPT · SAUCE GPU · SALADE TOMATE OIGNON TRANSFORMER",
         "kit": true,
-        "inside": {
-          "floor": "checker_tiles",
-          "wall": "subway_tiles"
+        "inside": {"floor": "checker_tiles", "wall": "subway_tiles", "counter": "kebab_counter", "light": "#fff0d0"},
+        "front": {
+          "style": "tile",
+          "paint": "#c9c2b2",
+          "sign": "sign_kebab",
+          "items": [
+            {"prop": "blade_kebab", "pos": [-3.7, 3.75, 0.05]},
+            {"prop": "chalkboard", "pos": [0.2, 0, 0.8], "rot": 10},
+            {"prop": "metal_stool", "pos": [-1.2, 0, 0.6]},
+            {"prop": "metal_stool", "pos": [-2.6, 0, 0.6]},
+            {"prop": "barrel", "pos": [-1.9, 0, 0.65]}
+          ]
         },
         "interior": [
-          {
-            "prop": "coffee_cart",
-            "pos": [2.3, 0, 0.65]
-          },
-          {
-            "prop": "kitchen_stove",
-            "pos": [-2.6, 0, 0.38],
-            "rot": 180
-          },
-          {
-            "prop": "kitchen_stove",
-            "pos": [-2.05, 0, 0.38],
-            "rot": 180
-          },
-          {
-            "prop": "shelf_grocery",
-            "pos": [-3.55, 0, 0.3]
-          },
-          {
-            "prop": "shelf_grocery",
-            "pos": [3.66, 0, 3.0],
-            "rot": -90
-          },
-          {
-            "prop": "kitchen_oven",
-            "pos": [-1.1, 1.09, 2.4]
-          },
-          {
-            "prop": "wall_ledge",
-            "pos": [-3.75, 0, 6.2],
-            "rot": 90
-          },
-          {
-            "prop": "bar_stool",
-            "pos": [-3.1, 0, 5.2],
-            "rot": 90
-          },
-          {
-            "prop": "bar_stool",
-            "pos": [-3.1, 0, 6.2],
-            "rot": 90
-          },
-          {
-            "prop": "bar_stool",
-            "pos": [-3.1, 0, 7.2],
-            "rot": 90
-          },
-          {
-            "prop": "metal_stool",
-            "pos": [3.4, 0, 5.2]
-          },
-          {
-            "prop": "metal_stool",
-            "pos": [3.4, 0, 6.0]
-          },
-          {
-            "prop": "chalkboard",
-            "pos": [-2.8, 0, 9.3]
-          },
-          {
-            "prop": "potted_plant",
-            "pos": [3.5, 0, 8.9]
-          },
-          {
-            "prop": "frame_small",
-            "pos": [0.6, 1.7, 0.05]
-          },
-          {
-            "prop": "frame_small",
-            "pos": [-3.91, 1.6, 5.2],
-            "rot": 90
-          },
-          {
-            "prop": "security_camera",
-            "pos": [-3.6, 2.5, 0.3],
-            "rot": 20
-          }
+          {"prop": "kebab_backline", "pos": [-0.6, 0, 0.05]},
+          {"prop": "kebab_menu", "pos": [-0.6, 2.06, 2.2]},
+          {"prop": "drinks_fridge", "pos": [1.75, 0, 0.42]},
+          {"prop": "drinks_fridge", "pos": [2.5, 0, 0.42]},
+          {"prop": "shelf_grocery", "pos": [3.4, 0, 0.3]},
+          {"prop": "shelf_grocery", "pos": [-3.3, 0, 0.3]},
+          {"prop": "kebab_booth", "pos": [-2.85, 0, 5.1]},
+          {"prop": "kebab_booth", "pos": [-2.85, 0, 6.9]},
+          {"prop": "kebab_window", "pos": [-2.0, 0, 9.35]},
+          {"prop": "kebab_neon", "pos": [3.92, 1.5, 5.6], "rot": -90},
+          {"prop": "metal_stool", "pos": [3.5, 0, 4.4]},
+          {"prop": "potted_plant", "pos": [3.55, 0, 3.4]},
+          {"prop": "frame_small", "pos": [-3.91, 1.7, 4.0], "rot": 90},
+          {"prop": "security_camera", "pos": [-3.6, 2.5, 0.3], "rot": 20}
         ],
         "people": [
           {
@@ -267,9 +156,9 @@
           },
           {
             "look": "client_dev",
-            "pos": [-3.1, 0, 6.2],
-            "rot": -90,
-            "anim": "Idle_Talking",
+            "pos": [-3.5, 0, 5.1],
+            "rot": 90,
+            "anim": "Sitting_Talking",
             "prompt": "Parler à la cliente",
             "lines": [
               "Mon modèle a halluciné une sauce blanche. Elle existait pas.",
@@ -289,72 +178,34 @@
         "ref": "crypto_tabac",
         "sign": "TABAC · PRESSE · BLOCKCHAIN · JEUX À GRATTER",
         "kit": true,
-        "inside": {
-          "floor": "parquet",
-          "wall": "painted_plaster",
-          "wainscot": "wood_panels"
+        "inside": {"floor": "parquet", "wall": "painted_plaster", "wainscot": "wood_panels", "counter": "tabac_counter", "light": "#ffe9c8"},
+        "front": {
+          "style": "wood",
+          "paint": "#5c1a17",
+          "sign": "sign_tabac",
+          "items": [
+            {"prop": "blade_tabac", "pos": [-3.7, 3.95, 0.05]},
+            {"prop": "postcard_spinner", "pos": [0.3, 0, 0.8], "rot": 20},
+            {"prop": "shop_awning", "pos": [-2.667, 2.56, 0.16], "tint": "#8a1f1a"},
+            {"prop": "shop_awning", "pos": [0, 2.56, 0.16], "tint": "#8a1f1a"}
+          ]
         },
         "interior": [
-          {
-            "prop": "shelf_tabac",
-            "pos": [-3.2, 0, 0.24]
-          },
-          {
-            "prop": "shelf_tabac",
-            "pos": [-2.05, 0, 0.24]
-          },
-          {
-            "prop": "shelf_tabac",
-            "pos": [1.0, 0, 0.24]
-          },
-          {
-            "prop": "shelf_tabac",
-            "pos": [2.1, 0, 0.24]
-          },
-          {
-            "prop": "shelf_tabac",
-            "pos": [3.2, 0, 0.24]
-          },
-          {
-            "prop": "shelf_tabac",
-            "pos": [-3.72, 0, 4.2],
-            "rot": 90
-          },
-          {
-            "prop": "shelf_tabac",
-            "pos": [-3.72, 0, 5.35],
-            "rot": 90
-          },
-          {
-            "prop": "shelf_tabac",
-            "pos": [-3.72, 0, 6.5],
-            "rot": 90
-          },
-          {
-            "prop": "wet_floor_sign",
-            "pos": [1.6, 0, 7.0],
-            "rot": 30
-          },
-          {
-            "prop": "cardboard_box",
-            "pos": [3.3, 0, 1.6],
-            "rot": 10
-          },
-          {
-            "prop": "frame_small",
-            "pos": [3.91, 1.3, 5.0],
-            "rot": -90
-          },
-          {
-            "prop": "frame_small",
-            "pos": [3.91, 1.5, 6.3],
-            "rot": -90
-          },
-          {
-            "prop": "security_camera",
-            "pos": [3.6, 2.5, 0.3],
-            "rot": -20
-          }
+          {"prop": "tabac_wall", "pos": [-0.6, 0, 0.05]},
+          {"prop": "shelf_tabac", "pos": [-3.2, 0, 0.24]},
+          {"prop": "shelf_tabac", "pos": [1.95, 0, 0.24]},
+          {"prop": "shelf_tabac", "pos": [3.1, 0, 0.24]},
+          {"prop": "press_rack", "pos": [-3.9, 0, 4.3], "rot": 90},
+          {"prop": "press_rack", "pos": [-3.9, 0, 6.35], "rot": 90},
+          {"prop": "crypto_atm", "pos": [3.6, 0, 4.8], "rot": -90},
+          {"prop": "scratch_table", "pos": [-0.7, 0, 6.7]},
+          {"prop": "scratch_table", "pos": [-1.5, 0, 5.5], "rot": 60},
+          {"prop": "postcard_spinner", "pos": [0.9, 0, 8.4]},
+          {"prop": "tabac_window", "pos": [-1.8, 0, 9.4]},
+          {"prop": "wet_floor_sign", "pos": [1.4, 0, 6.6], "rot": 30},
+          {"prop": "cardboard_box", "pos": [3.45, 0, 1.6], "rot": 10},
+          {"prop": "frame_small", "pos": [3.91, 1.5, 6.6], "rot": -90},
+          {"prop": "security_camera", "pos": [3.6, 2.5, 0.3], "rot": -20}
         ],
         "people": [
           {
@@ -381,8 +232,8 @@
           },
           {
             "look": "client_crypto",
-            "pos": [1.9, 0, 6.4],
-            "rot": 150,
+            "pos": [2.8, 0, 4.8],
+            "rot": 90,
             "anim": "Idle",
             "prompt": "Parler à la cliente",
             "lines": ["Je suis venue acheter le creux.", "Mon portefeuille est froid. Comme mon café."]
@@ -400,74 +251,33 @@
         "ref": "fake_reviews",
         "sign": "FAUX AVIS & FILS · 5 ÉTOILES DEPUIS 1987",
         "kit": true,
-        "inside": {
-          "floor": "laminate",
-          "wall": "old_wallpaper"
+        "inside": {"floor": "laminate", "wall": "old_wallpaper", "counter": "reviews_counter", "light": "#fff0e2"},
+        "front": {
+          "style": "wood",
+          "paint": "#3f2466",
+          "sign": "sign_reviews",
+          "items": [
+            {"prop": "blade_reviews", "pos": [-3.7, 3.75, 0.05]},
+            {"prop": "planter_box", "pos": [-2.67, 0, 0.5]},
+            {"prop": "planter_box", "pos": [0, 0, 0.5]}
+          ]
         },
         "interior": [
-          {
-            "prop": "office_desk",
-            "pos": [1.7, 0, 5.2]
-          },
-          {
-            "prop": "laptop",
-            "pos": [1.4, 0.79, 5.1]
-          },
-          {
-            "prop": "laptop",
-            "pos": [2.2, 0.79, 5.2],
-            "rot": -10
-          },
-          {
-            "prop": "armchair",
-            "pos": [-2.6, 0, 6.9],
-            "rot": 40
-          },
-          {
-            "prop": "potted_plant",
-            "pos": [3.4, 0, 0.5]
-          },
-          {
-            "prop": "potted_plant",
-            "pos": [-3.4, 0, 9.0]
-          },
-          {
-            "prop": "shop_bookshelf",
-            "pos": [-2.9, 0, 0.34]
-          },
-          {
-            "prop": "frame_small",
-            "pos": [-3.91, 1.5, 4.4],
-            "rot": 90
-          },
-          {
-            "prop": "frame_small",
-            "pos": [-3.91, 1.3, 5.5],
-            "rot": 90
-          },
-          {
-            "prop": "frame_small",
-            "pos": [3.91, 1.6, 7.4],
-            "rot": -90
-          },
-          {
-            "prop": "dartboard",
-            "pos": [3.91, 1.5, 3.2],
-            "rot": -90
-          },
-          {
-            "prop": "boombox",
-            "pos": [-3.3, 0, 8.0],
-            "rot": 60
-          },
-          {
-            "prop": "shop_bookshelf",
-            "pos": [1.3, 0, 0.34]
-          },
-          {
-            "prop": "shop_bookshelf",
-            "pos": [2.7, 0, 0.34]
-          }
+          {"prop": "review_files", "pos": [-3.0, 0, 0.05]},
+          {"prop": "reviews_stars", "pos": [-0.6, 1.75, 0.05]},
+          {"prop": "review_files", "pos": [1.95, 0, 0.05]},
+          {"prop": "shop_bookshelf", "pos": [3.3, 0, 0.34]},
+          {"prop": "phone_farm", "pos": [-3.92, 0, 4.6], "rot": 90},
+          {"prop": "star_machine", "pos": [-1.3, 0, 6.5], "rot": 25},
+          {"prop": "office_desk", "pos": [1.7, 0, 5.2]},
+          {"prop": "laptop", "pos": [1.4, 0.79, 5.1]},
+          {"prop": "laptop", "pos": [2.2, 0.79, 5.2], "rot": -10},
+          {"prop": "reviews_window", "pos": [-1.7, 0, 9.2]},
+          {"prop": "potted_plant", "pos": [-3.5, 0, 6.4]},
+          {"prop": "frame_small", "pos": [3.91, 1.6, 7.4], "rot": -90},
+          {"prop": "frame_small", "pos": [3.91, 1.4, 4.6], "rot": -90},
+          {"prop": "dartboard", "pos": [3.91, 1.5, 3.2], "rot": -90},
+          {"prop": "boombox", "pos": [-3.4, 0, 7.6], "rot": 60}
         ],
         "people": [
           {
@@ -568,68 +378,32 @@
         "ref": "alibubba_relay",
         "sign": "ALIBUBBA · POINT RELAIS · OUVERT 25H/24",
         "kit": true,
-        "inside": {
-          "floor": "dirty_concrete",
-          "wall": "white_brick"
+        "inside": {"floor": "dirty_concrete", "wall": "white_brick", "counter": "parcel_counter", "light": "#f2f6ff"},
+        "front": {
+          "style": "metal",
+          "paint": "#c4560c",
+          "sign": "sign_parcels",
+          "items": [
+            {"prop": "blade_parcels", "pos": [-4.7, 3.75, 0.05]},
+            {"prop": "parcel_pile", "pos": [-3.3, 0, 0.5]},
+            {"prop": "cardboard_box", "pos": [-0.6, 0, 0.6], "rot": 12},
+            {"prop": "cardboard_box", "pos": [-0.1, 0, 0.65], "rot": -18}
+          ]
         },
         "interior": [
-          {
-            "prop": "shelf_parcels",
-            "pos": [2.6, 0, 0.41]
-          },
-          {
-            "prop": "shelf_parcels",
-            "pos": [-3.4, 0, 0.41]
-          },
-          {
-            "prop": "shelf_parcels",
-            "pos": [-4.53, 0, 5.0],
-            "rot": 90
-          },
-          {
-            "prop": "cardboard_box",
-            "pos": [3.8, 0, 2.0],
-            "rot": 15
-          },
-          {
-            "prop": "cardboard_box",
-            "pos": [3.3, 0, 2.4],
-            "rot": -20
-          },
-          {
-            "prop": "cardboard_box",
-            "pos": [4.1, 0, 2.9],
-            "rot": 5
-          },
-          {
-            "prop": "cardboard_box",
-            "pos": [-1.0, 0, 6.8],
-            "rot": 30
-          },
-          {
-            "prop": "plastic_crate",
-            "pos": [4.2, 0, 4.5]
-          },
-          {
-            "prop": "plastic_crate",
-            "pos": [4.2, 0, 5.0],
-            "rot": 10
-          },
-          {
-            "prop": "tool_cart",
-            "pos": [2.0, 0, 6.5],
-            "rot": 90
-          },
-          {
-            "prop": "security_camera",
-            "pos": [4.6, 2.5, 0.3],
-            "rot": -20
-          },
-          {
-            "prop": "frame_small",
-            "pos": [4.91, 1.6, 7.0],
-            "rot": -90
-          }
+          {"prop": "parcel_rack", "pos": [-3.35, 0, 0.05]},
+          {"prop": "shelf_parcels", "pos": [-0.5, 0, 0.41]},
+          {"prop": "parcel_rack", "pos": [3.35, 0, 0.05]},
+          {"prop": "parcel_lockers", "pos": [-4.93, 0, 5.2], "rot": 90},
+          {"prop": "parcel_conveyor", "pos": [4.5, 0, 4.3], "rot": -90},
+          {"prop": "parcel_pile", "pos": [-2.0, 0, 6.6]},
+          {"prop": "queue_posts", "pos": [1.5, 0, 5.0], "rot": 90},
+          {"prop": "parcel_window", "pos": [-2.4, 0, 9.35]},
+          {"prop": "tool_cart", "pos": [-4.3, 0, 7.6], "rot": 90},
+          {"prop": "cardboard_box", "pos": [4.4, 0, 2.0], "rot": 15},
+          {"prop": "cardboard_box", "pos": [4.45, 0, 7.3], "rot": -20},
+          {"prop": "security_camera", "pos": [4.6, 2.5, 0.3], "rot": -20},
+          {"prop": "frame_small", "pos": [4.91, 1.9, 7.0], "rot": -90}
         ],
         "people": [
           {
@@ -686,64 +460,31 @@
         "ref": "pressing",
         "sign": "PRESSING ÉCLAT · SERVEURS · COSTUMES · ÂMES",
         "kit": true,
-        "inside": {
-          "floor": "checker_tiles",
-          "wall": "painted_plaster",
-          "wainscot": "subway_tiles"
+        "inside": {"floor": "checker_tiles", "wall": "painted_plaster", "wainscot": "subway_tiles", "counter": "pressing_counter", "light": "#fff2f4"},
+        "front": {
+          "style": "wood",
+          "paint": "#e7a9c4",
+          "sign": "sign_pressing",
+          "items": [
+            {"prop": "blade_pressing", "pos": [-3.7, 3.75, 0.05]},
+            {"prop": "shop_awning", "pos": [-2.667, 2.56, 0.16], "tint": "#d8588f"},
+            {"prop": "shop_awning", "pos": [0, 2.56, 0.16], "tint": "#d8588f"}
+          ]
         },
         "interior": [
-          {
-            "prop": "shelf_cleaning",
-            "pos": [-3.61, 0, 4.2],
-            "rot": 90
-          },
-          {
-            "prop": "shelf_cleaning",
-            "pos": [-3.61, 0, 5.2],
-            "rot": 90
-          },
-          {
-            "prop": "shelf_cleaning",
-            "pos": [1.4, 0, 0.34]
-          },
-          {
-            "prop": "shelf_cleaning",
-            "pos": [2.4, 0, 0.34]
-          },
-          {
-            "prop": "shelf_cleaning",
-            "pos": [-3.35, 0, 0.34]
-          },
-          {
-            "prop": "shelf_cleaning",
-            "pos": [-2.4, 0, 0.34]
-          },
-          {
-            "prop": "metal_stool",
-            "pos": [2.8, 0, 6.0]
-          },
-          {
-            "prop": "metal_stool",
-            "pos": [2.8, 0, 6.8]
-          },
-          {
-            "prop": "wet_floor_sign",
-            "pos": [0.8, 0, 7.5],
-            "rot": -20
-          },
-          {
-            "prop": "plastic_crate",
-            "pos": [3.3, 0, 1.6]
-          },
-          {
-            "prop": "potted_plant",
-            "pos": [-3.4, 0, 9.0]
-          },
-          {
-            "prop": "frame_small",
-            "pos": [3.91, 1.6, 4.4],
-            "rot": -90
-          }
+          {"prop": "garment_conveyor", "pos": [-0.6, 0, 0.08]},
+          {"prop": "shelf_cleaning", "pos": [-3.4, 0, 0.34]},
+          {"prop": "linen_shelf", "pos": [2.4, 0, 0.05]},
+          {"prop": "dry_cleaner", "pos": [-3.9, 0, 4.2], "rot": 90},
+          {"prop": "dry_cleaner", "pos": [-3.9, 0, 5.9], "rot": 90},
+          {"prop": "steam_press", "pos": [3.3, 0, 3.0], "rot": -90},
+          {"prop": "pressing_window", "pos": [-1.8, 0, 9.4]},
+          {"prop": "metal_stool", "pos": [3.5, 0, 6.0]},
+          {"prop": "metal_stool", "pos": [3.5, 0, 6.8]},
+          {"prop": "wet_floor_sign", "pos": [0.4, 0, 7.3], "rot": -20},
+          {"prop": "plastic_crate", "pos": [3.55, 0, 1.2]},
+          {"prop": "potted_plant", "pos": [-3.5, 0, 7.4]},
+          {"prop": "frame_small", "pos": [3.91, 1.6, 4.4], "rot": -90}
         ],
         "people": [
           {
@@ -758,7 +499,7 @@
           },
           {
             "look": "client_suit",
-            "pos": [2.8, 0, 6.0],
+            "pos": [3.5, 0, 6.0],
             "rot": -90,
             "anim": "Sitting_Idle",
             "prompt": "Parler au client",
@@ -781,73 +522,34 @@
         "ref": "buzz_agency",
         "sign": "BUZZ & BUZZWORDS · AGENCE DE COM' · SYNERGIE",
         "kit": true,
-        "inside": {
-          "floor": "parquet",
-          "wall": "white_brick"
+        "inside": {"floor": "parquet", "wall": "white_brick", "counter": "buzz_counter", "light": "#fff4e0"},
+        "front": {
+          "style": "metal",
+          "paint": "#26262a",
+          "sign": "sign_buzz",
+          "items": [
+            {"prop": "blade_buzz", "pos": [-4.2, 3.75, 0.05]},
+            {"prop": "chalkboard", "pos": [0.3, 0, 0.8], "rot": -12},
+            {"prop": "potted_plant", "pos": [-1.5, 0, 0.45]},
+            {"prop": "potted_plant", "pos": [-4.0, 0, 0.45]}
+          ]
         },
         "interior": [
-          {
-            "prop": "round_table",
-            "pos": [1.8, 0, 6.2]
-          },
-          {
-            "prop": "armchair",
-            "pos": [0.4, 0, 6.9],
-            "rot": 120
-          },
-          {
-            "prop": "armchair",
-            "pos": [3.0, 0, 5.3],
-            "rot": -60
-          },
-          {
-            "prop": "office_desk",
-            "pos": [2.4, 0, 0.8]
-          },
-          {
-            "prop": "laptop",
-            "pos": [2.2, 0.79, 0.8]
-          },
-          {
-            "prop": "potted_plant",
-            "pos": [-3.9, 0, 9.0]
-          },
-          {
-            "prop": "potted_plant",
-            "pos": [3.9, 0, 9.0]
-          },
-          {
-            "prop": "chalkboard",
-            "pos": [-3.2, 0, 8.9]
-          },
-          {
-            "prop": "shop_bookshelf",
-            "pos": [-3.4, 0, 0.34]
-          },
-          {
-            "prop": "dartboard",
-            "pos": [4.41, 1.5, 3.5],
-            "rot": -90
-          },
-          {
-            "prop": "frame_small",
-            "pos": [-4.41, 1.6, 5.5],
-            "rot": 90
-          },
-          {
-            "prop": "frame_small",
-            "pos": [4.41, 1.3, 7.6],
-            "rot": -90
-          },
-          {
-            "prop": "boombox",
-            "pos": [3.6, 0, 8.3],
-            "rot": -30
-          },
-          {
-            "prop": "shop_bookshelf",
-            "pos": [-2.0, 0, 0.34]
-          }
+          {"prop": "buzz_neon", "pos": [-0.6, 1.6, 0.05]},
+          {"prop": "plant_wall", "pos": [2.75, 0.55, 0.05]},
+          {"prop": "office_desk", "pos": [2.7, 0, 0.95]},
+          {"prop": "laptop", "pos": [2.5, 0.79, 0.95]},
+          {"prop": "shop_bookshelf", "pos": [-3.6, 0, 0.34]},
+          {"prop": "shop_bookshelf", "pos": [-2.4, 0, 0.34]},
+          {"prop": "idea_wall", "pos": [-4.43, 0.8, 5.2], "rot": 90},
+          {"prop": "podcast_desk", "pos": [1.7, 0, 6.2]},
+          {"prop": "armchair", "pos": [0.4, 0, 6.9], "rot": 120},
+          {"prop": "armchair", "pos": [3.0, 0, 5.3], "rot": -60},
+          {"prop": "buzz_window", "pos": [-1.6, 0, 9.35]},
+          {"prop": "potted_plant", "pos": [-4.0, 0, 7.8]},
+          {"prop": "boombox", "pos": [4.0, 0, 7.4], "rot": -60},
+          {"prop": "dartboard", "pos": [4.41, 1.5, 3.5], "rot": -90},
+          {"prop": "frame_small", "pos": [4.41, 1.3, 7.6], "rot": -90}
         ],
         "people": [
           {
@@ -1166,6 +868,16 @@
         "sign": "GARE ROUTIÈRE · PROCHAIN BUS : UN JOUR",
         "kit": true
       }
+    ],
+    "infill_shops": [
+      {"name": "BOULANGERIE COMPILÉE", "style": "wood", "paint": "#7a4a22", "display": "niche_bakery", "awning": true},
+      {"name": "LIBRAIRIE TIMEOUT", "style": "wood", "paint": "#1f3d33", "display": "niche_books"},
+      {"name": "FRINGUES & FLAGS", "style": "metal", "paint": "#4a3f5c", "display": "niche_clothes"},
+      {"name": "FLEURS ALÉATOIRES", "style": "wood", "paint": "#4f7d4a", "display": "niche_flowers", "awning": true},
+      {"name": "QUINCAILLERIE DU BUG", "style": "metal", "paint": "#8a5a1a", "display": "niche_hardware"},
+      {"name": "PÂTISSERIE BATCH SIZE", "style": "wood", "paint": "#a8587a", "display": "niche_bakery", "awning": true},
+      {"name": "BOUQUINS NON LUS", "style": "wood", "paint": "#24406a", "display": "niche_books"},
+      {"name": "CHEZ ROSE DES VENTES", "style": "wood", "paint": "#7d1f3a", "display": "niche_flowers"}
     ],
     "props": [
       {

@@ -29,7 +29,7 @@ static func build(building: BuildingDef, props: PropCatalog, people: PeopleCatal
 	_shell(root, building, layout)
 	_elements(root, building, layout, props)
 	_doors(root, building, layout)
-	_signs(root, building, layout)
+	_signs(root, building, layout, props)
 	match building.kind:
 		&"shop":
 			ShopInterior.build(root, building, layout, props, people)
@@ -66,9 +66,10 @@ static func _shell(root: Node3D, building: BuildingDef, layout: FacadeLayout) ->
 static func _elements(root: Node3D, building: BuildingDef, layout: FacadeLayout, props: PropCatalog) -> void:
 	var groups: Dictionary[StringName, Array] = {}
 	for element: FacadeLayout.Element in layout.elements:
-		if not groups.has(element.prop):
-			groups[element.prop] = []
-		groups[element.prop].append(element.placement)
+		var module: StringName = building.front.module(element.prop)
+		if not groups.has(module):
+			groups[module] = []
+		groups[module].append(element.placement)
 	for prop_id: StringName in groups:
 		var prop: PropDef = props.find(prop_id)
 		if prop == null:
@@ -92,6 +93,8 @@ static func _element_tint(building: BuildingDef, prop_id: StringName) -> Color:
 		return building.accent
 	if prop_id == &"fk_shopfront" or prop_id == &"fk_shopdoor":
 		return building.accent.darkened(0.55)
+	if prop_id.begins_with("front_"):
+		return building.front.paint
 	return Color(0, 0, 0, 0)
 
 
@@ -132,10 +135,18 @@ static func _doors(root: Node3D, building: BuildingDef, layout: FacadeLayout) ->
 		root.add_child(area)
 
 
-static func _signs(root: Node3D, building: BuildingDef, layout: FacadeLayout) -> void:
+static func _signs(root: Node3D, building: BuildingDef, layout: FacadeLayout, props: PropCatalog) -> void:
 	var front: float = building.size.z * 0.5
 	var height: float = layout.sign_height()
-	if not building.sign_text.is_empty():
+	var front_items: Node3D = Node3D.new()
+	front_items.name = "Front"
+	front_items.position = Vector3(0, 0, front)
+	root.add_child(front_items)
+	SceneKit.place_all(front_items, building.front.items, props)
+	if not building.front.sign_prop.is_empty():
+		InteriorShell.place(front_items, props, building.front.sign_prop,
+				Vector3(0, FacadeKitPlan.SHOPFRONT_HEIGHT, building.front.sign_outset()), 0.0)
+	elif not building.sign_text.is_empty():
 		var board_width: float = building.size.x - 1.0
 		# En kit, l'enseigne est peinte sur le bandeau de la devanture.
 		var on_fascia: bool = layout.kit and building.kind == &"shop"

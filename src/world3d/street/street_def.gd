@@ -20,6 +20,8 @@ var car_rotation: float
 var car_color: Color
 var buildings: Array[BuildingDef] = []
 var placements: Array[Placement] = []
+## Petits commerces fermés des immeubles mitoyens, servis à tour de rôle.
+var infill_shops: Array[InfillShopDef] = []
 var signs: Array[SignDef] = []
 var talks: Array[TalkDef] = []
 ## Passants posés dans la rue.
@@ -57,15 +59,18 @@ static func from_dict(data: Dictionary, context: String, reader: DataReader, pro
 	var ids: Dictionary[StringName, bool] = {}
 	for record: Dictionary in reader.read_records(data, "buildings", context):
 		var building: BuildingDef = BuildingDef.from_dict(record, "%s.buildings" % context, reader)
-		for placement: Placement in building.interior:
-			if props != null and props.find(placement.prop_id) == null:
-				reader.add_error("%s.buildings.%s" % [context, building.id], "décor inconnu « %s »" % placement.prop_id)
+		for prop_id: StringName in building.prop_ids():
+			if props != null and props.find(prop_id) == null:
+				reader.add_error("%s.buildings.%s" % [context, building.id], "décor inconnu « %s »" % prop_id)
 		if ids.has(building.id):
 			reader.add_error(context, "bâtiment en double « %s »" % building.id)
 		ids[building.id] = true
 		street.buildings.append(building)
 	if street.find_kind(&"garage").is_empty():
 		reader.add_error(context, "la rue doit avoir le garage")
+	if data.has("infill_shops"):
+		for record: Dictionary in reader.read_records(data, "infill_shops", context):
+			street.infill_shops.append(InfillShopDef.from_dict(record, "%s.infill_shops" % context, reader, props))
 	for record: Dictionary in reader.read_records(data, "props", context):
 		street.placements.append(Placement.from_dict(record, "%s.props" % context, reader, props))
 	for record: Dictionary in reader.read_records(data, "signs", context):

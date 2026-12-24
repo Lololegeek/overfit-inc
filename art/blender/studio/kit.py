@@ -343,8 +343,9 @@ class Model:
         curve.size = size
         curve.align_x = "CENTER"
         curve.align_y = "CENTER"
-        curve.extrude = depth
-        curve.resolution_u = 1
+        flat = depth < 0.001  # encre ou marquage : une seule face, trois fois moins de triangles
+        curve.extrude = 0.0 if flat else depth
+        curve.resolution_u = 5 if size >= 0.12 else 3 if size >= 0.05 else 2 if size >= 0.026 else 1
         obj = bpy.data.objects.new("text", curve)
         bpy.context.scene.collection.objects.link(obj)
         mesh = obj.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh()
@@ -352,6 +353,11 @@ class Model:
         bm.from_mesh(mesh)
         for layer in list(bm.loops.layers.uv):
             bm.loops.layers.uv.remove(layer)
+        if flat:
+            bmesh.ops.translate(bm, vec=(0, 0, depth), verts=bm.verts)
+            for face in bm.faces:
+                if face.normal.z < 0:
+                    face.normal_flip()
         bpy.data.objects.remove(obj)
         self.add(bm, mat, color, at, rot, sharp=30.0)
 

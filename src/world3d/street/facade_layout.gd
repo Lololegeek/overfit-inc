@@ -48,6 +48,8 @@ var elements: Array[Element] = []
 var door: Rect2 = Rect2()
 ## Trou de la porte de garage, fermé par un rideau métallique.
 var garage_door: Rect2 = Rect2()
+## Pilier de chaque côté d'une travée vitrée (avant étirement).
+var shopfront_inset: float = FacadeKitPlan.SHOPFRONT_INSET
 ## Vitrines du rez-de-chaussée, à boucher par la boutique.
 var storefronts: Array[Rect2] = []
 
@@ -57,6 +59,8 @@ static func plan(building: BuildingDef) -> FacadeLayout:
 	layout.size = building.size
 	layout.kind = building.kind
 	layout.kit = building.kit
+	if not building.front.style.is_empty():
+		layout.shopfront_inset = building.front.pillar_width()
 	layout._plan_walls()
 	if layout.kit:
 		FacadeKitPlan.fill(layout)

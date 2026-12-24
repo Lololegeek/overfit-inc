@@ -28,6 +28,8 @@ var kit: bool = false
 var interior: Array[Placement] = []
 ## Revêtements de l'intérieur d'une boutique (sol, murs, soubassement).
 var inside: InteriorStyle = InteriorStyle.new()
+## Devanture d'une boutique : style, peinture, enseigne en relief, drapeaux.
+var front: ShopFrontStyle = ShopFrontStyle.new()
 ## Inscriptions peintes sur les murs (graffitis), dans le repère du bâtiment.
 var tags: Array[SignDef] = []
 ## Personnages à l'intérieur (vendeur, clients), dans le même repère que `interior`.
@@ -58,6 +60,7 @@ static func from_dict(data: Dictionary, context: String, reader: DataReader) -> 
 		for record: Dictionary in reader.read_records(data, "interior", own):
 			building.interior.append(Placement.from_dict(record, "%s.interior" % own, reader, null))
 	building.inside = InteriorStyle.from_dict(data, own, reader)
+	building.front = ShopFrontStyle.from_dict(data, own, reader)
 	if data.has("tags"):
 		for record: Dictionary in reader.read_records(data, "tags", own):
 			building.tags.append(SignDef.from_dict(record, "%s.tags" % own, reader))
@@ -67,6 +70,19 @@ static func from_dict(data: Dictionary, context: String, reader: DataReader) -> 
 	if not SurfaceLibrary.has(building.facade):
 		reader.add_error(own, "revêtement de façade inconnu « %s »" % building.facade)
 	return building
+
+
+## Tous les décors cités par le bâtiment : mobilier, comptoir et devanture.
+func prop_ids() -> Array[StringName]:
+	var result: Array[StringName] = [inside.counter]
+	for placement: Placement in interior + front.items:
+		result.append(placement.prop_id)
+	if not front.sign_prop.is_empty():
+		result.append(front.sign_prop)
+	for module: StringName in [&"fk_shopfront", &"fk_shopdoor"]:
+		if not front.style.is_empty():
+			result.append(front.module(module))
+	return result
 
 
 ## Teinte légère des murs : la couleur du bâtiment, adoucie pour garder la

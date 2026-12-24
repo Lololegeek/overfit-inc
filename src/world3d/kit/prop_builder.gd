@@ -91,15 +91,15 @@ static func _add_model_row(root: Node3D, prop: PropDef, paint: Color, placements
 		var piece: ModelCache.Piece = pieces[index]
 		var multimesh: MultiMesh = MultiMesh.new()
 		multimesh.transform_format = MultiMesh.TRANSFORM_3D
-		multimesh.mesh = piece.mesh
+		var several: bool = piece.mesh.get_surface_count() > 1
+		multimesh.mesh = ModelCache.painted_mesh(piece, paint, prop.gloss) \
+				if several and not piece.paint_surfaces.is_empty() else piece.mesh
 		multimesh.instance_count = placements.size()
 		for copy: int in placements.size():
 			multimesh.set_instance_transform(copy, placements[copy] * piece.transform)
 		var instance: MultiMeshInstance3D = MultiMeshInstance3D.new()
 		instance.name = "Piece%d" % index
 		instance.multimesh = multimesh
-		# Une MultiMesh n'a pas de matériau par surface : la teinte ne vaut que
-		# pour un modèle à une seule surface peinte.
 		if piece.paint_surfaces.size() == 1 and piece.mesh.get_surface_count() == 1:
 			instance.material_override = ModelCache.painted(piece.mesh.surface_get_material(0), paint, prop.gloss)
 		_set_culling(instance, prop, piece.mesh.get_aabb().size.length() < 0.4)

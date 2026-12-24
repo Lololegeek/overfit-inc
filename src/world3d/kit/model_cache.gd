@@ -31,6 +31,7 @@ class Piece:
 static var _pieces: Dictionary[String, Array] = {}
 static var _bounds: Dictionary[String, AABB] = {}
 static var _painted: Dictionary[String, Material] = {}
+static var _painted_meshes: Dictionary[String, Mesh] = {}
 
 
 static func exists(path: String) -> bool:
@@ -174,6 +175,18 @@ static func painted(material: Material, tint: Color, gloss: bool = false) -> Mat
 			standard.clearcoat_roughness = 0.06
 	_painted[key] = copy
 	return copy
+
+
+## Copie du maillage aux surfaces peintes déjà teintées, partagée par couleur :
+## une MultiMesh n'a pas de matériau par surface.
+static func painted_mesh(piece: Piece, tint: Color, gloss: bool = false) -> Mesh:
+	var key: String = "%d:%s:%s" % [piece.mesh.get_instance_id(), tint.to_html(), gloss]
+	if not _painted_meshes.has(key):
+		var copy: Mesh = piece.mesh.duplicate() as Mesh
+		for surface: int in piece.paint_surfaces:
+			copy.surface_set_material(surface, painted(piece.mesh.surface_get_material(surface), tint, gloss))
+		_painted_meshes[key] = copy
+	return _painted_meshes[key]
 
 
 ## Teinte d'un tissu, d'un cuir ou d'une peinture réels : les couleurs vives des

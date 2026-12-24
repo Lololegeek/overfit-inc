@@ -6,6 +6,15 @@ extends RefCounted
 
 const LINING: float = 0.02
 const KIT_SKIN: float = 0.03
+## Plinthe et corniche : saillie et hauteur (m).
+const SKIRTING: Vector2 = Vector2(0.03, 0.11)
+const CORNICE: Vector2 = Vector2(0.07, 0.09)
+const FRAME_RECESS: float = 0.08
+const CEILING_COLOR: Color = Color(0.9, 0.89, 0.86)
+## Lumière renvoyée par le sol et les murs, que le moteur ne calcule pas.
+const CEILING_GLOW: float = 0.22
+const SKIRTING_COLOR: Color = Color(0.2, 0.18, 0.17)
+const CORNICE_COLOR: Color = Color(0.86, 0.84, 0.79)
 ## Au-delà, l'intérieur n'est plus dessiné : on ne le voit que de près, par
 ## la porte et les vitrines.
 const DRAW_DISTANCE: float = 22.0
@@ -35,7 +44,9 @@ static func line(parent: Node3D, inner: Vector2, ceiling: float, layout: FacadeL
 		_wainscot(parent, inner, style.wainscot)
 	var front_wall: Node3D = Node3D.new()
 	front_wall.name = "FrontLining"
-	front_wall.position = Vector3(0, 0, half.y)
+	# Les cadres des devantures modélisées sont plus profonds que ceux du kit.
+	var recess: float = 0.0 if building.front.style.is_empty() else FRAME_RECESS
+	front_wall.position = Vector3(0, 0, half.y - recess)
 	parent.add_child(front_wall)
 	for piece: Rect2 in WallBuilder.pieces(inner.x, ceiling, layout.see_through()):
 		SceneKit.surface_block(front_wall, Vector3(piece.size.x, piece.size.y, skin),
@@ -54,6 +65,24 @@ static func _wainscot(parent: Node3D, inner: Vector2, kind: StringName) -> void:
 	for side: float in [-1.0, 1.0]:
 		SceneKit.surface_block(parent, Vector3(depth, height, inner.y - (LINING + depth) * 2.0),
 				Vector3(side * (half.x - inset), height * 0.5, 0), kind, Color.WHITE, false)
+
+
+## Plinthe et corniche le long des murs du fond et des côtés : sans elles, les
+## murs se coupent net au sol et au plafond.
+static func trim(parent: Node3D, inner: Vector2, ceiling: float) -> void:
+	var half: Vector2 = inner * 0.5
+	for band: Array in [[SKIRTING, SKIRTING.y * 0.5, SKIRTING_COLOR], [CORNICE, ceiling - CORNICE.y * 0.5, CORNICE_COLOR]]:
+		var size: Vector2 = band[0]
+		var inset: float = LINING + size.x * 0.5
+		SceneKit.block(parent, Vector3(inner.x, size.y, size.x), Vector3(0, band[1], -half.y + inset), band[2], false)
+		for side: float in [-1.0, 1.0]:
+			SceneKit.block(parent, Vector3(size.x, size.y, inner.y), Vector3(side * (half.x - inset), band[1], 0), band[2], false)
+
+
+## Plafond blanc : la dalle de béton, éclairée d'en dessous, restait marron.
+static func ceiling_panel(parent: Node3D, inner: Vector2, ceiling: float) -> void:
+	SceneKit.block(parent, Vector3(inner.x, 0.02, inner.y), Vector3(0, ceiling - 0.01, 0), CEILING_COLOR, false,
+			CEILING_GLOW)
 
 
 ## Mobilier (street.json), posé depuis le mur du fond.

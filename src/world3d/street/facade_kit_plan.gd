@@ -93,7 +93,7 @@ static func _ground_openings(layout: FacadeLayout, module: StringName, x: float,
 
 
 static func _add_storefront(layout: FacadeLayout, x: float, stretch: float) -> void:
-	var glazed: float = (MODULE - SHOPFRONT_INSET * 2.0) * stretch
+	var glazed: float = (MODULE - layout.shopfront_inset * 2.0) * stretch
 	layout.storefronts.append(Rect2(x - glazed * 0.5, 0.0, glazed, SHOPFRONT_HEIGHT))
 
 

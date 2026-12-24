@@ -6,6 +6,8 @@ extends RefCounted
 
 const DEFAULT_FLOOR: StringName = &"floor_tiles"
 const DEFAULT_WALL: StringName = &"painted_plaster"
+const DEFAULT_COUNTER: StringName = &"counter"
+const DEFAULT_LIGHT: Color = Color(1.0, 0.93, 0.82)
 ## Hauteur du soubassement (m).
 const WAINSCOT_HEIGHT: float = 1.15
 
@@ -13,6 +15,11 @@ var ground: StringName = DEFAULT_FLOOR
 var wall: StringName = DEFAULT_WALL
 ## Vide : pas de soubassement.
 var wainscot: StringName = &""
+## Meuble-comptoir de la boutique ; sans précision, le comptoir en bois et sa
+## vieille caisse.
+var counter: StringName = DEFAULT_COUNTER
+## Teinte de l'éclairage : néon blanc du kebab, violet des faux avis...
+var light: Color = DEFAULT_LIGHT
 
 
 static func from_dict(data: Dictionary, context: String, reader: DataReader) -> InteriorStyle:
@@ -27,6 +34,10 @@ static func from_dict(data: Dictionary, context: String, reader: DataReader) -> 
 	style.ground = _surface(inside, "floor", own, reader, DEFAULT_FLOOR)
 	style.wall = _surface(inside, "wall", own, reader, DEFAULT_WALL)
 	style.wainscot = _surface(inside, "wainscot", own, reader, &"")
+	var counter: String = reader.read_optional_string(inside, "counter", own)
+	if not counter.is_empty():
+		style.counter = StringName(counter)
+	style.light = KitReader.color(inside, "light", own, reader, DEFAULT_LIGHT)
 	return style
 
 

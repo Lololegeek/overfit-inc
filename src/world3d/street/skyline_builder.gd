@@ -25,7 +25,8 @@ class Row:
 
 
 static func build(parent: Node3D, bounds: Rect2, ground_size: Vector2, road_width: float,
-		street_buildings: Array[BuildingDef] = []) -> Node3D:
+		street_buildings: Array[BuildingDef] = [], shops: Array[InfillShopDef] = [],
+		props: PropCatalog = null) -> Node3D:
 	var skyline: Node3D = Node3D.new()
 	skyline.name = "Skyline"
 	parent.add_child(skyline)
@@ -38,11 +39,17 @@ static func build(parent: Node3D, bounds: Rect2, ground_size: Vector2, road_widt
 	var panes: Array[Array] = []
 	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 	rng.seed = 0x5C7
+	var opened: int = 0
 	for row: Row in rows:
+		var has_shop: bool = row.is_infill and props != null and not shops.is_empty()
 		for building: SkylinePlan.Building in row.buildings:
-			_body(bodies, details, row.placement, building)
+			_body(bodies, details, row.placement, building, has_shop)
 			_details(details, row.placement, building, rng)
-			if not building.is_tower:
+			if has_shop:
+				InfillShopfronts.build(skyline, row.placement, building, shops[opened % shops.size()], props,
+						opened % 2 == 0)
+				opened += 1
+			elif not building.is_tower:
 				ShopfrontKit.add(details, panes, row.placement, building, rng)
 			for window: Vector3 in SkylinePlan.windows(building):
 				_window(frames, panes, details, row.placement, building, window, rng)
@@ -100,10 +107,12 @@ static func _infill_collisions(parent: Node3D, rows: Array[Row]) -> void:
 		for building: SkylinePlan.Building in row.buildings:
 			var shape: CollisionShape3D = CollisionShape3D.new()
 			var box: BoxShape3D = BoxShape3D.new()
-			box.size = Vector3(building.width, building.height(), SkylinePlan.DEPTH)
+			# La devanture avance un peu sur le trottoir.
+			var depth: float = SkylinePlan.DEPTH + InfillShopfronts.OUTSET
+			box.size = Vector3(building.width, building.height(), depth)
 			shape.shape = box
 			shape.transform = row.placement * Transform3D(Basis.IDENTITY,
-					Vector3(building.x, building.height() * 0.5, -SkylinePlan.DEPTH * 0.5))
+					Vector3(building.x, building.height() * 0.5, InfillShopfronts.OUTSET - depth * 0.5))
 			body.add_child(shape)
 	parent.add_child(body)
 
@@ -151,14 +160,17 @@ static func plan_rows(bounds: Rect2, ground_size: Vector2, road_width: float) ->
 
 
 static func _body(bodies: Dictionary[StringName, BoxBatch], details: Array[Array], placement: Transform3D,
-		building: SkylinePlan.Building) -> void:
+		building: SkylinePlan.Building, has_shop: bool) -> void:
 	var height: float = building.height()
 	if not bodies.has(building.surface):
 		bodies[building.surface] = BoxBatch.new()
 	bodies[building.surface].add(placement * Transform3D(Basis.IDENTITY,
 			Vector3(building.x, height * 0.5, -SkylinePlan.DEPTH * 0.5)),
 			Vector3(building.width, height, SkylinePlan.DEPTH), building.tint)
-	if not building.is_tower:
+	if has_shop:
+		for box: Array in InfillShopfronts.surround(building):
+			_box(details, placement, box[0], box[1], SkylinePlan.STONE.darkened(box[2]))
+	elif not building.is_tower:
 		# Rez-de-chaussée en pierre, un peu en saillie.
 		_box(details, placement, Vector3(building.x, SkylinePlan.GROUND_FLOOR * 0.5, 0.15),
 				Vector3(building.width, SkylinePlan.GROUND_FLOOR, 0.3), SkylinePlan.STONE)
