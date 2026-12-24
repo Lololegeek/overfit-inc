@@ -8,7 +8,7 @@ const LINING: float = 0.02
 const KIT_SKIN: float = 0.03
 ## Au-delà, l'intérieur n'est plus dessiné : on ne le voit que de près, par
 ## la porte et les vitrines.
-const DRAW_DISTANCE: float = 32.0
+const DRAW_DISTANCE: float = 22.0
 const DRAW_MARGIN: float = 2.0
 
 
