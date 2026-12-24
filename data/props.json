@@ -4,6 +4,7 @@
     "props": [
       {
         "id": "desk",
+        "model": "res://assets/models/props/desk.glb",
         "solid": true,
         "parts": [
           {
@@ -41,6 +42,7 @@
       },
       {
         "id": "standing_desk",
+        "model": "res://assets/models/props/standing_desk.glb",
         "solid": true,
         "parts": [
           {
@@ -72,6 +74,7 @@
       },
       {
         "id": "monitor",
+        "model": "res://assets/models/props/monitor.glb",
         "solid": false,
         "parts": [
           {
@@ -104,6 +107,7 @@
       },
       {
         "id": "laptop",
+        "model": "res://assets/models/props/laptop.glb",
         "solid": false,
         "parts": [
           {
@@ -132,6 +136,7 @@
       },
       {
         "id": "chair",
+        "model": "res://assets/models/props/chair.glb",
         "solid": true,
         "parts": [
           {
@@ -170,6 +175,7 @@
       },
       {
         "id": "gaming_chair",
+        "model": "res://assets/models/props/gaming_chair.glb",
         "solid": true,
         "parts": [
           {
@@ -220,6 +226,7 @@
       },
       {
         "id": "beanbag",
+        "model": "res://assets/models/props/beanbag.glb",
         "solid": true,
         "parts": [
           {
@@ -240,6 +247,7 @@
       },
       {
         "id": "sofa",
+        "model": "res://assets/models/props/sofa.glb",
         "solid": true,
         "parts": [
           {
@@ -284,6 +292,7 @@
       },
       {
         "id": "coffee_table",
+        "model": "res://assets/models/props/coffee_table.glb",
         "solid": true,
         "parts": [
           {
@@ -321,6 +330,7 @@
       },
       {
         "id": "bookshelf",
+        "model": "res://assets/models/props/bookshelf.glb",
         "solid": true,
         "parts": [
           {
@@ -358,6 +368,7 @@
       },
       {
         "id": "whiteboard",
+        "model": "res://assets/models/props/whiteboard.glb",
         "solid": false,
         "parts": [
           {
@@ -398,6 +409,7 @@
       },
       {
         "id": "plant",
+        "model": "res://assets/models/props/plant.glb",
         "solid": true,
         "parts": [
           {
@@ -423,6 +435,7 @@
       },
       {
         "id": "cactus",
+        "model": "res://assets/models/props/cactus.glb",
         "solid": true,
         "parts": [
           {
@@ -449,6 +462,7 @@
       },
       {
         "id": "water_cooler",
+        "model": "res://assets/models/props/water_cooler.glb",
         "solid": true,
         "parts": [
           {
@@ -474,6 +488,7 @@
       },
       {
         "id": "coffee_machine",
+        "model": "res://assets/models/props/coffee_machine.glb",
         "solid": true,
         "parts": [
           {
@@ -500,6 +515,7 @@
       },
       {
         "id": "vending_machine",
+        "model": "res://assets/models/props/vending_machine.glb",
         "solid": true,
         "parts": [
           {
@@ -533,6 +549,7 @@
       },
       {
         "id": "fridge",
+        "model": "res://assets/models/props/fridge.glb",
         "solid": true,
         "parts": [
           {
@@ -558,6 +575,7 @@
       },
       {
         "id": "ping_pong",
+        "model": "res://assets/models/props/ping_pong.glb",
         "solid": true,
         "parts": [
           {
@@ -601,6 +619,7 @@
       },
       {
         "id": "baby_foot",
+        "model": "res://assets/models/props/baby_foot.glb",
         "solid": true,
         "parts": [
           {
@@ -672,6 +691,7 @@
       },
       {
         "id": "arcade",
+        "model": "res://assets/models/props/arcade.glb",
         "solid": true,
         "parts": [
           {
@@ -707,6 +727,7 @@
       },
       {
         "id": "rack",
+        "model": "res://assets/models/props/rack.glb",
         "solid": true,
         "parts": [
           {
@@ -824,6 +845,7 @@
       },
       {
         "id": "rack_rgb",
+        "model": "res://assets/models/props/rack_rgb.glb",
         "solid": true,
         "parts": [
           {
@@ -906,6 +928,7 @@
       },
       {
         "id": "crt_tv",
+        "model": "res://assets/models/props/crt_tv.glb",
         "solid": true,
         "parts": [
           {
@@ -926,6 +949,7 @@
       },
       {
         "id": "filing_cabinet",
+        "model": "res://assets/models/props/filing_cabinet.glb",
         "solid": true,
         "parts": [
           {
@@ -957,6 +981,7 @@
       },
       {
         "id": "trash_bin",
+        "model": "res://assets/models/props/trash_bin.glb",
         "solid": true,
         "parts": [
           {
@@ -976,6 +1001,7 @@
       },
       {
         "id": "pizza_stack",
+        "model": "res://assets/models/props/pizza_stack.glb",
         "solid": false,
         "parts": [
           {
@@ -1032,6 +1058,7 @@
       },
       {
         "id": "can_pyramid",
+        "model": "res://assets/models/props/can_pyramid.glb",
         "solid": false,
         "parts": [
           {
@@ -1093,6 +1120,7 @@
       },
       {
         "id": "lava_lamp",
+        "model": "res://assets/models/props/lava_lamp.glb",
         "solid": false,
         "parts": [
           {
@@ -1126,6 +1154,7 @@
       },
       {
         "id": "flamingo",
+        "model": "res://assets/models/props/flamingo.glb",
         "solid": true,
         "parts": [
           {
@@ -1165,6 +1194,7 @@
       },
       {
         "id": "gong",
+        "model": "res://assets/models/props/gong.glb",
         "solid": true,
         "parts": [
           {
@@ -1197,6 +1227,7 @@
       },
       {
         "id": "trophy_shelf",
+        "model": "res://assets/models/props/trophy_shelf.glb",
         "solid": false,
         "parts": [
           {
@@ -1246,6 +1277,7 @@
       },
       {
         "id": "hammock",
+        "model": "res://assets/models/props/hammock.glb",
         "solid": true,
         "parts": [
           {
@@ -1272,6 +1304,7 @@
       },
       {
         "id": "yoga_ball",
+        "model": "res://assets/models/props/yoga_ball.glb",
         "solid": true,
         "parts": [
           {
@@ -1286,6 +1319,7 @@
       },
       {
         "id": "kombucha_tap",
+        "model": "res://assets/models/props/kombucha_tap.glb",
         "solid": true,
         "parts": [
           {
@@ -1317,6 +1351,7 @@
       },
       {
         "id": "slide",
+        "model": "res://assets/models/props/slide.glb",
         "solid": true,
         "parts": [
           {
@@ -1357,6 +1392,7 @@
       },
       {
         "id": "ball_pit",
+        "model": "res://assets/models/props/ball_pit.glb",
         "solid": true,
         "parts": [
           {
@@ -1490,6 +1526,7 @@
       },
       {
         "id": "washing_machine",
+        "model": "res://assets/models/props/washing_machine.glb",
         "solid": true,
         "parts": [
           {
@@ -1516,6 +1553,7 @@
       },
       {
         "id": "dryer_server",
+        "model": "res://assets/models/props/dryer_server.glb",
         "solid": true,
         "parts": [
           {
@@ -1556,6 +1594,7 @@
       },
       {
         "id": "mattress_stack",
+        "model": "res://assets/models/props/mattress_stack.glb",
         "solid": true,
         "parts": [
           {
@@ -1605,6 +1644,7 @@
       },
       {
         "id": "pallet",
+        "model": "res://assets/models/props/pallet.glb",
         "solid": true,
         "parts": [
           {
@@ -1624,6 +1664,7 @@
       },
       {
         "id": "forklift",
+        "model": "res://assets/models/props/forklift.glb",
         "solid": true,
         "parts": [
           {
@@ -1695,6 +1736,7 @@
       },
       {
         "id": "blast_door",
+        "model": "res://assets/models/props/blast_door.glb",
         "solid": true,
         "parts": [
           {
@@ -1730,6 +1772,7 @@
       },
       {
         "id": "bunk_bed",
+        "model": "res://assets/models/props/bunk_bed.glb",
         "solid": true,
         "parts": [
           {
@@ -1773,6 +1816,7 @@
       },
       {
         "id": "canned_food",
+        "model": "res://assets/models/props/canned_food.glb",
         "solid": true,
         "parts": [
           {
@@ -1954,6 +1998,7 @@
       },
       {
         "id": "aquarium",
+        "model": "res://assets/models/props/aquarium.glb",
         "solid": true,
         "parts": [
           {
@@ -1998,6 +2043,7 @@
       },
       {
         "id": "kayak",
+        "model": "res://assets/models/props/kayak.glb",
         "solid": true,
         "parts": [
           {
@@ -2018,6 +2064,7 @@
       },
       {
         "id": "fireplace",
+        "model": "res://assets/models/props/fireplace.glb",
         "solid": true,
         "parts": [
           {
@@ -2044,6 +2091,7 @@
       },
       {
         "id": "fountain_indoor",
+        "model": "res://assets/models/props/fountain_indoor.glb",
         "solid": true,
         "parts": [
           {
@@ -2077,6 +2125,7 @@
       },
       {
         "id": "marble_desk",
+        "model": "res://assets/models/props/marble_desk.glb",
         "solid": true,
         "parts": [
           {
@@ -2096,6 +2145,7 @@
       },
       {
         "id": "statue_ai",
+        "model": "res://assets/models/props/statue_ai.glb",
         "solid": true,
         "parts": [
           {
@@ -2135,6 +2185,7 @@
       },
       {
         "id": "big_screen",
+        "model": "res://assets/models/props/big_screen.glb",
         "solid": false,
         "parts": [
           {
@@ -2156,6 +2207,7 @@
       },
       {
         "id": "ceiling_lamp",
+        "model": "res://assets/models/props/ceiling_lamp.glb",
         "solid": false,
         "parts": [
           {
@@ -2169,6 +2221,7 @@
       },
       {
         "id": "neon_bar",
+        "model": "res://assets/models/props/neon_bar.glb",
         "solid": false,
         "parts": [
           {
@@ -2183,6 +2236,7 @@
       },
       {
         "id": "rug",
+        "model": "res://assets/models/props/rug.glb",
         "solid": false,
         "parts": [
           {
@@ -2197,6 +2251,7 @@
       },
       {
         "id": "box_pile",
+        "model": "res://assets/models/props/box_pile.glb",
         "solid": true,
         "parts": [
           {
@@ -2224,6 +2279,7 @@
       },
       {
         "id": "printer",
+        "model": "res://assets/models/props/printer.glb",
         "solid": true,
         "parts": [
           {
@@ -2250,6 +2306,7 @@
       },
       {
         "id": "server_tower",
+        "model": "res://assets/models/props/server_tower.glb",
         "solid": true,
         "parts": [
           {
@@ -2872,6 +2929,7 @@
       },
       {
         "id": "wall_ledge",
+        "model": "res://assets/models/props/wall_ledge.glb",
         "solid": true,
         "parts": [
           {
@@ -2897,6 +2955,7 @@
       },
       {
         "id": "boarded_window",
+        "model": "res://assets/models/props/boarded_window.glb",
         "solid": false,
         "parts": [
           {
@@ -2938,6 +2997,7 @@
       },
       {
         "id": "mattress",
+        "model": "res://assets/models/props/mattress.glb",
         "solid": false,
         "parts": [
           {

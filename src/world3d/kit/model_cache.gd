@@ -7,6 +7,9 @@ extends RefCounted
 ## (carrosserie d'une voiture, store d'une boutique...).
 
 const PAINT_PREFIX: String = "Paint"
+const STUDIO_PAINT: String = "Paint_"
+const NATURAL_FADE: float = 0.22
+const NATURAL_DEPTH: float = 0.86
 const GLOSS_METALLIC: float = 0.35
 const POSTER_MATERIAL: String = "StreetPoster"
 const POSTER_COLOR: Color = Color(0.07, 0.09, 0.2)
@@ -53,6 +56,11 @@ static func pieces(path: String) -> Array:
 			piece.transform = _relative_transform(instance, root)
 			for surface: int in instance.mesh.get_surface_count():
 				var material: Material = instance.mesh.surface_get_material(surface)
+				# Modèles de l'atelier Blender : la matière partagée du jeu.
+				var shared: StandardMaterial3D = PropMaterials.resolve(material)
+				if shared != null:
+					instance.mesh.surface_set_material(surface, shared)
+					material = shared
 				_prepare_cutout(material)
 				# Vitres de fenêtres : reflet du ciel le jour, allumées la nuit.
 				if NightGlass.is_model_glass(material):
@@ -153,8 +161,10 @@ static func painted(material: Material, tint: Color, gloss: bool = false) -> Mat
 		return _painted[key]
 	var copy: Material = material.duplicate()
 	var standard: BaseMaterial3D = copy as BaseMaterial3D
-	if standard != null:
-		standard.albedo_color = tint
+	if standard != null and PropMaterials.is_glow(material):
+		standard.albedo_color = tint * PropMaterials.GLOW_ENERGY
+	elif standard != null:
+		standard.albedo_color = natural(tint) if material.resource_name.begins_with(STUDIO_PAINT) else tint
 		if gloss:
 			# Carrosserie : peinture un peu métallisée sous un vernis net.
 			standard.metallic = GLOSS_METALLIC
@@ -164,6 +174,13 @@ static func painted(material: Material, tint: Color, gloss: bool = false) -> Mat
 			standard.clearcoat_roughness = 0.06
 	_painted[key] = copy
 	return copy
+
+
+## Teinte d'un tissu, d'un cuir ou d'une peinture réels : les couleurs vives des
+## données, faites pour des aplats, sont un peu désaturées et assombries.
+static func natural(tint: Color) -> Color:
+	var grey: float = tint.get_luminance()
+	return tint.lerp(Color(grey, grey, grey, tint.a), NATURAL_FADE) * Color(NATURAL_DEPTH, NATURAL_DEPTH, NATURAL_DEPTH)
 
 
 static func _poster_material() -> StandardMaterial3D:

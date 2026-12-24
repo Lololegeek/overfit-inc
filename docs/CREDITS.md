@@ -105,6 +105,14 @@ Chaque asset tiers utilisé dans le jeu est listé ici avec sa source et sa lice
 | Potted Plant 04 | `assets/models/street/shop/potted_plant.glb` | [Poly Haven](https://polyhaven.com/a/potted_plant_04) | James Ray Cock | CC0 |
 | Wet Floor Sign 01 | `assets/models/street/shop/wet_floor_sign.glb` | [Poly Haven](https://polyhaven.com/a/WetFloorSign_01) | Fran Calvente | CC0 |
 | Wall Clock | `assets/models/decor/wall_clock.glb` | [Poly Haven](https://polyhaven.com/a/wall_clock) | PierreB3D | CC0 |
+| Modern Coffee Table 01 | Table basse (`assets/models/props/`) | [Poly Haven](https://polyhaven.com/a/modern_coffee_table_01) | Amin | CC0 |
+| Sofa 02 | Canapé (`assets/models/props/sofa.glb`) | [Poly Haven](https://polyhaven.com/a/sofa_02) | Kirill Sannikov | CC0 |
+| Concrete Cat Statue | Chat en béton doré (`assets/models/props/`) | [Poly Haven](https://polyhaven.com/a/concrete_cat_statue) | Rico Cilliers, Riley Queen | CC0 |
+| Potted Plant 02 | Plantes de bureau (`assets/models/props/`) | [Poly Haven](https://polyhaven.com/a/potted_plant_02) | Rico Cilliers | CC0 |
+| Planter Pot Clay | Pots en terre cuite (`assets/models/props/`) | [Poly Haven](https://polyhaven.com/a/planter_pot_clay) | Amal Kumar | CC0 |
+| Brass Goblets | Coupes et trophées (`assets/models/props/`) | [Poly Haven](https://polyhaven.com/a/brass_goblets) | Tina | CC0 |
+| Bronze Whale Statue | Statue de baleine (`assets/models/props/`) | [Poly Haven](https://polyhaven.com/a/bronze_whale_statue) | Tina | CC0 |
+| Marble Bust 01 | Buste du fondateur (`assets/models/props/`) | [Poly Haven](https://polyhaven.com/a/marble_bust_01) | Rico Cilliers | CC0 |
 | Universal Base Characters (corps, coiffures) | `assets/models/people/person_*.glb` | [quaternius.itch.io](https://quaternius.itch.io/universal-base-characters) | Quaternius | CC0 |
 | Universal Animation Library (animations) | `assets/models/people/person_*.glb` | [quaternius.itch.io](https://quaternius.itch.io/universal-animation-library) | Quaternius | CC0 |
 
@@ -138,6 +146,12 @@ Chaque asset tiers utilisé dans le jeu est listé ici avec sa source et sa lice
 | Sparse Grass | Herbe de la rue (`assets/textures/surfaces/sparse_grass/`, teinte ramenée au vert de pelouse) | [Poly Haven](https://polyhaven.com/a/sparse_grass) | Amal Kumar | CC0 |
 | Gravel Floor 02 | Allées du square (`assets/textures/surfaces/gravel_floor_02/`) | [Poly Haven](https://polyhaven.com/a/gravel_floor_02) | Jenelle van Heerden, Dimitrios Savva | CC0 |
 | Precast Stone Paving | Place du square (`assets/textures/surfaces/precast_stone_paving/`) | [Poly Haven](https://polyhaven.com/a/precast_stone_paving) | Dimitrios Savva | CC0 |
+| Oak Veneer 01 | Bois clair des modèles (`assets/textures/props/oak_*.jpg`) | [Poly Haven](https://polyhaven.com/a/oak_veneer_01) | Jenelle van Heerden | CC0 |
+| Old Planks 02 | Bois brut des modèles (`assets/textures/props/planks_*.jpg`) | [Poly Haven](https://polyhaven.com/a/old_planks_02) | Rob Tuytel | CC0 |
+| Scuba Suede | Tissu des modèles (`assets/textures/props/fabric_*.jpg`) | [Poly Haven](https://polyhaven.com/a/scuba_suede) | colormass, Rico Cilliers | CC0 |
+| Leather White | Cuir des modèles (`assets/textures/props/leather_*.jpg`) | [Poly Haven](https://polyhaven.com/a/leather_white) | Rob Tuytel | CC0 |
+| Rusty Metal 04 | Rouille des modèles (`assets/textures/props/rust_*.jpg`) | [Poly Haven](https://polyhaven.com/a/rusty_metal_04) | Amal Kumar | CC0 |
+| Concrete Wall 008 | Béton des modèles (`assets/textures/props/concrete_*.jpg`) | [Poly Haven](https://polyhaven.com/a/concrete_wall_008) | Dario Barresi, Charlotte Baglioni | CC0 |
 
 ## Ciels
 
@@ -151,9 +165,9 @@ Panoramas HDRI ramenés en JPEG par `tools/assets/fetch_polyhaven.py` (`assets/t
 
 ## Modèles du projet
 
-Modélisés pour Overfit Inc. dans `art/blender/garage.blend` : baie 42U et ses équipements, PC tour, écran 27", clavier et souris, chaise de bureau, lit sur palettes, coque du garage. Les images d'écran sont générées par script.
+Modélisés pour Overfit Inc. par l'atelier Blender (`art/blender/studio/`, un script par famille) : mobilier et machines des bureaux (`assets/models/props/`), voitures et mobilier de rue (`assets/models/street/`), baie 42U et ses équipements, PC tour, écran, clavier et souris (`assets/models/hardware/`), chaise de bureau et lit sur palettes (`assets/models/furniture/`), composants de PC et de serveurs (`assets/models/parts/`). Certains intègrent un scan Poly Haven cité plus haut. Marbre, carton et cartes d'usure de `assets/textures/props/` sont calculés par `textures.py`. La coque du garage vient de `art/blender/garage.blend`. Les images d'écran sont générées par script.
 
-Décors de rue faits main (arbre, voitures, feux, abribus, panneau, food truck, fontaine, statue...) : générés par `art/blender/street_models.py` avec `art/blender/street_kit.py`, exportés dans `assets/models/street/`.
+Décors de rue plus anciens (arbre, lampadaires...) : générés par `art/blender/street_models.py` avec `art/blender/street_kit.py`, exportés dans `assets/models/street/`.
 
 ## Sons
 

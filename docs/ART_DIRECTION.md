@@ -31,3 +31,11 @@ Chaque asset importé est listé dans `docs/CREDITS.md` (source, auteur, licence
 - **Arborescence** : `assets/models/<catégorie>/<nom>.glb`, par exemple `assets/models/hardware/server_rack_42u.glb`.
 - **Nommage** : `snake_case` anglais pour les fichiers, noms d'objets explicites dans Blender.
 - **Scènes Godot** : chaque modèle est enveloppé dans une scène `.tscn` réutilisable dans `src/world3d/props/` (collisions et matériaux d'émission ajustés là), puis placé dans les pièces.
+
+## Atelier Blender (`art/blender/studio/`)
+
+- **Un script par famille** (`make_office.py`, `make_street.py`, `make_hardware.py`...) ; chaque modèle est une fonction décorée `@model("dossier")`. `python art/blender/studio/build.py [noms]` les construit en parallèle avec le module `bpy`.
+- **Réalisme d'abord** : un scan CC0 quand il existe (`m.scan(...)`), sinon une forme aux dimensions réelles, arêtes biseautées, petites vis et joints.
+- **Matières partagées** : un `.glb` ne porte que des noms (`OF_oak`, `OF_metal`, `Paint_fabric`...). `PropMaterials` pose en jeu les vraies matières PBR (`assets/textures/props/`), chargées une seule fois. `Paint_*` prend la teinte du placement.
+- **Couleurs aux sommets** : couleur de la pièce × ombre de contact (occlusion calculée par lancer de rayons). UV en mètres : le grain garde la même taille partout.
+- Les modèles instanciés tels quels (garage, baie) sont habillés par `PropMaterials.dress()`.
