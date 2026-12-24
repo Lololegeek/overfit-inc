@@ -727,7 +727,7 @@
         "signs": [
           {
             "text": "SIÈGE MONDIAL\n(12 étages, on en utilise un)",
-            "pos": [0, 4.4, -8.86],
+            "pos": [0, 3.5, -8.86],
             "size": 70,
             "color": "#3a0ca3"
           },
@@ -850,7 +850,7 @@
         "signs": [
           {
             "text": "REFROIDI AU LAC\nTruites certifiées ISO 27001",
-            "pos": [0, 4.4, -9.86],
+            "pos": [0, 3.5, -9.86],
             "size": 80,
             "color": "#0077b6"
           },

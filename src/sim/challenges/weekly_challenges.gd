@@ -51,6 +51,8 @@ func progress_text(def: ChallengeDef, company: Company) -> String:
 	if def.condition.type == GoalCondition.CASH_EUR:
 		return "%s / %s" % [Money.format(roundi(value * 100.0)), Money.format(roundi(target * 100.0))]
 	if def.mode == ChallengeDef.CAP:
+		if int(target) == 0:
+			return "%d (zéro toléré)" % maxi(0, int(value))
 		return "%d sur %d au maximum" % [maxi(0, int(value)), int(target)]
 	return "%d / %d" % [maxi(0, int(value)), ceili(target)]
 

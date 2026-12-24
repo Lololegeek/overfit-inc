@@ -138,3 +138,8 @@ func test_robot_and_gadget_challenges_wait_until_the_player_has_them() -> void:
 		after.append(def.id)
 	assert_true(after.has(&"robot_rush"), "Le défi robots arrive une fois la première gamme lancée.")
 	assert_true(_data.challenges.available(2, &"").size() > after.size(), "Sans entreprise, tous les défis du palier.")
+
+
+func test_a_zero_cap_reads_as_zero_tolerated() -> void:
+	var def: ChallengeDef = _force(&"no_runaway", 8)
+	assert_eq(_company.challenges.progress_text(def, _company), "0 (zéro toléré)")

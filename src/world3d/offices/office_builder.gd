@@ -30,7 +30,9 @@ static func build(office: OfficeDef, site_name: String, props: PropCatalog) -> N
 	title.text = site_name
 	title.position = Vector3(0.0, office.size.y - 0.6, -office.size.z * 0.5 + WALL * 0.5 + 0.02)
 	title.font_size = 96
-	title.color = Color(1.0, 0.95, 0.75)
+	# Crème sur les murs sombres, encre sur les murs clairs (datacenter, siège) :
+	# sinon le nom du lieu ne se lit pas.
+	title.color = Color(1.0, 0.95, 0.75) if office.wall_color.get_luminance() < 0.6 else Color(0.1, 0.13, 0.22)
 	decor.add_child(SceneKit.sign_label(title), true)
 	SceneKit.add_signs(decor, office.signs)
 	var talks: Node3D = Node3D.new()
