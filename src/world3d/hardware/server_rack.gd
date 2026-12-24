@@ -48,6 +48,7 @@ func rebuild() -> void:
 		_add_unit(UNIT_SCENES[kind], start)
 	for u: int in rack_layout.free_units():
 		_add_unit(BLANK, u)
+	PropMaterials.dress(self)
 
 
 func _add_unit(scene: PackedScene, start_u: int) -> void:

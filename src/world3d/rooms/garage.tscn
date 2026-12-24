@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" path="res://assets/models/room/garage_shell.glb" id="shell"]
 [ext_resource type="PackedScene" path="res://assets/models/room/garage_window_glass.glb" id="glass"]
+[ext_resource type="Script" path="res://src/world3d/rooms/garage_room.gd" id="room_script"]
 [ext_resource type="Script" path="res://src/world3d/hardware/server_rack.gd" id="rack_script"]
 [ext_resource type="PackedScene" path="res://assets/models/hardware/pc_tower.glb" id="pc"]
 [ext_resource type="PackedScene" path="res://assets/models/hardware/monitor_27.glb" id="monitor"]
@@ -124,6 +125,7 @@ albedo_color = Color(0.03, 0.03, 0.035, 1)
 roughness = 0.5
 
 [node name="Garage" type="Node3D"]
+script = ExtResource("room_script")
 
 [node name="Shell" parent="." instance=ExtResource("shell")]
 
