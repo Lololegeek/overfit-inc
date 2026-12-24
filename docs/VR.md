@@ -1,0 +1,50 @@
+# Overfit Inc. VR (Meta Quest 3S)
+
+Version autonome du jeu pour le casque : tout se fait avec les mains (suivi des mains) ou avec les manettes, sans ordinateur. Elle tourne aussi sur Quest 2, 3 et Pro.
+
+## Installer l'APK
+
+1. Activer le mode développeur : application **Meta Horizon** sur le téléphone → l'appareil → Paramètres du casque → Mode développeur (il faut un compte développeur Meta, gratuit).
+2. Brancher le casque en USB-C à l'ordinateur et accepter « Autoriser le débogage USB » dans le casque.
+3. Installer avec [SideQuest](https://sidequestvr.com) (bouton « Install APK file from folder »), ou avec `adb install -r overfit-inc-vr.apk`.
+4. Dans le casque : Bibliothèque → filtre **Sources inconnues** → **Overfit Inc. VR**.
+5. Au premier lancement, accepter le suivi des mains. S'il ne répond pas : Paramètres du casque → Mouvements → Suivi des mains.
+
+Pour mettre à jour, installer le nouvel APK par-dessus : les sauvegardes restent.
+
+## Gestes
+
+| Action | Mains nues | Manettes |
+|---|---|---|
+| Se déplacer | Marcher dans la pièce, ou pincer en visant le sol puis relâcher | Stick gauche, ou stick droit vers l'avant pour viser le sol |
+| Tourner | Tourner la tête, ou pincer dans le vide et glisser de côté | Stick droit à gauche ou à droite |
+| Prendre, lancer | Pincer ou serrer un objet, ouvrir la main en lançant | Gâchette ou poignée |
+| Écrans, boutons | Appuyer du doigt, ou viser et pincer | Doigt, ou viser et gâchette |
+| Heure, argent, objectif, menu | Regarder le dos de son poignet gauche | Pareil, ou bouton menu |
+
+La montre contient aussi « Jouer assis » (remonte les yeux à hauteur d'homme) et « Recentrer ».
+
+### L'établi
+
+S'approcher suffit. On pince une pièce, on l'approche de son emplacement (elle s'aimante), on ouvre la main. Pour visser ou étaler la pâte, on pince près du point : l'outil arrive dans la main. Un connecteur se pousse du doigt. Pincer le boîtier et bouger la main fait tourner la machine ; tirer sur une pièce posée la retire. Les gros boutons ALLUMER et LIVRER s'enfoncent.
+
+### La voiture
+
+Mains sur le volant pour tourner, levier vers l'avant pour avancer, vers l'arrière pour freiner et reculer. Appuyer au centre du volant pour klaxonner, bouton DESCENDRE pour sortir.
+
+## Fabriquer l'APK
+
+```bash
+ANDROID_HOME=/chemin/vers/le/sdk tools/quest/build_quest.sh 0.9.0 overfit-inc-vr.apk
+```
+
+Il faut Godot 4.8 et ses modèles d'export, le SDK Android et Java 17. Le script travaille sur une copie du projet : il y ajoute le plugin [Godot OpenXR Vendors](https://github.com/GodotVR/godot_openxr_vendors) (empreinte vérifiée), règle OpenXR (`tools/quest/configure.py`) et exporte. Le dépôt ne contient donc ni plugin ni réglage VR, et les versions ordinateur, web et téléphone ne changent pas. L'APK est signé avec la clé de débogage du dépôt (`tools/quest/debug.keystore`), ce qui suffit pour une installation directe mais pas pour le Meta Store.
+
+## Comment ça marche
+
+- `src/vr/vr_game.tscn` est la scène principale de l'APK. Elle lance le jeu normal dans un écran virtuel (`VrDisplay`) qui partage le même monde 3D ; l'interface s'affiche sur des écrans flottants (`VrScreen`).
+- `VrRig` porte le casque et les mains, et fait suivre le corps du joueur. `VrHandPose` lit les 26 articulations des doigts, ou les déduit de la manette.
+- `src/vr/bench/` branche les mains sur l'établi, `src/vr/move/` le déplacement et la voiture, `src/vr/ui/` les écrans, la montre et le clavier.
+- `VrMode.active` signale la VR au reste du jeu ; c'est la seule chose qu'il en sait.
+- `VrDetail` masque plus tôt les petits objets. Pas d'ombres en temps réel ni de halo dans le casque.
+- Tests : `tests/vr/`, avec un faux casque (`FakeHeadset`) qui joue de vraies séquences, dont le montage complet d'un PC à deux mains.
