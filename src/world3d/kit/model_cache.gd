@@ -11,6 +11,11 @@ const GLOSS_METALLIC: float = 0.35
 const POSTER_MATERIAL: String = "StreetPoster"
 const POSTER_COLOR: Color = Color(0.07, 0.09, 0.2)
 const GLOSS_ROUGHNESS: float = 0.24
+## Les petits morceaux d'un modèle (moins de triangles que ça) sont fusionnés
+## en un maillage par matériau : une voiture garée passait de 36 appels de
+## dessin à quelques-uns. Les gros morceaux restent à part pour garder leurs
+## niveaux de détail (arbres…).
+const MERGE_MAX_TRIANGLES: int = 4000
 
 
 ## Un morceau d'un modèle : un maillage, sa place, et ses surfaces à teinter.
@@ -62,9 +67,77 @@ static func pieces(path: String) -> Array:
 			bounds = box if first else bounds.merge(box)
 			first = false
 		root.free()
+	result = _merged(result)
 	_pieces[path] = result
 	_bounds[path] = bounds
 	return result
+
+
+## Fusionne les petits morceaux par matériau (et format de sommets).
+static func _merged(pieces: Array) -> Array:
+	if pieces.size() < 2:
+		return pieces
+	var kept: Array = []
+	var groups: Dictionary[String, Array] = {}
+	var order: Array[String] = []
+	for piece: Piece in pieces:
+		var mesh: ArrayMesh = piece.mesh as ArrayMesh
+		if mesh == null or not piece.paint_surfaces.is_empty() or not _plain(mesh) or _triangles(mesh) > MERGE_MAX_TRIANGLES:
+			kept.append(piece)
+			continue
+		for surface: int in mesh.get_surface_count():
+			var material: Material = mesh.surface_get_material(surface)
+			var key: String = "%d:%d" % [material.get_instance_id() if material != null else 0, mesh.surface_get_format(surface)]
+			if not groups.has(key):
+				var tool: SurfaceTool = SurfaceTool.new()
+				tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+				groups[key] = [material, tool, 0]
+				order.append(key)
+			(groups[key][1] as SurfaceTool).append_from(mesh, surface, piece.transform)
+			groups[key][2] = int(groups[key][2]) + 1
+	var merged_count: int = 0
+	for key: String in order:
+		merged_count += int(groups[key][2])
+	if merged_count < 2:
+		return pieces
+	if kept.size() + 1 >= pieces.size():
+		return pieces
+	var merged: ArrayMesh = ArrayMesh.new()
+	var whole: Piece = Piece.new()
+	whole.transform = Transform3D.IDENTITY
+	for key: String in order:
+		var material: Material = groups[key][0]
+		(groups[key][1] as SurfaceTool).commit(merged)
+		var index: int = merged.get_surface_count() - 1
+		merged.surface_set_material(index, material)
+	whole.mesh = merged
+	kept.append(whole)
+	return kept
+
+
+## Morceau sans rien de particulier : pas de peinture (teinte par pose), pas de
+## vitre de nuit ni d'affiche (shaders qui dépendent de la place du morceau),
+## pas de transparence. Seuls ceux-là sont fusionnés.
+static func _plain(mesh: ArrayMesh) -> bool:
+	for surface: int in mesh.get_surface_count():
+		var material: Material = mesh.surface_get_material(surface)
+		if material == null:
+			continue
+		var standard: BaseMaterial3D = material as BaseMaterial3D
+		if standard == null or standard.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED:
+			return false
+		if material.resource_name.begins_with(PAINT_PREFIX) or material.resource_name == POSTER_MATERIAL:
+			return false
+	return true
+
+
+static func _triangles(mesh: ArrayMesh) -> int:
+	var total: int = 0
+	for surface: int in mesh.get_surface_count():
+		var arrays: Array = mesh.surface_get_arrays(surface)
+		var indices: PackedInt32Array = arrays[Mesh.ARRAY_INDEX] if arrays[Mesh.ARRAY_INDEX] != null else PackedInt32Array()
+		total += indices.size() / 3 if not indices.is_empty() else (arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array).size() / 3
+	return total
 
 
 ## Boîte englobante du modèle entier, dans son repère.
