@@ -2,7 +2,7 @@
 
 Document de passation : il permet à un agent (ou un humain) qui reprend le projet sur une autre machine de continuer sans rien re-découvrir. À mettre à jour à chaque fin de session de travail.
 
-Dernière mise à jour : 24/12/2026 au soir (modèles 3D refaits, établi, version Quest 3S : voir la fin de la section 4 ; avant cela, grosse mise à jour vers la 1.0 : robots, agents IA, assistant IA et gadgets IA vendus au public, objets à attraper ; nuit du 23 au 24 : parties complètes jouées par un bot, écrans de fin, notifications, vitrine et écran de bord du garage, saison 9). Ces commits sont sur `main` mais **pas encore publiés** : depuis le 22/12 vers 13 h 30, GitHub Actions refuse de lancer les jobs (problème de facturation du compte), donc pas de CI, pas de release et pas de mise à jour du site (resté en v0.164.3). Les tests ont été passés en local sur l'ordi cloud de Claude (Godot 4.8 officiel).
+Dernière mise à jour : 24/12/2026 au soir (modèles 3D refaits, établi, version Quest 3S : voir la fin de la section 4 ; avant cela, grosse mise à jour vers la 1.0 : robots, agents IA, assistant IA et gadgets IA vendus au public, objets à attraper ; nuit du 23 au 24 : parties complètes jouées par un bot, écrans de fin, notifications, vitrine et écran de bord du garage, saison 9). Tout est sur `main` et **publié** : la CI refonctionne depuis le 24/12 (le blocage de facturation du compte GitHub est levé), chaque push redonne une release (v0.227.0 et suivantes).
 
 ## 1. Le jeu en bref
 
@@ -379,7 +379,7 @@ Piège : un script lancé avec `-s` n'a pas les autoloads (`EventBus`). Pour tes
 - Poids v0.164.3 : web 59 Mo, Android 79 Mo, Windows 122 Mo (v0.145.1 : 47, 67 et 102 Mo).
 - Reste visible : la camionnette du kebab est encore un bloc, le tableau noir est petit vu de loin.
 
-### Journée du 23/12/2026 : grosse mise à jour vers la 1.0 (pas encore publiée)
+### Journée du 23/12/2026 : grosse mise à jour vers la 1.0
 
 - **Robots IA (appli RoboFab)** : on conçoit une gamme (6 corps de l'aspirateur au mécha, 9 métiers du ménage au salon pro, un cerveau = modèle + quantification qui doit tenir dans la puce), on fabrique par unités, ils travaillent chaque soir (réussite selon la qualité du modèle), font des bêtises, peuvent s'évader. Les robots se promènent dans la rue en 3D (`StreetRobots`, 10 au plus). Code : `src/sim/robots/`, `src/world3d/robots/`, `data/robots.json`.
 - **Agents IA employés (appli AgentOps)** : 7 rôles, 3 niveaux d'autonomie jusqu'au YOLO, 4 outils (dont la carte bancaire). Ils prennent de la place sur une machine comme un contrat. `src/sim/agents/`, `data/agents.json`.
@@ -394,7 +394,7 @@ Piège : un script lancé avec `-s` n'a pas les autoloads (`EventBus`). Pour tes
 - **Refonte de toutes les applis (23/12 après-midi)** : briques visuelles dans `src/ui/computer/visuals/` (`OsAvatar` initiales colorées, `OsRing` anneau, `OsMeter`/`MeterBar` jauges, `OsBars` barres ou courbe, `OsGlyphBadge` médaillon, `StepDot` frise, `GpuArt` carte graphique aux ventilateurs qui tournent, `RackArt` baie de serveurs). Chaque appli a un visuel à elle : Mail (avatars, lecteur), Objectifs (anneau + frise de campagne + trophées en tuiles), ClientHub (fiches clients, exigences en pastilles), GPU Manager (carte graphique, VRAM, scores en barres), Overfit Cloud (en-têtes de produit, anneaux Pro), Labo (anneau d'entraînement, scores en barres), AgentOps (tête d'agent `AgentFace`), CloudShop (vitrine en fiches), Matos (baies), LinkedOut (fiches de profil), Pitchr (anneaux hype/capital, frise des levées, cartes d'investisseurs), Pioupiou (fil social), Folies (catalogue), Classements (`LeaderboardPodium` + barres), Sauvegardes (médaillons), Banque (courbe de trésorerie `FinancePage.balance_history`, flux, anneau de palier). Écran titre (emplacements en médaillons, nouveautés avec icônes), menu pause (logo), réglages graphiques groupés et qui défilent sur téléphone. Test `tests/ui/computer/test_os_visuals.gd`. Listes déroulantes : toutes passent par `OsStyle.option_button()`, habillées par `OsSelect` (chevron et coche dessinés, menu `PopupMenu` sombre arrondi, lignes plus hautes au tactile, 560 px de haut au plus puis défilement) ; `OsSelect.style_popup()` sert pour tout futur menu.
 - Outils de capture locaux en plus (ignorés par git, à recréer au besoin) : HUD et menu pause, et mode téléphone (tactile émulé, `ui_scale` 1,5, fenêtres en plein écran).
 
-### Nuit du 23 au 24/12/2026 : vérifications et finitions (pas encore publié)
+### Nuit du 23 au 24/12/2026 : vérifications et finitions
 
 - **Vérifié en faisant jouer un bot dans la vraie scène** (outil local `tools/_playthrough`, HUD, PC, mails et fenêtres) : deux parties de 180 jours (graines 7 et 22), victoire au jour 180, aucune erreur de script ; robots, agents, assistants et gadgets lancés pendant la partie, chaque appli ouverte tous les 7 jours. Observé (non changé) : avec les levées de fonds du bot, la trésorerie passe ~6 M€ vers le jour 40 et ~30 M€ après l'entrée en Bourse.
 - **Anciennes sauvegardes** : une partie v0.164.3 du jour 12 (fixture `tests/fixtures/saves/v0_164_jour12.json`, test `tests/sim/save/test_old_saves.gd`) se recharge, se rejoue 28 jours avec Persona et se réécrit ; une partie du jour 90 a été rechargée dans le vrai jeu, jouée 6 jours, nouvelles applis ouvertes et resauvegardée (capture).
@@ -434,7 +434,7 @@ Piège : un script lancé avec `-s` n'a pas les autoloads (`EventBus`). Pour tes
 - **Meubles en blocs biseautés** : les 61 décors sans modèle (bureaux, canapés, baies, frigos…) ont des arêtes chanfreinées (`RoundedBox`, `MeshCache.part()`).
 - Outils locaux en plus : `_draw_audit` (surfaces et triangles par groupe), `_first_minutes` (premières minutes), `_fleet_shot`, `_fleet_balance`, `_unlock_days`, `_props_gallery`.
 
-### Matin du 24/12/2026 : prologue, niveaux et todo du tableau (pas encore publié)
+### Matin du 24/12/2026 : prologue, niveaux et todo du tableau
 
 Demande de Loévan : un vrai tutoriel prologue comme dans les vrais jeux, le todo bien posé sur le tableau (il flottait), et des niveaux avec des choses à débloquer pour qu'il y en ait moins au début.
 
@@ -448,12 +448,18 @@ Demande de Loévan : un vrai tutoriel prologue comme dans les vrais jeux, le tod
 - Tests : 727 verts. Captures dans `/mnt/project-files/overfit-inc/prologue_*.jpg`.
 - Pas vérifié : jouer le prologue manette en main ou au doigt sur un vrai téléphone ; le rythme des niveaux pour un humain (le bot va plus vite qu'un joueur).
 
-### 24/12/2026 : modèles 3D, atelier, robots à monter et casque VR (pas encore publié)
+### 24/12/2026 : modèles 3D, atelier, robots à monter et casque VR
 
 - **Atelier Blender** (`art/blender/studio/`) : un script par famille (`make_*.py`), une boîte à outils commune (`kit.py`), usure et ombrage de contact calculés. `python art/blender/studio/build.py [noms]` (paquet `bpy`) refabrique les `.glb`. Refaits ainsi : meubles et machines des bureaux, voitures et mobilier de rue, matériel du garage, composants de PC et serveurs, établi, pièces des six robots, façades, vitrines et intérieurs des boutiques, habitacle de la voiture pour le casque.
 - **Établi** (façon PC Building Simulator) : un PC, un serveur ou un robot acheté arrive en pièces et se monte à la main. Simulation dans `src/sim/workshop/` (`Workshop`, `WorkOrder`, `BuildPlanner`), plans dans `data/blueprints.json`, composants (dont les absurdes) dans `data/components.json`, scène dans `src/world3d/workshop/` (`AssemblyBench`, `AssemblyStage`), affichage dans `src/ui/workshop/`, boutique dans l'appli **Monte-Tout**.
 - **Version Meta Quest 3S** : `docs/VR.md` (installation, gestes, fabrication de l'APK, code). Mains nues ou manettes, montre au poignet, clavier AZERTY, établi à deux mains, vraie conduite au volant. Vérifiée par `tests/vr/` (faux casque), par des captures et face au casque simulé de Monado (vrai moteur OpenXR). **Jamais essayée dans un vrai casque** : confort, taille des textes et cadence sont à sentir. Mesures dans la rue : environ 230 à 300 appels de dessin à pied, 700 dans le pire cas (au volant, toute la rue en enfilade).
 - Tests : 784 verts, dont 24 pour la VR.
+
+### Nuit du 24 au 25/12/2026 : nuit, garage et bureaux
+- **Rue la nuit** : la lune remplace le soleil (`OutdoorLook`), quatre lampadaires sur le square, plaque du square lisible.
+- **Fenêtres avec vue** : `WindowView` (`src/world3d/kit/`), un shader sans décor à modéliser derrière la vitre : `garden`, `canal`, `skyline`, `lake`. La vue suit l'heure ; dans le garage, le soleil entre aussi (`GarageWindow`).
+- **Sept bureaux refaits** : `OfficeShell` (sol, murs, plinthes, poutres, fenêtres), `OfficeStyle` (clé `style` de `offices.json`), affiches encadrées (`SignBoard.hang`), ombres au sol, rack avec flancs et porte arrière détaillés.
+- Incident : le commit `05e2be6` a été poussé sans ses nouveaux fichiers. La CI l'a refusé (aucune release) et `e6e6be0` le corrige. Toujours vérifier `git status` avant de pousser : `git add -u` ignore les fichiers nouveaux.
 
 ## 5. Tâche en cours
 
