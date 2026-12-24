@@ -5,6 +5,10 @@ extends RefCounted
 ## même couleur le même matériau. Moins de mémoire et de changements d'état,
 ## ce qui compte sur téléphone.
 
+## Plus petite cote (m) d'une boîte qu'on chanfreine : en dessous, on ne
+## verrait pas le biseau.
+const MIN_BEVELED: float = 0.03
+
 static var _meshes: Dictionary[String, Mesh] = {}
 static var _materials: Dictionary[String, StandardMaterial3D] = {}
 
@@ -74,6 +78,18 @@ static func smooth(shape: StringName, size: Vector3, light: bool = false) -> Mes
 			result = mesh(shape, size)
 	_meshes[key] = result
 	return result
+
+
+## Pièce d'un décor : les boîtes assez grosses ont des arêtes chanfreinées
+## (`RoundedBox`), le reste comme `mesh()`.
+static func part(shape: StringName, size: Vector3) -> Mesh:
+	var smallest: float = minf(size.x, minf(size.y, size.z))
+	if shape in [&"cylinder", &"cone", &"sphere"] or smallest < MIN_BEVELED:
+		return mesh(shape, size)
+	var key: String = "bevel:%.3f:%.3f:%.3f" % [size.x, size.y, size.z]
+	if not _meshes.has(key):
+		_meshes[key] = RoundedBox.build(size, clampf(smallest * 0.2, 0.004, 0.045))
+	return _meshes[key]
 
 
 static func material(color: Color, emission: float = 0.0) -> StandardMaterial3D:

@@ -48,7 +48,7 @@ static func _add_parts(root: Node3D, prop: PropDef, paint: Color) -> void:
 		var part: PropPart = prop.parts[index]
 		var mesh_instance: MeshInstance3D = MeshInstance3D.new()
 		mesh_instance.name = "Part%d" % index
-		mesh_instance.mesh = MeshCache.mesh(part.shape, part.size)
+		mesh_instance.mesh = MeshCache.part(part.shape, part.size)
 		mesh_instance.material_override = MeshCache.material(paint if part.paint else part.color, part.emission)
 		mesh_instance.position = part.position
 		mesh_instance.rotation_degrees = part.rotation_degrees
@@ -111,7 +111,7 @@ static func _add_part_rows(root: Node3D, prop: PropDef, paint: Color, placements
 		var part: PropPart = prop.parts[index]
 		var multimesh: MultiMesh = MultiMesh.new()
 		multimesh.transform_format = MultiMesh.TRANSFORM_3D
-		multimesh.mesh = MeshCache.mesh(part.shape, part.size)
+		multimesh.mesh = MeshCache.part(part.shape, part.size)
 		multimesh.instance_count = placements.size()
 		var local: Transform3D = Transform3D(Basis.from_euler(part.rotation_degrees * (PI / 180.0)), part.position)
 		for copy: int in placements.size():
