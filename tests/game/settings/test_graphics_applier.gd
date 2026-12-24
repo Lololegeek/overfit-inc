@@ -69,3 +69,12 @@ func test_compatibility_renderer_keeps_advanced_effects_off() -> void:
 	assert_true(environment.ssao_enabled)
 	assert_true(environment.ssil_enabled)
 	assert_true(environment.volumetric_fog_enabled)
+
+
+func test_distant_models_simplify_sooner_when_the_3d_image_is_smaller() -> void:
+	var high: GraphicsSettings = GraphicsSettings.from_preset(GraphicsSettings.Preset.HIGH)
+	var medium: GraphicsSettings = GraphicsSettings.from_preset(GraphicsSettings.Preset.MEDIUM)
+	var low: GraphicsSettings = GraphicsSettings.from_preset(GraphicsSettings.Preset.LOW)
+	assert_eq(GraphicsApplier.lod_threshold(high), 1.0)
+	assert_gt(GraphicsApplier.lod_threshold(medium), GraphicsApplier.lod_threshold(high))
+	assert_gt(GraphicsApplier.lod_threshold(low), GraphicsApplier.lod_threshold(medium))

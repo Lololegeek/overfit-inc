@@ -12,7 +12,7 @@ const DESIGNED_SHADOW_META: StringName = &"designed_shadow"
 const DESIGNED_SUN_META: StringName = &"designed_sun_shadow"
 ## Ombres « soleil seul » (réglage moyen, téléphones) : moins de tranches et
 ## une portée plus courte, sinon chaque objet est redessiné jusqu'à quatre fois.
-const LIGHT_SUN_DISTANCE: float = 45.0
+const LIGHT_SUN_DISTANCE: float = 30.0
 const FORWARD_PLUS: String = "forward_plus"
 const DIRECTIONAL_ATLAS: Dictionary[GraphicsSettings.Shadows, int] = {
 	GraphicsSettings.Shadows.OFF: 1024,
@@ -58,6 +58,7 @@ static func apply(settings: GraphicsSettings, viewport: Viewport, scene_root: No
 	viewport.scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
 	viewport.scaling_3d_scale = settings.render_scale
 	viewport.msaa_3d = MSAA_MODES[settings.msaa]
+	viewport.mesh_lod_threshold = lod_threshold(settings)
 	if supports_screen_aa():
 		viewport.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA \
 				if settings.screen_aa == GraphicsSettings.ScreenAA.FXAA else Viewport.SCREEN_SPACE_AA_DISABLED
@@ -80,6 +81,15 @@ static func apply(settings: GraphicsSettings, viewport: Viewport, scene_root: No
 			DisplayServer.VSYNC_ENABLED if settings.vsync else DisplayServer.VSYNC_DISABLED)
 	if window != null and controls_window():
 		apply_window_mode(settings.window_mode)
+
+
+## Taille (en pixels) d'un détail qu'on accepte de perdre en simplifiant un
+## modèle lointain : plus large quand l'image 3D est déjà réduite (téléphone).
+## Mesure rue ouest, Moyen : 1,40 → 1,27 million de triangles à 2 px.
+static func lod_threshold(settings: GraphicsSettings) -> float:
+	if settings.render_scale >= 1.0:
+		return 1.0
+	return 2.0 if settings.render_scale >= 0.75 else 4.0
 
 
 static func apply_environment(settings: GraphicsSettings, environment: Environment, advanced: bool) -> void:
