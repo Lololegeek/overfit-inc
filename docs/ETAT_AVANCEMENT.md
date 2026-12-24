@@ -2,7 +2,7 @@
 
 Document de passation : il permet à un agent (ou un humain) qui reprend le projet sur une autre machine de continuer sans rien re-découvrir. À mettre à jour à chaque fin de session de travail.
 
-Dernière mise à jour : 24/12/2026 (grosse mise à jour vers la 1.0 : robots, agents IA, assistant IA et gadgets IA vendus au public, objets à attraper ; nuit du 23 au 24 : parties complètes jouées par un bot, écrans de fin, notifications, vitrine et écran de bord du garage, saison 9). Ces commits sont sur `main` mais **pas encore publiés** : depuis le 22/12 vers 13 h 30, GitHub Actions refuse de lancer les jobs (problème de facturation du compte), donc pas de CI, pas de release et pas de mise à jour du site (resté en v0.164.3). Les tests ont été passés en local sur l'ordi cloud de Claude (Godot 4.8 officiel).
+Dernière mise à jour : 24/12/2026 au soir (modèles 3D refaits, établi, version Quest 3S : voir la fin de la section 4 ; avant cela, grosse mise à jour vers la 1.0 : robots, agents IA, assistant IA et gadgets IA vendus au public, objets à attraper ; nuit du 23 au 24 : parties complètes jouées par un bot, écrans de fin, notifications, vitrine et écran de bord du garage, saison 9). Ces commits sont sur `main` mais **pas encore publiés** : depuis le 22/12 vers 13 h 30, GitHub Actions refuse de lancer les jobs (problème de facturation du compte), donc pas de CI, pas de release et pas de mise à jour du site (resté en v0.164.3). Les tests ont été passés en local sur l'ordi cloud de Claude (Godot 4.8 officiel).
 
 ## 1. Le jeu en bref
 
@@ -44,7 +44,7 @@ Décisions de design complètes, jalons et arborescence : `docs/PLAN_MVP.md`. Fo
    godot --headless --path . -s addons/gut/gut_cmdln.gd
    ```
 
-   Résultat attendu : **plus de 600 tests, tous verts** (727 le 24/12), et aucune ligne `SCRIPT ERROR`. GUT 9.7.1 est inclus dans `addons/gut`. Pendant `--import`, une erreur « No loader found for resource Inter-Medium.otf » peut apparaître : elle est sans gravité (la police n'est pas encore importée à ce moment-là).
+   Résultat attendu : **plus de 700 tests, tous verts** (784 le 24/12), et aucune ligne `SCRIPT ERROR`. GUT 9.7.1 est inclus dans `addons/gut`. Pendant `--import`, une erreur « No loader found for resource Inter-Medium.otf » peut apparaître : elle est sans gravité (la police n'est pas encore importée à ce moment-là).
 4. Lancer le jeu : `godot --path .`. La scène principale est `src/game/boot.tscn` (écran titre), qui charge ensuite `src/game/main.tscn`.
 5. Équilibrage des contrats en console :
 
@@ -448,7 +448,16 @@ Demande de Loévan : un vrai tutoriel prologue comme dans les vrais jeux, le tod
 - Tests : 727 verts. Captures dans `/mnt/project-files/overfit-inc/prologue_*.jpg`.
 - Pas vérifié : jouer le prologue manette en main ou au doigt sur un vrai téléphone ; le rythme des niveaux pour un humain (le bot va plus vite qu'un joueur).
 
+### 24/12/2026 : modèles 3D, atelier, robots à monter et casque VR (pas encore publié)
+
+- **Atelier Blender** (`art/blender/studio/`) : un script par famille (`make_*.py`), une boîte à outils commune (`kit.py`), usure et ombrage de contact calculés. `python art/blender/studio/build.py [noms]` (paquet `bpy`) refabrique les `.glb`. Refaits ainsi : meubles et machines des bureaux, voitures et mobilier de rue, matériel du garage, composants de PC et serveurs, établi, pièces des six robots, façades, vitrines et intérieurs des boutiques, habitacle de la voiture pour le casque.
+- **Établi** (façon PC Building Simulator) : un PC, un serveur ou un robot acheté arrive en pièces et se monte à la main. Simulation dans `src/sim/workshop/` (`Workshop`, `WorkOrder`, `BuildPlanner`), plans dans `data/blueprints.json`, composants (dont les absurdes) dans `data/components.json`, scène dans `src/world3d/workshop/` (`AssemblyBench`, `AssemblyStage`), affichage dans `src/ui/workshop/`, boutique dans l'appli **Monte-Tout**.
+- **Version Meta Quest 3S** : `docs/VR.md` (installation, gestes, fabrication de l'APK, code). Mains nues ou manettes, montre au poignet, clavier AZERTY, établi à deux mains, vraie conduite au volant. Vérifiée par `tests/vr/` (faux casque), par des captures et face au casque simulé de Monado (vrai moteur OpenXR). **Jamais essayée dans un vrai casque** : confort, taille des textes et cadence sont à sentir. Mesures dans la rue : environ 230 à 300 appels de dessin à pied, 700 dans le pire cas (au volant, toute la rue en enfilade).
+- Tests : 784 verts, dont 24 pour la VR.
+
 ## 5. Tâche en cours
+
+Essayer l'APK Quest dans un vrai casque (`docs/VR.md`) et régler ce qui gêne : hauteur des écrans, sensibilité du pincement (`VrGesture`), force des lancers, cadence dans la rue (`VrDetail`).
 
 Publier la grosse mise à jour du 23/12 dès que GitHub Actions remarche (facturation du compte à régler par le propriétaire). Pour la sortir en 1.0.0, ajouter le footer `Release-As: 1.0.0` au commit voulu (voir `docs/VERSIONING.md`). Points à vérifier en jouant :
 
@@ -482,6 +491,10 @@ Publier la grosse mise à jour du 23/12 dès que GitHub Actions remarche (factur
 | `src/ui/computer/` | Bureau du PC : `desktop/` (fenêtres, barre des tâches) et `apps/` (20 applis, dont Matos, LinkedOut, Pitchr, Overfit Cloud, Pioupiou, Folies, AgentOps, RoboFab, Persona et Bidule) |
 | `src/ui/touch/` | Commandes tactiles du téléphone |
 | `src/game/settings/` | Paramètres graphiques |
+| `src/vr/` | Version casque : corps, mains, écrans flottants, établi, conduite (voir `docs/VR.md`) |
+| `src/sim/workshop/`, `src/world3d/workshop/`, `src/ui/workshop/` | Établi : commandes, plans, montage à la main |
+| `tools/quest/` | Fabrication de l'APK Meta Quest |
+| `art/blender/studio/` | Atelier Blender en Python : tous les modèles faits maison |
 | `src/world3d/` | Garage, joueur, rack, éclairage, interactions ; kit de décors, bureaux, rue, voiture (`kit/`, `offices/`, `street/`, `vehicle/`, `world/`) |
 | `src/game/world/` | Zones du monde et passage des portes (`WorldZones`, `WorldController`) |
 | `src/ui/street/` | Comptoir des boutiques de la rue |
