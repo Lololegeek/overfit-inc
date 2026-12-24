@@ -232,6 +232,10 @@ func _announce(company: Company, order: FleetOrder, day: int, report: DayReport)
 	var job: RobotJob = company.data.robots.find_job(order.job_id)
 	report.lines.append("RoboFab : %s veut louer %d robots « %s » pendant %d jours. Réponse dans RoboFab avant le jour %d." % [
 			order.client, order.units, job.name, order.days_total, order.expires_day + 1])
+	# Seule la toute première offre arrive aussi par mail, pour faire découvrir
+	# les commandes sans remplir la boîte ensuite (le bilan du soir suffit).
+	if order.id != 1:
+		return
 	var body: String = "%s\n\nCe que nous demandons :\n- %d robots « %s », cerveau de qualité %.0f au moins\n- pendant %d jours\n- %s par robot et par jour, et une prime de %s à la fin\n\nNous attendons votre réponse dans RoboFab avant le jour %d. Après, nous louons chez un concurrent (il a des robots plus moches, mais il répond).\n\nLe service achats de %s" % [
 			order.pitch, order.units, job.name, order.min_quality, order.days_total, Money.format(order.pay_cents),
 			Money.format(order.bonus_cents), order.expires_day + 1, order.client]

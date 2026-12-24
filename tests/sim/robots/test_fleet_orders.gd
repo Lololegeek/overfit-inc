@@ -50,7 +50,7 @@ func test_an_offer_arrives_by_mail_and_scales_with_the_tier() -> void:
 	_line(0)
 	var unread: int = _company.mailbox.unread_count()
 	var order: FleetOrder = _first_offer()
-	assert_eq(_company.mailbox.unread_count(), unread + 1, "le client écrit")
+	assert_eq(_company.mailbox.unread_count(), unread + 1, "le premier client écrit")
 	assert_has(_data.robots.find_chassis(&"aspi").jobs, order.job_id, "un métier que la gamme sait faire")
 	var small: int = order.units
 	_company.tier.index = 4
@@ -58,6 +58,7 @@ func test_an_offer_arrives_by_mail_and_scales_with_the_tier() -> void:
 	_company.robots.fleet.next_offer_day = 0
 	_company.robots.end_day(_company, 5, 0, DayReport.new())
 	assert_gt(_company.robots.fleet.offers()[0].units, small, "plus gros au palier Hyperscaler")
+	assert_eq(_company.mailbox.unread_count(), unread + 1, "les offres suivantes passent par le bilan, pas par mail")
 
 
 func test_accepting_needs_enough_robots_and_a_good_brain() -> void:
