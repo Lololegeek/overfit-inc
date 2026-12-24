@@ -44,7 +44,7 @@ Décisions de design complètes, jalons et arborescence : `docs/PLAN_MVP.md`. Fo
    godot --headless --path . -s addons/gut/gut_cmdln.gd
    ```
 
-   Résultat attendu : **plus de 600 tests, tous verts** (650 le 24/12), et aucune ligne `SCRIPT ERROR`. GUT 9.7.1 est inclus dans `addons/gut`. Pendant `--import`, une erreur « No loader found for resource Inter-Medium.otf » peut apparaître : elle est sans gravité (la police n'est pas encore importée à ce moment-là).
+   Résultat attendu : **plus de 600 tests, tous verts** (653 le 24/12), et aucune ligne `SCRIPT ERROR`. GUT 9.7.1 est inclus dans `addons/gut`. Pendant `--import`, une erreur « No loader found for resource Inter-Medium.otf » peut apparaître : elle est sans gravité (la police n'est pas encore importée à ce moment-là).
 4. Lancer le jeu : `godot --path .`. La scène principale est `src/game/boot.tscn` (écran titre), qui charge ensuite `src/game/main.tscn`.
 5. Équilibrage des contrats en console :
 
@@ -408,6 +408,7 @@ Piège : un script lancé avec `-s` n'a pas les autoloads (`EventBus`). Pour tes
 - **Astuces de Kévin** (`FeatureTips`, `CompanyStats.tips_sent`) : un mail au palier Startup pour AgentOps et Persona, un au palier Scale-up pour RoboFab et Bidule, une seule fois, pas si le joueur s'en sert déjà (une vieille sauvegarde les reçoit le lendemain du chargement).
 - **Défi de la semaine** : carte refaite (médaillon selon le sujet, jauge, frise des 7 jours, `WeekStrip`) ; 6 défis robots/agents/assistants/gadgets avec un prérequis (`requires` dans `data/challenges.json`) pour n'être tirés que si le joueur a déjà l'activité.
 - **Contenu** : 7 événements robots/agents/assistants/gadgets (`requires` dans `data/events.json`), réactions Pioupiou au premier robot et au premier agent (`robot_launch`, `agent_launch`, pas de réannonce pour une vieille sauvegarde), **saisons 9 et 10 de la saga** (le pigeon consultant, 9 mails dont une branche, trophée « Neuf saisons » à 64 mails ; le film « Le Pigeon et le Garage », 8 mails dont une branche selon que l'on joue son propre rôle, trophée « Dix saisons » à 71 mails ; 55 trophées).
+- Partie de contrôle finale (graine 7, 200 jours, tout le contenu de la nuit) : 0 erreur, Hyperscaler et réputation 100, mais pas de victoire avant le jour 200 (le bot finit 2e de saison depuis la Bourse ; les nouveaux événements et défis décalent le hasard). En sim pure, les graines 7, 22 et 33 gagnent toujours au jour 180. Corrigé au passage : le dernier objectif affichait « 2 / 1 » au lieu du rang.
 - **Mesure, sans changement** (`tools/_no_raise.gd`, local) : sans aucune levée de fonds, le bot passe les paliers presque aussi vite (palier 4 au jour 104 ou 216 selon la graine) mais finit avec ~0,8 à 2 M€ au lieu de 28 à 37 M€, et ne gagne pas en 240 jours (la Bourse demande des levées). Les levées font donc l'essentiel de la trésorerie de fin de partie : à décider en jouant.
 - Outils locaux de la nuit (ignorés par git) : `_playthrough` (partie complète jouée par un bot), `_ending_shot` (notifs, boutique, fins, défi), `_showcase_shot`, `_old_save_play`, `_topdown`.
 
