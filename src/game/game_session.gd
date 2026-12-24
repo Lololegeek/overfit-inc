@@ -148,6 +148,14 @@ func reflash_robots(line_id: int, model_id: StringName, quant_id: StringName) ->
 	return _notify(company.robots.reflash(company, line_id, model_id, quant_id))
 
 
+func accept_retail_order(order_id: int) -> String:
+	return _notify(company.store.retail.accept(order_id))
+
+
+func decline_retail_order(order_id: int) -> String:
+	return _notify(company.store.retail.decline(order_id))
+
+
 func accept_fleet_order(order_id: int, line_id: int) -> String:
 	return _notify(company.robots.fleet.accept(company, order_id, line_id))
 

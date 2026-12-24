@@ -31,11 +31,27 @@ func refresh() -> void:
 		_form.message.connect(func(text: String, is_error: bool) -> void: message.emit(text, is_error))
 	add_child(_form)
 	_form.rebuild()
+	_add_retail(store)
 	add_child(OsStyle.section("Vos gadgets (%d / %d)" % [store.gadgets.size(), _session.data.consumer.gadgets.max_designs]))
 	if store.gadgets.is_empty():
 		add_child(OsStyle.label("Aucun gadget. L'étagère des prototypes prend la poussière.", OsStyle.SIZE_SMALL, OsStyle.TEXT_MUTED))
 	for gadget: Gadget in store.gadgets:
 		add_child(GadgetCard.create(_session, gadget, func(text: String, is_error: bool) -> void: message.emit(text, is_error)))
+
+
+## Commandes de revendeurs : offres et lots promis.
+func _add_retail(store: ConsumerStore) -> void:
+	if store.gadgets_sold() <= 0:
+		return
+	var retail: RetailOrders = store.retail
+	add_child(OsStyle.section("Commandes de revendeurs (%d en cours)" % retail.active().size()))
+	if retail.orders.is_empty():
+		var hint: String = "Les enseignes prennent des lots entiers au prix de gros, à livrer avant une date."
+		if retail.next_offer_day >= 0:
+			hint += " Prochaine offre vers le jour %d." % (retail.next_offer_day + 1)
+		add_child(OsStyle.label(hint, OsStyle.SIZE_SMALL, OsStyle.TEXT_MUTED, true))
+	for order: RetailOrder in retail.offers() + retail.active():
+		add_child(RetailOrderCard.create(_session, order, func(text: String, is_error: bool) -> void: message.emit(text, is_error)))
 
 
 func _exit_tree() -> void:

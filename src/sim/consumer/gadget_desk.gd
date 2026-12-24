@@ -121,6 +121,9 @@ static func end_day(company: Company, store: ConsumerStore, day: int, tick: int,
 	var company_appeal: float = ProductMarket.appeal(company.reputation.value(), company.funding.hype)
 	for gadget: Gadget in store.gadgets:
 		_deliver(settings, gadget, day, report)
+	# Les lots promis aux revendeurs partent avant les ventes du jour.
+	store.retail.end_day(company, store, day, tick, report)
+	for gadget: Gadget in store.gadgets:
 		_sell(company, settings, store, gadget, company_appeal, tick, report)
 		_maybe_defect(company, settings, store, gadget, report)
 

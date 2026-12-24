@@ -21,6 +21,7 @@ var forms: Array[GadgetForm] = []
 var options: Array[GadgetOption] = []
 var defects: Array[ConsumerIncident] = []
 var stories: PackedStringArray
+var retail: RetailSettings = RetailSettings.new()
 
 
 static func from_dict(data: Dictionary, context: String, reader: DataReader) -> GadgetSettings:
@@ -45,6 +46,8 @@ static func from_dict(data: Dictionary, context: String, reader: DataReader) -> 
 	for record: Dictionary in reader.read_records(data, "defects", context):
 		settings.defects.append(ConsumerIncident.from_dict(record, context + ".defects", reader))
 	settings.stories = reader.read_string_list(data, "stories", context)
+	if data.has("retail") and data["retail"] is Dictionary:
+		settings.retail = RetailSettings.from_dict(data["retail"], context + ".retail", reader)
 	return settings
 
 

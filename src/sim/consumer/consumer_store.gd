@@ -12,11 +12,14 @@ var gadgets: Array[Gadget] = []
 var rng: RngService
 var next_assistant_id: int = 1
 var next_gadget_id: int = 1
+## Commandes de lots des revendeurs.
+var retail: RetailOrders
 
 
 static func create(seed_value: int) -> ConsumerStore:
 	var store: ConsumerStore = ConsumerStore.new()
 	store.rng = RngService.new(seed_value ^ RNG_SALT)
+	store.retail = RetailOrders.create(seed_value)
 	return store
 
 
@@ -107,7 +110,7 @@ func to_dict() -> Dictionary:
 		raw_gadgets.append(gadget.to_dict())
 	return {
 		"assistants": raw_assistants, "gadgets": raw_gadgets, "next_assistant_id": next_assistant_id,
-		"next_gadget_id": next_gadget_id, "rng": rng.to_dict(),
+		"next_gadget_id": next_gadget_id, "rng": rng.to_dict(), "retail": retail.to_dict(),
 	}
 
 
@@ -122,3 +125,5 @@ func load_dict(data: Dictionary) -> void:
 	next_gadget_id = SaveRead.int_of(data, "next_gadget_id", gadgets.size() + 1)
 	if data.has("rng"):
 		rng = RngService.from_dict(SaveRead.dict(data, "rng"))
+	if data.has("retail"):
+		retail.load_dict(SaveRead.dict(data, "retail"))

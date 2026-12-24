@@ -300,7 +300,38 @@
         "Rupture de {gadget} à la boutique de la rue : Kévin en revend un au marché noir, avec un seul bouton qui marche.",
         "Les ados de la ville customisent leur {gadget} avec des autocollants. L'assistant a demandé qu'on arrête.",
         "Un {gadget} a appris à imiter le bruit d'un micro-ondes. Personne ne sait pourquoi. Le chat est perturbé."
-      ]
+      ],
+      "retail": {
+        "every_days": 10,
+        "offer_days": 3,
+        "min_days": 6,
+        "max_days": 12,
+        "max_active": 2,
+        "wholesale_share": 0.5,
+        "min_margin": 1.3,
+        "demand_days": 2,
+        "max_units": 250,
+        "min_daily": 5,
+        "done_reputation": 1,
+        "failed_reputation": -2,
+        "penalty_share": 0.15,
+        "clients": [
+          "Hyper Lambda",
+          "Électro Dépôt-Vente",
+          "Relais de la gare",
+          "Alibubba Express",
+          "Boutique de l'aéroport",
+          "Pomme Store",
+          "Méga Shop",
+          "La Grande Récré-IA"
+        ],
+        "pitches": [
+          "{client} veut {count} {gadget} pour son rayon « objets connectés que personne ne comprend ».",
+          "{client} prépare une tête de gondole « IA » et vous prend {count} {gadget}, livrés au quai de déchargement.",
+          "{client} a vu {gadget} sur Pioupiou et en veut {count} avant que la mode passe.",
+          "Le directeur des achats de {client} « croit au projet ». Il croit surtout à {count} {gadget} en stock."
+        ]
+      }
     }
   }
 }
