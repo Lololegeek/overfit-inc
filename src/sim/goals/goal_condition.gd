@@ -161,6 +161,10 @@ func progress_text(company: Company) -> String:
 			return "Meilleur rang actuel : %de sur un bench" % int(current) if current >= 1.0 else "Aucun modèle servi : pas classé"
 		SEASON_RANK:
 			return "Meilleur rang en fin de saison : %de" % int(current) if current >= 1.0 else "Pas encore classé en fin de saison"
+		LISTED_SEASON_RANK:
+			if current >= 1.0:
+				return "Meilleur rang en fin de saison depuis la Bourse : %de (il faut finir %s)" % [int(current), "1er" if int(value) == 1 else "%de" % int(value)]
+			return "Pas encore classé en fin de saison depuis l'entrée en Bourse"
 		TIER:
 			return "Palier actuel : %s" % company.data.tiers.at(int(current)).name
 		REPUTATION:

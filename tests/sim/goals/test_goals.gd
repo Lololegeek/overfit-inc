@@ -103,3 +103,13 @@ func test_the_listed_season_rank_counts_only_after_the_ipo() -> void:
 	assert_eq(stats.best_listed_season_rank, 1)
 	var restored: CompanyStats = CompanyStats.from_dict(stats.to_dict())
 	assert_eq(restored.best_listed_season_rank, 1)
+
+
+func test_listed_season_rank_reads_as_a_rank() -> void:
+	var condition: GoalCondition = GoalCondition.new()
+	condition.type = GoalCondition.LISTED_SEASON_RANK
+	condition.value = 1
+	var company: Company = Company.create(_data, 2)
+	assert_string_contains(condition.progress_text(company), "Pas encore classé")
+	company.stats.best_listed_season_rank = 2
+	assert_eq(condition.progress_text(company), "Meilleur rang en fin de saison depuis la Bourse : 2e (il faut finir 1er)")
