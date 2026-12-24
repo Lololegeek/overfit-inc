@@ -36,6 +36,7 @@ var _title: TitleScreen = TitleScreen.new()
 var _world: WorldController = WorldController.new()
 var _world_ready: bool = false
 var _arrivals: AppArrivals = null
+var _sounds: FeedbackSounds = FeedbackSounds.new()
 
 
 func _ready() -> void:
@@ -69,6 +70,7 @@ func _ready() -> void:
 	_session.changed.connect(_update_cash)
 	_computer.bind(_session)
 	_arrivals = AppArrivals.connect_to(_session, _hud, _computer)
+	_setup_feedback_sounds()
 	_computer.stand_up_requested.connect(_stand_up)
 	_update_cash()
 	_on_time_advanced(_time.clock)
@@ -360,6 +362,23 @@ func _close_pause_menu() -> void:
 
 ## Sur écran tactile, la souris n'est jamais capturée : les doigts doivent
 ## rester libres pour les boutons et l'interface.
+## Sons de l'interface et souffle des serveurs du garage.
+func _setup_feedback_sounds() -> void:
+	add_child(_sounds)
+	_hud.toast_shown.connect(func(text: String) -> void: _sounds.play(FeedbackSounds.for_toast(text)))
+	_computer.app_message.connect(func(text: String, is_error: bool) -> void:
+		_sounds.play(FeedbackSounds.for_app_message(text, is_error)))
+	_computer.windows().window_opened.connect(func(_app_id: StringName) -> void: _sounds.play(&"ui_open"))
+	_computer.windows().window_closed.connect(func(_app_id: StringName) -> void: _sounds.play(&"ui_close"))
+	_world.shop_panel.purchased.connect(func(_shop: StringName, _item: StringName, outcome: StreetOutcome) -> void:
+		_sounds.play(&"error" if not outcome.error.is_empty() else &"cash"))
+	var rack: Node3D = _garage.get_node_or_null("ServerRack") as Node3D
+	if rack != null:
+		var hum: LoopingSound = LoopingSound.create(&"hum_loop", true, -18.0, 7.0)
+		hum.position = Vector3(0, 1.0, 0.3)
+		rack.add_child(hum)
+
+
 func _capture_mouse() -> void:
 	if TouchInput.is_enabled():
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE

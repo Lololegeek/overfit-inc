@@ -1,6 +1,8 @@
 """Synthétise les sons du jeu (aucun enregistrement extérieur, donc aucune
 licence à suivre) dans assets/audio/ : ambiance de rue, feu qui crépite,
-boucle du DJ du squat, klaxon, moteur, cri de chute, choc au sol, alarme de voiture et envol de pigeons.
+boucle du DJ du squat, klaxon, moteur, cri de chute, choc au sol, alarme de voiture et envol de pigeons,
+plus les retours du jeu : clics et fenêtres du PC, notification, encaissement,
+objectif, trophée, erreur, appli débloquée, pas du joueur et souffle des serveurs.
 
     python tools/make_sounds.py
 
@@ -233,8 +235,136 @@ def wings() -> np.ndarray:
     return normalize(out, 0.8)
 
 
+# --- Retours du jeu (interface et joueur) : chaque son a son propre tirage
+# aléatoire, pour ne pas changer les sons plus haut.
+
+def bell(t: np.ndarray, freq: float, decay: float) -> np.ndarray:
+    """Note de cloche douce : fondamentale, un peu d'octave et une partielle inharmonique."""
+    return (np.sin(2 * np.pi * freq * t) + 0.25 * np.sin(2 * np.pi * 2 * freq * t)
+            + 0.08 * np.sin(2 * np.pi * 2.76 * freq * t)) * np.exp(-t * decay)
+
+
+def place(out: np.ndarray, part: np.ndarray, at: float) -> None:
+    start = int(at * RATE)
+    end = min(len(out), start + len(part))
+    out[start:end] += part[: end - start]
+
+
+def ui_click() -> np.ndarray:
+    """Clic d'interface : un petit « tic » sec."""
+    t = seconds(0.05)
+    local = np.random.default_rng(101)
+    tick = np.sin(2 * np.pi * 1800.0 * t) * np.exp(-t * 160.0)
+    noise = highpass(local.standard_normal(len(t)), 3000.0) * np.exp(-t * 300.0) * 0.3
+    return normalize(tick + noise, 0.5)
+
+
+def glide(start: float, end: float, duration: float) -> np.ndarray:
+    t = seconds(duration)
+    freq = start * (end / start) ** (t / duration)
+    phase = 2 * np.pi * np.cumsum(freq) / RATE
+    return np.sin(phase) * envelope(len(t), 0.005, duration * 0.6)
+
+
+def ui_open() -> np.ndarray:
+    """Fenêtre qui s'ouvre : « pop » qui monte."""
+    return normalize(glide(420.0, 980.0, 0.09), 0.5)
+
+
+def ui_close() -> np.ndarray:
+    """Fenêtre qui se ferme : « pop » qui descend."""
+    return normalize(glide(900.0, 380.0, 0.09), 0.45)
+
+
+def notify() -> np.ndarray:
+    """Notification : deux notes de cloche."""
+    out = np.zeros(int(0.6 * RATE))
+    place(out, bell(seconds(0.45), 880.0, 9.0), 0.0)
+    place(out, bell(seconds(0.5), 1318.5, 8.0), 0.09)
+    return normalize(out, 0.55)
+
+
+def cash() -> np.ndarray:
+    """Encaissement : deux pièces qui tintent et le tiroir-caisse."""
+    t = seconds(0.4)
+    local = np.random.default_rng(103)
+    coin = (np.sin(2 * np.pi * 2093.0 * t) + 0.6 * np.sin(2 * np.pi * 3135.0 * t)
+            + 0.3 * np.sin(2 * np.pi * 4410.0 * t)) * np.exp(-t * 14.0)
+    out = np.zeros(int(0.7 * RATE))
+    drawer = bandpass(local.standard_normal(int(0.08 * RATE)), 600.0, 3500.0) * np.hanning(int(0.08 * RATE)) * 0.5
+    place(out, drawer, 0.0)
+    place(out, coin * 0.8, 0.05)
+    place(out, coin * 0.6, 0.16)
+    return normalize(out, 0.55)
+
+
+def goal() -> np.ndarray:
+    """Objectif atteint : arpège montant do-mi-sol-do."""
+    out = np.zeros(int(1.0 * RATE))
+    for index, freq in enumerate([523.25, 659.25, 783.99, 1046.5]):
+        place(out, bell(seconds(0.6), freq, 6.0) * (0.8 + 0.1 * index), index * 0.09)
+    return normalize(out, 0.6)
+
+
+def trophy() -> np.ndarray:
+    """Trophée : arpège plus haut et scintillement."""
+    out = np.zeros(int(1.3 * RATE))
+    local = np.random.default_rng(107)
+    for index, freq in enumerate([783.99, 987.77, 1174.66, 1567.98, 1975.53]):
+        place(out, bell(seconds(0.7), freq, 5.0), index * 0.07)
+    sparkle = highpass(local.standard_normal(int(1.0 * RATE)), 6000.0)
+    sparkle *= (local.random(len(sparkle)) > 0.995) * 6.0
+    place(out, lowpass(sparkle, 9000.0) * np.exp(-seconds(1.0) * 3.0) * 0.4, 0.25)
+    return normalize(out, 0.6)
+
+
+def error() -> np.ndarray:
+    """Erreur : deux notes graves et courtes, pas agressives."""
+    out = np.zeros(int(0.32 * RATE))
+    for at in (0.0, 0.14):
+        t = seconds(0.12)
+        tone = lowpass(signal.square(2 * np.pi * 196.0 * t, 0.5), 1200.0) * envelope(len(t), 0.005, 0.05)
+        place(out, tone, at)
+    return normalize(out, 0.45)
+
+
+def unlock() -> np.ndarray:
+    """Appli débloquée : souffle qui monte et deux notes claires."""
+    local = np.random.default_rng(109)
+    out = np.zeros(int(0.9 * RATE))
+    size = int(0.35 * RATE)
+    swell = bandpass(local.standard_normal(size), 800.0, 5000.0) * np.linspace(0.0, 1.0, size) ** 2 * 0.35
+    place(out, swell, 0.0)
+    place(out, bell(seconds(0.55), 1046.5, 7.0), 0.3)
+    place(out, bell(seconds(0.55), 1567.98, 7.0), 0.4)
+    return normalize(out, 0.55)
+
+
+def step(seed: int) -> np.ndarray:
+    """Pas sur du béton : talon sourd puis frottement de semelle."""
+    local = np.random.default_rng(seed)
+    t = seconds(0.16)
+    heel = lowpass(local.standard_normal(len(t)), 500.0 + local.uniform(-80, 80)) * np.exp(-t * 55.0)
+    scuff = bandpass(local.standard_normal(len(t)), 1500.0, 5000.0) * np.exp(-t * 30.0) * 0.18
+    return normalize(heel + scuff, 0.5)
+
+
+def hum() -> np.ndarray:
+    """Souffle de serveurs : ventilateurs et ronflement électrique, en boucle."""
+    local = np.random.default_rng(113)
+    t = seconds(4.5)
+    mains = sum(np.sin(2 * np.pi * 100.0 * k * t) / k for k in (1, 2, 3)) * 0.12
+    fans = bandpass(local.standard_normal(len(t)), 200.0, 1800.0) * 0.7
+    whine = np.sin(2 * np.pi * 2400.0 * t) * 0.015
+    return normalize(make_loop(mains + fans + whine, 0.5), 0.5)
+
+
 if __name__ == "__main__":
     for sound_name, maker in [("city_loop", city), ("fire_loop", fire), ("dj_loop", dj), ("horn", horn),
                               ("engine_loop", engine), ("scream", scream), ("thud", thud), ("car_alarm", car_alarm),
-                              ("wings", wings)]:
+                              ("wings", wings), ("ui_click", ui_click), ("ui_open", ui_open),
+                              ("ui_close", ui_close), ("notify", notify), ("cash", cash), ("goal", goal),
+                              ("trophy", trophy), ("error", error), ("unlock", unlock),
+                              ("step_a", lambda: step(201)), ("step_b", lambda: step(202)),
+                              ("step_c", lambda: step(203)), ("hum_loop", hum)]:
         write(sound_name, maker())

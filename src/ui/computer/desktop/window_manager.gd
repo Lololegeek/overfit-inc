@@ -6,6 +6,9 @@ extends Control
 
 signal windows_changed
 signal message(text: String, is_error: bool)
+## Une fenêtre neuve vient de s'ouvrir, ou une fenêtre vient d'être fermée.
+signal window_opened(app_id: StringName)
+signal window_closed(app_id: StringName)
 
 const CASCADE_ORIGIN: Vector2 = Vector2(170, 36)
 const CASCADE_STEP: Vector2 = Vector2(36, 32)
@@ -60,6 +63,7 @@ func open_app(app_id: StringName) -> OsWindow:
 	_opened_count += 1
 	window.refresh()
 	focus(window)
+	window_opened.emit(app_id)
 	return window
 
 
@@ -87,6 +91,7 @@ func close_window(window: OsWindow) -> void:
 	remove_child(window)
 	window.queue_free()
 	_update_active()
+	window_closed.emit(app_id)
 
 
 func close_all() -> void:

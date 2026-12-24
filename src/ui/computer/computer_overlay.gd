@@ -7,6 +7,8 @@ extends CanvasLayer
 ## partie change, uniquement si l'écran est ouvert.
 
 signal stand_up_requested
+## Message d'une appli après une action du joueur (réussite ou échec).
+signal app_message(text: String, is_error: bool)
 
 var _session: GameSession
 var _desktop: Control
@@ -29,7 +31,9 @@ func _ready() -> void:
 	_windows = WindowManager.new()
 	_windows.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_windows.offset_bottom = -Taskbar.HEIGHT
-	_windows.message.connect(notify)
+	_windows.message.connect(func(text: String, is_error: bool) -> void:
+		notify(text, is_error)
+		app_message.emit(text, is_error))
 	_desktop.add_child(_windows)
 	_notifier = OsNotifier.new()
 	_notifier.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT, Control.PRESET_MODE_MINSIZE)

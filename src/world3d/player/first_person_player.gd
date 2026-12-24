@@ -37,6 +37,7 @@ var _look_enabled_frame: int = 0
 var _saved_layers: Vector2i = Vector2i(1, 1)
 ## Main du joueur : ramasser et lancer les objets libres.
 var grabber: PropGrabber = PropGrabber.new()
+var footsteps: PlayerFootsteps = PlayerFootsteps.new()
 
 
 func _ready() -> void:
@@ -45,6 +46,7 @@ func _ready() -> void:
 	collision_mask |= LooseProp.LAYER
 	grabber.setup(self, _camera)
 	add_child(grabber)
+	add_child(footsteps)
 	grabber.held_changed.connect(func(prompt: String) -> void:
 		focus_changed.emit(prompt if not prompt.is_empty() else (_focused.prompt if _focused != null else "")))
 
@@ -192,6 +194,8 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	_push_bodies()
 	_update_head_bob(delta, horizontal.length())
+	var moved: Vector3 = get_real_velocity()
+	footsteps.advance(Vector2(moved.x, moved.z).length() * delta, _state == State.WALKING and is_on_floor())
 	if _state == State.WALKING:
 		_update_focus()
 

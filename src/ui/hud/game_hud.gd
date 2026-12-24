@@ -6,6 +6,9 @@ extends CanvasLayer
 ## au noir (sommeil). Tout est construit en code.
 
 ## Vitesse du temps en toutes lettres (barre système du PC).
+## Chaque notification affichée (pour les retours sonores).
+signal toast_shown(text: String)
+
 const SPEED_LABELS: Dictionary[TimeScale.Speed, String] = {
 	TimeScale.Speed.PAUSED: "❚❚  Pause",
 	TimeScale.Speed.X1: "▶  x1",
@@ -158,6 +161,7 @@ func set_crosshair_visible(value: bool) -> void:
 
 func show_toast(text: String) -> void:
 	_toasts.push(text)
+	toast_shown.emit(text)
 
 
 func last_toast() -> String:
