@@ -79,7 +79,7 @@
         "text": "Premier client : vous êtes niveau 2, la porte du garage s'ouvre. Allez voir dehors, Kévin tient la boutique de GPU.",
         "hint": "Espace met le temps en pause, 1, 2 et 3 changent sa vitesse",
         "touch_hint": "Les boutons du haut mettent le temps en pause ou l'accélèrent",
-        "hand_hint": "Regardez votre poignet gauche : la montre règle le temps",
+        "hand_hint": "Regardez la montre à votre poignet : elle règle le temps",
         "target": "door",
         "done": "entered_street",
         "board": "Sortir voir la rue"
@@ -97,6 +97,6 @@
     ],
     "outro_title": "Prologue terminé !",
     "outro_text": "Votre objectif du moment est en haut à gauche, sous votre niveau. Chaque niveau débloque une nouveauté : la liste est dans l'appli Objectifs. Et rendez la RX 6600 à Kévin.",
-    "outro_hand_text": "Votre objectif du moment est sur la montre, à votre poignet gauche. Chaque niveau débloque une nouveauté : la liste est dans l'appli Objectifs. Et rendez la RX 6600 à Kévin."
+    "outro_hand_text": "Votre objectif du moment est sur la montre, à votre poignet. Chaque niveau débloque une nouveauté : la liste est dans l'appli Objectifs. Et rendez la RX 6600 à Kévin."
   }
 }

@@ -7,6 +7,7 @@ signal back_pressed
 
 const TURNING: StringName = &"turning"
 const SHIELD: StringName = &"shield"
+const HANDED: StringName = &"handed"
 const WIDTH: float = 720.0
 const BUTTON_HEIGHT: int = 58
 
@@ -27,6 +28,8 @@ func _init(comfort: VrComfort) -> void:
 			["Crans de 30°", "Crans de 45°", "En continu"])
 	_add_choice(rows, SHIELD, "Anti-nausée", "Assombrit les bords de la vue quand on glisse ou qu'on roule.",
 			["Aucun", "Léger", "Moyen", "Fort"])
+	_add_choice(rows, HANDED, "Main dominante", "Elle vise et elle tourne ; la montre est à l'autre poignet.",
+			["Gaucher", "Droitier"])
 	var back: Button = UiKit.menu_button("Retour", false, BUTTON_HEIGHT)
 	back.name = "Back"
 	back.pressed.connect(func() -> void: back_pressed.emit())
@@ -42,6 +45,8 @@ func choose(key: StringName, index: int) -> void:
 			_comfort.turning = index as VrComfort.Turning
 		SHIELD:
 			_comfort.shield = index as VrComfort.Shield
+		HANDED:
+			_comfort.left_handed = index == 0
 
 
 func _add_choice(rows: VBoxContainer, key: StringName, title: String, why: String, labels: Array[String]) -> void:
@@ -62,7 +67,9 @@ func _add_choice(rows: VBoxContainer, key: StringName, title: String, why: Strin
 
 
 func _sync() -> void:
-	var chosen: Dictionary[StringName, int] = {TURNING: _comfort.turning, SHIELD: _comfort.shield}
+	var chosen: Dictionary[StringName, int] = {
+		TURNING: _comfort.turning, SHIELD: _comfort.shield, HANDED: 0 if _comfort.left_handed else 1,
+	}
 	for key: StringName in _choices:
 		for index: int in _choices[key].size():
 			UiKit.style_button(_choices[key][index] as Button, index == chosen[key], BUTTON_HEIGHT)

@@ -36,9 +36,10 @@ func setup(rig: VrRig, grabber: VrGrabber, locomotion: VrLocomotion) -> void:
 
 ## `world` : on peut agir sur le monde (à pied, aucun menu ouvert).
 func advance(world: bool, delta: float) -> void:
-	# La main qui appuie déjà garde la souris ; sinon la droite passe devant.
-	var order: Array[VrHand] = [_rig.right, _rig.left]
-	if _on[0] != null and _on[0].is_pressed():
+	# La main qui appuie déjà garde la souris ; sinon la main dominante passe devant.
+	var order: Array[VrHand] = [_rig.main_hand(), _rig.other_hand()]
+	var second: VrScreen = _on[order[1].side]
+	if second != null and second.is_pressed():
 		order.reverse()
 	var taken: Array[SubViewport] = []
 	for hand: VrHand in order:

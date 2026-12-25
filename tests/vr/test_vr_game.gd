@@ -429,3 +429,23 @@ func test_comfort_settings_apply_and_are_kept() -> void:
 	await wait_seconds(0.4)
 	assert_lt(angle_difference(before, _vr.rig.yaw()), -0.3, "on tourne en continu vers la droite")
 	assert_false(_vr.rig.vignette.visible, "anti-nausée coupée")
+
+
+func test_left_handed_players_get_the_other_layout() -> void:
+	_vr.comfort.left_handed = true
+	await wait_process_frames(1)
+	assert_eq(_vr.rig.main_hand(), _vr.rig.left)
+	_stick(1, Vector2(0, 1))
+	await wait_process_frames(3)
+	assert_gt(Input.get_action_strength(InputActions.MOVE_FORWARD), 0.8, "on marche du joystick droit")
+	_stick(1, Vector2.ZERO)
+	var before: float = _vr.rig.yaw()
+	_stick(0, Vector2(1, 0))
+	await wait_process_frames(3)
+	assert_almost_eq(angle_difference(before, _vr.rig.yaw()), -deg_to_rad(30.0), 0.02, "on tourne du gauche")
+	# La montre s'allume au poignet droit, dos de la main vers les yeux.
+	_stick(0, Vector2.ZERO)
+	_headset.look(Vector3(0, 1.65, 0), 0.0, -0.6)
+	_headset.touch(1, Vector3(-0.05, 1.32, -0.3), Vector3(-1, 0.1, 0.1).normalized(), Vector3(0, -0.2, 0.9))
+	await wait_seconds(0.5)
+	assert_true(_vr.display.watch.is_shown(), "montre à droite")

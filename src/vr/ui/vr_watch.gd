@@ -1,8 +1,8 @@
 class_name VrWatch
 extends Node3D
-## La montre du poignet gauche : on tourne le poignet vers soi, elle s'allume
+## La montre, au poignet de la main non dominante : on tourne le poignet vers soi, elle s'allume
 ## avec l'heure, la trésorerie, la vitesse du temps et le menu, et on appuie
-## dessus de l'index droit.
+## dessus de l'autre index.
 
 signal speed_chosen(speed: TimeScale.Speed)
 signal menu_pressed

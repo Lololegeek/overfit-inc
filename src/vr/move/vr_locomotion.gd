@@ -1,7 +1,7 @@
 class_name VrLocomotion
 extends Node
-## Se déplacer : joystick gauche pour marcher vers où l'on regarde, joystick
-## droit pour tourner, par crans ou en continu. À mains nues, on pince en visant le sol pour se
+## Se déplacer : joystick de la main non dominante pour marcher vers où l'on
+## regarde, joystick de l'autre pour tourner, par crans ou en continu. À mains nues, on pince en visant le sol pour se
 ## téléporter, et on pince dans le vide en tirant de côté pour tourner. Marcher
 ## dans sa vraie pièce marche toujours.
 
@@ -37,10 +37,10 @@ func setup(rig: VrRig) -> void:
 
 ## `can_move` : à pied. `can_turn` : aucun écran n'occupe la main droite.
 func advance(can_move: bool, can_turn: bool, delta: float) -> void:
-	var walk: Vector2 = _rig.left.stick() if can_move else Vector2.ZERO
+	var walk: Vector2 = _rig.other_hand().stick() if can_move else Vector2.ZERO
 	_walk(walk)
 	motion = clampf(walk.length(), 0.0, 1.0) if walk.length() > DEAD else 0.0
-	var stick: Vector2 = _rig.right.stick()
+	var stick: Vector2 = _rig.main_hand().stick()
 	if smooth:
 		if can_turn and absf(stick.x) > DEAD and absf(stick.x) > absf(stick.y):
 			_rig.turn(-stick.x * deg_to_rad(SMOOTH_DEGREES) * delta)
@@ -108,20 +108,21 @@ func _finish(hand: VrHand) -> void:
 	hand.busy = null
 
 
-## Joystick droit poussé vers l'avant : la même téléportation, à la manette.
+## Joystick de la main dominante poussé vers l'avant : la même téléportation, à la manette.
 func _stick_arc(stick: Vector2, allowed: bool) -> void:
-	var arc: VrArc = arcs[1]
+	var hand: VrHand = _rig.main_hand()
+	var arc: VrArc = arcs[hand.side]
 	if _throwing:
 		if allowed and stick.length() > STICK_OFF:
-			_aim(arc, _rig.right)
+			_aim(arc, hand)
 			return
 		if allowed and arc.landing != Vector3.INF:
 			go_to(arc.landing)
 		_throwing = false
-		_finish(_rig.right)
-	elif allowed and stick.y > STICK_ON and stick.y > absf(stick.x) and _rig.right.is_free():
+		_finish(hand)
+	elif allowed and stick.y > STICK_ON and stick.y > absf(stick.x) and hand.is_free():
 		_throwing = true
-		_rig.right.busy = self
+		hand.busy = self
 
 
 func _aim(arc: VrArc, hand: VrHand) -> void:

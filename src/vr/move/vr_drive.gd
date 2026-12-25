@@ -112,7 +112,7 @@ func advance(delta: float) -> void:
 	_hands_off = 0.0 if holding > 0 or _lever_hand != null else _hands_off + delta
 	if _hands_off > HANDS_OFF:
 		lever.reset()
-	var stick: Vector2 = _rig.left.stick()
+	var stick: Vector2 = _rig.other_hand().stick()
 	_steer(clampf(-turn / (MAX_TURN * 0.85) + stick.x, -1.0, 1.0), _pedal(stick.y))
 	_press_things()
 	_cabin.show_speed(car.kmh(), delta)

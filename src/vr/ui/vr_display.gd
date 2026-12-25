@@ -117,7 +117,7 @@ func advance(delta: float) -> void:
 	_follow_gaze(delta)
 	_show_note(toasts, hud().toasts() if hud() != null and hud().visible and hud().toasts().get_child_count() > 0 else null, modal, 0.0, -0.36)
 	_show_note(step, _prologue.panel() if is_instance_valid(_prologue) and _prologue.visible else null, modal, 0.42, 0.02)
-	watch.follow(_rig.left, _rig.head.global_position, delta)
+	watch.follow(_rig.other_hand(), _rig.head.global_position, delta)
 	_rig.blackout.wanted = hud().darkness() if hud() != null else 0.0
 	# Sans menu, l'image de l'interface change peu : une image sur quatre suffit.
 	_frame += 1

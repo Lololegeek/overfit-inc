@@ -22,13 +22,13 @@ Pour mettre à jour, installer le nouvel APK par-dessus : les sauvegardes resten
 | Tourner | Tourner la tête, ou pincer dans le vide et glisser de côté | Stick droit à gauche ou à droite |
 | Prendre, lancer | Pincer ou serrer un objet, ouvrir la main en lançant | Gâchette ou poignée |
 | Écrans, boutons | Appuyer du doigt, ou viser et pincer | Doigt, ou viser et gâchette |
-| Heure, argent, objectif, menu | Regarder le dos de son poignet gauche | Pareil, ou bouton menu |
+| Heure, argent, objectif, menu | Regarder le dos de son poignet gauche (droit pour un gaucher) | Pareil, ou bouton menu |
 
 La montre contient aussi « Jouer assis » (remonte les yeux à hauteur d'homme) et « Recentrer ».
 
 ### Confort
 
-Menu → « Confort du casque » : tourner par crans de 30°, de 45° ou en continu, et la force de l'anti-nausée (aucune à forte). Elle assombrit les bords de la vue tant qu'on avance ou qu'on tourne au joystick ; en voiture, seule la rue s'assombrit, l'habitacle reste net. Les choix sont gardés d'une partie à l'autre.
+Menu → « Confort du casque » : tourner par crans de 30°, de 45° ou en continu, et la force de l'anti-nausée (aucune à forte). Elle assombrit les bords de la vue tant qu'on avance ou qu'on tourne au joystick ; en voiture, seule la rue s'assombrit, l'habitacle reste net. « Gaucher » échange les deux mains : la gauche vise et tourne, la droite marche et porte la montre (en voiture, les gâchettes ne changent pas : droite pour accélérer, gauche pour freiner). Les choix sont gardés d'une partie à l'autre.
 
 ### L'établi
 

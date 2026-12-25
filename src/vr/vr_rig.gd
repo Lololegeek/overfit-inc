@@ -18,6 +18,9 @@ var head: Camera3D = null
 var left: VrHand = VrHand.create(0)
 var right: VrHand = VrHand.create(1)
 var hands: Array[VrHand] = [left, right]
+## Côté de la main dominante, qui vise et tourne (0 gauche, 1 droite). L'autre
+## marche au joystick et porte la montre.
+var main_side: int = 1
 var player: FirstPersonPlayer = null
 ## Ajout de hauteur pour jouer assis, en mètres.
 var lift: float = 0.0
@@ -47,6 +50,14 @@ func _ready() -> void:
 	for hand: VrHand in hands:
 		add_child(hand.controller)
 		add_child(hand)
+
+
+func main_hand() -> VrHand:
+	return hands[main_side]
+
+
+func other_hand() -> VrHand:
+	return hands[1 - main_side]
 
 
 ## Prend en charge le personnage d'une partie qui commence.

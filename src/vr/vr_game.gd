@@ -83,6 +83,9 @@ func open_menu() -> void:
 
 
 func _apply_comfort() -> void:
+	if rig.main_side != comfort.main_side():
+		locomotion.stop()
+		rig.main_side = comfort.main_side()
 	rig.vignette.shield = comfort.shield
 	locomotion.smooth = comfort.turning == VrComfort.Turning.SMOOTH
 	locomotion.snap_degrees = comfort.snap_degrees()
@@ -110,7 +113,7 @@ func _process(delta: float) -> void:
 	pointers.muted_action = AssemblyBench.ACTION if bench.is_working() else &""
 	pointers.advance(free, delta)
 	if not drive.is_driving():
-		locomotion.advance(free, not pointers.is_over_screen(rig.right), delta)
+		locomotion.advance(free, not pointers.is_over_screen(rig.main_hand()), delta)
 	rig.vignette.in_car = drive.is_driving()
 	rig.vignette.motion = 0.0 if get_tree().paused else drive.motion() if drive.is_driving() else locomotion.motion
 	display.advance(delta)

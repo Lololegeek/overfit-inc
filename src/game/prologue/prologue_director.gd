@@ -95,7 +95,7 @@ func skip() -> void:
 	if _time.speed() == TimeScale.Speed.PAUSED:
 		_time.set_speed(TimeScale.Speed.X1)
 	_hud.show_toast("Prologue passé : votre objectif est %s, les niveaux dans l'appli Objectifs." %
-			("à votre poignet gauche" if VrMode.active else "en haut à gauche"))
+			("sur votre montre" if VrMode.active else "en haut à gauche"))
 	_session.changed.emit()
 
 
