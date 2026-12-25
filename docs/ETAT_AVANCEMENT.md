@@ -476,6 +476,7 @@ Demande de Loévan : un vrai tutoriel prologue comme dans les vrais jeux, le tod
   - la main de la montre, pincée dans le vide, est un joystick invisible (marche, course plus loin) ; elle n'agit plus que sur ce qu'elle touche ;
   - l'autre main tourne si on la tire de côté, ou téléporte si on la tient vers le sol ; le premier geste reconnu décide ;
   - réglage « Marcher sans manettes » dans le confort ; distances et délais à affiner au casque (constantes en tête des deux fichiers).
+- **Les gens réagissent aux mains** (`VrSocial`, `Reactive`, `data/reactions.json`) : passants, commerçants, clients et robots répondent au doigt d'honneur, au pouce levé, au V, aux cornes, au coucou, et quand on les touche (corps, tête, nez, check, gifle). Ils s'énervent si l'on insiste, rendent le geste, tombent ou s'enfuient, et un voisin commente. Au volant, les signes marchent aussi. Seuils de reconnaissance (`VrHandSign`) et vitesse de gifle (`VrSocial.SLAP_SPEED`) à confirmer au casque.
 - Pas vérifié : la fluidité, le dosage de l'anti-nausée et la prise du levier dans un vrai casque.
 
 ## 5. Tâche en cours

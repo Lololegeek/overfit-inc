@@ -11,10 +11,12 @@ const UNITS_PER_EXTRA: int = 4
 var _lanes: SidewalkLanes
 var _robots: Array[StreetRobot] = []
 var _signature: String = ""
+var _reactions: ReactionCatalog = null
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 
-func setup(lanes: SidewalkLanes) -> void:
+func setup(lanes: SidewalkLanes, reactions: ReactionCatalog = null) -> void:
+	_reactions = reactions
 	name = "Robots"
 	_lanes = lanes
 	_rng.seed = 0xB07
@@ -40,6 +42,7 @@ func sync(company: Company) -> void:
 				continue
 			var robot: StreetRobot = StreetRobot.new()
 			robot.setup(line.name, chassis, _lanes, spot, 1.0 if _rng.randf() < 0.5 else -1.0, settings.chatter, _rng)
+			robot.make_reactive(_reactions)
 			add_child(robot, true)
 			_robots.append(robot)
 

@@ -34,6 +34,7 @@ Pour mettre à jour, installer le nouvel APK par-dessus : les sauvegardes resten
 | Marcher | Marcher dans la pièce, ou pincer dans le vide avec la main de la montre et la pousser : c'est un joystick, plus loin on court | Stick gauche |
 | Se téléporter | Pincer avec l'autre main en visant le sol, tenir, puis relâcher | Stick droit vers l'avant, puis relâcher |
 | Tourner | Tourner la tête, ou pincer dans le vide avec l'autre main et la tirer de côté (insister pour enchaîner) | Stick droit à gauche ou à droite |
+| Embêter les gens | Doigt d'honneur, pouce levé, V, cornes ou coucou en les regardant ; les toucher, leur tapoter la tête, le nez, un check, une gifle | Coucou main ouverte, toucher, check (poignée serrée), gifle |
 | Prendre, lancer | Pincer ou serrer un objet, ouvrir la main en lançant | Gâchette ou poignée |
 | Écrans, boutons | Appuyer du doigt, ou viser et pincer | Doigt, ou viser et gâchette |
 | Heure, argent, objectif, menu | Regarder le dos de son poignet gauche (droit pour un gaucher) | Pareil, ou bouton menu |
@@ -71,6 +72,7 @@ Il faut Godot 4.8 et ses modèles d'export, le SDK Android et Java 17. Le script
 - `src/vr/vr_game.tscn` est la scène principale de l'APK (et celle qu'ouvre `boot` sur PC). Elle lance le jeu normal dans un écran virtuel (`VrDisplay`) qui partage le même monde 3D ; l'interface s'affiche sur des écrans flottants (`VrScreen`).
 - `VrRig` porte le casque et les mains, et fait suivre le corps du joueur. `VrHandPose` lit les 26 articulations des doigts, ou les déduit de la manette.
 - `src/vr/bench/` branche les mains sur l'établi, `src/vr/move/` le déplacement (`VrLocomotion`, et `VrHandTravel` pour le joystick invisible des mains nues) et la voiture, `src/vr/ui/` les écrans, la montre et le clavier.
+- `VrSocial` lit ce que les mains font aux gens (`VrHandSign`, `VrWave`, contacts) et le dit au `Reactive` de la personne ou du robot, qui répond selon `data/reactions.json` : plusieurs étapes par geste, répliques, animation, cascade, et geste rendu du bras gauche (`PersonGesture`).
 - `VrMode.active` signale la VR au reste du jeu, et `VrMode.comfort` donne ses réglages au menu pause ; c'est tout ce qu'il en sait.
 - `VrComfort` contient les réglages du casque (`VrComfortStore` les enregistre, `VrComfortPanel` les affiche dans le menu pause), `VrVignette` dessine l'anti-nausée.
 - `VrDetail` masque plus tôt les petits objets, et encore plus tôt quand on conduit. Pas d'ombres en temps réel ni de halo dans le casque : `VrShadows` pose une tache douce sous chaque chose qui touche le sol, en deux appels de dessin.

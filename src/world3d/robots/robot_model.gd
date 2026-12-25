@@ -98,6 +98,11 @@ static func _merge(group: Group, color: Color) -> ArrayMesh:
 	return importer.get_mesh()
 
 
+## Rayon où une main le touche.
+static func radius(look: StringName) -> float:
+	return 0.7 if look == &"mecha" else 0.35
+
+
 ## Hauteur de la tête (où placer la bulle de parole).
 static func height(look: StringName) -> float:
 	match look:

@@ -33,6 +33,7 @@ func setup(street: StreetDef, catalog: PeopleCatalog, seed_value: int = -1) -> v
 		var walker: StreetWalker = StreetWalker.new()
 		walker.setup(look, lanes, spot, 1.0 if rng.randf() < 0.5 else -1.0,
 				rng.randf_range(config.min_speed, config.max_speed), config.lines, config.pause_rate, rng)
+		walker.make_reactive(catalog.reactions)
 		add_child(walker)
 		_walkers.append(walker)
 	_spawn_couriers(config.courier, catalog, lanes, rng)
@@ -50,6 +51,7 @@ func _spawn_couriers(courier: CourierDef, catalog: PeopleCatalog, lanes: Sidewal
 		var runner: StreetWalker = StreetWalker.new()
 		runner.make_courier()
 		runner.setup(look, lanes, spot, 1.0 if index % 2 == 0 else -1.0, courier.speed, courier.shouts, 0.0, rng)
+		runner.make_reactive(catalog.reactions)
 		runner.name = "Courier"
 		add_child(runner, true)
 		_walkers.append(runner)

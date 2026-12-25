@@ -526,6 +526,72 @@ func _stick(side: int, push: Vector2) -> void:
 	tracker.set_input(&"primary", push)
 
 
+# --- Embêter les gens ------------------------------------------------------------------
+
+func _reactions() -> ReactionCatalog:
+	return (_main.get_node("World") as WorldController).zones.data.people.reactions
+
+
+## Pose un passant immobile à `distance` devant les yeux du joueur, dans la rue.
+func _meet_someone(distance: float) -> StreetWalker:
+	var world: WorldController = _main.get_node("World") as WorldController
+	world.go_to_street_from(world.zones.data.street.find_kind(&"garage")[0])
+	await wait_physics_frames(5)
+	var walkers: StreetWalkers = world.street_walkers()
+	walkers.set_process(false)
+	for other: StreetWalker in walkers.walkers():
+		other.position = Vector3(0, 0.05, 400)
+	var walker: StreetWalker = walkers.walkers()[0]
+	var ahead: Vector3 = -_vr.rig.head.global_basis.z
+	ahead.y = 0.0
+	walker.global_position = _player.global_position + ahead.normalized() * distance
+	await wait_process_frames(3)
+	return walker
+
+
+func test_giving_the_finger_to_a_passerby() -> void:
+	var walker: StreetWalker = await _meet_someone(2.5)
+	var witness: StreetWalker = _main.get_node("World").call("street_walkers").walkers()[1]
+	witness.global_position = walker.global_position + Vector3(1.5, 0, 0)
+	_headset.show(1, Vector3(0.1, 1.45, -0.4), [false, true, false, false] as Array[bool])
+	await wait_seconds(0.5)
+	assert_true(walker.reactive.is_busy(), "il l'a vu")
+	assert_eq(walker.reactive.current, _reactions().find(&"person", &"finger", 0))
+	assert_false(_vr.rig.right.pinch.held, "un signe n'est pas un pincement")
+	await wait_seconds(1.2)
+	assert_eq(witness.reactive.current, _reactions().find(&"person", &"witness", 0), "un voisin commente")
+	# Dos tourné, plus personne ne le voit.
+	assert_not_null(_vr.social.seen(VrSocial.SIGHT))
+	_headset.look(Vector3(0, 1.65, 0), PI)
+	await wait_process_frames(3)
+	assert_null(_vr.social.seen(1.0))
+
+
+func test_waving_to_a_passerby() -> void:
+	var walker: StreetWalker = await _meet_someone(2.5)
+	for frame: int in 90:
+		_headset.show(1, Vector3(0.15 + sin(float(frame) * 0.2) * 0.07, 1.5, -0.35), [true, true, true, true] as Array[bool])
+		await wait_process_frames(1)
+	assert_eq(walker.reactive.current, _reactions().find(&"person", &"wave", 0))
+
+
+func test_touching_then_slapping_a_passerby() -> void:
+	var walker: StreetWalker = await _meet_someone(0.6)
+	var chest: Vector3 = _room(walker.global_position + Vector3(0, 1.25, 0))
+	_headset.touch(1, chest + Vector3(0, 0, 0.45))
+	await wait_seconds(0.3)
+	for step: int in 40:
+		_headset.touch(1, chest + Vector3(0, 0, 0.45 - 0.008 * step))
+		await wait_process_frames(1)
+	assert_eq(walker.reactive.current, _reactions().find(&"person", &"touch", 0), "effleuré du doigt")
+	_headset.touch(1, chest + Vector3(0.5, 0, 0))
+	await wait_seconds(1.6)
+	for step: int in 8:
+		_headset.touch(1, chest + Vector3(0.5 - 0.07 * step, 0, 0))
+		await wait_process_frames(1)
+	assert_eq(walker.reactive.current, _reactions().find(&"person", &"slap", 0), "gifle : il s'effondre")
+
+
 func test_the_view_darkens_only_while_sliding() -> void:
 	_stick(0, Vector2(0, 1))
 	await wait_seconds(0.5)

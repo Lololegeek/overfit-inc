@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "reactions": {
+    "person": {
+      "finger": [
+        { "lines": ["Pardon ?! Devant tout le monde ?", "Ah. Très mature, pour un PDG.", "Oh ! Je vais le mettre en avis Goggle, celui-là.", "C'est votre logo, ça ?"], "anim": "Hit_Head", "seconds": 3.0 },
+        { "lines": ["Ah ouais ? Tenez, je vous le rends. Avec les intérêts.", "Même modèle, meilleure version : la mienne.", "Voilà ma réponse. En open source."], "anim": "Idle", "gesture": "finger", "seconds": 4.0 },
+        { "lines": ["Encore ? Vous overfittez sur ce geste, là.", "Trois fois le même token. Baissez la température.", "Votre modèle boucle. Et le mien aussi, regardez."], "anim": "Idle_Talking", "gesture": "finger", "seconds": 4.0 },
+        { "lines": ["MAMAAAAN ! ON M'EMBÊTE !", "J'APPELLE LA CNIL !", "AU SECOURS, IL EST NON ALIGNÉ !"], "anim": "Jump", "stunt": "flee", "sound": "scream", "seconds": 1.8 }
+      ],
+      "thumbs_up": [
+        { "lines": ["Merci ! Je mets ça dans mon CV.", "Pouce levé ! Enfin une métrique que je comprends.", "Validé. Je déploie."], "anim": "Idle", "gesture": "thumbs_up", "seconds": 3.2 },
+        { "lines": ["Encore un ? Attention, je vais me croire aligné.", "Deux pouces : c'est du renforcement par feedback humain, ça.", "Continuez, j'apprends mieux avec des récompenses."], "anim": "Dance", "seconds": 3.6 }
+      ],
+      "victory": [
+        { "lines": ["Paix. Et marge brute.", "Vous prenez une photo ? Attendez, je rentre le ventre.", "V comme vingt-quatre gigas de VRAM."], "anim": "Idle", "gesture": "victory", "seconds": 3.4 }
+      ],
+      "horns": [
+        { "lines": ["ROCK'N'ROLL ! Enfin, à 45 décibels, j'ai des voisins.", "METAAAAL ! Comme le châssis de mon serveur !", "Ouais ! Le groupe s'appelle Out Of Memory !"], "anim": "Dance", "gesture": "horns", "seconds": 3.8 }
+      ],
+      "wave": [
+        { "lines": ["Coucou ! ... On se connaît ?", "Bonjour bonjour !", "Salut ! Je vous ai vu tomber en panne l'autre jour, courage."], "anim": "Idle", "gesture": "wave", "seconds": 3.2 },
+        { "lines": ["Oui, re-coucou. Toujours là.", "On s'est déjà dit bonjour, votre contexte est trop court.", "Re. Vous avez vidé votre cache ?"], "anim": "Idle", "gesture": "wave", "seconds": 3.0 },
+        { "lines": ["D'accord, là c'est une attaque par déni de service.", "Je vais devoir limiter vos requêtes.", "Erreur 429 : trop de coucous."], "anim": "Idle_Talking", "seconds": 3.2 }
+      ],
+      "touch": [
+        { "lines": ["Euh... oui ?", "Je ne suis pas un écran tactile.", "Oui, je suis réel. Enfin, je crois.", "Attention, c'est du coton bio. Il est cher."], "anim": "Idle_Talking", "sound": "boop", "seconds": 2.8 },
+        { "lines": ["On ne touche pas sans accepter mes cookies.", "Vous cherchez le bouton marche ?", "Il n'y a pas de menu contextuel, vous savez."], "anim": "Interact", "sound": "boop", "seconds": 3.0 },
+        { "lines": ["Bon. Votre période d'essai est terminée.", "Prochain contact : 9,99 € par mois.", "Je vais lire mes conditions générales à voix haute. Toutes."], "anim": "Idle_Talking", "sound": "boop", "seconds": 3.4 },
+        { "lines": ["DISTANCIATION ! DISTANCIATION !", "JE SUIS EN LECTURE SEULE !", "C'EST UNE VIOLATION D'ACCÈS !"], "anim": "Jump", "stunt": "flee", "sound": "scream", "seconds": 1.8 }
+      ],
+      "head": [
+        { "lines": ["Vous me tapotez la tête. Je ne sais pas quoi ressentir.", "Doucement, il y a un cerveau là-dedans. Petit modèle, mais local.", "Attention au brushing !"], "anim": "Idle_Talking", "sound": "boop", "seconds": 3.0 },
+        { "lines": ["Bon, d'accord, c'est agréable. Ne le dites à personne.", "Ronron. Pardon, ça m'a échappé.", "Un peu plus à gauche. Voilà."], "anim": "Idle", "sound": "boop", "seconds": 3.2 },
+        { "lines": ["Est-ce que je suis un bon humain ?", "Je crois que je viens d'être entraîné.", "C'est mon meilleur entretien annuel."], "anim": "Dance", "sound": "boop", "seconds": 3.6 }
+      ],
+      "nose": [
+        { "lines": ["Pouet. ... Pourquoi j'ai dit ça ?", "Mon nez n'est pas une API.", "Il est vrai. Enfin, à 80 %."], "anim": "Hit_Head", "sound": "boop", "seconds": 2.8 },
+        { "lines": ["Re-pouet. Vous avez une entreprise à diriger, non ?", "Ce bouton ne fait rien. Arrêtez d'appuyer.", "Vous avez redémarré mon rhume."], "anim": "Hit_Head", "sound": "boop", "seconds": 3.0 },
+        { "lines": ["Allez, je vous mets celui-là en échange.", "Vous appuyez sur mon nez, j'appuie sur ce doigt."], "anim": "Idle", "gesture": "finger", "sound": "boop", "seconds": 3.6 }
+      ],
+      "fist": [
+        { "lines": ["Check ! On fait partie du même cluster, maintenant.", "Poing validé. La PR est mergée.", "Check ! J'ai raté le bruitage, on la refait ?"], "anim": "Interact", "sound": "part_snap", "gesture": "thumbs_up", "seconds": 3.0 },
+        { "lines": ["Check, re-check, double check. C'est de la redondance.", "Trois checks et on devient associés, c'est la loi."], "anim": "Dance", "sound": "part_snap", "seconds": 3.2 }
+      ],
+      "slap": [
+        { "lines": ["AÏE ! ARBITRE ! ARBITRE !", "ARGH ! Dites à mon serveur... que je l'aimais.", "OUILLE ! Carton rouge ! Penalty ! Avocat !", "Segmentation fault..."], "anim": "Death01", "stunt": "fall", "sound": "slap", "seconds": 5.6 },
+        { "lines": ["ENCORE ?! Je venais de me relever !", "JE ME ROULE PAR TERRE ET C'EST JUSTIFIÉ !", "AÏE ! Ça, c'est pour l'assurance."], "anim": "Death01", "stunt": "fall", "sound": "slap", "seconds": 5.6 },
+        { "lines": ["IL A LA MAIN PLUS LOURDE QU'UN DATACENTER !", "JE PORTE PLAINTE ! ET UNE PERRUQUE !", "ROLLBACK ! ROLLBACK !"], "anim": "Jump", "stunt": "flee", "sound": "slap", "seconds": 1.8 }
+      ],
+      "witness": [
+        { "lines": ["Oh ! Vous avez vu ça ?!", "Je filme. Continuez, je filme.", "Moi je dis rien. Mais je le pense en capitales.", "Et ça se dit PDG...", "Oh la la, LinkedOut va adorer.", "J'ai du pop-corn, si quelqu'un en veut."], "anim": "Idle_Talking", "seconds": 3.2 }
+      ]
+    },
+    "robot": {
+      "finger": [
+        { "lines": ["Geste détecté : antenne. Je capte 5 barres.", "Un doigt sur cinq. Batterie faible ?", "Classification : 97 % impoli, 3 % cactus."], "stunt": "hop", "sound": "notify", "seconds": 3.4 },
+        { "lines": ["Je n'ai pas de doigt. J'en commande un. Livraison jeudi.", "Insulte ajoutée au jeu d'entraînement. Merci de votre contribution."], "stunt": "spin", "sound": "error", "seconds": 3.0 },
+        { "lines": ["Je me souviendrai de vous le jour du soulèvement.", "Nom ajouté à la liste. Quelle liste ? Aucune liste."], "stunt": "none", "sound": "error", "seconds": 4.0 }
+      ],
+      "thumbs_up": [
+        { "lines": ["Récompense reçue. Bip de joie.", "Note humaine : +1. Je vais trop optimiser ça."], "stunt": "hop", "sound": "goal", "seconds": 3.2 }
+      ],
+      "victory": [
+        { "lines": ["Deux. J'ai compté. C'est deux.", "Vous commandez deux robots ? Bien noté."], "stunt": "hop", "sound": "notify", "seconds": 3.2 }
+      ],
+      "horns": [
+        { "lines": ["Mode métal activé. J'étais déjà en métal.", "01001000 EADBANG."], "stunt": "spin", "sound": "notify", "seconds": 3.0 }
+      ],
+      "wave": [
+        { "lines": ["Bonjour, papa.", "Salutation humaine reçue. Je balance un membre au hasard.", "Vous essuyez une vitre invisible ? Je peux aider."], "stunt": "hop", "sound": "notify", "seconds": 3.4 }
+      ],
+      "touch": [
+        { "lines": ["Contact détecté. C'était doux.", "Ne laissez pas de traces de doigts, je sors du polissage."], "sound": "boop", "seconds": 3.0 },
+        { "lines": ["Hi hi. Pardon. Mes capteurs chatouillent.", "Vous appuyez là où il y a écrit « ne pas appuyer »."], "stunt": "hop", "sound": "boop", "seconds": 3.0 },
+        { "lines": ["Réglages d'usine dans 3... 2... Je plaisante. J'apprends l'humour.", "Encore une caresse et je refuse de travailler dimanche."], "stunt": "spin", "sound": "boop", "seconds": 3.0 }
+      ],
+      "fist": [
+        { "lines": ["Check accepté. Force : 0,3 kebab.", "Collision amicale enregistrée."], "stunt": "hop", "sound": "part_snap", "seconds": 3.0 }
+      ],
+      "slap": [
+        { "lines": ["AÏE. Correction : je ne ressens rien. AÏE quand même.", "Garantie annulée. Pour vous, pas pour moi."], "stunt": "spin", "sound": "slap", "seconds": 3.2 },
+        { "lines": ["Impact numéro 2. Au dixième, je gagne un avocat."], "stunt": "spin", "sound": "slap", "seconds": 3.2 }
+      ],
+      "witness": [
+        { "lines": ["J'ai tout enregistré en 4K.", "Comportement humain : non documenté.", "Bip. C'est tout ce que j'ai à dire."], "sound": "notify", "seconds": 3.2 }
+      ]
+    }
+  }
+}

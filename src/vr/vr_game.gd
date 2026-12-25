@@ -18,6 +18,7 @@ var locomotion: VrLocomotion = VrLocomotion.new()
 var pointers: VrPointers = VrPointers.new()
 var bench: VrBench = VrBench.new()
 var drive: VrDrive = VrDrive.new()
+var social: VrSocial = VrSocial.new()
 var lobby: VrLobby = null
 var comfort: VrComfort = null
 ## Vide dans les tests : ils apportent leur propre scène.
@@ -56,6 +57,8 @@ func _ready() -> void:
 	add_child(bench)
 	drive.setup(rig, display.canvas)
 	add_child(drive)
+	social.setup(rig)
+	add_child(social)
 	comfort.changed.connect(func() -> void:
 		VrComfortStore.save(comfort, comfort_path)
 		_apply_comfort())
@@ -118,6 +121,7 @@ func _process(delta: float) -> void:
 	pointers.advance(free, delta)
 	if not drive.is_driving():
 		locomotion.advance(free, not pointers.is_over_screen(rig.main_hand()), delta)
+	social.advance(free, drive.is_driving() and not modal and not get_tree().paused, delta)
 	rig.vignette.in_car = drive.is_driving()
 	rig.vignette.motion = 0.0 if get_tree().paused else drive.motion() if drive.is_driving() else locomotion.motion
 	display.advance(delta)

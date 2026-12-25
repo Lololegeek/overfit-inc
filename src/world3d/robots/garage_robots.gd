@@ -15,6 +15,8 @@ const SPEEDS: Dictionary[StringName, float] = {&"wheels": 0.35, &"legs": 0.5, &"
 
 var _robots: Array[GarageRobot] = []
 var _signature: String = ""
+## Réponses aux gestes du joueur ; à donner avant le premier sync().
+var reactions: ReactionCatalog = null
 
 
 func _init() -> void:
@@ -45,6 +47,7 @@ func sync(company: Company) -> void:
 		var robot: GarageRobot = GarageRobot.new()
 		# Le deuxième robot part du coin opposé de la boucle.
 		robot.setup(picked[i], LOOP, i * 2, SPEEDS.get(picked[i].look, 0.4), names[i], settings.chatter)
+		robot.make_reactive(reactions)
 		add_child(robot, true)
 		_robots.append(robot)
 

@@ -11,6 +11,9 @@ const MODELS: Dictionary[StringName, String] = {
 const HAIR_PREFIX: String = "Hair_"
 const BEARD: StringName = &"Hair_Beard"
 const VISIBLE_RANGE: float = 45.0
+## Bulle de ceux qui tiennent un poste, debout ou assis.
+const BUBBLE_HEIGHT: float = 2.15
+const BUBBLE_HEIGHT_LOW: float = 1.65
 const COLLISION_RADIUS: float = 0.28
 const COLLISION_HEIGHT: float = 1.75
 
@@ -60,12 +63,23 @@ static func place_all(parent: Node3D, people: Array[PersonDef], catalog: PeopleC
 		node.position = person.position
 		node.rotation_degrees.y = person.rotation_y
 		parent.add_child(node, true)
+		_make_reactive(node, person, catalog)
 		if person.lines.is_empty():
 			continue
 		var area: Interactable = SceneKit.interactable(SceneKit.TALK_ACTION, person.prompt,
 				person.position + Vector3(0, 1.0, 0), Vector3(0.9, 2.0, 0.9))
 		area.set_meta(SceneKit.LINES_META, person.lines)
 		parent.add_child(area, true)
+
+
+## Il réagit aux gestes du joueur (Reactive), sans quitter son poste.
+static func _make_reactive(node: Node3D, person: PersonDef, catalog: PeopleCatalog) -> void:
+	if catalog.reactions == null:
+		return
+	var standing: bool = not _seated(person.animation) and person.animation != &"Crouch_Idle"
+	var bubble: SpeechBubble = SpeechLabel.make(BUBBLE_HEIGHT if standing else BUBBLE_HEIGHT_LOW)
+	node.add_child(bubble)
+	node.add_child(Reactive.for_person(node, catalog.reactions, bubble, true, standing))
 
 
 static func _seated(animation: StringName) -> bool:

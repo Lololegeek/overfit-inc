@@ -21,6 +21,8 @@ var pinch: VrGesture = VrGesture.new(PINCH_CLOSE, PINCH_OPEN)
 var fist: VrGesture = VrGesture.new(FIST_CLOSE, FIST_OPEN)
 ## Pincer ou serrer : tenir quelque chose.
 var grab: VrGesture = VrGesture.new(0.5, 0.5)
+## Signe que fait la main nue en ce moment (VrHandSign), brut.
+var sign_now: StringName = VrHandSign.NONE
 ## Ce que la main tient ou fait déjà ; les autres outils la laissent tranquille.
 var busy: Object = null
 ## Pose dessinée à la place de la vraie (main refermée sur le volant), ou null.
@@ -64,10 +66,16 @@ func update(head: Transform3D, delta: float) -> void:
 		_let_go()
 		return
 	if held:
+		sign_now = VrHandSign.NONE
 		pinch.set_held(trigger() > (0.35 if pinch.held else 0.6))
 		fist.set_held(squeeze() > (0.35 if fist.held else 0.6))
 	else:
-		pinch.update(pose.pinch_gap())
+		sign_now = VrHandSign.read(pose) if _bare else VrHandSign.NONE
+		# En faisant un signe, le pouce frôle souvent l'index : ce n'est pas un pincement.
+		if sign_now != VrHandSign.NONE and not pinch.held:
+			pinch.set_held(false)
+		else:
+			pinch.update(pose.pinch_gap())
 		fist.update(pose.fist_gap())
 	grab.set_held(pinch.held or (fist.held and (held or grab.held)))
 	_update_aim(head, held, delta)
@@ -190,6 +198,7 @@ func _remember(delta: float) -> void:
 
 ## Main perdue de vue : ce qu'elle tenait doit tomber.
 func _let_go() -> void:
+	sign_now = VrHandSign.NONE
 	pinch.set_held(false)
 	fist.set_held(false)
 	grab.set_held(false)

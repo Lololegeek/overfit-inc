@@ -60,3 +60,36 @@ func _pose(side: int, at: Vector3, ahead: Vector3, up: Vector3, by_index: bool) 
 		tracker.set_hand_joint_transform(joint as XRHandTracker.HandJoint, Transform3D(Basis.IDENTITY, shape.joints[joint] + shift))
 		tracker.set_hand_joint_flags(joint as XRHandTracker.HandJoint, 15 as XRHandTracker.HandJointFlags)
 	tracker.has_tracking_data = true
+
+
+## Main du faux casque dont chaque doigt est tendu ou replié (index, majeur,
+## annulaire, auriculaire), la paume en `at`. Tous repliés : pouce levé.
+func show(side: int, at: Vector3, straight: Array[bool], ahead: Vector3 = Vector3.UP, up: Vector3 = Vector3.RIGHT) -> void:
+	var pose: VrHandPose = shaped(side, straight, ahead, up)
+	var tracker: XRHandTracker = hands[side]
+	for joint: int in VrHandPose.COUNT:
+		tracker.set_hand_joint_transform(joint as XRHandTracker.HandJoint, Transform3D(Basis.IDENTITY, pose.joints[joint] + at))
+		tracker.set_hand_joint_flags(joint as XRHandTracker.HandJoint, 15 as XRHandTracker.HandJointFlags)
+	tracker.has_tracking_data = true
+
+
+static func shaped(side: int, straight: Array[bool], ahead: Vector3, up: Vector3) -> VrHandPose:
+	var z: Vector3 = -(up - ahead * up.dot(ahead)).normalized()
+	var y: Vector3 = -ahead.normalized()
+	var grip: Transform3D = Transform3D(Basis(y.cross(z), y, z), Vector3.ZERO)
+	var pose: VrHandPose = VrHandPose.new(side)
+	pose.from_grip(grip, 0.0, 1.0)
+	var closed: VrHandPose = VrHandPose.new(side)
+	closed.from_grip(grip, 1.7, 1.0)
+	var open: VrHandPose = VrHandPose.new(side)
+	open.from_grip(grip, 0.0, 0.0)
+	for finger: int in 4:
+		for bone: int in 4:
+			var joint: int = VrHandPose.INDEX_KNUCKLE + finger * 5 + bone
+			pose.joints[joint] = open.joints[joint] if straight[finger] else closed.joints[joint]
+	if straight.count(true) == 0:
+		# Le pouce se dresse, bien écarté du poing.
+		var root: Vector3 = pose.joints[XRHandTracker.HAND_JOINT_THUMB_METACARPAL]
+		for bone: int in 3:
+			pose.joints[XRHandTracker.HAND_JOINT_THUMB_PHALANX_PROXIMAL + bone] = root + up * (0.035 * (bone + 1)) + ahead * 0.012
+	return pose

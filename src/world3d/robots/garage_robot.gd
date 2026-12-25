@@ -19,6 +19,8 @@ var _target: int = 1
 var _speed: float = 0.5
 var _clock: float = 0.0
 var _body: Node3D
+## Ce qui répond aux gestes du joueur ; null sans catalogue de réactions.
+var reactive: Reactive = null
 var _bubble: SpeechBubble
 var _lines: PackedStringArray = []
 var _line_name: String = ""
@@ -46,8 +48,22 @@ func setup(chassis: RobotChassis, loop: PackedVector3Array, start: int, speed: f
 		_target = (start + 1) % loop.size()
 
 
+## Le fait réagir aux gestes du joueur ; à appeler après setup().
+func make_reactive(catalog: ReactionCatalog) -> void:
+	if catalog == null:
+		return
+	reactive = Reactive.for_robot(catalog, _bubble, RobotModel.height(look), RobotModel.radius(look))
+	add_child(reactive)
+
+
 func advance(delta: float, viewer: Vector3 = Vector3(INF, 0, INF)) -> void:
 	_clock += delta
+	if reactive != null and reactive.is_busy():
+		# Il reprendra sa route sans enchaîner sur sa phrase habituelle.
+		_talk_timer = 0.0
+		_cooldown = TALK_COOLDOWN
+		RobotMotion.animate(_body, look, _clock, _speed, true)
+		return
 	if _talk(delta, viewer):
 		RobotMotion.animate(_body, look, _clock, _speed * 1.4, true)
 		return

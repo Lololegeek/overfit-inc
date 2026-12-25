@@ -10,10 +10,14 @@ var _looks: Dictionary[StringName, PersonLook] = {}
 var falls: RoofFallDef
 ## Les passants des trottoirs.
 var walkers: WalkerDef
+## Ce que les gens et les robots répondent aux gestes du joueur (ReactionCatalog).
+var reactions: ReactionCatalog
 
 
 static func load_file(reader: DataReader, path: String = DEFAULT_PATH) -> PeopleCatalog:
-	return from_dict(DataReader.settings_root(path, ROOT_KEY, reader), path, reader)
+	var catalog: PeopleCatalog = from_dict(DataReader.settings_root(path, ROOT_KEY, reader), path, reader)
+	catalog.reactions = ReactionCatalog.load_file(reader)
+	return catalog
 
 
 static func from_dict(data: Dictionary, context: String, reader: DataReader) -> PeopleCatalog:

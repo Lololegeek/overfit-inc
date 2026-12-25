@@ -173,7 +173,7 @@ Décors de rue plus anciens (arbre, lampadaires...) : générés par `art/blende
 
 ## Sons
 
-Tous les sons (`assets/audio/`) sont synthétisés pour Overfit Inc. par `tools/make_sounds.py` (numpy, scipy), sans enregistrement extérieur : rumeur de la ville, feu qui crépite, boucle du DJ du squat, klaxon, moteur, cri de chute, choc au sol, alarme de voiture, envol de pigeons, et bruits de l'établi (pièces, tournevis, pâte thermique, mise sous tension).
+Tous les sons (`assets/audio/`) sont synthétisés pour Overfit Inc. par `tools/make_sounds.py` (numpy, scipy), sans enregistrement extérieur : rumeur de la ville, feu qui crépite, boucle du DJ du squat, klaxon, moteur, cri de chute, choc au sol, alarme de voiture, envol de pigeons, et bruits de l'établi (pièces, tournevis, pâte thermique, mise sous tension), gifle et « pouet » des passants.
 
 ## Polices
 

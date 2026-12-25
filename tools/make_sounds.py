@@ -3,7 +3,8 @@ licence à suivre) dans assets/audio/ : ambiance de rue, feu qui crépite,
 boucle du DJ du squat, klaxon, moteur, cri de chute, choc au sol, alarme de voiture et envol de pigeons,
 plus les retours du jeu : clics et fenêtres du PC, notification, encaissement,
 objectif, trophée, erreur, appli débloquée, pas du joueur et souffle des serveurs,
-et l'établi : pièces, vis, pâte thermique, mise sous tension.
+l'établi (pièces, vis, pâte thermique, mise sous tension), et les gens qu'on
+embête (gifle, pouet).
 
     python tools/make_sounds.py
 
@@ -450,6 +451,29 @@ def pc_fail() -> np.ndarray:
     return normalize(out, 0.55)
 
 
+def slap() -> np.ndarray:
+    """Gifle de dessin animé : claquement sec et petit écho mat."""
+    local = np.random.default_rng(401)
+    t = seconds(0.35)
+    noise = local.standard_normal(len(t))
+    crack = bandpass(noise, 900.0, 6000.0) * np.exp(-t * 55.0)
+    skin = lowpass(noise, 500.0) * np.exp(-t * 28.0) * 1.4
+    out = crack + skin
+    place(out, crack[: int(0.1 * RATE)] * 0.3, 0.07)
+    return normalize(out, 0.9)
+
+
+def boop() -> np.ndarray:
+    """« Pouet » : deux petites notes rondes, comme un nez de clown poli."""
+    out = np.zeros(int(0.32 * RATE))
+    for at, start, end, gain in [(0.0, 420.0, 560.0, 1.0), (0.13, 560.0, 330.0, 0.8)]:
+        t = seconds(0.15)
+        phase = 2 * np.pi * np.cumsum(np.linspace(start, end, len(t))) / RATE
+        tone = np.sin(phase) + 0.35 * np.sin(2 * phase) + 0.2 * np.sin(3 * phase)
+        place(out, tone * envelope(len(t), 0.008, 0.06) * gain, at)
+    return normalize(out, 0.6)
+
+
 if __name__ == "__main__":
     for sound_name, maker in [("city_loop", city), ("fire_loop", fire), ("dj_loop", dj), ("horn", horn),
                               ("engine_loop", engine), ("scream", scream), ("thud", thud), ("car_alarm", car_alarm),
@@ -460,5 +484,6 @@ if __name__ == "__main__":
                               ("step_c", lambda: step(203)), ("hum_loop", hum),
                               ("part_pick", part_pick), ("part_snap", part_snap), ("part_click", part_click),
                               ("part_press", part_press), ("screw", screw), ("paste", paste),
-                              ("pc_on", pc_on), ("pc_fail", pc_fail)]:
+                              ("pc_on", pc_on), ("pc_fail", pc_fail),
+                              ("slap", slap), ("boop", boop)]:
         write(sound_name, maker())

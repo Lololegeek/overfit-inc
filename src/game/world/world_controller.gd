@@ -81,6 +81,7 @@ func setup(world_data: WorldData, session: GameSession, player: FirstPersonPlaye
 	garage.add_child(_gadget_shelf)
 	garage.add_child(_robot_showcase)
 	garage.add_child(_machine_board)
+	_garage_robots.reactions = world_data.people.reactions if world_data.people != null else null
 	garage.add_child(_garage_robots)
 	garage.add_child(_assistant_tv)
 	garage.add_child(_chalk_todo)
@@ -440,7 +441,7 @@ func _add_street_robots(root: Node3D) -> void:
 	if people == null or people.walkers == null:
 		return
 	var robots: StreetRobots = StreetRobots.new()
-	robots.setup(SidewalkLanes.plan(zones.data.street, people.walkers))
+	robots.setup(SidewalkLanes.plan(zones.data.street, people.walkers), people.reactions)
 	root.add_child(robots)
 	if _session.is_ready():
 		robots.sync(_session.company)

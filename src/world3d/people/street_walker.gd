@@ -4,9 +4,10 @@ extends Node3D
 ## couloir devant un obstacle, fait demi-tour au bout de la rue, s'arrête
 ## parfois regarder son téléphone, et quand le joueur lui barre la route il
 ## s'arrête, se tourne vers lui et lâche une réplique. Un livreur pressé
-## (`rush`) sprinte sans s'arrêter et crie en passant. Repère : celui de la rue.
+## (`rush`) sprinte sans s'arrêter et crie en passant. Un geste du joueur
+## (Reactive) les arrête tous, ou les fait fuir. Repère : celui de la rue.
 
-enum Stage { WALK, PAUSE, CHAT }
+enum Stage { WALK, PAUSE, CHAT, REACT, FLEE }
 
 const LOOK_AHEAD: float = 1.3
 const LANE_SPEED: float = 1.2
@@ -21,6 +22,8 @@ const LABEL_HEIGHT: float = 2.15
 const WALK_ANIM_SPEED: float = 1.3
 const SPRINT_ANIM_SPEED: float = 4.0
 const SHOUT_TIME: float = 2.5
+const FLEE_TIME: float = 5.0
+const FLEE_SPEED: float = 4.2
 
 ## Os de la main droite des modèles de passants (objet tenu).
 const HAND_BONE: String = "hand_r"
@@ -31,12 +34,15 @@ var speed: float = 1.2
 var lane: float = 0.0
 ## Livreur pressé : sprint, jamais d'arrêt, il crie au lieu de discuter.
 var rush: bool = false
+## Ce qui répond aux gestes du joueur ; null sans catalogue de réactions.
+var reactive: Reactive = null
 
 var _lanes: SidewalkLanes
 var _lines: PackedStringArray
 var _rng: RandomNumberGenerator
 var _pause_rate: float = 0.0
 var _timer: float = 0.0
+var _scare: bool = false
 var _cooldown: float = 0.0
 ## Phrases sur l'objet tenu (le gadget du joueur), dites plus souvent que les autres.
 var _held_lines: PackedStringArray = []
@@ -61,8 +67,7 @@ func setup(look: PersonLook, lanes: SidewalkLanes, spot: Vector2, walk_direction
 	_body = PersonBuilder.build(look, _gait, false)
 	add_child(_body)
 	_player = PersonBuilder.animation_player(_body)
-	if _player != null:
-		_player.speed_scale = speed / (SPRINT_ANIM_SPEED if rush else WALK_ANIM_SPEED)
+	_set_pace(speed, rush)
 	_label = SpeechLabel.make(LABEL_HEIGHT)
 	add_child(_label)
 
@@ -88,6 +93,14 @@ func carry(item: Node3D, lines: PackedStringArray = []) -> void:
 	hand.add_child(item)
 
 
+## Le fait réagir aux gestes du joueur ; à appeler après setup().
+func make_reactive(catalog: ReactionCatalog) -> void:
+	if catalog == null:
+		return
+	reactive = Reactive.for_person(_body, catalog, _label, false)
+	add_child(reactive)
+
+
 func is_carrying() -> bool:
 	return find_child("Carried", true, false) != null
 
@@ -103,6 +116,10 @@ func make_courier() -> void:
 func advance(delta: float, player: Vector3) -> void:
 	_cooldown = maxf(0.0, _cooldown - delta)
 	_timer -= delta
+	if reactive != null and reactive.is_busy():
+		stage = Stage.REACT
+		_scare = reactive.current.stunt == &"flee"
+		return
 	match stage:
 		Stage.WALK:
 			if rush:
@@ -124,9 +141,34 @@ func advance(delta: float, player: Vector3) -> void:
 			if _timer <= 0.0:
 				_label.say("")
 				_resume()
+		Stage.REACT:
+			_cooldown = CHAT_COOLDOWN
+			if _scare:
+				_flee(player)
+			else:
+				_resume()
+		Stage.FLEE:
+			_walk(delta, FLEE_SPEED)
+			if _timer <= 0.0:
+				_set_pace(speed, rush)
+				_resume()
 
 
-func _walk(delta: float) -> void:
+## Il détale à l'opposé du joueur.
+func _flee(player: Vector3) -> void:
+	stage = Stage.FLEE
+	_timer = FLEE_TIME
+	direction = 1.0 if position.x >= player.x else -1.0
+	_animate(&"Sprint")
+	_set_pace(FLEE_SPEED, true)
+
+
+func _set_pace(pace: float, sprint: bool) -> void:
+	if _player != null:
+		_player.speed_scale = pace / (SPRINT_ANIM_SPEED if sprint else WALK_ANIM_SPEED)
+
+
+func _walk(delta: float, pace: float = speed) -> void:
 	var target: float = _lanes.steer(position.x, lane, direction, LOOK_AHEAD)
 	if is_nan(target) or position.x * direction > (_lanes.x_max if direction > 0.0 else -_lanes.x_min):
 		direction = -direction
@@ -134,8 +176,8 @@ func _walk(delta: float) -> void:
 	lane = target
 	position.z = move_toward(position.z, lane, LANE_SPEED * delta)
 	if not _lanes.blocked(position.x + direction * 0.5, position.z):
-		position.x += direction * speed * delta
-	_face(Vector2(direction * speed, lane - position.z), delta)
+		position.x += direction * pace * delta
+	_face(Vector2(direction * pace, lane - position.z), delta)
 
 
 ## Le livreur ne s'arrête jamais : il crie en doublant le joueur.
