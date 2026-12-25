@@ -22,6 +22,7 @@ var player: FirstPersonPlayer = null
 ## Ajout de hauteur pour jouer assis, en mètres.
 var lift: float = 0.0
 var blackout: VrBlackout = VrBlackout.new()
+var vignette: VrVignette = VrVignette.new()
 var _last_player: Vector3 = Vector3.ZERO
 ## Point imposé (chaise du bureau, volant) : le personnage ne suit plus la tête.
 var _seat: Node3D = null
@@ -42,6 +43,7 @@ func _ready() -> void:
 	head.current = true
 	add_child(head)
 	head.add_child(blackout)
+	head.add_child(vignette)
 	for hand: VrHand in hands:
 		add_child(hand.controller)
 		add_child(hand)

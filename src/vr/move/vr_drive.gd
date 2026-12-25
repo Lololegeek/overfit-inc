@@ -19,6 +19,8 @@ const HUB_RADIUS: float = 0.05
 const HANDS_OFF: float = 4.0
 ## Joystick ou frein : au-delà, il commande à la place du levier.
 const OVERRIDE: float = 0.15
+const SPEED_SICKNESS: float = 0.55
+const TURN_SICKNESS: float = 0.8
 
 var car: OverfitCar = null
 var turn: float = 0.0
@@ -114,6 +116,13 @@ func advance(delta: float) -> void:
 	_steer(clampf(-turn / (MAX_TURN * 0.85) + stick.x, -1.0, 1.0), _pedal(stick.y))
 	_press_things()
 	_cabin.show_speed(car.kmh(), delta)
+
+
+## Mouvement ressenti, de 0 à 1 : la vitesse compte un peu, les virages beaucoup.
+func motion() -> float:
+	if not is_driving():
+		return 0.0
+	return clampf(absf(car.physics.speed) / CarPhysics.MAX_SPEED * SPEED_SICKNESS + absf(car.physics.yaw_rate) * TURN_SICKNESS, 0.0, 1.0)
 
 
 ## Le pied : gâchette droite pour accélérer, gauche pour freiner, ou joystick.

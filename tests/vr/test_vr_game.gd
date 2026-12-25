@@ -2,6 +2,7 @@ extends GutTest
 ## Une partie jouée avec un faux casque : tourner la tête, montrer du doigt,
 ## ramasser, s'asseoir au PC, monter une machine à deux mains, conduire.
 
+const COMFORT_PATH: String = "user://test_comfort.cfg"
 const MAIN_SCENE: PackedScene = preload("res://src/game/main.tscn")
 
 var _vr: VrGame
@@ -9,6 +10,7 @@ var _main: Node3D
 var _session: GameSession
 var _player: FirstPersonPlayer
 var _headset: FakeHeadset
+var _controllers: Array[XRPositionalTracker] = []
 
 
 func before_each() -> void:
@@ -16,6 +18,7 @@ func before_each() -> void:
 	_headset.look(Vector3(0, 1.65, 0), 0.0)
 	_vr = VrGame.new()
 	_vr.first_scene = ""
+	_vr.comfort_path = COMFORT_PATH
 	add_child_autofree(_vr)
 	_main = MAIN_SCENE.instantiate() as Node3D
 	_main.set("show_title", false)
@@ -30,6 +33,11 @@ func before_each() -> void:
 
 func after_each() -> void:
 	_headset.remove()
+	for tracker: XRPositionalTracker in _controllers:
+		XRServer.remove_tracker(tracker)
+	_controllers.clear()
+	if FileAccess.file_exists(COMFORT_PATH):
+		DirAccess.remove_absolute(COMFORT_PATH)
 	VrMode.stop()
 	get_tree().paused = false
 	for action: StringName in VrLocomotion.MOVES:
@@ -131,7 +139,7 @@ func test_snap_turn_keeps_the_head_in_place() -> void:
 	var facing: float = _vr.rig.yaw()
 	_vr.locomotion.snap(1.0)
 	assert_almost_eq(_vr.rig.head.global_position, before, Vector3.ONE * 0.001)
-	assert_almost_eq(rad_to_deg(angle_difference(facing, _vr.rig.yaw())), VrLocomotion.TURN_DEGREES, 0.1)
+	assert_almost_eq(rad_to_deg(angle_difference(facing, _vr.rig.yaw())), _vr.locomotion.snap_degrees, 0.1)
 
 
 func test_teleporting_moves_the_player_under_the_head() -> void:
@@ -377,3 +385,47 @@ func _hold_lever(car: OverfitCar, push: float) -> void:
 	var knob: Vector3 = car.to_global(CarCabin.LEVER_AT + Vector3(0, 0.17, push))
 	_headset.reach(1, _room(knob), _room_dir(car.global_basis.z))
 	await wait_process_frames(1)
+
+
+# --- Confort ------------------------------------------------------------------------------
+
+func _stick(side: int, push: Vector2) -> void:
+	var tracker: XRControllerTracker = XRServer.get_tracker(VrHand.TRACKERS[side]) as XRControllerTracker
+	if tracker == null:
+		tracker = XRControllerTracker.new()
+		tracker.name = VrHand.TRACKERS[side]
+		XRServer.add_tracker(tracker)
+		_controllers.append(tracker)
+	_headset.lose(side)
+	tracker.set_pose(&"grip", Transform3D(Basis.IDENTITY, Vector3(0.2 * (side * 2 - 1), 1.1, -0.3)), Vector3.ZERO, Vector3.ZERO, XRPose.XR_TRACKING_CONFIDENCE_HIGH)
+	tracker.set_input(&"primary", push)
+
+
+func test_the_view_darkens_only_while_sliding() -> void:
+	_stick(0, Vector2(0, 1))
+	await wait_seconds(0.5)
+	assert_gt(_vr.rig.vignette.amount(), 0.8, "bords sombres en marchant au joystick")
+	assert_almost_eq(_vr.rig.vignette.opening(), VrVignette.OPENINGS[VrComfort.Shield.MEDIUM], 5.0)
+	_stick(0, Vector2.ZERO)
+	await wait_seconds(1.6)
+	assert_false(_vr.rig.vignette.visible, "rien à l'arrêt")
+
+
+func test_comfort_settings_apply_and_are_kept() -> void:
+	_vr.open_menu()
+	await wait_process_frames(2)
+	var menu: PauseMenu = _main.get_node("PauseMenu") as PauseMenu
+	menu.show_comfort()
+	menu.comfort_panel().choose(VrComfortPanel.TURNING, VrComfort.Turning.SMOOTH)
+	menu.comfort_panel().choose(VrComfortPanel.SHIELD, VrComfort.Shield.OFF)
+	assert_true(_vr.locomotion.smooth)
+	var kept: VrComfort = VrComfortStore.open(COMFORT_PATH)
+	assert_eq(kept.turning, VrComfort.Turning.SMOOTH)
+	assert_eq(kept.shield, VrComfort.Shield.OFF)
+	menu.resume_requested.emit()
+	await wait_process_frames(2)
+	var before: float = _vr.rig.yaw()
+	_stick(1, Vector2(1, 0))
+	await wait_seconds(0.4)
+	assert_lt(angle_difference(before, _vr.rig.yaw()), -0.3, "on tourne en continu vers la droite")
+	assert_false(_vr.rig.vignette.visible, "anti-nausée coupée")

@@ -1,11 +1,12 @@
 class_name VrLocomotion
 extends Node
 ## Se déplacer : joystick gauche pour marcher vers où l'on regarde, joystick
-## droit pour tourner par crans. À mains nues, on pince en visant le sol pour se
+## droit pour tourner, par crans ou en continu. À mains nues, on pince en visant le sol pour se
 ## téléporter, et on pince dans le vide en tirant de côté pour tourner. Marcher
 ## dans sa vraie pièce marche toujours.
 
-const TURN_DEGREES: float = 30.0
+## Rotation continue, joystick à fond (degrés par seconde).
+const SMOOTH_DEGREES: float = 110.0
 const STICK_ON: float = 0.65
 const STICK_OFF: float = 0.35
 ## Zone morte de marche, et déplacement de la main (mètres) pour un cran.
@@ -14,6 +15,11 @@ const DRAG_TURN: float = 0.09
 const MOVES: Array[StringName] = [InputActions.MOVE_LEFT, InputActions.MOVE_RIGHT,
 		InputActions.MOVE_FORWARD, InputActions.MOVE_BACK]
 
+## Réglages de confort (VrComfort).
+var smooth: bool = false
+var snap_degrees: float = 30.0
+## Décor qui glisse sous le joueur en ce moment, de 0 à 1 (anti-nausée).
+var motion: float = 0.0
 var arcs: Array[VrArc] = [VrArc.new(), VrArc.new()]
 var _rig: VrRig
 var _turned: bool = false
@@ -30,10 +36,16 @@ func setup(rig: VrRig) -> void:
 
 
 ## `can_move` : à pied. `can_turn` : aucun écran n'occupe la main droite.
-func advance(can_move: bool, can_turn: bool) -> void:
-	_walk(_rig.left.stick() if can_move else Vector2.ZERO)
+func advance(can_move: bool, can_turn: bool, delta: float) -> void:
+	var walk: Vector2 = _rig.left.stick() if can_move else Vector2.ZERO
+	_walk(walk)
+	motion = clampf(walk.length(), 0.0, 1.0) if walk.length() > DEAD else 0.0
 	var stick: Vector2 = _rig.right.stick()
-	if can_turn and not _turned and absf(stick.x) > STICK_ON and absf(stick.x) > absf(stick.y):
+	if smooth:
+		if can_turn and absf(stick.x) > DEAD and absf(stick.x) > absf(stick.y):
+			_rig.turn(-stick.x * deg_to_rad(SMOOTH_DEGREES) * delta)
+			motion = maxf(motion, absf(stick.x))
+	elif can_turn and not _turned and absf(stick.x) > STICK_ON and absf(stick.x) > absf(stick.y):
 		_turned = true
 		snap(-signf(stick.x))
 	elif absf(stick.x) < STICK_OFF:
@@ -43,7 +55,7 @@ func advance(can_move: bool, can_turn: bool) -> void:
 
 ## Un cran vers la gauche (1) ou la droite (-1).
 func snap(way: float) -> void:
-	_rig.turn(deg_to_rad(TURN_DEGREES) * way)
+	_rig.turn(deg_to_rad(snap_degrees) * way)
 	_rig.blackout.blink()
 
 
@@ -79,6 +91,7 @@ func go_to(point: Vector3) -> void:
 
 
 func stop() -> void:
+	motion = 0.0
 	_walk(Vector2.ZERO)
 	for hand: VrHand in _rig.hands:
 		if hand.busy == self:

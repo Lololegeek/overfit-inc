@@ -18,8 +18,11 @@ var pointers: VrPointers = VrPointers.new()
 var bench: VrBench = VrBench.new()
 var drive: VrDrive = VrDrive.new()
 var lobby: VrLobby = null
+var comfort: VrComfort = null
 ## Vide dans les tests : ils apportent leur propre scène.
 @export var first_scene: String = FIRST_SCENE
+## Fichier des réglages du casque ; les tests ont le leur.
+@export var comfort_path: String = GraphicsSettingsStore.DEFAULT_PATH
 var _player: FirstPersonPlayer = null
 var _world: WorldController = null
 var _time: GameTime = null
@@ -32,7 +35,8 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	process_physics_priority = 10
 	InputActions.register()
-	VrMode.start(get_viewport())
+	comfort = VrComfortStore.open(comfort_path)
+	VrMode.start(get_viewport(), comfort)
 	rig = VrRig.create(_start_headset())
 	add_child(rig)
 	rig.process_physics_priority = 10
@@ -49,6 +53,10 @@ func _ready() -> void:
 	add_child(bench)
 	drive.setup(rig, display.canvas)
 	add_child(drive)
+	comfort.changed.connect(func() -> void:
+		VrComfortStore.save(comfort, comfort_path)
+		_apply_comfort())
+	_apply_comfort()
 	display.watch.speed_chosen.connect(func(speed: TimeScale.Speed) -> void:
 		if is_instance_valid(_time):
 			_time.set_speed(speed))
@@ -74,6 +82,12 @@ func open_menu() -> void:
 	display.canvas.push_input(event)
 
 
+func _apply_comfort() -> void:
+	rig.vignette.shield = comfort.shield
+	locomotion.smooth = comfort.turning == VrComfort.Turning.SMOOTH
+	locomotion.snap_degrees = comfort.snap_degrees()
+
+
 func recenter() -> void:
 	if _player != null and not rig.is_seated():
 		rig.recenter(_player.global_position, rig.yaw())
@@ -96,7 +110,9 @@ func _process(delta: float) -> void:
 	pointers.muted_action = AssemblyBench.ACTION if bench.is_working() else &""
 	pointers.advance(free, delta)
 	if not drive.is_driving():
-		locomotion.advance(free, not pointers.is_over_screen(rig.right))
+		locomotion.advance(free, not pointers.is_over_screen(rig.right), delta)
+	rig.vignette.in_car = drive.is_driving()
+	rig.vignette.motion = 0.0 if get_tree().paused else drive.motion() if drive.is_driving() else locomotion.motion
 	display.advance(delta)
 	if is_instance_valid(_time):
 		display.watch.status.set_clock(_time.clock)

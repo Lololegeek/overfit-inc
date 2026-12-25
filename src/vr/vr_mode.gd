@@ -8,13 +8,17 @@ static var active: bool = false
 ## Vue du casque : c'est elle qui reçoit les réglages graphiques de la 3D,
 ## pas l'écran virtuel où s'affichent les menus.
 static var eyes: Viewport = null
+## Réglages du casque, montrés par le menu pause.
+static var comfort: VrComfort = null
 
 
-static func start(headset: Viewport) -> void:
+static func start(headset: Viewport, settings: VrComfort) -> void:
 	active = true
 	eyes = headset
+	comfort = settings
 
 
 static func stop() -> void:
 	active = false
 	eyes = null
+	comfort = null
