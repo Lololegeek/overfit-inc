@@ -16,6 +16,7 @@ const TIME_SPEED_2: StringName = &"time_speed_2"
 const TIME_SPEED_3: StringName = &"time_speed_3"
 const TOGGLE_FULLSCREEN: StringName = &"toggle_fullscreen"
 const HORN: StringName = &"horn"
+const CAR_VIEW: StringName = &"car_view"
 
 const BINDINGS: Dictionary[StringName, Array] = {
 	MOVE_FORWARD: [KEY_W, KEY_UP],
@@ -31,6 +32,7 @@ const BINDINGS: Dictionary[StringName, Array] = {
 	TIME_SPEED_3: [KEY_3],
 	TOGGLE_FULLSCREEN: [KEY_F11],
 	HORN: [KEY_H],
+	CAR_VIEW: [KEY_V],
 }
 
 

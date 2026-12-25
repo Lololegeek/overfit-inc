@@ -23,6 +23,8 @@ var fist: VrGesture = VrGesture.new(FIST_CLOSE, FIST_OPEN)
 var grab: VrGesture = VrGesture.new(0.5, 0.5)
 ## Ce que la main tient ou fait déjà ; les autres outils la laissent tranquille.
 var busy: Object = null
+## Pose dessinée à la place de la vraie (main refermée sur le volant), ou null.
+var worn: VrHandPose = null
 var controller: XRController3D = XRController3D.new()
 var _skin: VrHandSkin = VrHandSkin.new()
 var _bare: bool = false
@@ -70,7 +72,7 @@ func update(head: Transform3D, delta: float) -> void:
 	grab.set_held(pinch.held or (fist.held and (held or grab.held)))
 	_update_aim(head, held, delta)
 	_remember(delta)
-	_skin.draw(pose)
+	_skin.draw(worn if worn != null else pose)
 
 
 func is_bare() -> bool:

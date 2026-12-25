@@ -166,6 +166,7 @@ func _setup_touch_controls() -> void:
 	add_child(_touch)
 	_touch.bind(_player)
 	_touch.looked.connect(_player.look)
+	_touch.looked.connect(_world.look_from_car)
 	_touch.speed_cycle_requested.connect(_cycle_speed)
 
 

@@ -80,7 +80,7 @@ Piège : un script lancé avec `-s` n'a pas les autoloads (`EventBus`). Pour tes
   - phrases drôles sur le rack, les portes et le tableau électrique.
 - HUD (refait, voir « Interface, logo et polices ») : réticule, invite E, notifications, fondu au noir.
 - Menu pause.
-- Contrôles (touches physiques) : ZQSD/WASD, Maj pour courir, E, Échap, Espace pour la pause du temps, 1/2/3 pour la vitesse.
+- Contrôles (touches physiques) : ZQSD/WASD, Maj pour courir, E, Échap, Espace pour la pause du temps, 1/2/3 pour la vitesse ; au volant, H pour klaxonner et V pour changer de vue.
 
 ### M2 : contrats, clients, réputation (fait, critère validé)
 
@@ -461,6 +461,11 @@ Demande de Loévan : un vrai tutoriel prologue comme dans les vrais jeux, le tod
 - **Sept bureaux refaits** : `OfficeShell` (sol, murs, plinthes, poutres, fenêtres), `OfficeStyle` (clé `style` de `offices.json`), affiches encadrées (`SignBoard.hang`), ombres au sol, rack avec flancs et porte arrière détaillés.
 - **APK Quest dans la CI** : chaque release reçoit `OverfitInc-vX.Y.Z-quest.apk` (jobs `quest` et `quest-release` de `release.yml`), toujours signé avec la même clé, donc installable par-dessus.
 - Incident : le commit `05e2be6` a été poussé sans ses nouveaux fichiers. La CI l'a refusé (aucune release) et `e6e6be0` le corrige. Toujours vérifier `git status` avant de pousser : `git add -u` ignore les fichiers nouveaux.
+
+### 25/12/2026 : conduite à la première personne
+- **Au volant** (`src/world3d/vehicle/`) : on conduit depuis le siège. `CarCabin` (habitacle, volant, levier, compteurs à aiguilles) sert à la fois à l'écran (`DriverView` : regard à la souris ou au doigt, tête qui bouge, `CarMirror` : rétroviseur réel sur ordinateur, `DriverBody` : mains, manches, jambes) et au casque (`VrDrive`). V, ou le bouton « Vue », repasse derrière la voiture.
+- **Habitacle remodelé** (`make_car.py`) : surfaces courbes subdivisées (`Model.sheet`, `Model.pad`), coutures (`Model.stitches`), ombrage calculé sur tout l'intérieur (`shade_reach`). Matières ajoutées à `PropMaterials` : `vinyl`, `nappa`, `cloth`, `piano`.
+- **Mains gantées** (`make_hands.py`, `VrHandSkin`) : une seule peau et un os par articulation, dans tout le mode casque. `RimGrip` referme la main sur la jante.
 
 ## 5. Tâche en cours
 

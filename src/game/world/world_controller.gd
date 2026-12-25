@@ -9,6 +9,8 @@ signal zone_changed(zone: StringName)
 ## Un menu du monde (comptoir de boutique) vient de se fermer.
 signal menu_closed
 
+## Rappel des touches en s'installant au volant (secondes).
+const HINT_SECONDS: float = 7.0
 const GARAGE_SPAWN: Vector3 = Vector3(1.8, 0.05, 2.3)
 const STATUS_OWNED: Color = Color(0.45, 1.0, 0.6)
 const STATUS_FOR_SALE: Color = Color(1.0, 0.85, 0.3)
@@ -51,6 +53,7 @@ var _car: OverfitCar = null
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var _busy: bool = false
 var _shown_kmh: int = -1
+var _hint_left: float = 0.0
 ## Instant (ms) jusqu'auquel on tient un kebab (0 : rien en main).
 var _snack_until: int = 0
 ## Voiture relue d'une sauvegarde, posée dès que la rue est construite.
@@ -178,6 +181,12 @@ func car() -> OverfitCar:
 	return _car
 
 
+## Regard au doigt, quand c'est le conducteur qui tourne la tête.
+func look_from_car(relative: Vector2) -> void:
+	if is_driving():
+		_car.look(relative)
+
+
 ## Menus du jeu ouverts : la voiture ne lit plus les commandes.
 func set_paused(paused: bool) -> void:
 	if _car != null:
@@ -280,6 +289,7 @@ func start_driving() -> void:
 	vehicle.start_driving()
 	_hud.set_crosshair_visible(false)
 	_shown_kmh = -1
+	_hint_left = HINT_SECONDS
 	_update_speed_prompt()
 
 
@@ -314,17 +324,25 @@ func refresh_sites() -> void:
 			door.prompt = "Entrer (chez vous)" if owned else "Visiter (à vendre)"
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if is_driving():
+		_hint_left = maxf(0.0, _hint_left - delta)
 		_update_speed_prompt()
 
 
+## Dehors, la vitesse s'affiche ; dedans, les compteurs suffisent : on rappelle
+## seulement les touches en s'installant, puis on dégage la vue.
 func _update_speed_prompt() -> void:
+	var inside: bool = _car.inside and not VrMode.active
 	var speed: int = absi(_car.kmh())
-	if speed == _shown_kmh:
+	var shown: int = (-2 if _hint_left > 0.0 else -3) if inside else speed
+	if shown == _shown_kmh:
 		return
-	_shown_kmh = speed
-	_hud.set_prompt("%d km/h · E (ou main) pour descendre · H pour klaxonner" % speed)
+	_shown_kmh = shown
+	if not inside:
+		_hud.set_prompt("%d km/h · E (ou main) pour descendre · H pour klaxonner · V : vue du conducteur" % speed)
+	else:
+		_hud.set_prompt("E pour descendre · H pour klaxonner · V : vue extérieure" if _hint_left > 0.0 else "")
 
 
 func _travel(target_zone: StringName, target: Vector3, yaw: float) -> void:
@@ -396,6 +414,7 @@ func _on_zone_built(root: Node3D) -> void:
 	if flock != null:
 		flock.scattered.connect(_on_pigeons_scattered.bind(flock))
 	_car.exit_requested.connect(stop_driving)
+	_car.view_changed.connect(func(_inside: bool) -> void: _hint_left = HINT_SECONDS)
 	_add_street_robots(root)
 	root.add_child(LooseProps.create(zones.data.loose.street))
 	var buildings: Node = root.get_node("Buildings")

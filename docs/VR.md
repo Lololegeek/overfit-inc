@@ -32,7 +32,7 @@ S'approcher suffit. On pince une pièce, on l'approche de son emplacement (elle 
 
 ### La voiture
 
-Mains sur le volant pour tourner, levier vers l'avant pour avancer, vers l'arrière pour freiner et reculer. Appuyer au centre du volant pour klaxonner, bouton DESCENDRE pour sortir.
+On conduit de la place du conducteur, dans un habitacle complet. Mains sur le volant pour tourner (elles se referment sur la jante), levier vers l'avant pour avancer, vers l'arrière pour freiner et reculer. Appuyer au centre du volant pour klaxonner, bouton DESCENDRE pour sortir.
 
 ## Fabriquer l'APK
 

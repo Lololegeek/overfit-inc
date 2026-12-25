@@ -22,6 +22,11 @@ const KINDS: Dictionary[String, Dictionary] = {
 	"planks": {"color": "planks_color", "normal": "planks_normal", "rough": 0.85, "tile": 1.2},
 	"fabric": {"color": "fabric_color", "normal": "fabric_normal", "rough": 0.95, "tile": 0.35},
 	"leather": {"color": "leather_color", "normal": "leather_normal", "rough": 0.5, "tile": 0.45},
+	# Garnitures de voiture : plastique grainé souple, cuir fin, ciel de toit.
+	"vinyl": {"normal": "leather_normal", "rough": 0.72, "relief": 0.55, "tile": 0.16},
+	"nappa": {"normal": "leather_normal", "rough": 0.46, "relief": 0.7, "tile": 0.22},
+	"cloth": {"normal": "fabric_normal", "rough": 1.0, "relief": 0.6, "tile": 0.12},
+	"piano": {"rough": 0.12, "tile": 1.0},
 	"marble": {"color": "marble_color", "rough": 0.16, "tile": 1.1},
 	"cardboard": {"color": "cardboard_color", "normal": "cardboard_normal", "rough": 0.92, "tile": 0.5},
 	"concrete": {"color": "concrete_color", "normal": "concrete_normal", "rough": 0.9, "tile": 1.6},

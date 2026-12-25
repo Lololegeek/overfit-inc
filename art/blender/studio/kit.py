@@ -82,6 +82,10 @@ class Model:
         self.scans: list = []
         self.texture_size = 512
         self.grounded = True
+        # Ombrage de contact : portée (m), force et nombre de rayons ; `None` : réglage courant.
+        self.shade_reach: float | None = None
+        self.shade_force = 0.62
+        self.shade_rays = AO_RAYS
         self.stack = [Matrix.Identity(4)]
 
     # --- Placement d'un groupe de pièces ---------------------------------------
@@ -247,7 +251,7 @@ class Model:
         self.add(bm, mat, color, at, rot if rot is not None else AXES[axis], sharp=70.0)
 
     def tube(self, points, r: float, mat: str = "OF_metal", color: str = "#ffffff", seg: int = 10, smooth: int = 0,
-             closed: bool = False, at=(0, 0, 0), rot=(0, 0, 0), r_end: float | None = None) -> None:
+             closed: bool = False, at=(0, 0, 0), rot=(0, 0, 0), r_end: float | None = None, caps: bool = True) -> None:
         """Tube le long d'un chemin, coudes arrondis si `smooth` > 0."""
         path = smooth_path(points, smooth, closed) if smooth else [Vector(p) for p in points]
         bm = bmesh.new()
@@ -274,7 +278,7 @@ class Model:
             for k in range(seg):
                 j = (k + 1) % seg
                 bm.faces.new((low[k], low[j], high[j], high[k]))
-        if not closed:
+        if not closed and caps:
             bm.faces.new(list(reversed(rows[0])))
             bm.faces.new(rows[-1])
         self.add(bm, mat, color, at, rot, sharp=60.0)
@@ -316,6 +320,80 @@ class Model:
             bm.faces.new(rows[-1])
         bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
         self.add(bm, mat, color, at, rot, sharp=sharp)
+
+    def sheet(self, rows, mat: str = "OF_matte", color: str = "#ffffff", facing=(0, 0, 1), level: int = 2, thick: float = 0.0,
+              creases=(), closed: bool = False, at=(0, 0, 0), rot=(0, 0, 0)) -> None:
+        """Surface lisse tendue sur un filet de points (lignes de même longueur), par
+        subdivision. `creases` : lignes qui gardent une arête nette ; `facing` : côté visible."""
+        bm = bmesh.new()
+        grid = [[bm.verts.new(p) for p in row] for row in rows]
+        width = len(grid[0])
+        for low, high in zip(grid, grid[1:]):
+            for k in range(width if closed else width - 1):
+                j = (k + 1) % width
+                bm.faces.new((low[k], low[j], high[j], high[k]))
+        layer = bm.edges.layers.float.new("crease_edge")
+        for index in creases:
+            row = set(grid[index])
+            for edge in bm.edges:
+                if edge.verts[0] in row and edge.verts[1] in row:
+                    edge[layer] = 1.0
+        mesh = bpy.data.meshes.new("sheet")
+        bm.to_mesh(mesh)
+        bm.free()
+        obj = bpy.data.objects.new("sheet", mesh)
+        bpy.context.scene.collection.objects.link(obj)
+        smooth = obj.modifiers.new("Smooth", "SUBSURF")
+        smooth.levels = level
+        smooth.boundary_smooth = "PRESERVE_CORNERS"
+        if thick > 0.0:
+            solid = obj.modifiers.new("Solid", "SOLIDIFY")
+            solid.thickness = thick
+            solid.offset = 0.0
+        done = obj.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh()
+        bm = bmesh.new()
+        bm.from_mesh(done)
+        for name in list(bm.edges.layers.float.keys()):
+            bm.edges.layers.float.remove(bm.edges.layers.float[name])
+        bpy.data.objects.remove(obj)
+        bm.normal_update()
+        if thick <= 0.0:
+            want = Vector(facing)
+            if sum(f.normal.dot(want) * f.calc_area() for f in bm.faces) < 0:
+                bmesh.ops.reverse_faces(bm, faces=bm.faces)
+        self.add(bm, mat, color, at, rot, sharp=55.0)
+
+    def pad(self, size, at, mat: str = "OF_leather", color: str = "#ffffff", rot=(0, 0, 0), n: int = 12, square: float = 6.0,
+            shape=None) -> None:
+        """Mousse gainée : boîte très arrondie, déformée par `shape(x, y, z)` (coordonnées
+        entre -1 et 1) qui renvoie un décalage en mètres."""
+        bm = bmesh.new()
+        bmesh.ops.create_cube(bm, size=2.0)
+        bmesh.ops.subdivide_edges(bm, edges=list(bm.edges), cuts=n, use_grid_fill=True)
+        for v in bm.verts:
+            x, y, z = v.co
+            length = (abs(x) ** square + abs(y) ** square + abs(z) ** square) ** (1.0 / square)
+            q = Vector((x, y, z)) / length
+            v.co = Vector((q.x * size[0] * 0.5, q.y * size[1] * 0.5, q.z * size[2] * 0.5))
+            if shape is not None:
+                v.co += Vector(shape(q.x, q.y, q.z))
+        self.add(bm, mat, color, at, rot, sharp=180.0)
+
+    def stitches(self, points, color: str = "#8f7ae8", step: float = 0.0085, length: float = 0.0052, r: float = 0.0009,
+                 smooth: int = 6) -> None:
+        """Couture : un point de fil tous les `step` mètres le long du chemin."""
+        path = smooth_path(points, smooth) if smooth else [Vector(p) for p in points]
+        left = step * 0.5
+        for a, b in zip(path, path[1:]):
+            span = (b - a).length
+            if span < 1e-6:
+                continue
+            ahead = (b - a) / span
+            while left <= span:
+                middle = a + ahead * left
+                self.tube([middle - ahead * length * 0.5, middle + ahead * length * 0.5], r, "OF_fabric", color, seg=3, caps=False)
+                left += step
+            left -= span
 
     def grid(self, width: float, depth: float, height, at=(0, 0, 0), mat: str = "OF_fabric", color: str = "#ffffff",
              n: int = 16, thickness: float = 0.0, rot=(0, 0, 0)) -> None:
@@ -575,11 +653,12 @@ class Model:
             points += [Vector(c) for c in ((-50, -50, low), (50, -50, low), (50, 50, low), (-50, 50, low))]
             faces.append([start, start + 1, start + 2, start + 3])
         size = max(max(p[k] for p in points[:-4] or points) - min(p[k] for p in points[:-4] or points) for k in range(3))
-        reach = min(AO_REACH, size * 0.35)
+        reach = self.shade_reach or min(AO_REACH, size * 0.35)
         tree = BVHTree.FromPolygons(points, faces)
         golden = math.pi * (3 - math.sqrt(5))
-        rays = [Vector((math.cos(golden * i) * math.sqrt((i + 0.5) / AO_RAYS), math.sin(golden * i)
-                        * math.sqrt((i + 0.5) / AO_RAYS), math.sqrt(1 - (i + 0.5) / AO_RAYS))) for i in range(AO_RAYS)]
+        count = self.shade_rays
+        rays = [Vector((math.cos(golden * i) * math.sqrt((i + 0.5) / count), math.sin(golden * i)
+                        * math.sqrt((i + 0.5) / count), math.sqrt(1 - (i + 0.5) / count))) for i in range(count)]
         for name, bm in self.meshes.items():
             if "glow" in name or "glass" in name.lower():
                 continue
@@ -589,13 +668,13 @@ class Model:
                 if normal.length < 0.5:
                     continue
                 turn = Vector((0, 0, 1)).rotation_difference(normal).to_matrix()
-                origin = vert.co + normal * (size * 0.0015 + 0.0008)
+                origin = vert.co + normal * (size * 0.0015 + 0.0008 if self.shade_reach is None else 0.0015)
                 hidden = 0.0
                 for ray in rays:
                     hit = tree.ray_cast(origin, turn @ ray, reach)
                     if hit[0] is not None:
                         hidden += 1.0 - hit[3] / reach
-                dark = 1.0 - 0.62 * (hidden / AO_RAYS)
+                dark = 1.0 - self.shade_force * (hidden / count)
                 for loop in vert.link_loops:
                     c = loop[layer]
                     loop[layer] = (c[0] * dark, c[1] * dark, c[2] * dark, 1.0)

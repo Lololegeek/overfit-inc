@@ -61,3 +61,12 @@ func test_look_area_forwards_drag() -> void:
 	watch_signals(_controls)
 	_controls.look_area.looked.emit(Vector2(12, -4))
 	assert_signal_emitted_with_parameters(_controls, "looked", [Vector2(12, -4)])
+
+
+func test_view_and_horn_buttons_only_show_at_the_wheel() -> void:
+	assert_false(_controls.view_button.visible, "à pied, rien de plus à l'écran")
+	assert_eq(_controls.view_button.action, InputActions.CAR_VIEW)
+	assert_eq(_controls.horn_button.action, InputActions.HORN)
+	assert_false(_controls.view_button.get_rect().intersects(_controls.interact_button.get_rect()))
+	assert_false(_controls.view_button.get_rect().intersects(_controls.horn_button.get_rect()))
+	assert_false(_controls.horn_button.get_rect().intersects(_controls.interact_button.get_rect()))

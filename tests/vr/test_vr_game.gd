@@ -353,9 +353,9 @@ func test_driving_with_the_wheel_and_the_lever() -> void:
 	var car: OverfitCar = world.car()
 	assert_false(car.body().visible, "on voit l'habitacle")
 	var eyes: Vector3 = car.to_local(_vr.rig.head.global_position)
-	assert_almost_eq(eyes, VrDrive.EYES, Vector3.ONE * 0.05)
+	assert_almost_eq(eyes, CarCabin.EYES, Vector3.ONE * 0.05)
 	assert_gt((-_vr.rig.head.global_basis.z).dot(car.global_basis.z), 0.98, "on regarde devant")
-	var knob: Vector3 = car.to_global(VrDrive.LEVER_AT + Vector3(0, 0.17, 0))
+	var knob: Vector3 = car.to_global(CarCabin.LEVER_AT + Vector3(0, 0.17, 0))
 	await _pinch_at(1, knob, car.global_basis.z)
 	await _hold_lever(car, 0.12)
 	assert_gt(_vr.drive.throttle, 0.9)
@@ -370,6 +370,6 @@ func test_driving_with_the_wheel_and_the_lever() -> void:
 
 
 func _hold_lever(car: OverfitCar, push: float) -> void:
-	var knob: Vector3 = car.to_global(VrDrive.LEVER_AT + Vector3(0, 0.17, push))
+	var knob: Vector3 = car.to_global(CarCabin.LEVER_AT + Vector3(0, 0.17, push))
 	_headset.reach(1, _room(knob), _room_dir(car.global_basis.z))
 	await wait_process_frames(1)

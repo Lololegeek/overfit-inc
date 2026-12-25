@@ -16,6 +16,9 @@ var interact_button: TouchActionButton
 var time_button: TouchActionButton
 var speed_button: TouchActionButton
 var menu_button: TouchActionButton
+## Au volant seulement.
+var view_button: TouchActionButton
+var horn_button: TouchActionButton
 var _player: FirstPersonPlayer
 
 
@@ -44,6 +47,10 @@ func _init() -> void:
 	speed_button = _corner_button(root, "»", &"", Vector2(1, 0), Vector2(-2, 0), 40.0)
 	speed_button.tapped.connect(func() -> void: speed_cycle_requested.emit())
 	menu_button = _corner_button(root, "Menu", InputActions.PAUSE_MENU, Vector2(1, 0), Vector2(0, 0), 40.0)
+	view_button = _corner_button(root, "Vue", InputActions.CAR_VIEW, Vector2(1, 1), Vector2(-1.55, 0), 40.0)
+	horn_button = _corner_button(root, "Tut", InputActions.HORN, Vector2(1, 1), Vector2(0, -1.5), 40.0)
+	view_button.visible = false
+	horn_button.visible = false
 
 
 func bind(player: FirstPersonPlayer) -> void:
@@ -54,6 +61,10 @@ func _process(_delta: float) -> void:
 	var active: bool = _player != null and (_player.is_walking() or _player.is_driving()) and not get_tree().paused
 	if visible != active:
 		visible = active
+	var at_wheel: bool = _player != null and _player.is_driving()
+	if view_button.visible != at_wheel:
+		view_button.visible = at_wheel
+		horn_button.visible = at_wheel
 
 
 ## Bouton collé à un coin : `corner` (0 ou 1 en x et y) choisit le coin,

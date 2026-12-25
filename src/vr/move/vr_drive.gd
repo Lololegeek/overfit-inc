@@ -4,15 +4,12 @@ extends Node3D
 ## levier qu'on pousse pour avancer et qu'on tire pour reculer. Les gâchettes et
 ## les joysticks des manettes marchent aussi.
 
-const EYES: Vector3 = Vector3(0.36, 1.12, -0.32)
-const WHEEL_AT: Vector3 = Vector3(0.36, 0.80, 0.10)
-const WHEEL_TILT: float = -62.0
-const WHEEL_RADIUS: float = 0.17
 const RIM_REACH: float = 0.09
-const MAX_TURN: float = 1.75
+## Une main qui s'éloigne à ce point de la jante l'a lâchée.
+const RIM_LOST: float = 0.24
+const MAX_TURN: float = 2.3
 ## Le volant lâché revient au centre (radians par seconde).
 const RETURN_SPEED: float = 4.0
-const LEVER_AT: Vector3 = Vector3(-0.02, 0.56, 0.02)
 const LEVER_TRAVEL: float = 0.09
 const LEVER_REACH: float = 0.12
 const HUB_RADIUS: float = 0.05
@@ -23,13 +20,12 @@ var throttle: float = 0.0
 var _rig: VrRig
 var _canvas: SubViewport
 ## Construit la première fois qu'on prend le volant.
-var _cabin: Node3D = null
-var _seat: Node3D
-var _wheel: Node3D
-var _lever: Node3D
+var _cabin: CarCabin = null
 var _leave: VrPushButton
-var _speed: Label3D
 var _grip: Dictionary[int, float] = {}
+## Place de chaque main sur la jante, volant droit : elle tourne avec lui.
+var _place: Dictionary[int, float] = {}
+var _worn: Array[VrHandPose] = [VrHandPose.new(0), VrHandPose.new(1)]
 var _lever_hand: VrHand = null
 var _lever_start: float = 0.0
 var _honking: bool = false
@@ -54,7 +50,7 @@ func enter(vehicle: OverfitCar) -> void:
 	_cabin.visible = true
 	_cabin.reparent(car, false)
 	car.body().visible = false
-	_rig.sit(_seat, true)
+	_rig.sit(_cabin.seat, true)
 	_rig.blackout.blink()
 
 
@@ -62,6 +58,7 @@ func leave() -> void:
 	if car == null:
 		return
 	for hand: VrHand in _rig.hands:
+		hand.worn = null
 		if hand.busy == self:
 			hand.busy = null
 	_grip.clear()
@@ -80,7 +77,7 @@ func advance(delta: float) -> void:
 	if not is_driving():
 		return
 	if not _rig.is_seated():
-		_rig.sit(_seat, true)
+		_rig.sit(_cabin.seat, true)
 	var twist: float = 0.0
 	var holding: int = 0
 	for hand: VrHand in _rig.hands:
@@ -95,33 +92,52 @@ func advance(delta: float) -> void:
 		turn = clampf(turn + twist / float(holding), -MAX_TURN, MAX_TURN)
 	else:
 		turn = move_toward(turn, 0.0, RETURN_SPEED * delta)
-	_wheel.transform = Transform3D(_wheel_basis() * Basis(Vector3.UP, turn), WHEEL_AT)
-	_lever.rotation.x = throttle * 0.42
+	_cabin.turn_wheel(turn)
+	_cabin.set_lever(throttle)
+	_dress_hands()
 	var stick: Vector2 = _rig.left.stick()
 	var pedal: float = _rig.right.trigger() - _rig.left.trigger() if not _rig.right.is_bare() else 0.0
-	_steer(clampf(-turn / (MAX_TURN * 0.75) + stick.x, -1.0, 1.0), clampf(throttle + pedal + stick.y, -1.0, 1.0))
+	_steer(clampf(-turn / (MAX_TURN * 0.85) + stick.x, -1.0, 1.0), clampf(throttle + pedal + stick.y, -1.0, 1.0))
 	_press_things()
-	_speed.text = "%d" % absi(car.kmh())
+	_cabin.show_speed(car.kmh(), delta)
+
+
+## Une main qui tient le volant est dessinée refermée sur la jante, et tourne
+## avec elle : on voit ce qu'on tient, même si la vraie main dérive un peu.
+func _dress_hands() -> void:
+	for hand: VrHand in _rig.hands:
+		if not _grip.has(hand.side):
+			hand.worn = null
+			continue
+		var to_hand: Transform3D = hand.global_transform.affine_inverse() * car.global_transform
+		var wheel: Transform3D = to_hand * CarCabin.wheel_frame()
+		RimGrip.apply(_worn[hand.side], wheel, _place[hand.side] + turn, hand.pose.joints[VrHandPose.WRIST])
+		hand.worn = _worn[hand.side]
 
 
 ## Tourner le volant vers la gauche donne un angle positif, vu du conducteur.
 func _hold_wheel(hand: VrHand) -> bool:
 	if hand.busy == self and _grip.has(hand.side):
-		if hand.grab.held and hand.pose.valid:
+		if hand.grab.held and hand.pose.valid and _off_rim(hand) < RIM_LOST:
 			return true
 		_grip.erase(hand.side)
 		hand.busy = null
 		return false
 	if not hand.is_free() or not hand.grab.held:
 		return false
-	var local: Vector3 = _on_wheel(hand.pinch_point())
-	var off_rim: float = Vector2(Vector2(local.x, local.z).length() - WHEEL_RADIUS, local.y).length()
-	if off_rim > RIM_REACH:
+	if _off_rim(hand) > RIM_REACH:
 		return false
 	hand.busy = self
 	_grip[hand.side] = _angle_on_wheel(hand.pinch_point())
+	_place[hand.side] = _grip[hand.side] - turn
 	hand.pulse()
 	return true
+
+
+## Distance des doigts à la jante, en mètres.
+func _off_rim(hand: VrHand) -> float:
+	var local: Vector3 = _on_wheel(hand.pinch_point())
+	return Vector2(Vector2(local.x, local.z).length() - CarCabin.WHEEL_RADIUS, local.y).length()
 
 
 func _hold_lever(hand: VrHand) -> void:
@@ -135,7 +151,7 @@ func _hold_lever(hand: VrHand) -> void:
 		throttle = 0.0
 		hand.busy = null
 	elif _lever_hand == null and hand.is_free() and hand.grab.started:
-		var knob: Vector3 = car.global_transform * (LEVER_AT + Vector3(0, 0.17, 0))
+		var knob: Vector3 = car.global_transform * (CarCabin.LEVER_AT + Vector3(0, 0.17, 0))
 		if hand.pinch_point().distance_to(knob) < LEVER_REACH:
 			_lever_hand = hand
 			_lever_start = along
@@ -180,13 +196,8 @@ func _send(action: StringName) -> void:
 
 # --- Géométrie --------------------------------------------------------------------------
 
-## +y du volant sort vers le conducteur.
-static func _wheel_basis() -> Basis:
-	return Basis(Vector3.RIGHT, deg_to_rad(WHEEL_TILT))
-
-
 func _on_wheel(at: Vector3) -> Vector3:
-	return Transform3D(_wheel_basis(), WHEEL_AT).affine_inverse() * (car.global_transform.affine_inverse() * at)
+	return CarCabin.wheel_frame().affine_inverse() * (car.global_transform.affine_inverse() * at)
 
 
 func _angle_on_wheel(at: Vector3) -> float:
@@ -195,29 +206,11 @@ func _angle_on_wheel(at: Vector3) -> float:
 
 
 func _build_cabin() -> void:
-	_cabin = Node3D.new()
-	_cabin.name = "Cabin"
+	_cabin = CarCabin.create(car.paint())
 	add_child(_cabin)
-	_seat = Node3D.new()
-	_wheel = Node3D.new()
-	_lever = Node3D.new()
-	_speed = Label3D.new()
 	_leave = VrPushButton.create("DESCENDRE", Color(1.0, 0.7, 0.2), 0.024)
 	_leave.pressed.connect(func() -> void: _send(InputActions.INTERACT))
-	_cabin.add_child(PartModel.create("vr/cockpit", Color(0.42, 0.25, 0.85)))
-	_wheel.add_child(PartModel.create("vr/steering_wheel"))
-	_lever.add_child(PartModel.create("vr/drive_lever"))
-	_lever.position = LEVER_AT
-	_seat.position = EYES
-	_seat.rotation.y = PI
 	_leave.lay_label()
-	_leave.position = Vector3(-0.03, 0.772, 0.345)
+	_leave.position = Vector3(0.137, 0.843, 0.378)
 	_leave.rotation = Vector3(1.75, PI, 0)
-	_speed.font = UiKit.FONT_BLACK
-	_speed.font_size = 64
-	_speed.pixel_size = 0.0007
-	_speed.modulate = Color(0.4, 0.95, 1.0)
-	_speed.position = Vector3(0.36, 0.925, 0.33)
-	_speed.rotation = Vector3(-0.35, PI, 0)
-	for part: Node3D in [_wheel, _lever, _seat, _leave, _speed]:
-		_cabin.add_child(part)
+	_cabin.add_child(_leave)

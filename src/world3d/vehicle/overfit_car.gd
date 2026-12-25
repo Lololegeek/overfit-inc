@@ -2,14 +2,17 @@ class_name OverfitCar
 extends CharacterBody3D
 ## La voiture de la boîte, une citadine violette pas très aérodynamique. On
 ## monte avec E, on conduit avec les touches de déplacement (ou le joystick),
-## on descend avec E, on klaxonne avec H. La physique (pneus, poids, freins) est
-## dans CarPhysics ; ici, la caisse penche dans les virages et aux freinages, la
-## caméra suit en souplesse derrière, et le moteur monte dans les tours.
+## on descend avec E, on klaxonne avec H, on passe de la vue du conducteur à la
+## vue de derrière avec V. La physique (pneus, poids, freins) est dans
+## CarPhysics ; ici, la caisse penche dans les virages et aux freinages, la
+## caméra extérieure suit en souplesse, et le moteur monte dans les tours.
 
 signal crashed(speed_kmh: int)
 ## Quelqu'un est tombé d'un toit sur la voiture garée.
 signal dented(count: int)
 signal exit_requested
+## On vient de passer dedans (vrai) ou dehors (faux).
+signal view_changed(inside: bool)
 
 const BODY_SIZE: Vector3 = Vector3(1.8, 1.3, 3.7)
 const WHEEL_SPOTS: Array[Vector3] = [Vector3(-0.82, 0.31, 1.2), Vector3(0.82, 0.31, 1.2),
@@ -45,7 +48,13 @@ var driving: bool = false
 ## Faux pendant un menu : la voiture roule encore sur son élan mais ne lit
 ## plus les commandes.
 var controls_enabled: bool = true
+## Caméra extérieure, derrière la voiture.
 var camera: Camera3D
+## Conduire à la première personne (le choix du joueur, gardé d'un trajet à l'autre).
+var inside: bool = true
+var _paint: Color = Color.WHITE
+## Construite la première fois qu'on s'assoit.
+var _driver_view: DriverView = null
 var _wheels: Array[Node3D] = []
 var _wheel_spin: float = 0.0
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
@@ -60,6 +69,7 @@ var _bumper: CarBumper
 static func create(props: PropCatalog, paint: Color) -> OverfitCar:
 	var car: OverfitCar = OverfitCar.new()
 	car.name = "Car"
+	car._paint = paint
 	var body_prop: PropDef = props.find(&"car_body")
 	if body_prop != null:
 		var body: Node3D = PropBuilder.build(body_prop, paint, false)
@@ -108,19 +118,61 @@ func start_driving() -> void:
 	camera.top_level = true
 	_camera_yaw = global_rotation.y
 	_follow_camera(1.0)
-	camera.make_current()
+	_show_view()
 	_engine.set_enabled(true)
 
 
 func stop_driving() -> void:
 	driving = false
 	physics.stop()
-	camera.current = false
+	_show_view()
 	camera.top_level = false
 	camera.transform = Transform3D(Basis.looking_at(CAMERA_LOOK - CAMERA_OFFSET, Vector3.UP), CAMERA_OFFSET)
 	if _body != null:
 		_body.rotation = Vector3.ZERO
 	_engine.set_enabled(false)
+
+
+## Passe de la place du conducteur à la vue de derrière, et retour.
+func toggle_view() -> void:
+	inside = not inside
+	if driving:
+		_show_view()
+		view_changed.emit(inside)
+
+
+## Vue du conducteur, ou null tant qu'on ne s'est pas assis.
+func driver_view() -> DriverView:
+	return _driver_view
+
+
+## Peinture de la carrosserie, reprise par le capot vu de l'intérieur.
+func paint() -> Color:
+	return _paint
+
+
+## Tourne la tête du conducteur (souris ou doigt).
+func look(relative: Vector2) -> void:
+	if driving and controls_enabled and _driver_view != null and inside:
+		_driver_view.look(relative)
+
+
+## Dans le casque, VrDrive installe son propre habitacle : rien à montrer ici.
+func _show_view() -> void:
+	if VrMode.active:
+		return
+	var from_inside: bool = driving and inside
+	if from_inside and _driver_view == null:
+		_driver_view = DriverView.create(_paint)
+		add_child(_driver_view)
+	if _driver_view != null:
+		_driver_view.set_shown(from_inside)
+	if _body != null:
+		_body.visible = not from_inside
+	if driving and not inside:
+		camera.make_current()
+	elif camera.is_current():
+		camera.clear_current(false)
 
 
 ## Point d'arrivée sur le toit (repère du monde).
@@ -169,6 +221,12 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif driving and controls_enabled and event.is_action_pressed(InputActions.HORN):
 		get_viewport().set_input_as_handled()
 		honk()
+	elif driving and controls_enabled and event.is_action_pressed(InputActions.CAR_VIEW):
+		get_viewport().set_input_as_handled()
+		toggle_view()
+	elif event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED \
+			and event.device != InputEvent.DEVICE_ID_EMULATION:
+		look((event as InputEventMouseMotion).screen_relative)
 
 
 func _physics_process(delta: float) -> void:
@@ -200,11 +258,15 @@ func drive(throttle: float, steer: float, delta: float) -> void:
 		var lost: float = physics.collide(Vector3(kept.x, 0.0, kept.z))
 		if before >= CRASH_MIN_KMH and lost >= CRASH_MIN_LOSS and _crash_cooldown <= 0.0:
 			_crash_cooldown = 1.5
+			if _driver_view != null:
+				_driver_view.jolt()
 			crashed.emit(before)
 	_spin_wheels(delta)
 	_sway(delta)
 	if driving:
 		_follow_camera(delta)
+		if _driver_view != null and inside:
+			_driver_view.advance(physics, delta)
 		_engine.set_pitch(ENGINE_IDLE_PITCH + absf(physics.kmh()) * ENGINE_PITCH_PER_KMH)
 
 
