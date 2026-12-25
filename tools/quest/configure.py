@@ -21,6 +21,9 @@ SETTINGS: dict[str, dict[str, str]] = {
         "openxr/foveation_eye_tracked": "false",
         "openxr/extensions/meta/hand_tracking_aim": "true",
         "openxr/extensions/meta/dynamic_resolution": "true",
+        # Netteté ajoutée par le casque sur l'image du jeu (1 : normale).
+        "openxr/extensions/meta/composition_layer_settings": "true",
+        "openxr/extensions/meta/composition_layer_settings/main_projection_layer/filtering/sharpening_mode": "1",
         "shaders/enabled": "true",
     },
 }

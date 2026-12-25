@@ -23,7 +23,10 @@ func _init(comfort: VrComfort) -> void:
 	custom_minimum_size = Vector2(WIDTH, 0)
 	add_theme_stylebox_override("panel", UiKit.glass(20, 26))
 	var rows: VBoxContainer = OsStyle.column(12)
-	add_child(rows)
+	# Plus haut que l'écran du casque : la liste défile, « Retour » reste là.
+	var page: VBoxContainer = OsStyle.column(14)
+	add_child(page)
+	page.add_child(FittedScroll.create(rows, 160.0))
 	rows.add_child(UiKit.label("Confort du casque", 30, UiKit.TEXT, UiKit.FONT_BLACK))
 	_add_choice(rows, HAND_WALK, "Marcher sans manettes", "Pincez avec la main de la montre et poussez : c'est un joystick. L'autre main tourne ou téléporte.",
 			["Joystick invisible", "Téléportation seule"])
@@ -36,7 +39,7 @@ func _init(comfort: VrComfort) -> void:
 	var back: Button = UiKit.menu_button("Retour", false, BUTTON_HEIGHT)
 	back.name = "Back"
 	back.pressed.connect(func() -> void: back_pressed.emit())
-	rows.add_child(back)
+	page.add_child(back)
 	_comfort.changed.connect(_sync)
 	_sync()
 

@@ -9,7 +9,12 @@ const FIRST_SCENE: String = "res://src/game/boot.tscn"
 const DEFAULT_RATE: float = 72.0
 ## OpenXRInterface.PERF_SETTINGS_LEVEL_SUSTAINED_HIGH
 const SUSTAINED_HIGH: int = 2
-const FOVEATION: int = 3
+## Bords moins détaillés, pour la puce du Quest : modérément, sinon les textes de
+## la scène bavent ; et pas du tout tant qu'on lit un écran.
+const FOVEATION: int = 2
+## Image un peu plus fine que celle proposée par le casque. Quand la rue est trop
+## lourde, la définition dynamique du Quest la réduit d'elle-même.
+const DEFINITION: float = 1.2
 
 var rig: VrRig = null
 var display: VrDisplay = VrDisplay.new()
@@ -30,6 +35,8 @@ var _world: WorldController = null
 var _time: GameTime = null
 var _placed: bool = false
 var _graphics: GraphicsController = null
+var _headset: XRInterface = null
+var _reading: bool = false
 var _contact_shadows: Array[VrShadows] = []
 
 
@@ -124,7 +131,9 @@ func _process(delta: float) -> void:
 	social.advance(free, drive.is_driving() and not modal and not get_tree().paused, delta)
 	rig.vignette.in_car = drive.is_driving()
 	rig.vignette.motion = 0.0 if get_tree().paused else drive.motion() if drive.is_driving() else locomotion.motion
+	display.notes_height = VrDisplay.NOTES_HIGH if bench.is_working() else VrDisplay.NOTES_LOW
 	display.advance(delta)
+	_sharpen(display.is_reading() or bench.is_working())
 	if is_instance_valid(_time):
 		display.watch.set_clock(_time.clock)
 		display.watch.status.set_speed(_time.speed())
@@ -237,6 +246,14 @@ func _on_button(button: String) -> void:
 		open_menu()
 
 
+## Toute l'image au détail maximal pendant qu'on lit.
+func _sharpen(reading: bool) -> void:
+	if _headset == null or VrMode.tethered or reading == _reading:
+		return
+	_reading = reading
+	_headset.set(&"foveation_level", 0 if reading else FOVEATION)
+
+
 ## Vrai si un casque répond.
 func _start_headset() -> bool:
 	if not VrLaunch.has_headset():
@@ -244,8 +261,10 @@ func _start_headset() -> bool:
 		return false
 	var headset: XRInterface = XRServer.find_interface("OpenXR")
 	get_viewport().use_xr = true
+	_headset = headset
 	# Bords de l'image moins détaillés, là où l'on ne regarde pas.
 	if not VrMode.tethered:
+		headset.set(&"render_target_size_multiplier", DEFINITION)
 		headset.set(&"foveation_level", FOVEATION)
 		headset.set(&"foveation_dynamic", true)
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)

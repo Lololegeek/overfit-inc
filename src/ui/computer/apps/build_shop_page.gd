@@ -125,8 +125,11 @@ func _aim(line_id: int) -> void:
 	refresh.call_deferred()
 
 
-func _machine_row() -> HBoxContainer:
-	var row: HBoxContainer = OsStyle.row()
+func _machine_row() -> HFlowContainer:
+	# Les listes passent à la ligne sur un écran étroit (téléphone, casque).
+	var row: HFlowContainer = HFlowContainer.new()
+	row.add_theme_constant_override("h_separation", 10)
+	row.add_theme_constant_override("v_separation", 10)
 	var sites: Array[Array] = []
 	for site_id: StringName in _session.company.infra.sites:
 		var site: SiteDef = _session.data.infra.find_site(site_id)

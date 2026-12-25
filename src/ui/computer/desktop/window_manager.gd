@@ -21,7 +21,7 @@ var _order: Array[StringName] = []
 var _opened_count: int = 0
 ## Ouvre toujours les fenêtres en plein écran (téléphones). Sur un petit écran,
 ## une fenêtre qui ne tient pas s'ouvre aussi en plein écran.
-var always_maximize: bool = GraphicsController.is_mobile()
+var always_maximize: bool = GraphicsController.is_mobile() or VrMode.active
 
 
 func _init() -> void:

@@ -18,11 +18,14 @@ const TAGLINES: PackedStringArray = [
 	"Notre assistant vit dans un porte-clés. Il dit que c'est cosy.",
 ]
 
+const MENU_WIDTH: float = 620.0
+
 var _slots_box: VBoxContainer
 var _continue: Button
 var _tagline: Label
 var _logo: TextureRect
 var _card: PanelContainer
+var _center: CenterContainer
 
 
 func _init() -> void:
@@ -34,9 +37,11 @@ func _init() -> void:
 	var center: CenterContainer = CenterContainer.new()
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(center)
+	_center = center
+	center.resized.connect(_clear_news)
 	var rows: VBoxContainer = VBoxContainer.new()
 	rows.add_theme_constant_override("separation", 14)
-	rows.custom_minimum_size = Vector2(620, 0)
+	rows.custom_minimum_size = Vector2(MENU_WIDTH, 0)
 	center.add_child(rows)
 	_logo = TextureRect.new()
 	_logo.name = "Logo"
@@ -57,7 +62,8 @@ func _init() -> void:
 	rows.add_child(_card)
 	var buttons: VBoxContainer = VBoxContainer.new()
 	buttons.add_theme_constant_override("separation", 10)
-	_card.add_child(buttons)
+	# Sur un petit écran (téléphone, casque), la liste défile.
+	_card.add_child(FittedScroll.create(buttons, 290.0))
 	_continue = _big_button("Continuer", true, "ContinueButton")
 	buttons.add_child(_continue)
 	var fresh: Button = _big_button("Nouvelle partie", false, "NewGameButton")
@@ -148,6 +154,13 @@ func _slot_button(slot: int, summary: String) -> Button:
 	detail.clip_text = true
 	texts.add_child(detail)
 	return button
+
+
+## Écran étroit : le menu se décale pour ne pas passer sous les nouveautés.
+func _clear_news() -> void:
+	var width: float = _center.get_viewport_rect().size.x
+	var beside: float = TitleNews.WIDTH + 40.0
+	_center.offset_right = -beside if width < MENU_WIDTH + beside * 2.0 else 0.0
 
 
 func _animate_in() -> void:

@@ -5,16 +5,20 @@ extends Node3D
 ## quand un menu ou le PC est ouvert, sinon seulement ce qui compte (les
 ## messages, l'étape du prologue), qui suit le regard en douceur.
 
-const CANVAS: Vector2i = Vector2i(1440, 810)
-const SHARPNESS: float = 1.34
+## Peu de pixels sur un grand écran : une lettre doit couvrir assez de points du
+## casque pour se lire (une petite ligne fait 1,2° de haut, un degré au minimum).
+const CANVAS: Vector2i = Vector2i(1120, 630)
+const SHARPNESS: float = 1.72
 ## À portée de doigt, et devant la lampe qui pend au-dessus du bureau.
 const PANEL_DISTANCE: float = 0.62
 const PANEL_DROP: float = -0.07
-const PANEL_PIXEL: float = 0.0006
+const PANEL_PIXEL: float = 0.00085
 ## Un menu oublié derrière soi revient devant.
 const PANEL_LOST: float = 2.2
-const NOTE_PIXEL: float = 0.00115
+const NOTE_PIXEL: float = 0.0016
 const NOTE_DISTANCE: float = 1.05
+const NOTES_LOW: float = -0.36
+const NOTES_HIGH: float = 0.12
 const FOLLOW: float = 3.5
 ## Écart de regard (radians) toléré avant que les messages ne suivent.
 const LAZY: float = 0.45
@@ -25,6 +29,11 @@ var toasts: VrScreen
 var step: VrScreen
 var watch: VrWatch = VrWatch.new()
 var keyboard: VrKeyboard = VrKeyboard.new()
+## Écrans confiés au casque autonome, pour un texte net.
+var glasses: Array[VrGlass] = []
+## Hauteur des messages par rapport aux yeux ; l'établi les fait monter pour ne
+## pas couvrir la fiche de montage.
+var notes_height: float = NOTES_LOW
 var _rig: VrRig
 var _layers: Array[CanvasLayer] = []
 var _hud: GameHud = null
@@ -57,6 +66,19 @@ func setup(rig: VrRig) -> void:
 	add_child(watch)
 	keyboard.setup(canvas)
 	add_child(keyboard)
+
+
+func _ready() -> void:
+	# Relié à un ordinateur, l'image du jeu est assez fine pour s'en passer.
+	if _rig.head is XRCamera3D and not VrMode.tethered and VrGlass.is_possible():
+		glasses = [VrGlass.create(_rig, panel, -2), VrGlass.create(_rig, watch.screen, -1)]
+		for glass: VrGlass in glasses:
+			add_child(glass)
+
+
+## Un texte est sous les yeux : ce n'est pas le moment de flouter les bords.
+func is_reading() -> bool:
+	return panel.visible or watch.screen.visible
 
 
 ## Relève les couches d'affichage de la scène qui vient d'entrer.
@@ -115,7 +137,7 @@ func advance(delta: float) -> void:
 	panel.visible = modal
 	keyboard.follow(panel)
 	_follow_gaze(delta)
-	_show_note(toasts, hud().toasts() if hud() != null and hud().visible and hud().toasts().get_child_count() > 0 else null, modal, 0.0, -0.36)
+	_show_note(toasts, hud().toasts() if hud() != null and hud().visible and hud().toasts().get_child_count() > 0 else null, modal, 0.0, notes_height)
 	_show_note(step, _prologue.panel() if is_instance_valid(_prologue) and _prologue.visible else null, modal, 0.42, 0.02)
 	watch.follow(_rig.other_hand(), _rig.head.global_position, delta)
 	_rig.blackout.wanted = hud().darkness() if hud() != null else 0.0
@@ -123,6 +145,8 @@ func advance(delta: float) -> void:
 	_frame += 1
 	canvas.render_target_update_mode = SubViewport.UPDATE_ALWAYS if modal or panel.is_pressed() or _frame % 4 == 0 \
 			else SubViewport.UPDATE_DISABLED
+	for glass: VrGlass in glasses:
+		glass.advance()
 
 
 ## Montre un élément de l'interface seul dans l'espace, à `turn` radians du regard.

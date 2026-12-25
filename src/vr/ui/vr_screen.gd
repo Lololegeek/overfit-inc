@@ -21,8 +21,20 @@ uniform vec4 region = vec4(0.0, 0.0, 1.0, 1.0);
 uniform float opacity = 1.0;
 // Plaque sombre derrière les morceaux qui n'ont pas leur propre fond.
 uniform float backing = 0.0;
+// Pixels plus opaques que ce seuil : affichés par le casque lui-même.
+uniform float cut = 2.0;
 void fragment() {
-	vec4 seen = texture(screen, region.xy + UV * region.zw);
+	// Quatre lectures par pixel : vu de loin, un texte fin ne scintille plus.
+	vec2 at = region.xy + UV * region.zw;
+	vec2 across = dFdx(at);
+	vec2 down = dFdy(at);
+	vec4 seen = (texture(screen, at + across * 0.125 + down * 0.375)
+			+ texture(screen, at - across * 0.125 - down * 0.375)
+			+ texture(screen, at + across * 0.375 - down * 0.125)
+			+ texture(screen, at - across * 0.375 + down * 0.125)) * 0.25;
+	if (seen.a >= cut) {
+		discard;
+	}
 	vec3 plate = vec3(0.03, 0.025, 0.07);
 	float solid = max(seen.a, backing);
 	ALBEDO = mix(plate, seen.rgb, solid > 0.0 ? clamp(seen.a / solid, 0.0, 1.0) : 0.0);
@@ -30,7 +42,24 @@ void fragment() {
 }
 """
 
+## Trou dans l'image du jeu (opacité zéro, profondeur écrite) : l'écran que le
+## casque affiche derrière apparaît, et ce qui est devant le cache normalement.
+const HOLE_SHADER: String = """
+shader_type spatial;
+render_mode unshaded, shadow_to_opacity, depth_draw_always, cull_disabled, shadows_disabled;
+uniform sampler2D screen : filter_linear;
+uniform vec4 region = vec4(0.0, 0.0, 1.0, 1.0);
+uniform float cut = 0.6;
+void fragment() {
+	if (texture(screen, region.xy + UV * region.zw).a < cut) {
+		discard;
+	}
+	ALBEDO = vec3(0.0);
+}
+"""
+
 static var _shader: Shader = null
+static var _hole_shader: Shader = null
 
 var viewport: SubViewport
 ## Morceau montré, en pixels de l'interface.
@@ -39,6 +68,8 @@ var region: Rect2
 var pixel_size: float = 0.001
 var _mesh: MeshInstance3D = MeshInstance3D.new()
 var _material: ShaderMaterial = ShaderMaterial.new()
+var _hole: MeshInstance3D = null
+var _opacity: float = 1.0
 var _pressed: bool = false
 var _pressed_at: Vector2 = Vector2.ZERO
 var _last: Vector2 = Vector2.ZERO
@@ -70,11 +101,53 @@ func show_region(shown: Rect2) -> void:
 	region = shown
 	(_mesh.mesh as QuadMesh).size = size()
 	var full: Vector2 = canvas_size(viewport)
-	_material.set_shader_parameter(&"region", Vector4(shown.position.x / full.x, shown.position.y / full.y,
-			shown.size.x / full.x, shown.size.y / full.y))
+	var part: Vector4 = Vector4(shown.position.x / full.x, shown.position.y / full.y,
+			shown.size.x / full.x, shown.size.y / full.y)
+	_material.set_shader_parameter(&"region", part)
+	if _hole != null:
+		(_hole.material_override as ShaderMaterial).set_shader_parameter(&"region", part)
+
+
+## Découpe les parties opaques de l'écran : le casque les affiche derrière.
+func set_cut_out(value: bool, solid: float = 1.0) -> void:
+	if value and _hole == null:
+		_hole = _make_hole(solid)
+	if _hole == null or _hole.visible == value:
+		return
+	_hole.visible = value
+	_material.set_shader_parameter(&"cut", solid if value else 2.0)
+
+
+func is_cut_out() -> bool:
+	return _hole != null and _hole.visible
+
+
+## Faux pendant une apparition ou une disparition en fondu.
+func is_solid() -> bool:
+	return _opacity > 0.99
+
+
+func _make_hole(solid: float) -> MeshInstance3D:
+	if _hole_shader == null:
+		_hole_shader = Shader.new()
+		_hole_shader.code = HOLE_SHADER
+	var material: ShaderMaterial = ShaderMaterial.new()
+	material.shader = _hole_shader
+	material.set_shader_parameter(&"screen", viewport.get_texture())
+	material.set_shader_parameter(&"region", _material.get_shader_parameter(&"region"))
+	material.set_shader_parameter(&"cut", solid)
+	var hole: MeshInstance3D = MeshInstance3D.new()
+	hole.name = "Hole"
+	hole.mesh = _mesh.mesh
+	hole.material_override = material
+	hole.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	hole.visible = false
+	add_child(hole)
+	return hole
 
 
 func set_opacity(value: float) -> void:
+	_opacity = value
 	_material.set_shader_parameter(&"opacity", value)
 
 

@@ -177,7 +177,11 @@ func last_toast() -> String:
 func use_headset_layout() -> void:
 	for card: CanvasItem in [_company_card, _status_card, _crosshair, _prompt, _hint, _build_label]:
 		card.modulate.a = 0.0
-	_toasts.offset_bottom = -300
+	# Chaque morceau est découpé à part : les messages se rangent là où rien
+	# d'autre ne s'affiche, entre la liste de l'établi et la fiche du bas.
+	_toasts.offset_left = -240
+	_toasts.offset_right = 560
+	_toasts.offset_bottom = -170
 
 
 func toasts() -> HudToasts:

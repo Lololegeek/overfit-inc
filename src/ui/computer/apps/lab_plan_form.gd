@@ -126,6 +126,8 @@ func _add_picker(node_name: String, caption: String, items: Array[String], selec
 	var picker: OptionButton = OsStyle.option_button()
 	picker.name = node_name
 	picker.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	picker.clip_text = true
+	picker.fit_to_longest_item = false
 	for item: String in items:
 		picker.add_item(item)
 	picker.select(maxi(0, selected))

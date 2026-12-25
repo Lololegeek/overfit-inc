@@ -477,6 +477,7 @@ Demande de Loévan : un vrai tutoriel prologue comme dans les vrais jeux, le tod
   - l'autre main tourne si on la tire de côté, ou téléporte si on la tient vers le sol ; le premier geste reconnu décide ;
   - réglage « Marcher sans manettes » dans le confort ; distances et délais à affiner au casque (constantes en tête des deux fichiers).
 - **Les gens réagissent aux mains** (`VrSocial`, `Reactive`, `data/reactions.json`) : passants, commerçants, clients et robots répondent au doigt d'honneur, au pouce levé, au V, aux cornes, au coucou, et quand on les touche (corps, tête, nez, check, gifle). Ils s'énervent si l'on insiste, rendent le geste, tombent ou s'enfuient, et un voisin commente. Au volant, les signes marchent aussi. Seuils de reconnaissance (`VrHandSign`) et vitesse de gifle (`VrSocial.SLAP_SPEED`) à confirmer au casque.
+- **Texte lisible sur le Quest seul** (retour du joueur : « limite illisible, surtout sur le PC ») : le PC, les menus et la montre sont affichés par le casque lui-même (`VrGlass`), tous les textes sont environ 40 % plus gros, l'image du jeu est plus fine. Vérifié avec le casque simulé Monado en rendu Compatibilité (netteté, objets devant et derrière l'écran). À confirmer sur un Quest : la netteté réelle et la cadence dans la rue (`VrGame.DEFINITION`, 1,2 ; à baisser si ça saccade).
 - Pas vérifié : la fluidité, le dosage de l'anti-nausée et la prise du levier dans un vrai casque.
 
 ## 5. Tâche en cours

@@ -18,7 +18,7 @@ const SNAP: float = 0.055
 const PULL: float = 0.07
 const FINGER_REACH: float = 0.028
 const TOOL_REACH: float = 0.05
-const PANEL_PIXEL: float = 0.00095
+const PANEL_PIXEL: float = 0.0014
 ## Taille des mains autour de la machine pour la faire tourner.
 const TURN_REACH: float = 0.12
 

@@ -10,10 +10,10 @@ signal posture_toggled
 signal recenter_pressed
 
 const CANVAS: Vector2i = Vector2i(390, 540)
-const PIXEL: float = 0.00042
+const PIXEL: float = 0.00054
 const LIFT: float = 0.055
 ## L'affichage flotte au-dessus du poignet, sans cacher le cadran.
-const RISE: float = 0.135
+const RISE: float = 0.17
 ## Cosinus de l'angle entre le dos du poignet et l'œil : seuils d'allumage.
 const SHOW_AT: float = 0.62
 const HIDE_AT: float = 0.42

@@ -5,11 +5,11 @@ extends Node3D
 ## rien cacher et ne pas voler la saisie au champ.
 
 const SIZE: Vector2i = Vector2i(940, 372)
-const PIXEL: float = 0.00052
+const PIXEL: float = 0.0006
 const KEY_SIZE: Vector2 = Vector2(78, 62)
 const GAP: int = 8
 const ROWS: PackedStringArray = ["1234567890", "azertyuiop", "qsdfghjklm", "wxcvbn'-_."]
-const DROP: float = 0.29
+const DROP: float = 0.32
 const AHEAD: float = 0.16
 const LEAN_BACK: float = -0.7
 
