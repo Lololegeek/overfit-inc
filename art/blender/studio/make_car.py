@@ -101,7 +101,7 @@ def _round_vent(m, x: float) -> None:
         for k in range(8):
             m.box((0.0035, 0.032, 0.02), (0.018 * math.sin(k * math.pi / 4), 0.018 * math.cos(k * math.pi / 4), -0.002), "OF_satin",
                   "#6c707b", r=0.001, rot=(0, 24, -45 * k))
-        m.lathe([(0.0, 0.018), (0.006, 0.0172), (0.0095, 0.013), (0.0095, -0.01), (0, -0.01)], (0, 0, 0), "OF_satin", TRIM, seg=20, rot=(90, 0, 0))
+        m.lathe([(0.0, -0.01), (0.0095, -0.01), (0.0095, 0.013), (0.006, 0.0172), (0.0, 0.018)], (0, 0, 0), "OF_satin", TRIM, seg=20, rot=(90, 0, 0))
 
 
 def _flat_vent(m, x: float, y: float, z: float, width: float, height: float, tilt: float) -> None:
@@ -193,7 +193,7 @@ def _climate(m) -> None:
         m.extrude(_rounded(0.31, 0.074, 0.012), 0.02, (0, 0, -0.006), "OF_piano", "#101116", r=0.004, seg=3)
         for k, (label, color) in enumerate((("19,5°", "#7df3ff"), ("AUTO", "#f2f4ff"), ("21°", "#ffb45c"))):
             x = -0.105 + 0.105 * k
-            m.lathe([(0.0, 0.021), (0.0165, 0.021), (0.0185, 0.0195), (0.0195, 0.004), (0.0215, 0.003), (0.0215, 0.0)], (x, 0.007, 0.004), "OF_satin",
+            m.lathe([(0.0215, 0.0), (0.0215, 0.003), (0.0195, 0.004), (0.0185, 0.0195), (0.0165, 0.021), (0.0, 0.021)], (x, 0.007, 0.004), "OF_satin",
                     "#c2c6cf", seg=48, rot=(90, 0, 0), wave=lambda a, y: 1.0 + (0.022 if 0.0039 < y < 0.0196 and int(a * 48 / (2 * math.pi) + 0.5) % 2 else 0.0))
             m.cyl(0.0142, 0.001, (x, 0.007, 0.0255), "OF_piano", "#0c0e15", axis="z", bevel=0.0, seg=32)
             m.text(label, 0.0078, (x, 0.007, 0.0257), "OF_glow", color, depth=0.0003)

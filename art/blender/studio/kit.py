@@ -359,7 +359,10 @@ class Model:
         bm.normal_update()
         if thick <= 0.0:
             want = Vector(facing)
-            if sum(f.normal.dot(want) * f.calc_area() for f in bm.faces) < 0:
+            if want.length < 0.5:
+                # Tube ou volume fermé : la peau regarde dehors.
+                bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+            elif sum(f.normal.dot(want) * f.calc_area() for f in bm.faces) < 0:
                 bmesh.ops.reverse_faces(bm, faces=bm.faces)
         self.add(bm, mat, color, at, rot, sharp=55.0)
 

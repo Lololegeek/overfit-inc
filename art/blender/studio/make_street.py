@@ -490,7 +490,7 @@ def antenna(m) -> None:
                 m.tube([(x, level, -0.13 + 0.004 * k), (x, level, 0.13 - 0.004 * k)], 0.004, "OF_metal", "#b4b9bd", seg=6)
     with m.push((0, 1.15, 0.07), (-28, 14, 0)):
         dish = [(0.4 * t, 0.17 * t * t) for t in (k / 10 for k in range(11))]
-        m.lathe(dish + [(0.405, 0.176)] + [(r * 0.99, y - 0.008) for r, y in reversed(dish)], mat="OF_satin", color="#dedcd4", seg=44, rot=(90, 0, 0), sharp=60)
+        m.lathe([(r * 0.99, y - 0.008) for r, y in dish] + [(0.405, 0.176)] + list(reversed(dish)), mat="OF_satin", color="#dedcd4", seg=44, rot=(90, 0, 0), sharp=60)
         m.tube([(0, -0.36, 0.14), (0, -0.2, 0.34), (0, 0.0, 0.42)], 0.009, "OF_metal", GALVA, seg=8)
         m.cyl(0.028, 0.09, (0, 0, 0.42), "OF_satin", "#c9cbc8", axis="z", seg=18)
         m.box((0.1, 0.14, 0.06), (0, 0, -0.03), "OF_metal", "#7d8389", r=0.006)
