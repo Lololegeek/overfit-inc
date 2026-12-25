@@ -2,7 +2,8 @@ class_name VrPointers
 extends Node3D
 ## Ce que visent et touchent les mains libres : d'abord les écrans (du bout du
 ## doigt, ou de loin au rayon), puis les choses du monde (portes, lit, objets).
-## Pincer active ce qui est visé ; pincer dans le vide sert à se déplacer.
+## Pincer active ce qui est visé ; pincer dans le vide sert à se déplacer
+## (`VrHandTravel`).
 
 const REACH: float = 3.2
 const NEAR: float = 0.07
@@ -46,14 +47,17 @@ func advance(world: bool, delta: float) -> void:
 		_target[hand.side] = null
 		if not hand.pose.valid or (hand.busy != null and hand.busy != self):
 			if _locomotion.is_dragging(hand):
-				_locomotion.drag(hand)
+				_locomotion.drag(hand, delta)
 			_clear(hand)
 			continue
-		if _touch(hand, taken) or _point_screen(hand, taken, delta):
+		# La main qui marche à mains nues n'agit que sur ce qu'elle touche : viser
+		# une porte ou un écran de loin ne doit pas l'empêcher d'avancer.
+		var walker: bool = world and _locomotion.travel.is_walker(hand)
+		if _touch(hand, taken) or (not (walker and hand.busy == null) and _point_screen(hand, taken, delta)):
 			continue
 		_leave_screen(hand)
 		if world:
-			_point_world(hand)
+			_point_world(hand, walker)
 		else:
 			_rays[hand.side].put_away()
 
@@ -176,7 +180,7 @@ func _clear(hand: VrHand) -> void:
 
 # --- Monde ---------------------------------------------------------------------------
 
-func _point_world(hand: VrHand) -> void:
+func _point_world(hand: VrHand, only_near: bool) -> void:
 	var from: Vector3 = hand.aim_origin()
 	var close_prop: LooseProp = _grabber.near(hand)
 	if close_prop != null:
@@ -186,7 +190,7 @@ func _point_world(hand: VrHand) -> void:
 		return
 	var found: Interactable = _touching(hand)
 	var at: Vector3 = hand.pinch_point()
-	if found == null:
+	if found == null and not only_near:
 		var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(from, from + hand.aim_direction() * REACH, WORLD_MASK)
 		query.collide_with_areas = true
 		if _rig.player != null:

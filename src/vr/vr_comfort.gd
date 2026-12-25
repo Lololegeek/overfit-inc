@@ -1,7 +1,7 @@
 class_name VrComfort
 extends RefCounted
 ## Réglages de confort du casque : façon de tourner, force de l'anti-nausée,
-## main dominante. `changed` prévient ceux qui s'en servent.
+## main dominante, marche à mains nues. `changed` prévient ceux qui s'en servent.
 
 signal changed
 
@@ -23,6 +23,13 @@ var left_handed: bool = false:
 		left_handed = value
 		changed.emit()
 
+## À mains nues : vrai, la main de la montre sert de joystick ; faux, on ne se
+## déplace qu'en se téléportant.
+var hand_walk: bool = true:
+	set(value):
+		hand_walk = value
+		changed.emit()
+
 
 ## Degrés par cran de rotation.
 func snap_degrees() -> float:
@@ -35,10 +42,11 @@ func main_side() -> int:
 
 
 func to_dict() -> Dictionary:
-	return {"turning": int(turning), "shield": int(shield), "left_handed": left_handed}
+	return {"turning": int(turning), "shield": int(shield), "left_handed": left_handed, "hand_walk": hand_walk}
 
 
 func read(values: Dictionary) -> void:
 	turning = int(values.get("turning", turning)) as Turning
 	shield = int(values.get("shield", shield)) as Shield
 	left_handed = bool(values.get("left_handed", left_handed))
+	hand_walk = bool(values.get("hand_walk", hand_walk))

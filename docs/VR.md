@@ -31,8 +31,9 @@ Pour mettre à jour, installer le nouvel APK par-dessus : les sauvegardes resten
 
 | Action | Mains nues | Manettes |
 |---|---|---|
-| Se déplacer | Marcher dans la pièce, ou pincer en visant le sol puis relâcher | Stick gauche, ou stick droit vers l'avant pour viser le sol |
-| Tourner | Tourner la tête, ou pincer dans le vide et glisser de côté | Stick droit à gauche ou à droite |
+| Marcher | Marcher dans la pièce, ou pincer dans le vide avec la main de la montre et la pousser : c'est un joystick, plus loin on court | Stick gauche |
+| Se téléporter | Pincer avec l'autre main en visant le sol, tenir, puis relâcher | Stick droit vers l'avant, puis relâcher |
+| Tourner | Tourner la tête, ou pincer dans le vide avec l'autre main et la tirer de côté (insister pour enchaîner) | Stick droit à gauche ou à droite |
 | Prendre, lancer | Pincer ou serrer un objet, ouvrir la main en lançant | Gâchette ou poignée |
 | Écrans, boutons | Appuyer du doigt, ou viser et pincer | Doigt, ou viser et gâchette |
 | Heure, argent, objectif, menu | Regarder le dos de son poignet gauche (droit pour un gaucher) | Pareil, ou bouton menu |
@@ -41,7 +42,9 @@ La montre contient aussi « Jouer assis » (remonte les yeux à hauteur d'homme)
 
 ### Confort
 
-Menu → « Confort du casque » : tourner par crans de 30°, de 45° ou en continu, et la force de l'anti-nausée (aucune à forte). Elle assombrit les bords de la vue tant qu'on avance ou qu'on tourne au joystick ; en voiture, seule la rue s'assombrit, l'habitacle reste net. « Gaucher » échange les deux mains : la gauche vise et tourne, la droite marche et porte la montre (en voiture, les gâchettes ne changent pas : droite pour accélérer, gauche pour freiner). Les choix sont gardés d'une partie à l'autre.
+Menu → « Confort du casque » : tourner par crans de 30°, de 45° ou en continu, et la force de l'anti-nausée (aucune à forte). Elle assombrit les bords de la vue tant qu'on avance ou qu'on tourne au joystick ; en voiture, seule la rue s'assombrit, l'habitacle reste net. « Gaucher » échange les deux mains : la gauche vise et tourne, la droite marche et porte la montre (en voiture, les gâchettes ne changent pas : droite pour accélérer, gauche pour freiner). « Marcher sans manettes » permet de n'avoir que la téléportation, avec les deux mains. Les choix sont gardés d'une partie à l'autre.
+
+À mains nues, la main qui marche n'agit que sur ce qu'elle touche ; l'autre vise aussi de loin.
 
 ### L'établi
 
@@ -67,7 +70,7 @@ Il faut Godot 4.8 et ses modèles d'export, le SDK Android et Java 17. Le script
 - `openxr_action_map.tres` relie les manettes (Quest, Pico, Index, Vive, WMR, HP Reverb) aux actions du jeu ; il se refait avec `tools/make_action_map.gd`.
 - `src/vr/vr_game.tscn` est la scène principale de l'APK (et celle qu'ouvre `boot` sur PC). Elle lance le jeu normal dans un écran virtuel (`VrDisplay`) qui partage le même monde 3D ; l'interface s'affiche sur des écrans flottants (`VrScreen`).
 - `VrRig` porte le casque et les mains, et fait suivre le corps du joueur. `VrHandPose` lit les 26 articulations des doigts, ou les déduit de la manette.
-- `src/vr/bench/` branche les mains sur l'établi, `src/vr/move/` le déplacement et la voiture, `src/vr/ui/` les écrans, la montre et le clavier.
+- `src/vr/bench/` branche les mains sur l'établi, `src/vr/move/` le déplacement (`VrLocomotion`, et `VrHandTravel` pour le joystick invisible des mains nues) et la voiture, `src/vr/ui/` les écrans, la montre et le clavier.
 - `VrMode.active` signale la VR au reste du jeu, et `VrMode.comfort` donne ses réglages au menu pause ; c'est tout ce qu'il en sait.
 - `VrComfort` contient les réglages du casque (`VrComfortStore` les enregistre, `VrComfortPanel` les affiche dans le menu pause), `VrVignette` dessine l'anti-nausée.
 - `VrDetail` masque plus tôt les petits objets, et encore plus tôt quand on conduit. Pas d'ombres en temps réel ni de halo dans le casque : `VrShadows` pose une tache douce sous chaque chose qui touche le sol, en deux appels de dessin.

@@ -14,7 +14,7 @@
         "text": "Tout ce qu'il y a à faire est écrit à la craie. Regardez le tableau noir, au fond du garage.",
         "hint": "ZQSD pour marcher, la souris pour regarder",
         "touch_hint": "Joystick gauche pour marcher, glissez à droite pour regarder",
-        "hand_hint": "Marchez pour de vrai, ou pincez en visant le sol pour y aller",
+        "hand_hint": "Pincez avec la main de la montre et poussez-la : elle devient un joystick",
         "target": "board",
         "done": "looked_at_board",
         "board": "Lire ce tableau"

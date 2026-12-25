@@ -8,6 +8,7 @@ signal back_pressed
 const TURNING: StringName = &"turning"
 const SHIELD: StringName = &"shield"
 const HANDED: StringName = &"handed"
+const HAND_WALK: StringName = &"hand_walk"
 const WIDTH: float = 720.0
 const BUTTON_HEIGHT: int = 58
 
@@ -24,7 +25,9 @@ func _init(comfort: VrComfort) -> void:
 	var rows: VBoxContainer = OsStyle.column(12)
 	add_child(rows)
 	rows.add_child(UiKit.label("Confort du casque", 30, UiKit.TEXT, UiKit.FONT_BLACK))
-	_add_choice(rows, TURNING, "Tourner au joystick", "Par crans : le plus doux pour l'estomac.",
+	_add_choice(rows, HAND_WALK, "Marcher sans manettes", "Pincez avec la main de la montre et poussez : c'est un joystick. L'autre main tourne ou téléporte.",
+			["Joystick invisible", "Téléportation seule"])
+	_add_choice(rows, TURNING, "Tourner", "Par crans : le plus doux pour l'estomac.",
 			["Crans de 30°", "Crans de 45°", "En continu"])
 	_add_choice(rows, SHIELD, "Anti-nausée", "Assombrit les bords de la vue quand on glisse ou qu'on roule.",
 			["Aucun", "Léger", "Moyen", "Fort"])
@@ -47,6 +50,8 @@ func choose(key: StringName, index: int) -> void:
 			_comfort.shield = index as VrComfort.Shield
 		HANDED:
 			_comfort.left_handed = index == 0
+		HAND_WALK:
+			_comfort.hand_walk = index == 0
 
 
 func _add_choice(rows: VBoxContainer, key: StringName, title: String, why: String, labels: Array[String]) -> void:
@@ -69,6 +74,7 @@ func _add_choice(rows: VBoxContainer, key: StringName, title: String, why: Strin
 func _sync() -> void:
 	var chosen: Dictionary[StringName, int] = {
 		TURNING: _comfort.turning, SHIELD: _comfort.shield, HANDED: 0 if _comfort.left_handed else 1,
+		HAND_WALK: 0 if _comfort.hand_walk else 1,
 	}
 	for key: StringName in _choices:
 		for index: int in _choices[key].size():

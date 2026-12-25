@@ -42,6 +42,7 @@ func after_each() -> void:
 	get_tree().paused = false
 	for action: StringName in VrLocomotion.MOVES:
 		Input.action_release(action)
+	Input.action_release(InputActions.SPRINT)
 
 
 ## Point du monde dans le repère du casque (la pièce du joueur).
@@ -148,6 +149,103 @@ func test_teleporting_moves_the_player_under_the_head() -> void:
 	await wait_physics_frames(3)
 	assert_almost_eq(Vector2(_player.global_position.x, _player.global_position.z), Vector2(goal.x, goal.z), Vector2.ONE * 0.05)
 	assert_almost_eq(Vector2(_vr.rig.head.global_position.x, _vr.rig.head.global_position.z), Vector2(goal.x, goal.z), Vector2.ONE * 0.05)
+
+
+# --- Se déplacer à mains nues ---------------------------------------------------------
+
+## Pince dans le vide en `at` (repère du casque), puis amène la main `by` plus loin.
+func _pull(side: int, at: Vector3, by: Vector3, ahead: Vector3 = Vector3.FORWARD) -> void:
+	_headset.pinch[side] = 0.0
+	_headset.reach(side, at, ahead)
+	await wait_process_frames(2)
+	_headset.pinch[side] = 1.0
+	_headset.reach(side, at, ahead)
+	await wait_process_frames(2)
+	_headset.reach(side, at + by, ahead)
+	await wait_process_frames(20)
+
+
+func _let_go(side: int, at: Vector3) -> void:
+	_headset.pinch[side] = 0.0
+	_headset.reach(side, at)
+	await wait_seconds(0.4)
+
+
+func test_pushing_the_watch_hand_walks() -> void:
+	var hand: Vector3 = Vector3(-0.2, 1.15, -0.35)
+	var before: Vector3 = _player.global_position
+	await _pull(0, hand, Vector3(0, 0, -0.12))
+	assert_eq(_vr.locomotion.travel.modes[0], VrHandTravel.Mode.WALK)
+	assert_gt(Input.get_action_strength(InputActions.MOVE_FORWARD), 0.9, "pleine marche")
+	assert_false(Input.is_action_pressed(InputActions.SPRINT))
+	assert_true(_vr.locomotion.travel.views[0].visible, "on voit le joystick")
+	var moved: Vector3 = _player.global_position - before
+	assert_lt(moved.z, -0.05, "on avance")
+	assert_almost_eq(moved.x, 0.0, 0.05)
+	_headset.reach(0, hand + Vector3(0, 0, -0.2))
+	await wait_process_frames(20)
+	assert_true(Input.is_action_pressed(InputActions.SPRINT), "plus loin, on court")
+	await _let_go(0, hand)
+	assert_eq(Input.get_action_strength(InputActions.MOVE_FORWARD), 0.0, "on s'arrête en ouvrant la main")
+	assert_false(Input.is_action_pressed(InputActions.SPRINT))
+	assert_false(_vr.locomotion.travel.views[0].visible)
+
+
+func test_looking_aside_does_not_bend_the_walk() -> void:
+	await _pull(0, Vector3(-0.2, 1.15, -0.35), Vector3(0, 0, -0.12))
+	_headset.look(Vector3(0, 1.65, 0), deg_to_rad(60.0))
+	await wait_physics_frames(3)
+	var before: Vector3 = _player.global_position
+	await wait_physics_frames(10)
+	var way: Vector3 = _player.global_position - before
+	assert_lt(way.z, -0.05, "toujours vers où la main pousse")
+	assert_lt(absf(way.x), absf(way.z) * 0.35)
+	await _let_go(0, Vector3(-0.2, 1.15, -0.35))
+
+
+func test_a_blink_of_the_tracking_does_not_stop_the_walk() -> void:
+	var hand: Vector3 = Vector3(-0.2, 1.15, -0.35)
+	await _pull(0, hand, Vector3(0, 0, -0.12))
+	_headset.pinch[0] = 0.0
+	_headset.reach(0, hand + Vector3(0, 0, -0.12))
+	await wait_process_frames(2)
+	assert_gt(Input.get_action_strength(InputActions.MOVE_FORWARD), 0.9)
+	_headset.lose(0)
+	await wait_seconds(0.4)
+	assert_eq(Input.get_action_strength(InputActions.MOVE_FORWARD), 0.0, "main perdue : on s'arrête")
+
+
+func test_pulling_the_other_hand_aside_turns_once() -> void:
+	# Main vers le sol : avant, viser le sol empêchait de tourner.
+	var before: float = _vr.rig.yaw()
+	var hand: Vector3 = Vector3(0.2, 1.15, -0.35)
+	await _pull(1, hand, Vector3(0.1, 0, 0), Vector3(0, -0.5, -1).normalized())
+	assert_eq(_vr.locomotion.travel.modes[1], VrHandTravel.Mode.TURN)
+	assert_almost_eq(rad_to_deg(angle_difference(before, _vr.rig.yaw())), -30.0, 1.0, "un seul cran, vers la droite")
+	assert_eq(_vr.locomotion.arcs[1].landing, Vector3.INF, "pas de téléportation en même temps")
+	await _let_go(1, hand)
+
+
+func test_the_other_hand_teleports_when_held_on_the_floor() -> void:
+	var before: Vector3 = _player.global_position
+	var hand: Vector3 = Vector3(0.2, 0.95, -0.3)
+	await _pull(1, hand, Vector3.ZERO, Vector3(0, -1, -0.5).normalized())
+	await wait_seconds(0.4)
+	assert_eq(_vr.locomotion.travel.modes[1], VrHandTravel.Mode.TELEPORT)
+	var goal: Vector3 = _vr.locomotion.arcs[1].landing
+	assert_ne(goal, Vector3.INF)
+	_headset.pinch[1] = 0.0
+	_headset.reach(1, hand, Vector3(0, -1, -0.5).normalized())
+	await wait_physics_frames(4)
+	assert_gt(_player.global_position.distance_to(before), 0.2)
+
+
+func test_walking_by_hand_can_be_turned_off() -> void:
+	_vr.comfort.hand_walk = false
+	await _pull(0, Vector3(-0.2, 1.15, -0.35), Vector3(0, 0, -0.12))
+	assert_eq(Input.get_action_strength(InputActions.MOVE_FORWARD), 0.0)
+	assert_ne(_vr.locomotion.travel.modes[0], VrHandTravel.Mode.WALK)
+	await _let_go(0, Vector3(-0.2, 1.15, -0.35))
 
 
 func test_a_seated_player_sees_from_standing_height() -> void:

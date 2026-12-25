@@ -2,7 +2,7 @@
 
 Document de passation : il permet à un agent (ou un humain) qui reprend le projet sur une autre machine de continuer sans rien re-découvrir. À mettre à jour à chaque fin de session de travail.
 
-Dernière mise à jour : 24/12/2026 au soir (modèles 3D refaits, établi, version Quest 3S : voir la fin de la section 4 ; avant cela, grosse mise à jour vers la 1.0 : robots, agents IA, assistant IA et gadgets IA vendus au public, objets à attraper ; nuit du 23 au 24 : parties complètes jouées par un bot, écrans de fin, notifications, vitrine et écran de bord du garage, saison 9). Tout est sur `main` et **publié** : la CI refonctionne depuis le 24/12 (le blocage de facturation du compte GitHub est levé), chaque push redonne une release (v0.227.0 et suivantes).
+Dernière mise à jour : 25/12/2026 (modèles 3D refaits, établi, version Quest 3S : voir la fin de la section 4 ; avant cela, grosse mise à jour vers la 1.0 : robots, agents IA, assistant IA et gadgets IA vendus au public, objets à attraper ; nuit du 23 au 24 : parties complètes jouées par un bot, écrans de fin, notifications, vitrine et écran de bord du garage, saison 9). Tout est sur `main` et **publié** : la CI refonctionne depuis le 24/12 (le blocage de facturation du compte GitHub est levé), chaque push redonne une release (v0.227.0 et suivantes).
 
 ## 1. Le jeu en bref
 
@@ -472,6 +472,10 @@ Demande de Loévan : un vrai tutoriel prologue comme dans les vrais jeux, le tod
   - menu « Confort du casque » (`VrComfort`, `VrComfortPanel`) : rotation par crans ou en continu, force de l'anti-nausée (`VrVignette`), mode gaucher (`VrRig.main_hand()`) ;
   - ombres de contact (`VrShadows`) : une tache douce sous ce qui touche le sol, en deux appels de dessin ;
   - conduite allégée (`VrDetail.set_driving`) : d'environ 740 à 545 appels de dessin au départ de la rue, mesurés sans casque. Coudre les façades en un maillage a été essayé et abandonné : peu d'appels gagnés, et les niveaux de détail perdus.
+- **Déplacement à mains nues** (`VrHandTravel`, `VrAirStick`), refait après un premier essai jugé désagréable au casque :
+  - la main de la montre, pincée dans le vide, est un joystick invisible (marche, course plus loin) ; elle n'agit plus que sur ce qu'elle touche ;
+  - l'autre main tourne si on la tire de côté, ou téléporte si on la tient vers le sol ; le premier geste reconnu décide ;
+  - réglage « Marcher sans manettes » dans le confort ; distances et délais à affiner au casque (constantes en tête des deux fichiers).
 - Pas vérifié : la fluidité, le dosage de l'anti-nausée et la prise du levier dans un vrai casque.
 
 ## 5. Tâche en cours

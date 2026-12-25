@@ -92,6 +92,7 @@ func _apply_comfort() -> void:
 	rig.vignette.shield = comfort.shield
 	locomotion.smooth = comfort.turning == VrComfort.Turning.SMOOTH
 	locomotion.snap_degrees = comfort.snap_degrees()
+	locomotion.travel.walking_hand = comfort.hand_walk
 
 
 func recenter() -> void:

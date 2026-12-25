@@ -3,11 +3,11 @@ extends Node3D
 ## La trajectoire de téléportation : une courbe de points lancée depuis la main
 ## et un anneau au sol, vert si l'on peut s'y tenir.
 
-const STEPS: int = 28
+const STEPS: int = 34
 const STEP_SECONDS: float = 0.045
-const SPEED: float = 7.0
+const SPEED: float = 8.5
 const FALL: float = 9.8
-const MAX_FLAT: float = 7.0
+const MAX_FLAT: float = 10.0
 const WALL: int = 1
 const GOOD: Color = Color(0.35, 0.95, 0.75)
 const BAD: Color = Color(1.0, 0.4, 0.45)
