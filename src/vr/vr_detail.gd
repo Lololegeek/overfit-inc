@@ -14,6 +14,13 @@ const MARGIN: float = 1.5
 ## intérieurs des boutiques s'effacent plus tôt derrière leurs vitrines.
 const SWITCH_SCALE: float = 0.6
 const SWITCHES_UNDER: float = 60.0
+## Au volant, tout défile : les distances raccourcissent encore, et surtout
+## celles des intérieurs des boutiques, qu'on n'aperçoit qu'en passant devant.
+const DRIVING_SCALE: float = 0.6
+const DRIVING_INSIDE: float = 0.55
+const DRIVING_UNDER: float = 100.0
+const INTERIOR: StringName = &"Interior"
+const ON_FOOT_META: StringName = &"on_foot_range"
 
 
 static func lighten(zone: Node) -> int:
@@ -22,6 +29,33 @@ static func lighten(zone: Node) -> int:
 		if _limit(node as GeometryInstance3D):
 			touched += 1
 	return touched
+
+
+## Allège encore la zone tant qu'on conduit, puis remet les distances à pied.
+static func set_driving(zone: Node, driving: bool) -> void:
+	var inside: Array[Node] = []
+	for interior: Node in zone.find_children(INTERIOR, "Node3D", true, false):
+		inside.append_array(interior.find_children("*", "GeometryInstance3D", true, false))
+	var hidden: Dictionary[Node, bool] = {}
+	for node: Node in inside:
+		hidden[node] = true
+	for node: Node in zone.find_children("*", "GeometryInstance3D", true, false):
+		var item: GeometryInstance3D = node as GeometryInstance3D
+		if not driving:
+			if item.has_meta(ON_FOOT_META):
+				var before: Vector2 = item.get_meta(ON_FOOT_META)
+				item.visibility_range_begin = before.x
+				item.visibility_range_end = before.y
+				item.remove_meta(ON_FOOT_META)
+			continue
+		if item.has_meta(ON_FOOT_META) or (item.visibility_range_end <= 0.0 and item.visibility_range_begin <= 0.0):
+			continue
+		var factor: float = DRIVING_INSIDE if hidden.has(item) else DRIVING_SCALE
+		item.set_meta(ON_FOOT_META, Vector2(item.visibility_range_begin, item.visibility_range_end))
+		# Une version de près et sa version lointaine se relaient au même endroit.
+		item.visibility_range_begin *= factor
+		if item.visibility_range_end <= DRIVING_UNDER:
+			item.visibility_range_end *= factor
 
 
 static func _limit(item: GeometryInstance3D) -> bool:

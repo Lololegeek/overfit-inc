@@ -55,10 +55,16 @@ static func _shell(root: Node3D, building: BuildingDef, layout: FacadeLayout) ->
 	# Toit derrière un petit acrotère, et plafond du rez-de-chaussée.
 	SceneKit.surface_block(shell, inner, Vector3(0, layout.top() - 0.45, 0), SLAB_SURFACE)
 	if layout.floors() > 1:
-		SceneKit.surface_block(shell, inner, Vector3(0, layout.ground_ceiling() + 0.15, 0), &"painted_plaster")
+		_only_near(SceneKit.surface_block(shell, inner, Vector3(0, layout.ground_ceiling() + 0.15, 0), &"painted_plaster"))
 	if layout.has_open_door():
-		SceneKit.surface_block(shell, Vector3(inner.x, 0.06, inner.z), Vector3(0, 0.03, 0), building.inside.ground,
-				Color.WHITE, false)
+		_only_near(SceneKit.surface_block(shell, Vector3(inner.x, 0.06, inner.z), Vector3(0, 0.03, 0), building.inside.ground,
+				Color.WHITE, false))
+
+
+## Plafond et sol du rez-de-chaussée : ils s'effacent avec le reste de l'intérieur.
+static func _only_near(slab: MeshInstance3D) -> void:
+	slab.visibility_range_end = InteriorShell.DRAW_DISTANCE
+	slab.visibility_range_end_margin = InteriorShell.DRAW_MARGIN
 
 
 ## Fenêtres, vitrines, encadrements, stores et corniche : une rangée MultiMesh

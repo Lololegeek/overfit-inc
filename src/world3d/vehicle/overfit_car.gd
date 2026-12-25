@@ -167,8 +167,7 @@ func _show_view() -> void:
 		add_child(_driver_view)
 	if _driver_view != null:
 		_driver_view.set_shown(from_inside)
-	if _body != null:
-		_body.visible = not from_inside
+	show_shell(not from_inside)
 	if driving and not inside:
 		camera.make_current()
 	elif camera.is_current():
@@ -196,9 +195,16 @@ func set_dents(count: int) -> void:
 		_body.scale.y = maxf(MIN_BODY_SCALE, 1.0 - DENT_SQUASH * float(dents))
 
 
-## La carrosserie, que la VR remplace par un habitacle quand on est dedans.
 func body() -> Node3D:
 	return _body
+
+
+## Carrosserie et roues : l'habitacle les remplace quand on est dedans.
+func show_shell(shown: bool) -> void:
+	if _body != null:
+		_body.visible = shown
+	for wheel: Node3D in _wheels:
+		wheel.visible = shown
 
 
 func honk() -> void:

@@ -61,7 +61,8 @@ func enter(vehicle: OverfitCar) -> void:
 		_build_cabin()
 	_cabin.visible = true
 	_cabin.reparent(car, false)
-	car.body().visible = false
+	car.show_shell(false)
+	VrDetail.set_driving(car.get_parent(), true)
 	_rig.sit(_cabin.seat, true)
 	_rig.blackout.blink()
 
@@ -78,7 +79,8 @@ func leave() -> void:
 	_steer(0.0, 0.0)
 	if is_instance_valid(car):
 		car.crashed.disconnect(_on_crashed)
-		car.body().visible = true
+		car.show_shell(true)
+		VrDetail.set_driving(car.get_parent(), false)
 		_cabin.reparent(self, false)
 		_cabin.visible = false
 	car = null
@@ -265,7 +267,7 @@ func _angle_on_wheel(at: Vector3) -> float:
 func _build_cabin() -> void:
 	_cabin = CarCabin.create(car.paint())
 	add_child(_cabin)
-	_leave = VrPushButton.create("DESCENDRE", Color(1.0, 0.7, 0.2), 0.024)
+	_leave = VrPushButton.create("SORTIR", Color(1.0, 0.7, 0.2), 0.024)
 	_leave.pressed.connect(func() -> void: _send(InputActions.INTERACT))
 	_leave.lay_label()
 	_leave.position = Vector3(0.137, 0.843, 0.378)

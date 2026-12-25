@@ -355,11 +355,13 @@ func test_driving_with_the_wheel_and_the_lever() -> void:
 	var world: WorldController = _main.get_node("World") as WorldController
 	world.go_to_street_from(world.zones.data.street.find_kind(&"site")[0])
 	await wait_physics_frames(5)
+	var ranges: float = _farthest_interior(world)
 	world.start_driving()
 	await wait_process_frames(3)
 	assert_true(_vr.drive.is_driving())
 	var car: OverfitCar = world.car()
 	assert_false(car.body().visible, "on voit l'habitacle")
+	assert_lt(_farthest_interior(world), ranges * 0.7, "au volant, les intérieurs s'effacent plus tôt")
 	var eyes: Vector3 = car.to_local(_vr.rig.head.global_position)
 	assert_almost_eq(eyes, CarCabin.EYES, Vector3.ONE * 0.05)
 	assert_gt((-_vr.rig.head.global_basis.z).dot(car.global_basis.z), 0.98, "on regarde devant")
@@ -378,7 +380,16 @@ func test_driving_with_the_wheel_and_the_lever() -> void:
 	await wait_process_frames(3)
 	assert_false(_vr.drive.is_driving())
 	assert_true(car.body().visible)
+	assert_almost_eq(_farthest_interior(world), ranges, 0.01, "et reviennent à pied")
 	assert_false(_vr.rig.is_seated())
+
+
+func _farthest_interior(world: WorldController) -> float:
+	var farthest: float = 0.0
+	for interior: Node in world.zones.street().find_children("Interior", "Node3D", true, false):
+		for item: Node in interior.find_children("*", "MeshInstance3D", true, false):
+			farthest = maxf(farthest, (item as MeshInstance3D).visibility_range_end)
+	return farthest
 
 
 func _hold_lever(car: OverfitCar, push: float) -> void:

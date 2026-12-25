@@ -86,11 +86,24 @@ static func _ground(root: Node3D, street: StreetDef) -> void:
 	for side: float in [-1.0, 1.0]:
 		SceneKit.block(ground, Vector3(length, 0.022, EDGE_LINE_WIDTH),
 				Vector3(0, 0.018, side * (street.road_width * 0.5 - EDGE_LINE_INSET)), LINE_COLOR, false, 0.0)
-	var x: float = -length * 0.5 + DASH_GAP
-	while x < length * 0.5 - DASH_LENGTH:
-		SceneKit.block(ground, Vector3(DASH_LENGTH, 0.025, 0.18), Vector3(x + DASH_LENGTH * 0.5, 0.02, 0),
-				LINE_COLOR, false, 0.2)
-		x += DASH_LENGTH + DASH_GAP
+	_dashes(ground, length)
+
+
+## Pointillés du milieu de la route : une seule MultiMesh pour toute la rue.
+static func _dashes(ground: Node3D, length: float) -> void:
+	var step: float = DASH_LENGTH + DASH_GAP
+	var line: MultiMesh = MultiMesh.new()
+	line.transform_format = MultiMesh.TRANSFORM_3D
+	line.mesh = MeshCache.mesh(&"box", Vector3(DASH_LENGTH, 0.025, 0.18))
+	line.instance_count = ceili((length - DASH_GAP - DASH_LENGTH) / step)
+	for index: int in line.instance_count:
+		var x: float = -length * 0.5 + DASH_GAP + step * float(index) + DASH_LENGTH * 0.5
+		line.set_instance_transform(index, Transform3D(Basis.IDENTITY, Vector3(x, 0.02, 0)))
+	var dashes: MultiMeshInstance3D = MultiMeshInstance3D.new()
+	dashes.name = "Dashes"
+	dashes.multimesh = line
+	dashes.material_override = MeshCache.material(LINE_COLOR, 0.2)
+	ground.add_child(dashes)
 
 
 ## Longueur dessinée de la chaussée : jusqu'au trottoir des immeubles du bout.

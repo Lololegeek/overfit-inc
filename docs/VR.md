@@ -36,7 +36,7 @@ S'approcher suffit. On pince une pièce, on l'approche de son emplacement (elle 
 
 ### La voiture
 
-On conduit de la place du conducteur, dans un habitacle complet. Mains sur le volant pour tourner (elles se referment sur la jante), levier pour choisir l'allure : vers l'avant on avance, au milieu on s'arrête, vers l'arrière on recule. Il reste où on le laisse, on peut donc rouler les deux mains sur le volant ; freiner (gâchette gauche), un choc ou lâcher toutes les commandes quatre secondes le ramène au point mort. Appuyer au centre du volant pour klaxonner, bouton DESCENDRE pour sortir.
+On conduit de la place du conducteur, dans un habitacle complet. Mains sur le volant pour tourner (elles se referment sur la jante), levier pour choisir l'allure : vers l'avant on avance, au milieu on s'arrête, vers l'arrière on recule. Il reste où on le laisse, on peut donc rouler les deux mains sur le volant ; freiner (gâchette gauche), un choc ou lâcher toutes les commandes quatre secondes le ramène au point mort. Appuyer au centre du volant pour klaxonner, bouton SORTIR pour descendre.
 
 ## Fabriquer l'APK
 
@@ -55,5 +55,5 @@ Il faut Godot 4.8 et ses modèles d'export, le SDK Android et Java 17. Le script
 - `src/vr/bench/` branche les mains sur l'établi, `src/vr/move/` le déplacement et la voiture, `src/vr/ui/` les écrans, la montre et le clavier.
 - `VrMode.active` signale la VR au reste du jeu, et `VrMode.comfort` donne ses réglages au menu pause ; c'est tout ce qu'il en sait.
 - `VrComfort` contient les réglages du casque (`VrComfortStore` les enregistre, `VrComfortPanel` les affiche dans le menu pause), `VrVignette` dessine l'anti-nausée.
-- `VrDetail` masque plus tôt les petits objets. Pas d'ombres en temps réel ni de halo dans le casque.
+- `VrDetail` masque plus tôt les petits objets, et encore plus tôt quand on conduit. Pas d'ombres en temps réel ni de halo dans le casque.
 - Tests : `tests/vr/`, avec un faux casque (`FakeHeadset`) qui joue de vraies séquences, dont le montage complet d'un PC à deux mains.
