@@ -162,6 +162,7 @@ func _welcome(scene: Node) -> void:
 	bench.attach(_world.bench)
 	_world.zones.built.connect(_lighten)
 	_lighten(scene)
+	_shade(_world.zones.garage())
 	if display.hud() != null:
 		display.hud().use_headset_layout()
 	var session: GameSession = scene.get_node("GameSession") as GameSession
@@ -178,6 +179,13 @@ func _lighten(zone: Node) -> void:
 	await get_tree().process_frame
 	if is_instance_valid(zone) and VrMode.active:
 		VrDetail.lighten(zone)
+		if zone != _world.get_parent():
+			_shade(zone)
+
+
+## Taches d'ombre sous les choses : les ombres en temps réel sont trop chères.
+func _shade(zone: Node3D) -> void:
+	VrShadows.cast(zone)
 
 
 func _has_player() -> bool:

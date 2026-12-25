@@ -55,5 +55,5 @@ Il faut Godot 4.8 et ses modèles d'export, le SDK Android et Java 17. Le script
 - `src/vr/bench/` branche les mains sur l'établi, `src/vr/move/` le déplacement et la voiture, `src/vr/ui/` les écrans, la montre et le clavier.
 - `VrMode.active` signale la VR au reste du jeu, et `VrMode.comfort` donne ses réglages au menu pause ; c'est tout ce qu'il en sait.
 - `VrComfort` contient les réglages du casque (`VrComfortStore` les enregistre, `VrComfortPanel` les affiche dans le menu pause), `VrVignette` dessine l'anti-nausée.
-- `VrDetail` masque plus tôt les petits objets, et encore plus tôt quand on conduit. Pas d'ombres en temps réel ni de halo dans le casque.
+- `VrDetail` masque plus tôt les petits objets, et encore plus tôt quand on conduit. Pas d'ombres en temps réel ni de halo dans le casque : `VrShadows` pose une tache douce sous chaque chose qui touche le sol, en deux appels de dessin.
 - Tests : `tests/vr/`, avec un faux casque (`FakeHeadset`) qui joue de vraies séquences, dont le montage complet d'un PC à deux mains.

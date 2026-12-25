@@ -26,6 +26,10 @@ func setup(world_data: WorldData, garage: Node3D) -> void:
 	_garage = garage
 
 
+func garage() -> Node3D:
+	return _garage
+
+
 static func office_zone(site_id: StringName) -> StringName:
 	return StringName(OFFICE_PREFIX + String(site_id))
 

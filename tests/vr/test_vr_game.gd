@@ -349,6 +349,22 @@ func test_turning_the_case_by_hand() -> void:
 	assert_almost_eq(slot.global_basis.get_rotation_quaternion().angle_to(before.get_rotation_quaternion()), 0.5, 0.01)
 
 
+# --- Ombres ------------------------------------------------------------------------------
+
+func test_things_on_the_floor_have_a_contact_shadow() -> void:
+	var garage: Node3D = (_main.get_node("World") as WorldController).zones.garage()
+	var shadows: VrShadows = garage.get_node("ContactShadows") as VrShadows
+	assert_gt(shadows.still_count(), 8, "les meubles")
+	var before: int = shadows.moving_count()
+	assert_gt(before, 0, "les objets libres")
+	var ball: LooseProp = garage.find_children("*", "LooseProp", true, false)[0] as LooseProp
+	ball.freeze = true
+	ball.global_position += Vector3.UP * 5.0
+	await wait_physics_frames(2)
+	await wait_process_frames(2)
+	assert_eq(shadows.moving_count(), before - 1, "l'ombre s'efface quand l'objet monte")
+
+
 # --- Voiture -----------------------------------------------------------------------------
 
 func test_driving_with_the_wheel_and_the_lever() -> void:

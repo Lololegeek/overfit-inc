@@ -466,10 +466,16 @@ Demande de Loévan : un vrai tutoriel prologue comme dans les vrais jeux, le tod
 - **Au volant** (`src/world3d/vehicle/`) : on conduit depuis le siège. `CarCabin` (habitacle, volant, levier, compteurs à aiguilles) sert à la fois à l'écran (`DriverView` : regard à la souris ou au doigt, tête qui bouge, `CarMirror` : rétroviseur réel sur ordinateur, `DriverBody` : mains, manches, jambes) et au casque (`VrDrive`). V, ou le bouton « Vue », repasse derrière la voiture.
 - **Habitacle remodelé** (`make_car.py`) : surfaces courbes subdivisées (`Model.sheet`, `Model.pad`), coutures (`Model.stitches`), ombrage calculé sur tout l'intérieur (`shade_reach`). Matières ajoutées à `PropMaterials` : `vinyl`, `nappa`, `cloth`, `piano`.
 - **Mains gantées** (`make_hands.py`, `VrHandSkin`) : une seule peau et un os par articulation, dans tout le mode casque. `RimGrip` referme la main sur la jante.
+- **Confort du casque** :
+  - levier qui garde l'allure (`CruiseLever`), pour rouler les deux mains sur le volant ;
+  - menu « Confort du casque » (`VrComfort`, `VrComfortPanel`) : rotation par crans ou en continu, force de l'anti-nausée (`VrVignette`), mode gaucher (`VrRig.main_hand()`) ;
+  - ombres de contact (`VrShadows`) : une tache douce sous ce qui touche le sol, en deux appels de dessin ;
+  - conduite allégée (`VrDetail.set_driving`) : d'environ 740 à 545 appels de dessin au départ de la rue, mesurés sans casque. Coudre les façades en un maillage a été essayé et abandonné : peu d'appels gagnés, et les niveaux de détail perdus.
+- Pas vérifié : la fluidité, le dosage de l'anti-nausée et la prise du levier dans un vrai casque.
 
 ## 5. Tâche en cours
 
-Essayer l'APK Quest dans un vrai casque (`docs/VR.md`) et régler ce qui gêne : hauteur des écrans, sensibilité du pincement (`VrGesture`), force des lancers, cadence dans la rue (`VrDetail`).
+Essayer l'APK Quest dans un vrai casque (`docs/VR.md`) et régler ce qui gêne : hauteur des écrans, sensibilité du pincement (`VrGesture`), force des lancers, cadence dans la rue et au volant (`VrDetail`), force de l'anti-nausée (`VrVignette`), course du levier (`VrDrive`).
 
 Publier la grosse mise à jour du 23/12 dès que GitHub Actions remarche (facturation du compte à régler par le propriétaire). Pour la sortir en 1.0.0, ajouter le footer `Release-As: 1.0.0` au commit voulu (voir `docs/VERSIONING.md`). Points à vérifier en jouant :
 
