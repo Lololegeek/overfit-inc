@@ -1,8 +1,8 @@
 class_name VrDrive
 extends Node3D
 ## Au volant, dans le casque : un vrai habitacle, un volant qu'on empoigne, un
-## levier qu'on pousse pour avancer et qu'on tire pour reculer. Les gâchettes et
-## les joysticks des manettes marchent aussi.
+## levier qui règle l'allure et y reste (`CruiseLever`), pour garder les deux
+## mains sur le volant. Les gâchettes et les joysticks marchent aussi.
 
 const RIM_REACH: float = 0.09
 ## Une main qui s'éloigne à ce point de la jante l'a lâchée.
@@ -10,13 +10,19 @@ const RIM_LOST: float = 0.24
 const MAX_TURN: float = 2.3
 ## Le volant lâché revient au centre (radians par seconde).
 const RETURN_SPEED: float = 4.0
-const LEVER_TRAVEL: float = 0.09
+## Course de la main pour un levier à fond : le pommeau suit les doigts.
+const LEVER_TRAVEL: float = 0.07
+const KNOB: Vector3 = Vector3(0, 0.17, 0)
 const LEVER_REACH: float = 0.12
 const HUB_RADIUS: float = 0.05
+## Plus aucune main sur les commandes : le levier revient au point mort.
+const HANDS_OFF: float = 4.0
+## Joystick ou frein : au-delà, il commande à la place du levier.
+const OVERRIDE: float = 0.15
 
 var car: OverfitCar = null
 var turn: float = 0.0
-var throttle: float = 0.0
+var lever: CruiseLever = CruiseLever.new()
 var _rig: VrRig
 var _canvas: SubViewport
 ## Construit la première fois qu'on prend le volant.
@@ -28,6 +34,8 @@ var _place: Dictionary[int, float] = {}
 var _worn: Array[VrHandPose] = [VrHandPose.new(0), VrHandPose.new(1)]
 var _lever_hand: VrHand = null
 var _lever_start: float = 0.0
+var _hands_off: float = 0.0
+var _speed_label: Label3D
 var _honking: bool = false
 
 
@@ -44,7 +52,9 @@ func is_driving() -> bool:
 func enter(vehicle: OverfitCar) -> void:
 	car = vehicle
 	turn = 0.0
-	throttle = 0.0
+	lever.reset()
+	_hands_off = 0.0
+	car.crashed.connect(_on_crashed)
 	if _cabin == null:
 		_build_cabin()
 	_cabin.visible = true
@@ -65,6 +75,7 @@ func leave() -> void:
 	_lever_hand = null
 	_steer(0.0, 0.0)
 	if is_instance_valid(car):
+		car.crashed.disconnect(_on_crashed)
 		car.body().visible = true
 		_cabin.reparent(self, false)
 		_cabin.visible = false
@@ -93,13 +104,47 @@ func advance(delta: float) -> void:
 	else:
 		turn = move_toward(turn, 0.0, RETURN_SPEED * delta)
 	_cabin.turn_wheel(turn)
-	_cabin.set_lever(throttle)
+	_cabin.set_lever(lever.position)
+	_show_lever_speed()
 	_dress_hands()
+	_hands_off = 0.0 if holding > 0 or _lever_hand != null else _hands_off + delta
+	if _hands_off > HANDS_OFF:
+		lever.reset()
 	var stick: Vector2 = _rig.left.stick()
-	var pedal: float = _rig.right.trigger() - _rig.left.trigger() if not _rig.right.is_bare() else 0.0
-	_steer(clampf(-turn / (MAX_TURN * 0.85) + stick.x, -1.0, 1.0), clampf(throttle + pedal + stick.y, -1.0, 1.0))
+	_steer(clampf(-turn / (MAX_TURN * 0.85) + stick.x, -1.0, 1.0), _pedal(stick.y))
 	_press_things()
 	_cabin.show_speed(car.kmh(), delta)
+
+
+## Le pied : gâchette droite pour accélérer, gauche pour freiner, ou joystick.
+## Sinon, le levier tient l'allure ; freiner le ramène au point mort.
+func _pedal(stick: float) -> float:
+	var pushed: float = stick
+	if not _rig.right.is_bare():
+		pushed += _rig.right.trigger() if not _is_working(_rig.right) else 0.0
+	if not _rig.left.is_bare():
+		pushed -= _rig.left.trigger() if not _is_working(_rig.left) else 0.0
+	if pushed < -OVERRIDE and _lever_hand == null:
+		lever.reset()
+	if absf(pushed) > OVERRIDE:
+		return clampf(pushed, -1.0, 1.0)
+	return lever.pedal(car.physics.speed)
+
+
+## La gâchette sert aussi à pincer : sur le levier, ce n'est pas une pédale.
+func _is_working(hand: VrHand) -> bool:
+	return _lever_hand == hand
+
+
+## L'allure demandée s'affiche au-dessus du levier tant qu'on le tient.
+func _show_lever_speed() -> void:
+	_speed_label.visible = _lever_hand != null
+	if _speed_label.visible:
+		_speed_label.text = lever.label()
+
+
+func _on_crashed(_speed_kmh: int) -> void:
+	lever.reset()
 
 
 ## Une main qui tient le volant est dessinée refermée sur la jante, et tourne
@@ -144,19 +189,22 @@ func _hold_lever(hand: VrHand) -> void:
 	var along: float = (car.global_transform.affine_inverse() * hand.pinch_point()).z if hand.pose.valid else 0.0
 	if _lever_hand == hand:
 		if hand.grab.held and hand.pose.valid:
-			throttle = clampf((along - _lever_start) / LEVER_TRAVEL, -1.0, 1.0)
+			if lever.move_to((along - _lever_start) / LEVER_TRAVEL):
+				hand.pulse(0.3, 0.02)
 			return
-		# Levier à ressort : on lâche, la voiture ralentit toute seule.
 		_lever_hand = null
-		throttle = 0.0
 		hand.busy = null
 	elif _lever_hand == null and hand.is_free() and hand.grab.started:
-		var knob: Vector3 = car.global_transform * (CarCabin.LEVER_AT + Vector3(0, 0.17, 0))
-		if hand.pinch_point().distance_to(knob) < LEVER_REACH:
+		if hand.pinch_point().distance_to(knob()) < LEVER_REACH:
 			_lever_hand = hand
-			_lever_start = along
+			_lever_start = along - lever.position * LEVER_TRAVEL
 			hand.busy = self
 			hand.pulse()
+
+
+## Pommeau du levier, là où il est en ce moment (repère du monde).
+func knob() -> Vector3:
+	return _cabin.lever.global_transform * KNOB
 
 
 func _press_things() -> void:
@@ -214,3 +262,13 @@ func _build_cabin() -> void:
 	_leave.position = Vector3(0.137, 0.843, 0.378)
 	_leave.rotation = Vector3(1.75, PI, 0)
 	_cabin.add_child(_leave)
+	_speed_label = Label3D.new()
+	_speed_label.name = "LeverSpeed"
+	_speed_label.font = UiKit.FONT_BLACK
+	_speed_label.font_size = 48
+	_speed_label.outline_size = 14
+	_speed_label.pixel_size = 0.00045
+	_speed_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	_speed_label.no_depth_test = true
+	_speed_label.position = CarCabin.LEVER_AT + KNOB + Vector3(0, 0.1, 0)
+	_cabin.add_child(_speed_label)
