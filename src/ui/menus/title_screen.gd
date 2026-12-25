@@ -76,6 +76,12 @@ func _init() -> void:
 	_slots_box = VBoxContainer.new()
 	_slots_box.add_theme_constant_override("separation", 6)
 	buttons.add_child(_slots_box)
+	if VrLaunch.is_available():
+		var in_headset: bool = VrLaunch.is_requested()
+		var switch: Button = _big_button("Retirer le casque  ·  jouer sur l'écran" if in_headset else "Jouer en VR  ·  casque relié au PC", false, "VrButton")
+		switch.tooltip_text = "Le jeu redémarre. Les sauvegardes sont les mêmes."
+		switch.pressed.connect(func() -> void: VrLaunch.restart(get_tree(), not in_headset))
+		buttons.add_child(switch)
 	if OS.get_name() != "Web":
 		var quit: Button = _big_button("Quitter", false, "QuitButton")
 		quit.custom_minimum_size = Vector2(0, 42)

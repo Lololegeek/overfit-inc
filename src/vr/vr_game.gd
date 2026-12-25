@@ -2,7 +2,8 @@ class_name VrGame
 extends Node3D
 ## Le jeu dans le casque. Il tourne tel quel dans un écran virtuel (`VrDisplay`)
 ## dont il partage le monde 3D ; ce nœud lui ajoute un corps, des mains et des
-## écrans flottants. Scène principale de la version Quest seulement.
+## écrans flottants. Scène principale de la version Quest ; sur ordinateur, `boot`
+## l'ouvre quand le jeu est lancé pour le casque (`VrLaunch`).
 
 const FIRST_SCENE: String = "res://src/game/boot.tscn"
 const DEFAULT_RATE: float = 72.0
@@ -27,6 +28,8 @@ var _player: FirstPersonPlayer = null
 var _world: WorldController = null
 var _time: GameTime = null
 var _placed: bool = false
+var _graphics: GraphicsController = null
+var _contact_shadows: Array[VrShadows] = []
 
 
 func _ready() -> void:
@@ -36,7 +39,7 @@ func _ready() -> void:
 	process_physics_priority = 10
 	InputActions.register()
 	comfort = VrComfortStore.open(comfort_path)
-	VrMode.start(get_viewport(), comfort)
+	VrMode.start(get_viewport(), comfort, VrLaunch.is_requested() and GraphicsApplier.is_forward_plus())
 	rig = VrRig.create(_start_headset())
 	add_child(rig)
 	rig.process_physics_priority = 10
@@ -159,6 +162,9 @@ func _welcome(scene: Node) -> void:
 		lobby = null
 	drive.leave()
 	rig.follow(_player)
+	_graphics = scene.get_node("Graphics") as GraphicsController
+	_graphics.changed.connect(func(_settings: GraphicsSettings) -> void: _sort_shadows())
+	_contact_shadows.clear()
 	bench.attach(_world.bench)
 	_world.zones.built.connect(_lighten)
 	_lighten(scene)
@@ -183,9 +189,18 @@ func _lighten(zone: Node) -> void:
 			_shade(zone)
 
 
-## Taches d'ombre sous les choses : les ombres en temps réel sont trop chères.
+## Taches d'ombre sous les choses, tant que toutes les lumières n'ont pas de
+## vraies ombres (trop chères pour le Quest).
 func _shade(zone: Node3D) -> void:
-	VrShadows.cast(zone)
+	_contact_shadows.append(VrShadows.cast(zone))
+	_sort_shadows()
+
+
+func _sort_shadows() -> void:
+	var real: bool = _graphics.current().shadows == GraphicsSettings.Shadows.ALL
+	for shadows: VrShadows in _contact_shadows:
+		if is_instance_valid(shadows):
+			shadows.visible = not real
 
 
 func _has_player() -> bool:
@@ -219,20 +234,25 @@ func _on_button(button: String) -> void:
 
 ## Vrai si un casque répond.
 func _start_headset() -> bool:
-	var headset: XRInterface = XRServer.find_interface("OpenXR")
-	if headset == null or not (headset.is_initialized() or headset.initialize()):
+	if not VrLaunch.has_headset():
 		print("Pas de casque : la vue reste sur l'écran.")
 		return false
+	var headset: XRInterface = XRServer.find_interface("OpenXR")
 	get_viewport().use_xr = true
 	# Bords de l'image moins détaillés, là où l'on ne regarde pas.
-	headset.set(&"foveation_level", FOVEATION)
-	headset.set(&"foveation_dynamic", true)
+	if not GraphicsApplier.is_forward_plus():
+		headset.set(&"foveation_level", FOVEATION)
+		headset.set(&"foveation_dynamic", true)
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	Engine.physics_ticks_per_second = roundi(DEFAULT_RATE)
 	if headset.has_signal(&"session_begun"):
 		headset.connect(&"session_begun", _on_session_begun.bind(headset))
 	if headset.has_signal(&"pose_recentered"):
 		headset.connect(&"pose_recentered", recenter)
+	# Sur ordinateur, quitter SteamVR ou Quest Link ferme aussi le jeu.
+	for ending: StringName in [&"instance_exiting", &"session_loss_pending"]:
+		if VrLaunch.is_requested() and headset.has_signal(ending):
+			headset.connect(ending, func() -> void: get_tree().quit())
 	return true
 
 

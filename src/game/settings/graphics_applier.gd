@@ -15,6 +15,8 @@ const DESIGNED_SUN_META: StringName = &"designed_sun_shadow"
 const LIGHT_SUN_DISTANCE: float = 30.0
 ## Casque autonome : deux yeux à dessiner 72 fois par seconde.
 const VR_LOD: float = 3.0
+## Casque relié à un ordinateur : la même finesse que sur l'écran, à peu près.
+const TETHERED_LOD: float = 1.5
 const FORWARD_PLUS: String = "forward_plus"
 const DIRECTIONAL_ATLAS: Dictionary[GraphicsSettings.Shadows, int] = {
 	GraphicsSettings.Shadows.OFF: 1024,
@@ -64,7 +66,8 @@ static func apply(settings: GraphicsSettings, viewport: Viewport, scene_root: No
 	if supports_screen_aa():
 		viewport.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA \
 				if settings.screen_aa == GraphicsSettings.ScreenAA.FXAA else Viewport.SCREEN_SPACE_AA_DISABLED
-	viewport.use_taa = advanced and settings.screen_aa == GraphicsSettings.ScreenAA.TAA
+	# Le TAA traîne derrière les mouvements de tête : jamais dans un casque.
+	viewport.use_taa = advanced and not VrMode.active and settings.screen_aa == GraphicsSettings.ScreenAA.TAA
 	viewport.positional_shadow_atlas_size = POSITIONAL_ATLAS[settings.shadows]
 	RenderingServer.directional_shadow_atlas_set_size(DIRECTIONAL_ATLAS[settings.shadows], true)
 	var soft: RenderingServer.ShadowQuality = RenderingServer.SHADOW_QUALITY_SOFT_HIGH \
@@ -83,7 +86,8 @@ static func apply(settings: GraphicsSettings, viewport: Viewport, scene_root: No
 	DisplayServer.window_set_vsync_mode(
 			DisplayServer.VSYNC_ENABLED if settings.vsync and not VrMode.active else DisplayServer.VSYNC_DISABLED)
 	if window != null and controls_window():
-		apply_window_mode(settings.window_mode)
+		# Dans un casque, la fenêtre ne montre qu'une copie de la vue.
+		apply_window_mode(settings.window_mode if not VrMode.active else GraphicsSettings.WindowMode.WINDOWED)
 
 
 ## Taille (en pixels) d'un détail qu'on accepte de perdre en simplifiant un
@@ -91,7 +95,7 @@ static func apply(settings: GraphicsSettings, viewport: Viewport, scene_root: No
 ## Mesure rue ouest, Moyen : 1,40 → 1,27 million de triangles à 2 px.
 static func lod_threshold(settings: GraphicsSettings) -> float:
 	if VrMode.active:
-		return VR_LOD
+		return TETHERED_LOD if VrMode.tethered else VR_LOD
 	if settings.render_scale >= 1.0:
 		return 1.0
 	return 2.0 if settings.render_scale >= 0.75 else 4.0

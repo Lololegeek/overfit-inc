@@ -17,6 +17,9 @@ var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 
 func _ready() -> void:
+	if VrLaunch.is_requested() and not VrMode.active:
+		_open_headset()
+		return
 	_rng.randomize()
 	var graphics: GraphicsSettings = GraphicsSettingsStore.new().load_or_default(GraphicsController.is_mobile())
 	get_window().content_scale_factor = graphics.ui_scale
@@ -30,6 +33,17 @@ func _ready() -> void:
 	_title.load_requested.connect(func(slot: int) -> void: _choose(BootHandoff.LOAD, slot))
 	_title.open(SaveSlots.new(), data, _rng.randi())
 	get_tree().create_timer(LOAD_DELAY_S).timeout.connect(_request_load)
+
+
+## Lancé pour le casque : la vraie scène de départ est `VrGame`, qui rouvrira
+## cet écran titre sur son écran flottant.
+func _open_headset() -> void:
+	set_process(false)
+	if VrLaunch.has_headset():
+		get_tree().change_scene_to_file.call_deferred(VrLaunch.VR_SCENE)
+	else:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		add_child(VrNoHeadset.new())
 
 
 func _process(_delta: float) -> void:

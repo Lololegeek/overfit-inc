@@ -12,23 +12,13 @@ from pathlib import Path
 
 MAIN_SCENE = "res://src/vr/vr_game.tscn"
 
-# Réglages du projet, par section. Le suivi des mains est lu directement ou,
-# quand on tient les manettes, déduit de la position des doigts dessus.
+# Réglages propres au Quest, par section ; ceux que partagent tous les casques
+# (suivi des mains, espace de jeu) sont déjà dans project.godot.
 SETTINGS: dict[str, dict[str, str]] = {
     "xr": {
         "openxr/enabled": "true",
-        "openxr/form_factor": "0",
-        "openxr/view_configuration": "1",
-        "openxr/reference_space": "2",
-        "openxr/environment_blend_mode": "0",
         # Vrai par défaut : l'export demanderait le suivi des yeux.
         "openxr/foveation_eye_tracked": "false",
-        "openxr/submit_depth_buffer": "false",
-        "openxr/startup_alert": "false",
-        "openxr/extensions/hand_tracking": "true",
-        "openxr/extensions/hand_tracking_unobstructed_data_source": "true",
-        "openxr/extensions/hand_tracking_controller_data_source": "true",
-        "openxr/extensions/hand_interaction_profile": "true",
         "openxr/extensions/meta/hand_tracking_aim": "true",
         "openxr/extensions/meta/dynamic_resolution": "true",
         "shaders/enabled": "true",

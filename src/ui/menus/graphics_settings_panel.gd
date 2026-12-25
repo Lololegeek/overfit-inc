@@ -215,6 +215,10 @@ func _hide_unsupported() -> void:
 	var hidden: Array[StringName] = []
 	if OS.has_feature("mobile") or OS.has_feature("web"):
 		hidden.append(WINDOW_MODE)
+	if VrMode.active:
+		# Le casque impose sa cadence, et la fenêtre n'est qu'une copie.
+		hidden.append_array([WINDOW_MODE, MAX_FPS, VSYNC])
+		_pickers[SCREEN_AA].set_item_disabled(GraphicsSettings.ScreenAA.TAA, true)
 	if not GraphicsApplier.is_forward_plus() and not Engine.is_editor_hint() and DisplayServer.get_name() != "headless":
 		hidden.append_array(ADVANCED_KEYS)
 		_pickers[SCREEN_AA].set_item_disabled(GraphicsSettings.ScreenAA.TAA, true)

@@ -59,10 +59,14 @@ static func default_for(is_mobile: bool) -> GraphicsSettings:
 
 
 ## Casque autonome : image nette et lissée, sans ombres ni lueur, qui coûtent
-## une passe de plus par œil.
+## une passe de plus par œil. Relié à un ordinateur, il a droit au soleil et aux
+## écrans qui brillent ; le reste se règle dans le menu.
 static func for_headset() -> GraphicsSettings:
 	var settings: GraphicsSettings = GraphicsSettings.new()
 	settings._set_quality(1.0, 2, Shadows.OFF, false, ScreenAA.OFF, false, false, false)
+	if VrMode.tethered:
+		settings.shadows = Shadows.SUN_ONLY
+		settings.glow = true
 	settings.preset = Preset.CUSTOM
 	settings.vsync = false
 	return settings

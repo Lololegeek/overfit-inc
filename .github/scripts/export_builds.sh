@@ -30,6 +30,8 @@ for file in build/windows/OverfitInc.exe build/web/index.html; do
   [[ -f "$file" ]] || { echo "Export manquant : $file" >&2; exit 1; }
 done
 
+# Raccourci qui ouvre le jeu directement dans un casque relié au PC.
+cp "tools/windows/Overfit Inc VR.bat" build/windows/
 (cd build/windows && zip -qr "../../dist/OverfitInc-v${version}-windows.zip" .)
 (cd build/web && zip -qr "../../dist/OverfitInc-v${version}-web.zip" .)
 

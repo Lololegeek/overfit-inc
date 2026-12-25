@@ -7,6 +7,8 @@ extends RefCounted
 ## Distance de coupure, en nombre de fois la taille de l'objet.
 const RATIO: float = 34.0
 const NEAREST: float = 7.0
+## Un ordinateur garde les petits objets bien plus loin.
+const TETHERED: float = 2.5
 ## Au-delà de cette taille (façades, sol, immeubles), on ne coupe rien.
 const LARGE: float = 7.0
 const MARGIN: float = 1.5
@@ -33,6 +35,8 @@ static func lighten(zone: Node) -> int:
 
 ## Allège encore la zone tant qu'on conduit, puis remet les distances à pied.
 static func set_driving(zone: Node, driving: bool) -> void:
+	if VrMode.tethered:
+		return
 	var inside: Array[Node] = []
 	for interior: Node in zone.find_children(INTERIOR, "Node3D", true, false):
 		inside.append_array(interior.find_children("*", "GeometryInstance3D", true, false))
@@ -67,7 +71,7 @@ static func _limit(item: GeometryInstance3D) -> bool:
 	var size: float = (item.get_aabb().size * item.global_basis.get_scale()).length()
 	if size <= 0.0 or size > LARGE:
 		return false
-	var limit: float = maxf(NEAREST, size * RATIO)
+	var limit: float = maxf(NEAREST, size * RATIO) * (TETHERED if VrMode.tethered else 1.0)
 	if item.visibility_range_end > 0.0 and item.visibility_range_end <= limit:
 		return false
 	item.visibility_range_end = limit
@@ -76,6 +80,8 @@ static func _limit(item: GeometryInstance3D) -> bool:
 
 
 static func _switch_sooner(row: GeometryInstance3D) -> bool:
+	if VrMode.tethered:
+		return false
 	if row.visibility_range_begin <= 0.0 and (row.visibility_range_end <= 0.0 or row.visibility_range_end > SWITCHES_UNDER):
 		return false
 	row.visibility_range_begin *= SWITCH_SCALE

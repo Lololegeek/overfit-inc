@@ -1,8 +1,21 @@
-# Overfit Inc. VR (Meta Quest 3S)
+# Overfit Inc. VR
 
-Version autonome du jeu pour le casque : tout se fait avec les mains (suivi des mains) ou avec les manettes, sans ordinateur. Elle tourne aussi sur Quest 2, 3 et Pro.
+Tout se fait avec les mains (suivi des mains) ou avec les manettes. Deux façons de jouer :
 
-## Installer l'APK
+- **sur le casque seul** : l'APK pour Meta Quest 3S (aussi Quest 2, 3 et Pro), sans ordinateur ;
+- **sur PC** : le jeu Windows normal, affiché dans un casque relié à l'ordinateur, avec le rendu complet du PC.
+
+## Jouer sur PC (PCVR)
+
+1. Télécharger `OverfitInc-vX.Y.Z-windows.zip` dans la [dernière release](https://github.com/lololegeek/overfit-inc/releases/latest) et tout extraire.
+2. Relier le casque : Meta Quest Link ou Air Link, Steam Link ou SteamVR (Index, Vive, Windows Mixed Reality…), et attendre d'être dans leur accueil. Ce logiciel doit être le « runtime OpenXR actif » (réglage dans SteamVR → Paramètres → OpenXR, ou Meta Quest Link → Paramètres → Général).
+3. Lancer **`Overfit Inc VR.bat`**, ou `OverfitInc.exe` puis « Jouer en VR » sur l'écran titre (le jeu redémarre dans le casque).
+
+Les sauvegardes sont les mêmes sur écran et au casque ; les réglages graphiques sont séparés. Par défaut : MSAA 2x, ombres du soleil et lueur des écrans. Menu → Graphismes pour monter (toutes les ombres, MSAA 4x) ou alléger. « Retirer le casque » sur l'écran titre revient au jeu sur écran. Sans casque détecté, le jeu dit quoi vérifier et propose de réessayer.
+
+Avec Quest Link, les mains nues ne marchent que si le suivi des mains est autorisé pour OpenXR (Meta Quest Link → Paramètres → Bêta). Sinon, les manettes font tout.
+
+## Installer l'APK sur le Quest
 
 Chaque [release GitHub](https://github.com/lololegeek/overfit-inc/releases/latest) contient `OverfitInc-vX.Y.Z-quest.apk` (il arrive quelques minutes après les autres fichiers).
 
@@ -46,11 +59,13 @@ La CI le fait à chaque push sur `main` : job « Build Meta Quest » de `release
 ANDROID_HOME=/chemin/vers/le/sdk tools/quest/build_quest.sh 0.9.0 overfit-inc-vr.apk
 ```
 
-Il faut Godot 4.8 et ses modèles d'export, le SDK Android et Java 17. Le script travaille sur une copie du projet : il y ajoute le plugin [Godot OpenXR Vendors](https://github.com/GodotVR/godot_openxr_vendors) (empreinte vérifiée), règle OpenXR (`tools/quest/configure.py`) et exporte. Le dépôt ne contient donc ni plugin ni réglage VR, et les versions ordinateur, web et téléphone ne changent pas. L'APK est signé avec la clé de débogage du dépôt (`tools/quest/debug.keystore`), ce qui suffit pour une installation directe mais pas pour le Meta Store.
+Il faut Godot 4.8 et ses modèles d'export, le SDK Android et Java 17. Le script travaille sur une copie du projet : il y ajoute le plugin [Godot OpenXR Vendors](https://github.com/GodotVR/godot_openxr_vendors) (empreinte vérifiée), règle OpenXR (`tools/quest/configure.py`) et exporte. Le dépôt ne contient donc pas le plugin, et les versions ordinateur, web et téléphone ne changent pas. L'APK est signé avec la clé de débogage du dépôt (`tools/quest/debug.keystore`), ce qui suffit pour une installation directe mais pas pour le Meta Store.
 
 ## Comment ça marche
 
-- `src/vr/vr_game.tscn` est la scène principale de l'APK. Elle lance le jeu normal dans un écran virtuel (`VrDisplay`) qui partage le même monde 3D ; l'interface s'affiche sur des écrans flottants (`VrScreen`).
+- Sur PC, `VrLaunch` relance le jeu avec `--xr-mode on -- --vr` : OpenXR ne s'allume qu'au démarrage du moteur, et un lancement ordinaire ne le charge donc jamais. `boot.gd` ouvre alors `VrGame`, ou `VrNoHeadset` si aucun casque ne répond. `VrMode.tethered` coupe les économies faites pour la puce du Quest.
+- `openxr_action_map.tres` relie les manettes (Quest, Pico, Index, Vive, WMR, HP Reverb) aux actions du jeu ; il se refait avec `tools/make_action_map.gd`.
+- `src/vr/vr_game.tscn` est la scène principale de l'APK (et celle qu'ouvre `boot` sur PC). Elle lance le jeu normal dans un écran virtuel (`VrDisplay`) qui partage le même monde 3D ; l'interface s'affiche sur des écrans flottants (`VrScreen`).
 - `VrRig` porte le casque et les mains, et fait suivre le corps du joueur. `VrHandPose` lit les 26 articulations des doigts, ou les déduit de la manette.
 - `src/vr/bench/` branche les mains sur l'établi, `src/vr/move/` le déplacement et la voiture, `src/vr/ui/` les écrans, la montre et le clavier.
 - `VrMode.active` signale la VR au reste du jeu, et `VrMode.comfort` donne ses réglages au menu pause ; c'est tout ce qu'il en sait.
