@@ -5,6 +5,10 @@ extends RefCounted
 ## eux, rien de la VR n'est chargé et SteamVR ne s'ouvre pas tout seul.
 
 const FLAG: String = "--vr"
+## Pas Forward+ : sa passe de profondeur préalable ne tombe pas au pixel près sur
+## le dessin en vue stéréo, et les objets éclairés se trouent (vu sur un vrai
+## casque). Le rendu « mobile » de Vulkan n'en a pas, et il est plus léger.
+const RENDERING: String = "mobile"
 const VR_SCENE: String = "res://src/vr/vr_game.tscn"
 
 
@@ -24,7 +28,7 @@ static func arguments(in_headset: bool) -> PackedStringArray:
 	if OS.has_feature("editor"):
 		result.append_array(["--path", ProjectSettings.globalize_path("res://")])
 	if in_headset:
-		result.append_array(["--xr-mode", "on", "--", FLAG])
+		result.append_array(["--xr-mode", "on", "--rendering-method", RENDERING, "--", FLAG])
 	return result
 
 

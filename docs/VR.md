@@ -3,7 +3,7 @@
 Tout se fait avec les mains (suivi des mains) ou avec les manettes. Deux façons de jouer :
 
 - **sur le casque seul** : l'APK pour Meta Quest 3S (aussi Quest 2, 3 et Pro), sans ordinateur ;
-- **sur PC** : le jeu Windows normal, affiché dans un casque relié à l'ordinateur, avec le rendu complet du PC.
+- **sur PC** : le jeu Windows normal, affiché dans un casque relié à l'ordinateur, avec de plus beaux graphismes que le Quest seul.
 
 ## Jouer sur PC (PCVR)
 
@@ -11,7 +11,7 @@ Tout se fait avec les mains (suivi des mains) ou avec les manettes. Deux façons
 2. Relier le casque : Meta Quest Link ou Air Link, Steam Link ou SteamVR (Index, Vive, Windows Mixed Reality…), et attendre d'être dans leur accueil. Ce logiciel doit être le « runtime OpenXR actif » (réglage dans SteamVR → Paramètres → OpenXR, ou Meta Quest Link → Paramètres → Général).
 3. Lancer **`Overfit Inc VR.bat`**, ou `OverfitInc.exe` puis « Jouer en VR » sur l'écran titre (le jeu redémarre dans le casque).
 
-Les sauvegardes sont les mêmes sur écran et au casque ; les réglages graphiques sont séparés. Par défaut : MSAA 2x, ombres du soleil et lueur des écrans. Menu → Graphismes pour monter (toutes les ombres, MSAA 4x) ou alléger. « Retirer le casque » sur l'écran titre revient au jeu sur écran. Sans casque détecté, le jeu dit quoi vérifier et propose de réessayer.
+Les sauvegardes sont les mêmes sur écran et au casque ; les réglages graphiques sont séparés. Par défaut : MSAA 4x, ombres du soleil et lueur des écrans. Menu → Graphismes pour monter (toutes les ombres) ou alléger. « Retirer le casque » sur l'écran titre revient au jeu sur écran. Sans casque détecté, le jeu dit quoi vérifier et propose de réessayer.
 
 Avec Quest Link, les mains nues ne marchent que si le suivi des mains est autorisé pour OpenXR (Meta Quest Link → Paramètres → Bêta). Sinon, les manettes font tout.
 
@@ -63,7 +63,7 @@ Il faut Godot 4.8 et ses modèles d'export, le SDK Android et Java 17. Le script
 
 ## Comment ça marche
 
-- Sur PC, `VrLaunch` relance le jeu avec `--xr-mode on -- --vr` : OpenXR ne s'allume qu'au démarrage du moteur, et un lancement ordinaire ne le charge donc jamais. `boot.gd` ouvre alors `VrGame`, ou `VrNoHeadset` si aucun casque ne répond. `VrMode.tethered` coupe les économies faites pour la puce du Quest.
+- Sur PC, `VrLaunch` relance le jeu avec `--xr-mode on --rendering-method mobile -- --vr` : OpenXR ne s'allume qu'au démarrage du moteur, et un lancement ordinaire ne le charge donc jamais. `boot.gd` ouvre alors `VrGame`, ou `VrNoHeadset` si aucun casque ne répond. `VrMode.tethered` coupe les économies faites pour la puce du Quest. Le rendu est Vulkan « mobile » et non Forward+ : sur un vrai casque, la passe de profondeur de Forward+ ne coïncide pas avec le dessin en stéréo et troue les objets éclairés (le rendu logiciel de la CI ne le montre pas).
 - `openxr_action_map.tres` relie les manettes (Quest, Pico, Index, Vive, WMR, HP Reverb) aux actions du jeu ; il se refait avec `tools/make_action_map.gd`.
 - `src/vr/vr_game.tscn` est la scène principale de l'APK (et celle qu'ouvre `boot` sur PC). Elle lance le jeu normal dans un écran virtuel (`VrDisplay`) qui partage le même monde 3D ; l'interface s'affiche sur des écrans flottants (`VrScreen`).
 - `VrRig` porte le casque et les mains, et fait suivre le corps du joueur. `VrHandPose` lit les 26 articulations des doigts, ou les déduit de la manette.

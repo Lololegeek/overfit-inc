@@ -15,7 +15,7 @@ func _on_computer() -> void:
 
 func test_arguments_open_the_headset_or_the_screen() -> void:
 	var headset: PackedStringArray = VrLaunch.arguments(true)
-	assert_eq(headset.slice(-4), PackedStringArray(["--xr-mode", "on", "--", "--vr"]))
+	assert_eq(headset.slice(-6), PackedStringArray(["--xr-mode", "on", "--rendering-method", "mobile", "--", "--vr"]))
 	assert_false(VrLaunch.arguments(false).has(VrLaunch.FLAG))
 	assert_false(VrLaunch.is_requested(), "un lancement ordinaire reste sur l'écran")
 	assert_false(ProjectSettings.get_setting("xr/openxr/enabled"), "SteamVR ne s'ouvre pas tout seul")
@@ -23,7 +23,7 @@ func test_arguments_open_the_headset_or_the_screen() -> void:
 
 func test_the_shortcut_uses_the_same_arguments() -> void:
 	var text: String = FileAccess.get_file_as_string("res://tools/windows/Overfit Inc VR.bat")
-	assert_string_contains(text, "OverfitInc.exe\" --xr-mode on -- --vr")
+	assert_string_contains(text, "OverfitInc.exe\" --xr-mode on --rendering-method mobile -- --vr")
 
 
 func test_each_way_of_playing_keeps_its_own_graphics() -> void:
@@ -34,9 +34,10 @@ func test_each_way_of_playing_keeps_its_own_graphics() -> void:
 	var headset: GraphicsSettings = store.load_or_default(false)
 	assert_eq(headset.shadows, GraphicsSettings.Shadows.SUN_ONLY)
 	assert_true(headset.glow)
-	headset.msaa = 4
+	assert_eq(headset.msaa, 4)
+	headset.msaa = 2
 	store.save(headset)
-	assert_eq(store.load_or_default(false).msaa, 4)
+	assert_eq(store.load_or_default(false).msaa, 2)
 	VrMode.stop()
 	assert_true(store.load_or_default(false).equals(screen), "l'écran n'a pas bougé")
 

@@ -39,7 +39,7 @@ func _ready() -> void:
 	process_physics_priority = 10
 	InputActions.register()
 	comfort = VrComfortStore.open(comfort_path)
-	VrMode.start(get_viewport(), comfort, VrLaunch.is_requested() and GraphicsApplier.is_forward_plus())
+	VrMode.start(get_viewport(), comfort, VrLaunch.is_requested() and GraphicsApplier.supports_screen_aa())
 	rig = VrRig.create(_start_headset())
 	add_child(rig)
 	rig.process_physics_priority = 10
@@ -240,7 +240,7 @@ func _start_headset() -> bool:
 	var headset: XRInterface = XRServer.find_interface("OpenXR")
 	get_viewport().use_xr = true
 	# Bords de l'image moins détaillés, là où l'on ne regarde pas.
-	if not GraphicsApplier.is_forward_plus():
+	if not VrMode.tethered:
 		headset.set(&"foveation_level", FOVEATION)
 		headset.set(&"foveation_dynamic", true)
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
