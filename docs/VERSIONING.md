@@ -2,7 +2,7 @@
 
 ## Principe
 
-Chaque push sur `main` déclenche la CI. Si les tests passent, elle calcule la version du commit, l'injecte dans `project.godot`, exporte le jeu et publie une release GitHub taguée `vX.Y.Z` avec les builds en pièces jointes. Une release = un commit, et ses notes reprennent le message du commit.
+Chaque push sur `main` déclenche la CI. Si les tests passent, elle calcule la version du commit, l'injecte dans `project.godot`, exporte le jeu et publie une release GitHub taguée `vX.Y.Z` avec les builds en pièces jointes (Windows, web, Android, puis Meta Quest quelques minutes plus tard : voir `docs/VR.md`). Une release = un commit, et ses notes reprennent le message du commit.
 
 ## Numéro de version (SemVer)
 

@@ -103,3 +103,65 @@ jobs:
         env:
           VERSION: ${{ steps.version.outputs.value }}
         run: bash .github/scripts/publish_web.sh "$GITHUB_SHA" "$VERSION"
+
+  # En parallèle de la release : le casque demande une compilation Gradle, et un
+  # échec ici ne doit pas empêcher Windows, web et Android de sortir.
+  quest:
+    name: Build Meta Quest
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Installer Godot et les modèles d'export
+        uses: ./.github/actions/setup-godot
+        with:
+          version: ${{ env.GODOT_RELEASE }}
+          templates: "true"
+
+      - name: Cache de Gradle et du plugin OpenXR
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.gradle/wrapper
+            ~/.gradle/caches/modules-2
+            ~/overfit-quest/vendors-*.zip
+          key: quest-${{ env.GODOT_RELEASE }}-${{ hashFiles('tools/quest/build_quest.sh') }}
+
+      - name: Construire et vérifier l'APK
+        env:
+          BUILD_DIR: /home/runner/overfit-quest
+        run: |
+          version="$(bash .github/scripts/commit_version.sh "$GITHUB_SHA")"
+          bash .github/scripts/export_quest.sh "$version"
+
+      - name: Garder l'APK pour la release
+        uses: actions/upload-artifact@v7
+        with:
+          name: quest-apk
+          path: dist/*.apk
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
+
+  quest-release:
+    name: Joindre l'APK Quest
+    needs: [release, quest]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: quest-apk
+          path: dist
+
+      - name: Ajouter l'APK à la release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          file="$(ls dist/*-quest.apk)"
+          tag="$(basename "$file" | sed -E 's/^OverfitInc-(v.+)-quest\.apk$/\1/')"
+          gh release upload "$tag" "$file" --clobber

@@ -459,6 +459,7 @@ Demande de Loévan : un vrai tutoriel prologue comme dans les vrais jeux, le tod
 - **Rue la nuit** : la lune remplace le soleil (`OutdoorLook`), quatre lampadaires sur le square, plaque du square lisible.
 - **Fenêtres avec vue** : `WindowView` (`src/world3d/kit/`), un shader sans décor à modéliser derrière la vitre : `garden`, `canal`, `skyline`, `lake`. La vue suit l'heure ; dans le garage, le soleil entre aussi (`GarageWindow`).
 - **Sept bureaux refaits** : `OfficeShell` (sol, murs, plinthes, poutres, fenêtres), `OfficeStyle` (clé `style` de `offices.json`), affiches encadrées (`SignBoard.hang`), ombres au sol, rack avec flancs et porte arrière détaillés.
+- **APK Quest dans la CI** : chaque release reçoit `OverfitInc-vX.Y.Z-quest.apk` (jobs `quest` et `quest-release` de `release.yml`), toujours signé avec la même clé, donc installable par-dessus.
 - Incident : le commit `05e2be6` a été poussé sans ses nouveaux fichiers. La CI l'a refusé (aucune release) et `e6e6be0` le corrige. Toujours vérifier `git status` avant de pousser : `git add -u` ignore les fichiers nouveaux.
 
 ## 5. Tâche en cours

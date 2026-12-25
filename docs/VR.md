@@ -4,9 +4,11 @@ Version autonome du jeu pour le casque : tout se fait avec les mains (suivi des 
 
 ## Installer l'APK
 
+Chaque [release GitHub](https://github.com/lololegeek/overfit-inc/releases/latest) contient `OverfitInc-vX.Y.Z-quest.apk` (il arrive quelques minutes après les autres fichiers).
+
 1. Activer le mode développeur : application **Meta Horizon** sur le téléphone → l'appareil → Paramètres du casque → Mode développeur (il faut un compte développeur Meta, gratuit).
 2. Brancher le casque en USB-C à l'ordinateur et accepter « Autoriser le débogage USB » dans le casque.
-3. Installer avec [SideQuest](https://sidequestvr.com) (bouton « Install APK file from folder »), ou avec `adb install -r overfit-inc-vr.apk`.
+3. Installer avec [SideQuest](https://sidequestvr.com) (bouton « Install APK file from folder »), ou avec `adb install -r OverfitInc-vX.Y.Z-quest.apk`.
 4. Dans le casque : Bibliothèque → filtre **Sources inconnues** → **Overfit Inc. VR**.
 5. Au premier lancement, accepter le suivi des mains. S'il ne répond pas : Paramètres du casque → Mouvements → Suivi des mains.
 
@@ -33,6 +35,8 @@ S'approcher suffit. On pince une pièce, on l'approche de son emplacement (elle 
 Mains sur le volant pour tourner, levier vers l'avant pour avancer, vers l'arrière pour freiner et reculer. Appuyer au centre du volant pour klaxonner, bouton DESCENDRE pour sortir.
 
 ## Fabriquer l'APK
+
+La CI le fait à chaque push sur `main` : job « Build Meta Quest » de `release.yml`, avec `.github/scripts/export_quest.sh`, qui contrôle ensuite l'APK (`tools/quest/check_apk.sh`). Si ce job échoue, les autres versions sortent quand même. À la main :
 
 ```bash
 ANDROID_HOME=/chemin/vers/le/sdk tools/quest/build_quest.sh 0.9.0 overfit-inc-vr.apk

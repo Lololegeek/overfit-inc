@@ -67,6 +67,8 @@ done
 
 echo "== Import et export"
 mkdir -p "$(dirname "$OUT")"
+# Un APK resté d'une fois précédente ferait passer un export raté pour bon.
+rm -f "$BUILD_DIR/quest.apk"
 godot --headless --path "$PROJECT" --import > "$BUILD_DIR/import.log" 2>&1 || true
 godot --headless --path "$PROJECT" --export-release "Quest" "$BUILD_DIR/quest.apk" 2>&1 | tee "$BUILD_DIR/export.log" | grep -vE "^(\[|savepack|reimport)" | tail -40
 [[ -f "$BUILD_DIR/quest.apk" ]] || { echo "Export manquant, voir $BUILD_DIR/export.log" >&2; exit 1; }

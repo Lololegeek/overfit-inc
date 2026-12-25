@@ -101,6 +101,7 @@ def main() -> None:
     for section, values in SETTINGS.items():
         text = set_in_section(text, section, values)
     text = re.sub(r'(?m)^run/main_scene=.*$', f'run/main_scene="{MAIN_SCENE}"', text)
+    text = re.sub(r'(?m)^config/version=.*$', f'config/version="{version}"', text)
     path.write_text(text, encoding="utf-8")
 
     numbers = [int(part) for part in re.findall(r"\d+", version)[:3]] + [0, 0, 0]
