@@ -1,6 +1,6 @@
 class_name VrHandSkin
 extends Node3D
-## Le dessin d'une main : un gant d'assembleur d'une seule peau
+## Le dessin d'une main : une vraie main nue et sa manche de sweat
 ## (`make_hands.py`), dont chaque os est posé sur une articulation de la main
 ## suivie. Marche avec toute pose de `VrHandPose` : suivi des mains, manette,
 ## main refermée sur le volant.
@@ -13,6 +13,8 @@ const MAX_STRETCH: float = 1.5
 
 ## Main au repos du modèle, par côté.
 static var _rest: Array[VrHandPose] = [null, null]
+## Le poignet tel qu'il est dessiné : y vers le dos de la main, z vers le coude.
+var cuff: Transform3D = Transform3D.IDENTITY
 var _skeleton: Skeleton3D = null
 var _bones: PackedInt32Array = PackedInt32Array()
 var _turns: Array[Basis] = []
@@ -42,28 +44,24 @@ func draw(pose: VrHandPose) -> void:
 			/ rest.joints[VrHandPose.WRIST].distance_to(rest.joints[VrHandPose.MIDDLE_KNUCKLE])
 	var now: Basis = pose.frame().basis
 	var before: Basis = rest.frame().basis
-	_place(VrHandPose.WRIST, wrist, now * before.inverse() * Basis.from_scale(Vector3.ONE * size))
+	cuff = Transform3D(now * before.inverse() * Basis.from_scale(Vector3.ONE * size), wrist)
+	_place(VrHandPose.WRIST, wrist, cuff.basis)
 	for chain: Vector2i in CHAINS:
-		# Le repère se propage d'une phalange à la suivante sans vriller.
-		var turn_now: Basis = now
-		var turn_before: Basis = before
-		var ahead_now: Vector3 = -now.z
-		var ahead_before: Vector3 = -before.z
+		# Chaque phalange suit la précédente, puis pivote au plus court vers sa
+		# direction : elle ne vrille jamais, pouce compris.
+		var turn: Basis = now * before.inverse()
 		for joint: int in range(chain.x, chain.y):
 			var bone: Vector3 = pose.joints[joint + 1] - pose.joints[joint]
 			var bone_rest: Vector3 = rest.joints[joint + 1] - rest.joints[joint]
 			var length: float = maxf(bone.length(), 0.001)
 			var way: Vector3 = bone / length
 			var way_rest: Vector3 = bone_rest.normalized()
-			turn_now = _arc(ahead_now, way) * turn_now
-			turn_before = _arc(ahead_before, way_rest) * turn_before
-			ahead_now = way
-			ahead_before = way_rest
+			turn = (_arc((turn * way_rest).normalized(), way) * turn).orthonormalized()
 			# La phalange s'allonge ou se tasse à la taille de la vraie main.
 			var stretch: float = clampf(length / (bone_rest.length() * size), 1.0 / MAX_STRETCH, MAX_STRETCH) - 1.0
 			var shape: Basis = Basis(Vector3.RIGHT + way_rest * way_rest.x * stretch, Vector3.UP + way_rest * way_rest.y * stretch,
 					Vector3.BACK + way_rest * way_rest.z * stretch).scaled(Vector3.ONE * size)
-			_place(joint, pose.joints[joint], turn_now * turn_before.inverse() * shape)
+			_place(joint, pose.joints[joint], turn * shape)
 
 
 func _place(joint: int, at: Vector3, turn: Basis) -> void:
@@ -89,6 +87,6 @@ func _build(side: int) -> void:
 			rest.joints[joint] = _skeleton.get_bone_global_rest(_bones[joint]).origin
 		_rest[side] = rest
 	for node: Node in model.find_children("*", "MeshInstance3D", true, false):
-		var glove: MeshInstance3D = node as MeshInstance3D
-		glove.custom_aabb = AABB(Vector3.ONE * -50.0, Vector3.ONE * 100.0)
-		glove.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var drawn: MeshInstance3D = node as MeshInstance3D
+		drawn.custom_aabb = AABB(Vector3.ONE * -50.0, Vector3.ONE * 100.0)
+		drawn.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

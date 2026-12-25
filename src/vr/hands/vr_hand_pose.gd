@@ -27,6 +27,8 @@ const FINGERS: Array[Array] = [
 ]
 const CURL: Array[float] = [1.25, 1.65, 1.0]
 const REST_CURL: float = 0.16
+## Longueur du pouce, ses trois os mis bout à bout.
+const THUMB_LENGTH: float = 0.1055
 
 ## 0 : main gauche, 1 : main droite.
 var side: int = 0
@@ -75,12 +77,14 @@ func from_grip(grip: Transform3D, trigger: float, squeeze: float) -> void:
 			joints[base + 2 + bone] = at
 	# Le pouce vient au contact de l'index quand on appuie sur la gâchette.
 	var root: Vector3 = grip.origin - ahead * 0.035 + up * 0.024 + facing * 0.012
-	var open_tip: Vector3 = root + ahead * 0.062 + up * 0.055 + facing * 0.03
+	var open_tip: Vector3 = root + ahead * 0.066 + up * 0.061 + facing * 0.033
 	var tip: Vector3 = open_tip.lerp(joints[INDEX_TIP] + facing * 0.004 - ahead * 0.008, clampf(trigger, 0.0, 1.0))
-	var bulge: Vector3 = up * 0.012 + facing * 0.006
+	# Plus le bout se rapproche, plus les articulations sortent, côté ongle.
+	var slack: float = sqrt(maxf(0.0, THUMB_LENGTH * THUMB_LENGTH - root.distance_squared_to(tip)))
+	var bulge: Vector3 = (up - facing * 0.25).normalized() * slack * 0.27
 	joints[XRHandTracker.HAND_JOINT_THUMB_METACARPAL] = root
-	joints[XRHandTracker.HAND_JOINT_THUMB_PHALANX_PROXIMAL] = root.lerp(tip, 0.38) + bulge
-	joints[XRHandTracker.HAND_JOINT_THUMB_PHALANX_DISTAL] = root.lerp(tip, 0.72) + bulge
+	joints[XRHandTracker.HAND_JOINT_THUMB_PHALANX_PROXIMAL] = root.lerp(tip, 0.33) + bulge * 0.8
+	joints[XRHandTracker.HAND_JOINT_THUMB_PHALANX_DISTAL] = root.lerp(tip, 0.7) + bulge
 	joints[THUMB_TIP] = tip
 	valid = true
 

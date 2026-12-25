@@ -142,6 +142,12 @@ func toggle_view() -> void:
 
 
 ## Vue du conducteur, ou null tant qu'on ne s'est pas assis.
+## L'heure du jeu, lue à la montre du conducteur.
+func show_time(hours: float) -> void:
+	if _driver_view != null:
+		_driver_view.body.show_time(hours)
+
+
 func driver_view() -> DriverView:
 	return _driver_view
 

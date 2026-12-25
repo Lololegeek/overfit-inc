@@ -195,7 +195,10 @@ func set_paused(paused: bool) -> void:
 
 func apply_clock(clock: GameClock) -> void:
 	look.apply_clock(clock)
-	WindowView.apply_hour(clock.day_fraction() * GameClock.HOURS_PER_DAY)
+	var hours: float = clock.day_fraction() * GameClock.HOURS_PER_DAY
+	WindowView.apply_hour(hours)
+	if _car != null:
+		_car.show_time(hours)
 
 
 ## Renvoie vrai si l'action concerne le monde et a été traitée ici.

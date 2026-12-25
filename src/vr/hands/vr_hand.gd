@@ -113,6 +113,11 @@ func frame() -> Transform3D:
 	return _space() * pose.frame()
 
 
+## Le poignet dessiné, là où se porte la montre.
+func cuff() -> Transform3D:
+	return _space() * _skin.cuff
+
+
 ## Ce qui bouge avec un objet tenu : l'orientation de la main, placée au bout
 ## des doigts.
 func hold_frame() -> Transform3D:

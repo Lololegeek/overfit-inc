@@ -14,6 +14,7 @@ const ELBOW_OUT: float = 0.31
 var _poses: Array[VrHandPose] = [VrHandPose.new(0), VrHandPose.new(1)]
 var _skins: Array[VrHandSkin] = [VrHandSkin.new(), VrHandSkin.new()]
 var _sleeves: Array[Node3D] = []
+var _watch: WristWatch = WristWatch.new()
 
 
 static func create() -> DriverBody:
@@ -26,8 +27,19 @@ static func create() -> DriverBody:
 		sleeve.name = "Sleeve%d" % hand
 		body.add_child(sleeve)
 		body._sleeves.append(sleeve)
+	body.add_child(body._watch)
 	body.hold(0.0)
 	return body
+
+
+func _ready() -> void:
+	# Le squelette des mains n'existe qu'en scène : la montre trouve alors sa place.
+	hold(0.0)
+
+
+## L'heure à la montre : `hours` de 0 à 24.
+func show_time(hours: float) -> void:
+	_watch.show_time(hours)
 
 
 func pose(hand: int) -> VrHandPose:
@@ -45,6 +57,8 @@ func hold(turn: float) -> void:
 		RimGrip.apply(_poses[hand], wheel, side * HOLD + follow, elbow)
 		_skins[hand].draw(_poses[hand])
 		var wrist: Vector3 = _poses[hand].joints[VrHandPose.WRIST]
-		# La manche part dans l'axe du gant puis file vers le coude.
+		if hand == 0:
+			_watch.transform = WristWatch.placed(_skins[hand].cuff, hand)
+		# La manche part dans l'axe de la main puis file vers le coude.
 		var ahead: Vector3 = -_poses[hand].frame().basis.z
 		_sleeves[hand].transform = Transform3D(Basis.looking_at(ahead.lerp((wrist - elbow).normalized(), 0.45), Vector3.UP), wrist)

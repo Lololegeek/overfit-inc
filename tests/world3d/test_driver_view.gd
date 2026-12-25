@@ -98,7 +98,7 @@ func test_mirror_only_draws_while_driving() -> void:
 	assert_false(mirror.enabled)
 
 
-func test_the_glove_follows_every_joint() -> void:
+func test_the_hand_follows_every_joint() -> void:
 	var skin: VrHandSkin = VrHandSkin.new()
 	var pose: VrHandPose = VrHandPose.new(1)
 	RimGrip.apply(pose, CarCabin.wheel_frame(), -1.3, Vector3(0.05, 0.66, -0.2))
@@ -110,3 +110,39 @@ func test_the_glove_follows_every_joint() -> void:
 		var bone: int = bones.find_bone(VrHandSkin.BONE_NAME % joint)
 		assert_almost_eq(bones.get_bone_global_pose(bone).origin, pose.joints[joint], Vector3.ONE * 0.0005)
 		assert_gt(bones.get_bone_global_pose(bone).basis.determinant(), 0.1, "la peau n'est ni retournée ni écrasée")
+
+
+func test_the_thumb_never_twists() -> void:
+	var skin: VrHandSkin = VrHandSkin.new()
+	add_child_autofree(skin)
+	var pose: VrHandPose = VrHandPose.new(0)
+	pose.from_grip(Transform3D(Basis(Vector3.DOWN, Vector3.BACK, Vector3.LEFT), Vector3.ZERO), 0.0, 0.0)
+	skin.draw(pose)
+	var bones: Skeleton3D = skin.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
+	var last: Basis = Basis.IDENTITY
+	for joint: int in range(VrHandPose.THUMB_TIP - 3, VrHandPose.THUMB_TIP):
+		var bone: int = bones.find_bone(VrHandSkin.BONE_NAME % joint)
+		var turn: Basis = (bones.get_bone_global_pose(bone).basis * bones.get_bone_global_rest(bone).basis.inverse()).orthonormalized()
+		if joint > VrHandPose.THUMB_TIP - 3:
+			assert_lt(rad_to_deg((last.inverse() * turn).get_rotation_quaternion().get_angle()), 40.0, "phalange %d" % joint)
+		last = turn
+
+
+func test_fingers_wrap_the_rim_without_entering_it() -> void:
+	var pose: VrHandPose = VrHandPose.new(0)
+	RimGrip.apply(pose, Transform3D.IDENTITY, 1.3, Vector3(0.4, -0.3, -0.3))
+	for joint: int in range(VrHandPose.INDEX_KNUCKLE, VrHandPose.INDEX_TIP):
+		for share: float in [0.0, 0.25, 0.5, 0.75]:
+			var at: Vector3 = pose.joints[joint].lerp(pose.joints[joint + 1], share)
+			var off: float = Vector2(Vector2(at.x, at.z).length() - CarCabin.WHEEL_RADIUS, at.y).length()
+			assert_between(off, CarCabin.RIM + 0.005, CarCabin.RIM + 0.03, "articulation %d" % joint)
+
+
+func test_the_driver_watch_shows_the_game_time() -> void:
+	var body: DriverBody = DriverBody.create()
+	add_child_autofree(body)
+	body.show_time(15.5)
+	var watch: WristWatch = body.get_node("WristWatch") as WristWatch
+	assert_almost_eq(watch.position, body.pose(0).joints[VrHandPose.WRIST], Vector3.ONE * 0.001, "au poignet gauche")
+	assert_almost_eq(wrapf(rad_to_deg(watch._hour_hand.rotation.z), -360.0, 0.0), -105.0, 0.1, "trois heures et demie")
+	assert_almost_eq(rad_to_deg(watch._minute_hand.rotation.z), -180.0, 0.1)

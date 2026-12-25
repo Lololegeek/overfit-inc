@@ -465,7 +465,7 @@ Demande de Loévan : un vrai tutoriel prologue comme dans les vrais jeux, le tod
 ### 25/12/2026 : conduite à la première personne
 - **Au volant** (`src/world3d/vehicle/`) : on conduit depuis le siège. `CarCabin` (habitacle, volant, levier, compteurs à aiguilles) sert à la fois à l'écran (`DriverView` : regard à la souris ou au doigt, tête qui bouge, `CarMirror` : rétroviseur réel sur ordinateur, `DriverBody` : mains, manches, jambes) et au casque (`VrDrive`). V, ou le bouton « Vue », repasse derrière la voiture.
 - **Habitacle remodelé** (`make_car.py`) : surfaces courbes subdivisées (`Model.sheet`, `Model.pad`), coutures (`Model.stitches`), ombrage calculé sur tout l'intérieur (`shade_reach`). Matières ajoutées à `PropMaterials` : `vinyl`, `nappa`, `cloth`, `piano`.
-- **Mains gantées** (`make_hands.py`, `VrHandSkin`) : une seule peau et un os par articulation, dans tout le mode casque. `RimGrip` referme la main sur la jante.
+- **Mains nues** (`make_hands.py`, `VrHandSkin`) : anatomie MakeHuman (`hand_source.py`), peau 2048 calculée par `hand_skin.py` (pores, plis, veines, ongles), manche de sweat, un os par articulation, dans tout le mode casque et au volant. **Montre** (`WristWatch`, `make_watch.py`) : ses aiguilles donnent l'heure du jeu. `RimGrip` referme la main sur la jante.
 - **Confort du casque** :
   - levier qui garde l'allure (`CruiseLever`), pour rouler les deux mains sur le volant ;
   - menu « Confort du casque » (`VrComfort`, `VrComfortPanel`) : rotation par crans ou en continu, force de l'anti-nausée (`VrVignette`), mode gaucher (`VrRig.main_hand()`) ;

@@ -52,10 +52,9 @@ def _limb(m, path, mat: str, color: str, crease: float = 0.03, steps: int = 5) -
 
 @model("vr")
 def driver_forearm(m) -> None:
-    """Manche de sweat : poignet à l'origine, coude vers +z."""
-    _limb(m, [(0, 0, 0.055, 0.0375), (0, 0, 0.09, 0.041), (0, 0.002, 0.15, 0.045), (0, 0.003, 0.23, 0.05), (0, 0, 0.33, 0.055)], "OF_fabric", HOODIE)
-    m.lathe([(0.0345, 0.031), (0.0375, 0.033), (0.0378, 0.066), (0.036, 0.069)], mat="OF_fabric", color=shade(HOODIE, 0.72), seg=80, rot=(90, 0, 0),
-            wave=lambda a, y: 1.0 + 0.012 * math.cos(a * 40))
+    """Manche de sweat : poignet à l'origine, coude vers +z. Elle sort de la
+    manche de la main (`make_hands.py`), qui porte le bord-côte."""
+    _limb(m, [(0, 0, 0.082, 0.026), (0, 0, 0.105, 0.0345), (0, 0.002, 0.15, 0.043), (0, 0.003, 0.23, 0.05), (0, 0, 0.33, 0.055)], "OF_fabric", HOODIE)
 
 
 @model("vr")

@@ -26,6 +26,8 @@ const KINDS: Dictionary[String, Dictionary] = {
 	"vinyl": {"normal": "leather_normal", "rough": 0.72, "relief": 0.55, "tile": 0.16},
 	"nappa": {"normal": "leather_normal", "rough": 0.46, "relief": 0.7, "tile": 0.22},
 	"cloth": {"normal": "fabric_normal", "rough": 1.0, "relief": 0.6, "tile": 0.12},
+	# Mains nues : UV propres (`hand_skin.py`), la rugosité est dans l'image.
+	"skin": {"color": "skin_color", "normal": "skin_normal", "gloss": "skin_rough", "tile": 1.0},
 	"piano": {"rough": 0.12, "tile": 1.0},
 	"marble": {"color": "marble_color", "rough": 0.16, "tile": 1.1},
 	"cardboard": {"color": "cardboard_color", "normal": "cardboard_normal", "rough": 0.92, "tile": 0.5},
@@ -100,6 +102,10 @@ static func _build(full_name: String, kind: Dictionary) -> StandardMaterial3D:
 		mat.roughness_texture = _load("wear_rough")
 		mat.roughness_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_RED
 		mat.roughness = minf(1.0, mat.roughness / 0.72)
+	if kind.has("gloss"):
+		mat.roughness_texture = _load(kind["gloss"])
+		mat.roughness_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_RED
+		mat.roughness = 1.0
 	if kind.get("clearcoat", false):
 		mat.clearcoat_enabled = true
 		mat.clearcoat = 0.6

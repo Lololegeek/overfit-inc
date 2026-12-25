@@ -12,8 +12,8 @@ signal recenter_pressed
 const CANVAS: Vector2i = Vector2i(390, 540)
 const PIXEL: float = 0.00042
 const LIFT: float = 0.055
-## Le bas de l'affichage reste au-dessus du poignet.
-const RISE: float = 0.09
+## L'affichage flotte au-dessus du poignet, sans cacher le cadran.
+const RISE: float = 0.135
 ## Cosinus de l'angle entre le dos du poignet et l'œil : seuils d'allumage.
 const SHOW_AT: float = 0.62
 const HIDE_AT: float = 0.42
@@ -33,7 +33,8 @@ var _canvas: SubViewport = SubViewport.new()
 var _open: float = 0.0
 var _wanted: bool = false
 var _posture: Button
-var _case: MeshInstance3D = MeshInstance3D.new()
+## La vraie montre, toujours visible au poignet.
+var _case: WristWatch = WristWatch.new()
 
 
 func _init() -> void:
@@ -67,12 +68,18 @@ func _ready() -> void:
 	add_child(screen)
 	screen.top_level = true
 	_case.top_level = true
-	_build_case()
+	add_child(_case)
 	_show(0.0)
 
 
 func set_seated(value: bool) -> void:
 	_posture.text = "Jouer debout" if value else "Jouer assis"
+
+
+## L'heure du jeu, dans l'affichage comme sur les aiguilles.
+func set_clock(clock: GameClock) -> void:
+	status.set_clock(clock)
+	_case.show_time(clock.day_fraction() * GameClock.HOURS_PER_DAY)
 
 
 func is_shown() -> bool:
@@ -86,7 +93,7 @@ func follow(hand: VrHand, head: Vector3, delta: float) -> void:
 		var frame: Transform3D = hand.frame()
 		var wrist: Vector3 = hand.point(VrHandPose.WRIST)
 		var back: Vector3 = frame.basis.y
-		_case.global_transform = Transform3D(frame.basis, wrist + back * 0.03 + frame.basis.z * 0.04)
+		_case.global_transform = WristWatch.placed(hand.cuff(), hand.side)
 		var to_eye: Vector3 = head - wrist
 		var facing: float = back.dot(to_eye.normalized())
 		_wanted = hand.is_free() and to_eye.length() < FAR and facing > (HIDE_AT if _wanted else SHOW_AT)
@@ -122,40 +129,3 @@ func _button(row: HBoxContainer, text: String, action: Callable) -> Button:
 	button.add_theme_stylebox_override("normal", UiKit.glass(12, 8, Color(0.09, 0.075, 0.18, 0.96)))
 	row.add_child(button)
 	return button
-
-
-## Le boîtier et son bracelet, toujours visibles au poignet.
-func _build_case() -> void:
-	var face: CylinderMesh = CylinderMesh.new()
-	face.top_radius = 0.019
-	face.bottom_radius = 0.021
-	face.height = 0.009
-	face.radial_segments = 24
-	face.rings = 0
-	_case.mesh = face
-	var metal: StandardMaterial3D = StandardMaterial3D.new()
-	metal.albedo_color = Color(0.09, 0.09, 0.12)
-	metal.metallic = 0.6
-	metal.roughness = 0.35
-	metal.emission_enabled = true
-	metal.emission = Color(0.12, 0.5, 0.6)
-	metal.emission_energy_multiplier = 0.35
-	_case.material_override = metal
-	_case.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(_case)
-	var strap: MeshInstance3D = MeshInstance3D.new()
-	var loop: TorusMesh = TorusMesh.new()
-	loop.inner_radius = 0.029
-	loop.outer_radius = 0.034
-	loop.rings = 24
-	loop.ring_segments = 8
-	strap.mesh = loop
-	strap.rotation_degrees.x = 90.0
-	strap.position.y = -0.03
-	strap.scale = Vector3(1.0, 2.4, 1.0)
-	var rubber: StandardMaterial3D = StandardMaterial3D.new()
-	rubber.albedo_color = Color(0.05, 0.05, 0.07)
-	rubber.roughness = 0.8
-	strap.material_override = rubber
-	strap.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	_case.add_child(strap)

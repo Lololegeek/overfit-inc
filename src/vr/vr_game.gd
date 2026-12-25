@@ -118,7 +118,7 @@ func _process(delta: float) -> void:
 	rig.vignette.motion = 0.0 if get_tree().paused else drive.motion() if drive.is_driving() else locomotion.motion
 	display.advance(delta)
 	if is_instance_valid(_time):
-		display.watch.status.set_clock(_time.clock)
+		display.watch.set_clock(_time.clock)
 		display.watch.status.set_speed(_time.speed())
 
 
