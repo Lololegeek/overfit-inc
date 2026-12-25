@@ -15,21 +15,25 @@ DARK = "#16171c"
 RUBBER = "#202127"
 LUME = "#9df5dc"
 ACCENT = "#8f7ae8"
-# Demi-largeurs du poignet nu, place de la montre le long du bras (repris par `VrWatch`).
+# Demi-largeurs du poignet nu, place de la montre le long du bras (repris par `WristWatch`).
 WIDE, TALL = 0.0268, 0.0218
 ALONG = 0.026
 BASE = 0.0212
 DIAL = BASE + 0.0094
+# Une corne vue de profil : fondue dans la carrure, elle plonge vers le poignet.
+HORN = [(0.0090, 0.0010), (0.0165, 0.0008), (0.0200, -0.0008), (0.0220, -0.0036), (0.0238, -0.0034), (0.0240, -0.0006),
+        (0.0226, 0.0026), (0.0198, 0.0050), (0.0160, 0.0062), (0.0090, 0.0064)]
 
 
 def _line() -> list[tuple[Vector, Vector]]:
-    """Le bracelet vu en coupe : d'une corne à l'autre en passant sous le poignet.
+    """Le bracelet vu en coupe : il sort de sous le boîtier, passe entre les cornes et
+    fait le tour du poignet.
     Points sur la peau et direction du dehors."""
-    points = [(0.0194, 0.0182, 0), (0.0246, 0.0130, 0)]
+    points = [(0.0135, 0.0206, 0), (0.0186, 0.0201, 0), (0.0226, 0.0166, 0), (0.0254, 0.0112, 0)]
     for angle in range(0, -181, -15):
         a = math.radians(angle)
         points.append((math.cos(a) * WIDE, math.sin(a) * TALL, 0))
-    points += [(-0.0246, 0.0130, 0), (-0.0194, 0.0182, 0)]
+    points += [(-0.0254, 0.0112, 0), (-0.0226, 0.0166, 0), (-0.0186, 0.0201, 0), (-0.0135, 0.0206, 0)]
     path = smooth_path(points, 3)
     result = []
     for k, at in enumerate(path):
@@ -87,8 +91,7 @@ def _case(m) -> None:
         # Cornes : elles descendent du boîtier vers le bracelet.
         for x in (-1, 1):
             for z in (-1, 1):
-                m.box((0.0092, 0.0054, 0.0032), (x * 0.0188, 0.0006, z * 0.0127), "OF_metal", STEEL, r=0.0012, rot=(0, 0, -46 * x), seg=3)
-            m.cyl(0.0009, 0.0240, (x * 0.0208, -0.0014, 0), "OF_metal", STEEL, axis="z", bevel=0.0002, seg=10)
+                m.extrude([(px * x, py) for px, py in HORN[::x]], 0.0030, (0, 0, z * 0.0131), mat="OF_metal", color=STEEL, r=0.0006)
         # Couronne à trois heures, entre ses deux protections.
         m.cyl(0.0027, 0.0034, (0, 0.0044, -0.0214), "OF_metal", STEEL, axis="z", bevel=0.0006, seg=18)
         m.cyl(0.0019, 0.0005, (0, 0.0044, -0.0233), "OF_metal", ACCENT, axis="z", bevel=0.0001, seg=16)
