@@ -34,6 +34,7 @@ var careers: CareerCatalog
 var acquisitions: AcquisitionSettings
 var challenges: ChallengeCatalog
 var robots: RobotSettings
+var tower: TowerSettings
 var workshop: WorkshopSettings
 var agents: AgentSettings
 var consumer: ConsumerSettings
@@ -74,6 +75,7 @@ static func load_all() -> GameData:
 	data.acquisitions = AcquisitionSettings.load_file(reader)
 	data.challenges = ChallengeCatalog.load_file(reader)
 	data.robots = RobotSettings.load_file(reader)
+	data.tower = TowerSettings.load_file(reader)
 	data.workshop = WorkshopSettings.load_file(reader)
 	data.agents = AgentSettings.load_file(reader)
 	data.consumer = ConsumerSettings.load_file(reader)

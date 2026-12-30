@@ -97,6 +97,8 @@ func accept(company: Company, order_id: int, line_id: int) -> String:
 	var reason: String = blocker(company, order, line)
 	if not reason.is_empty():
 		return reason
+	if line.job_id != order.job_id:
+		line.home_job_id = line.job_id
 	line.job_id = order.job_id
 	order.line_id = line.id
 	order.days_left = order.days_total
@@ -163,6 +165,7 @@ func _settle(company: Company, order: FleetOrder, tick: int, report: DayReport) 
 
 func _complete(company: Company, order: FleetOrder, tick: int, report: DayReport) -> void:
 	orders.erase(order)
+	_send_home(company, order.line_id)
 	done_total += 1
 	if order.bonus_cents > 0:
 		company.ledger.credit(order.bonus_cents, &"robots", "Prime de fin de commande %s" % order.client, tick)
@@ -177,6 +180,7 @@ func _complete(company: Company, order: FleetOrder, tick: int, report: DayReport
 
 func _fail(company: Company, order: FleetOrder, tick: int, report: DayReport) -> void:
 	orders.erase(order)
+	_send_home(company, order.line_id)
 	failed_total += 1
 	var penalty: int = order.bonus_cents / 2
 	if penalty > 0:
@@ -185,6 +189,15 @@ func _fail(company: Company, order: FleetOrder, tick: int, report: DayReport) ->
 	report.reputation_delta += company.reputation.change(company.data.robots.fleet.failed_reputation)
 	report.lines.append("RoboFab : %s annule sa commande de flotte (robots absents) et facture %s de pénalité." % [
 			order.client, Money.format(penalty)])
+
+
+## Commande finie : la gamme retrouve son métier d'avant, si rien ne la retient.
+func _send_home(company: Company, line_id: int) -> void:
+	var line: RobotLine = company.robots.find(line_id)
+	if line == null or line.home_job_id.is_empty() or reserved_on(line_id) > 0:
+		return
+	line.job_id = line.home_job_id
+	line.home_job_id = &""
 
 
 func _new_offer(company: Company, day: int) -> FleetOrder:
@@ -210,7 +223,7 @@ func _new_offer(company: Company, day: int) -> FleetOrder:
 			jobs.append(job_id)
 	if jobs.is_empty():
 		jobs.assign(best.keys())
-	var job: RobotJob = settings.find_job(jobs[rng.next_int_range(0, jobs.size() - 1)])
+	var job: RobotJob = settings.find_job(_pick_job(settings, jobs))
 	var order: FleetOrder = FleetOrder.new()
 	order.id = next_id
 	next_id += 1
@@ -226,6 +239,24 @@ func _new_offer(company: Company, day: int) -> FleetOrder:
 	order.pitch = Provider.pick_line(fleet.pitches, rng).replace("{client}", order.client) \
 			.replace("{count}", str(order.units)).replace("{job}", job.name).replace("{days}", str(order.days_total))
 	return order
+
+
+## Tire le métier demandé : plus il pèse d'argent, plus les grandes entreprises y
+## pensent (on ne monte pas un appel d'offres pour trois coups de serpillière).
+func _pick_job(settings: RobotSettings, jobs: Array[StringName]) -> StringName:
+	var weights: Array[float] = []
+	var total: float = 0.0
+	for job_id: StringName in jobs:
+		var job: RobotJob = settings.find_job(job_id)
+		var weight: float = sqrt(float(job.pay_cents) * job.market)
+		weights.append(weight)
+		total += weight
+	var roll: float = rng.next_float() * total
+	for index: int in jobs.size():
+		roll -= weights[index]
+		if roll <= 0.0:
+			return jobs[index]
+	return jobs.back()
 
 
 func _announce(company: Company, order: FleetOrder, day: int, report: DayReport) -> void:

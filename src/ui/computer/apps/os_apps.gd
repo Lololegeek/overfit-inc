@@ -23,6 +23,7 @@ const AGENTOPS: StringName = &"agentops"
 const PERSONA: StringName = &"persona"
 const BIDULE: StringName = &"bidule"
 const MONTE_TOUT: StringName = &"monte_tout"
+const GRATTE_CLOUD: StringName = &"gratte_cloud"
 
 
 static func all() -> Array[OsApp]:
@@ -61,6 +62,8 @@ static func all() -> Array[OsApp]:
 				Color(0.95, 0.4, 0.72), Vector2(920, 780), FundingPage),
 		OsApp.new(PIOUPIOU, "Pioupiou", "Le réseau social où tout le monde parle de vous", "pio",
 				Color(0.45, 0.8, 1.0), Vector2(820, 760), PioupiouPage),
+		OsApp.new(GRATTE_CLOUD, "Gratte-Cloud", "Bâtir votre siège, étage par étage, un choix à la fois", "TOUR",
+				Color(0.42, 0.78, 0.98), Vector2(1000, 800), TowerPage),
 		OsApp.new(FOLIES, "Folies", "Mégaprojets de fin de partie, pour dépenser des millions", "!!",
 				Color(0.98, 0.42, 0.36), Vector2(920, 760), MegaprojectsPage),
 		OsApp.new(LEADERBOARD, "Classements", "Benchs, concurrents et palmarès de la saison", "#1",

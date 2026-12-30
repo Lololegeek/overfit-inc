@@ -1,16 +1,18 @@
 class_name LevelFeatures
 extends RefCounted
 ## Nom, phrase et couleur de chaque chose qu'un niveau débloque : les applis
-## du PC (`OsApps`) et les activités du monde (rue, voiture, défis).
+## du PC (`OsApps`) et les activités du monde (rue, voiture, défis, agences).
 
 const STREET: StringName = &"street"
 const CAR: StringName = &"car"
 const CHALLENGES: StringName = &"challenges"
+const AGENCIES: StringName = &"agencies"
 ## Activités hors du PC : [nom, phrase, couleur].
 const WORLD: Dictionary[StringName, Array] = {
 	STREET: ["La rue", "Sortir du garage : boutiques, passants, Kévin et son kebab", Color(0.98, 0.62, 0.35)],
 	CAR: ["La voiture", "Conduire dans la rue (et se garer, en théorie)", Color(0.55, 0.75, 1.0)],
 	CHALLENGES: ["Défis de la semaine", "Un défi tous les lundis, avec une prime", Color(0.98, 0.8, 0.35)],
+	AGENCIES: ["Agences de robots", "Envoyer vos robots à Lille, à Vegas ou sur la Lune (dans RoboFab)", Color(0.45, 0.82, 0.78)],
 }
 
 

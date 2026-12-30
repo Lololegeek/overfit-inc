@@ -18,6 +18,14 @@ static func fill(session: GameSession) -> void:
 	robots.design(company, "Mécha-Keynote", &"mecha", &"salon", &"lama_3_1_70b", &"q8")
 	for line: RobotLine in robots.lines:
 		robots.build(company, line.id, 6, 1, 0)
+		line.prototype = true
+		line.experience = 8 * line.id
+	company.goals.enabled = false
+	company.ledger.credit(30_000_000_00, &"demo", "Démo", 0)
+	robots.agencies.open_agency(company, &"lille", 0)
+	robots.agencies.open_agency(company, &"vegas", 0)
+	company.tower.floors.assign([&"kebab_xxl", &"agent_call_center", &"robot_canteen"])
+	company.tower.start(company, 3, &"stream_studio", 5, 0)
 	company.deploy(Company.HOME_DEPLOYMENT, &"qwan_2_5_7b", &"q4")
 	var tools: Array[StringName] = [&"navigateur", &"carte"]
 	company.agents.launch(company, "Ginette", &"sav", Company.HOME_DEPLOYMENT, &"semi", [], 0)

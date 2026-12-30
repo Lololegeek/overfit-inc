@@ -59,7 +59,7 @@ func rebuild() -> void:
 	rows.add_child(_name_row())
 	var chassis_names: Array[String] = []
 	for body: RobotChassis in unlocked:
-		chassis_names.append("%s · %s · puce %.0f Go" % [body.name, Money.format(body.price_cents), body.memory_gb])
+		chassis_names.append("%s · %s · puce %.0f Go" % [body.name, Money.format(RobotYield.price_cents(company, body)), body.memory_gb])
 	rows.add_child(_picker("Chassis", "Corps", chassis_names, unlocked.find(chassis), func(index: int) -> void:
 		_chassis_id = unlocked[index].id
 		_brain_index = 0
@@ -85,11 +85,14 @@ func rebuild() -> void:
 		rebuild()))
 	var brain: RobotBrainChoice = brains[_brain_index]
 	var job: RobotJob = settings.find_job(_job_id)
-	var success: float = job.success(brain.quality)
-	var per_day: int = roundi(job.pay_cents * success * (1.0 - settings.upkeep_share))
-	var preview: Label = OsStyle.label("Réussite estimée %d %% · %s par robot et par jour · fabriqué en %d j" % [
-			roundi(success * 100.0), Money.format(per_day), chassis.build_days], OsStyle.SIZE_SMALL,
-			OsStyle.SUCCESS if success >= 0.6 else OsStyle.WARNING)
+	var success: float = RobotYield.success(company, job, brain.quality)
+	var rookie: RobotRank = settings.ranks[0]
+	var per_day: int = RobotYield.net_cents(company, job, brain.quality, rookie)
+	var room: int = maxi(0, RobotYield.market(company, job) - company.robots.units_on_job(job.id))
+	var preview: Label = OsStyle.label("Réussite estimée %d %% · %s par robot et par jour · remboursé en %d jours · %d places à prendre · fabriqué en %d j" % [
+			roundi(success * 100.0), Money.format(per_day), RobotYield.payback_days(company, chassis, job, brain.quality, rookie),
+			room, chassis.build_days], OsStyle.SIZE_SMALL,
+			OsStyle.SUCCESS if success >= 0.6 and room > 0 else OsStyle.WARNING, true)
 	preview.name = "Preview"
 	rows.add_child(preview)
 	var footer: HBoxContainer = OsStyle.row()

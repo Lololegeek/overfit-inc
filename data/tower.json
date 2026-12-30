@@ -1,0 +1,299 @@
+{
+  "version": 1,
+  "tower": {
+    "refit_share": 0.5,
+    "refit_days": 3,
+    "site_lines": [
+      "le grutier demande si l'immeuble est « agile ». On lui a dit oui pour gagner du temps.",
+      "les ouvriers ont trouvé un vieux câble Ethernet. Tout le chantier s'est arrêté pour le brancher.",
+      "un pigeon s'est installé dans la grue. Maître Roucoul parle de droit au logement.",
+      "l'architecte IA a proposé un escalier qui descend des deux côtés. On garde l'idée au chaud.",
+      "Mamie est venue voir. Elle trouve que ça manque de rideaux.",
+      "le béton est livré par Alibubba. Il est parfumé à la fraise, personne ne sait pourquoi.",
+      "un stagiaire a peint « AGI ICI » sur la palissade. C'est notre meilleure campagne de pub.",
+      "réunion de chantier : quarante minutes sur la couleur des casques, deux sur les fondations."
+    ],
+    "floors": [
+      {
+        "title": "Rez-de-chaussée",
+        "price_eur": 350000,
+        "build_days": 3,
+        "min_tier": 2,
+        "options": [
+          {
+            "id": "kebab_xxl",
+            "name": "Kebab Prompt XXL",
+            "description": "Quarante broches en parallèle. Ça rapporte tous les jours, et ça se sent jusqu'à la salle du conseil.",
+            "look": "shop",
+            "color": "#ff8c2e",
+            "effects": {"cash_eur": 5000, "reputation": -0.15},
+            "built_line": "Le premier client a commandé « comme d'habitude ». C'était le premier jour."
+          },
+          {
+            "id": "overfit_museum",
+            "name": "Musée du Surapprentissage",
+            "description": "Vos plus beaux échecs sous verre. L'entrée est gratuite, la boutique non, et les clients adorent.",
+            "look": "gallery",
+            "color": "#c77dff",
+            "effects": {"hype": 1.2, "offers": 1.08, "cash_eur": -600},
+            "built_line": "La pièce maîtresse : un modèle qui répond « 42 » à tout, sous cloche, encore branché."
+          },
+          {
+            "id": "robot_desk",
+            "name": "Guichet des robots",
+            "description": "On loue un robot comme on loue un vélo. Plus de clients pour l'atelier, plus de câbles dans le hall.",
+            "look": "robots",
+            "color": "#ffb703",
+            "effects": {"robot_market": 1.2, "outage": 1.05},
+            "built_line": "Un robot tient le guichet. Il demande une pièce d'identité aux autres robots."
+          }
+        ]
+      },
+      {
+        "title": "1er étage",
+        "price_eur": 800000,
+        "build_days": 4,
+        "min_tier": 3,
+        "options": [
+          {
+            "id": "hammock_interns",
+            "name": "Quatre cents stagiaires en hamac",
+            "description": "Le labo va beaucoup plus vite. Les disjoncteurs sautent beaucoup plus souvent.",
+            "look": "jungle",
+            "color": "#52b788",
+            "effects": {"lab_speed": 1.25, "outage": 1.15},
+            "built_line": "Il reste un hamac. Kévin a posé une serviette dessus."
+          },
+          {
+            "id": "silent_floor",
+            "name": "Étage du silence",
+            "description": "Personne ne parle, tout le monde livre. Les clients paient mieux, mais personne ne décroche le téléphone.",
+            "look": "glass",
+            "color": "#4cc9f0",
+            "effects": {"pay": 1.1, "offers": 0.92},
+            "built_line": "On a entendu une chips craquer. Une enquête interne est ouverte."
+          },
+          {
+            "id": "agent_call_center",
+            "name": "Centre d'appels d'agents IA",
+            "description": "Ils appellent la France entière, à l'heure du dîner. Bien plus d'offres, bien moins d'amis.",
+            "look": "screens",
+            "color": "#f72585",
+            "effects": {"offers": 1.2, "reputation": -0.2},
+            "built_line": "Premier appel réussi : l'agent a vendu un contrat à son propre répondeur."
+          }
+        ]
+      },
+      {
+        "title": "2e étage",
+        "price_eur": 1600000,
+        "build_days": 5,
+        "min_tier": 3,
+        "options": [
+          {
+            "id": "star_canteen",
+            "name": "Cantine étoilée",
+            "description": "Un chef, douze serveurs, une étoile. On ne parle plus que de ça, et la note est salée.",
+            "look": "gallery",
+            "color": "#ffd166",
+            "effects": {"reputation": 0.4, "cash_eur": -3000},
+            "built_line": "Au menu : « émulsion de RAM sur son lit de tokens ». Ça se mange avec une paille."
+          },
+          {
+            "id": "robot_canteen",
+            "name": "Cantine tenue par des robots",
+            "description": "Vos robots s'entraînent sur vos employés. Ils travaillent mieux dehors, et font plus de bêtises.",
+            "look": "robots",
+            "color": "#90be6d",
+            "effects": {"robot_pay": 1.12, "robot_incidents": 1.25},
+            "built_line": "Le robot de la plonge a cassé 300 assiettes « pour calibrer la pince »."
+          },
+          {
+            "id": "token_soup",
+            "name": "Distributeurs de soupe de tokens",
+            "description": "Trois mille distributeurs dans tout le pays, gérés d'ici. Ça rapporte. Ça fait un peu honte.",
+            "look": "screens",
+            "color": "#2ec4b6",
+            "effects": {"cash_eur": 14000, "hype": -0.8},
+            "built_line": "Goût du mois : « token de fin de séquence ». Il s'arrête net en bouche."
+          }
+        ]
+      },
+      {
+        "title": "3e étage",
+        "price_eur": 3000000,
+        "build_days": 6,
+        "min_tier": 3,
+        "options": [
+          {
+            "id": "board_room",
+            "name": "Salle du conseil",
+            "description": "Une table de douze mètres, des gens très chers autour. Les clients paient plus. L'ambiance, elle, part en réunion.",
+            "look": "glass",
+            "color": "#bfa15a",
+            "effects": {"pay": 1.18, "hype": -1.0},
+            "built_line": "Première décision du conseil : acheter une table plus longue."
+          },
+          {
+            "id": "stream_studio",
+            "name": "Studio de stream 24 h sur 24",
+            "description": "On vous regarde coder, manger, pleurer. Énorme hype, dignité en option.",
+            "look": "screens",
+            "color": "#9b5de5",
+            "effects": {"hype": 3.0, "offers": 1.08, "reputation": -0.15},
+            "built_line": "Meilleur moment du premier direct : quarante minutes sur une barre de chargement."
+          },
+          {
+            "id": "legal_floor",
+            "name": "Quatre-vingts avocats",
+            "description": "Ils relisent tout, même les bêtises des robots. Presque plus d'incidents, moins de pannes, moins de spontanéité.",
+            "look": "stone",
+            "color": "#8d99ae",
+            "effects": {"robot_incidents": 0.45, "outage": 0.85, "offers": 0.94},
+            "built_line": "Ils ont mis Maître Roucoul en demeure. Il a répondu « rou », sous pli recommandé."
+          }
+        ]
+      },
+      {
+        "title": "4e étage",
+        "price_eur": 5000000,
+        "build_days": 7,
+        "min_tier": 4,
+        "options": [
+          {
+            "id": "pigeon_aviary",
+            "name": "Volière de Maître Roucoul",
+            "description": "La paix avec les pigeons, enfin signée. La ville vous aime, le nettoyage vous ruine.",
+            "look": "jungle",
+            "color": "#a8dadc",
+            "effects": {"reputation": 0.5, "hype": 1.0, "outage": 0.85, "cash_eur": -6000},
+            "built_line": "Maître Roucoul a coupé le ruban avec son bec. Trois heures. Personne n'a osé l'aider."
+          },
+          {
+            "id": "hydro_servers",
+            "name": "Serveurs hydroponiques",
+            "description": "Des baies de calcul et des tomates, dans la même eau. Peu de courant, peu de pannes, un labo qui jardine.",
+            "look": "servers",
+            "color": "#06d6a0",
+            "effects": {"electricity": 0.55, "outage": 0.7, "lab_speed": 0.93},
+            "built_line": "Récolte du premier jour : 12 tomates et 4 pétaoctets."
+          },
+          {
+            "id": "ai_theme_park",
+            "name": "Parc d'attractions de l'IA",
+            "description": "Le grand huit s'appelle « la courbe de loss ». La caisse déborde, vos robots aussi.",
+            "look": "arcade",
+            "color": "#ef476f",
+            "effects": {"cash_eur": 45000, "robot_incidents": 1.4},
+            "built_line": "File d'attente : 3 heures. L'attraction s'appelle « la file d'attente »."
+          }
+        ]
+      },
+      {
+        "title": "5e étage",
+        "price_eur": 8000000,
+        "build_days": 8,
+        "min_tier": 4,
+        "options": [
+          {
+            "id": "vertical_factory",
+            "name": "Usine à robots verticale",
+            "description": "Les robots sortent par la fenêtre, avec un parachute. Bien moins chers, bien plus de clients, compteur électrique en larmes.",
+            "look": "robots",
+            "color": "#f77f00",
+            "effects": {"robot_price": 0.6, "robot_market": 1.35, "electricity": 1.5},
+            "built_line": "Le premier robot a oublié son parachute. Il a rebondi. On appelle ça un test."
+          },
+          {
+            "id": "secret_lab",
+            "name": "Labo secret (il y a un panneau)",
+            "description": "Le labo explose, au sens figuré la plupart du temps. Le compteur électrique, lui, au sens propre.",
+            "look": "servers",
+            "color": "#3a86ff",
+            "effects": {"lab_speed": 1.6, "electricity": 1.4},
+            "built_line": "Le mot de passe est « secret ». Il est écrit sur le panneau."
+          },
+          {
+            "id": "private_exchange",
+            "name": "Votre propre Bourse",
+            "description": "Une seule action cotée : la vôtre. Elle monte. Les régulateurs aussi, par l'ascenseur.",
+            "look": "stone",
+            "color": "#e9c46a",
+            "effects": {"cash_eur": 70000, "reputation": -0.35},
+            "built_line": "La cloche d'ouverture est un micro-ondes. Il sonne quand c'est prêt."
+          }
+        ]
+      },
+      {
+        "title": "6e étage",
+        "price_eur": 12000000,
+        "build_days": 9,
+        "min_tier": 4,
+        "options": [
+          {
+            "id": "antenna_7g",
+            "name": "Antenne 7G",
+            "description": "Tout le continent vous capte, y compris les fours. Des offres à la pelle, et un peu de friture sur la ligne.",
+            "look": "antenna",
+            "color": "#00bbf9",
+            "effects": {"offers": 1.4, "outage": 1.1},
+            "built_line": "Elle capte la 7G. Personne n'émet en 7G. Elle attend."
+          },
+          {
+            "id": "client_telescope",
+            "name": "Télescope à gros clients",
+            "description": "On les repère à 400 km, on choisit les plus riches. Moins d'offres, bien mieux payées.",
+            "look": "dome",
+            "color": "#ffd60a",
+            "effects": {"pay": 1.3, "offers": 0.9},
+            "built_line": "Premier client repéré : la Lune. Elle n'a pas répondu à notre mail."
+          },
+          {
+            "id": "robot_hotel",
+            "name": "Hôtel capsule pour robots",
+            "description": "Une nuit de charge, un massage au lubrifiant. Des robots reposés que l'on s'arrache.",
+            "look": "capsules",
+            "color": "#ff70a6",
+            "effects": {"robot_pay": 1.25, "robot_market": 1.2, "cash_eur": -8000},
+            "built_line": "Avis en ligne : « Prise un peu loin du lit. 4 étoiles. »"
+          }
+        ]
+      },
+      {
+        "title": "Le sommet",
+        "price_eur": 20000000,
+        "build_days": 12,
+        "min_tier": 4,
+        "options": [
+          {
+            "id": "helipad",
+            "name": "Héliport (hélicoptère non fourni)",
+            "description": "Les clients paient beaucoup plus quand on leur dit « on se retrouve à l'héliport ». Ils viennent en bus.",
+            "look": "helipad",
+            "color": "#e63946",
+            "effects": {"pay": 1.35, "hype": 2.0},
+            "built_line": "Premier atterrissage réussi : un pigeon, avec mallette."
+          },
+          {
+            "id": "golden_pigeon",
+            "name": "Pigeon doré de douze mètres",
+            "description": "On le voit de Belgique. Gloire totale, bon goût discutable, lustrage quotidien.",
+            "look": "pigeon",
+            "color": "#ffc300",
+            "effects": {"reputation": 1.0, "hype": 5.0, "offers": 1.15, "cash_eur": -12000},
+            "built_line": "Il tourne la tête pour suivre les passants. Ce n'était pas dans le devis."
+          },
+          {
+            "id": "just_in_case_rocket",
+            "name": "Fusée « au cas où »",
+            "description": "Au cas où quoi ? On ne sait pas. Mais les robots, eux, ont déjà réservé leurs places.",
+            "look": "rocket",
+            "color": "#f1faee",
+            "effects": {"robot_market": 1.5, "robot_pay": 1.2, "reputation": -0.4},
+            "built_line": "Compte à rebours affiché : « bientôt ». L'ingénieur en chef est parti en congés."
+          }
+        ]
+      }
+    ]
+  }
+}

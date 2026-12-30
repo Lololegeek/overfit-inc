@@ -64,7 +64,7 @@ func blocker(company: Company, day: int) -> String:
 ## Valorisation proposée, en centimes.
 func valuation_cents(company: Company, round_def: FundingRound, investor: Investor, style: PitchStyle) -> int:
 	var settings: FundingSettings = company.data.funding
-	var by_revenue: float = company.daily_revenue_cents() * 365.0 * settings.revenue_multiple
+	var by_revenue: float = company.investor_revenue_cents() * 365.0 * settings.revenue_multiple
 	var hype_factor: float = 0.5 + hype / MAX_HYPE
 	var reputation_factor: float = 0.8 + company.reputation.value() / 250.0
 	var base: float = clampf(by_revenue, round_def.floor_cents, round_def.floor_cents * settings.max_premium)

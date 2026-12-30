@@ -44,6 +44,10 @@ static func draw(canvas: CanvasItem, glyph: StringName, s: float, tint: Color) -
 			_rocket(canvas, s, shade)
 		&"pioupiou":
 			_bird(canvas, s, shade)
+		&"gratte_cloud":
+			_skyscraper(canvas, s, shade)
+		&"agencies":
+			_map_pin(canvas, s, shade)
 		&"folies":
 			_gem(canvas, s, shade)
 		&"leaderboard":
@@ -95,6 +99,24 @@ static func _mail(canvas: CanvasItem, s: float, shade: Color) -> void:
 	_round_rect(canvas, Rect2(0.2, 0.3, 0.6, 0.42), s, 0.06, INK)
 	_line(canvas, Vector2(0.23, 0.34), Vector2(0.5, 0.54), s, shade, 0.05)
 	_line(canvas, Vector2(0.77, 0.34), Vector2(0.5, 0.54), s, shade, 0.05)
+
+
+static func _skyscraper(canvas: CanvasItem, s: float, shade: Color) -> void:
+	_line(canvas, Vector2(0.5, 0.1), Vector2(0.5, 0.26), s, INK, 0.04)
+	_round_rect(canvas, Rect2(0.37, 0.24, 0.26, 0.24), s, 0.03, INK)
+	_round_rect(canvas, Rect2(0.29, 0.44, 0.42, 0.4), s, 0.03, INK)
+	for row: int in 4:
+		_line(canvas, Vector2(0.37, 0.53 + row * 0.08), Vector2(0.63, 0.53 + row * 0.08), s, shade, 0.032)
+	_line(canvas, Vector2(0.43, 0.33), Vector2(0.57, 0.33), s, shade, 0.032)
+	_line(canvas, Vector2(0.43, 0.4), Vector2(0.57, 0.4), s, shade, 0.032)
+	_line(canvas, Vector2(0.18, 0.85), Vector2(0.82, 0.85), s, INK, 0.045)
+
+
+static func _map_pin(canvas: CanvasItem, s: float, shade: Color) -> void:
+	canvas.draw_circle(P(0.5, 0.4, s), s * 0.22, INK)
+	_poly(canvas, [Vector2(0.31, 0.5), Vector2(0.69, 0.5), Vector2(0.5, 0.82)], s, INK)
+	canvas.draw_circle(P(0.5, 0.4, s), s * 0.1, shade)
+	_line(canvas, Vector2(0.28, 0.85), Vector2(0.72, 0.85), s, INK, 0.04)
 
 
 static func _target(canvas: CanvasItem, s: float, shade: Color) -> void:
