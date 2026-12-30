@@ -22,6 +22,7 @@
         "options": [
           {
             "id": "kebab_xxl",
+            "sign": "KEBAB PROMPT XXL",
             "name": "Kebab Prompt XXL",
             "description": "Quarante broches en parallèle. Ça rapporte tous les jours, et ça se sent jusqu'à la salle du conseil.",
             "look": "shop",
@@ -31,6 +32,7 @@
           },
           {
             "id": "overfit_museum",
+            "sign": "MUSÉE DU SURAPPRENTISSAGE",
             "name": "Musée du Surapprentissage",
             "description": "Vos plus beaux échecs sous verre. L'entrée est gratuite, la boutique non, et les clients adorent.",
             "look": "gallery",
@@ -40,6 +42,7 @@
           },
           {
             "id": "robot_desk",
+            "sign": "LOCATION DE ROBOTS",
             "name": "Guichet des robots",
             "description": "On loue un robot comme on loue un vélo. Plus de clients pour l'atelier, plus de câbles dans le hall.",
             "look": "robots",
@@ -57,6 +60,7 @@
         "options": [
           {
             "id": "hammock_interns",
+            "sign": "400 STAGIAIRES EN HAMAC",
             "name": "Quatre cents stagiaires en hamac",
             "description": "Le labo va beaucoup plus vite. Les disjoncteurs sautent beaucoup plus souvent.",
             "look": "jungle",
@@ -66,6 +70,7 @@
           },
           {
             "id": "silent_floor",
+            "sign": "CHUT.",
             "name": "Étage du silence",
             "description": "Personne ne parle, tout le monde livre. Les clients paient mieux, mais personne ne décroche le téléphone.",
             "look": "glass",
@@ -75,6 +80,7 @@
           },
           {
             "id": "agent_call_center",
+            "sign": "ALLÔ ? C'EST L'IA",
             "name": "Centre d'appels d'agents IA",
             "description": "Ils appellent la France entière, à l'heure du dîner. Bien plus d'offres, bien moins d'amis.",
             "look": "screens",
@@ -92,6 +98,7 @@
         "options": [
           {
             "id": "star_canteen",
+            "sign": "CANTINE ★",
             "name": "Cantine étoilée",
             "description": "Un chef, douze serveurs, une étoile. On ne parle plus que de ça, et la note est salée.",
             "look": "gallery",
@@ -101,6 +108,7 @@
           },
           {
             "id": "robot_canteen",
+            "sign": "CHEZ ROBERT (C'EST UN ROBOT)",
             "name": "Cantine tenue par des robots",
             "description": "Vos robots s'entraînent sur vos employés. Ils travaillent mieux dehors, et font plus de bêtises.",
             "look": "robots",
@@ -110,6 +118,7 @@
           },
           {
             "id": "token_soup",
+            "sign": "SOUPE DE TOKENS",
             "name": "Distributeurs de soupe de tokens",
             "description": "Trois mille distributeurs dans tout le pays, gérés d'ici. Ça rapporte. Ça fait un peu honte.",
             "look": "screens",
@@ -127,6 +136,7 @@
         "options": [
           {
             "id": "board_room",
+            "sign": "SALLE DU CONSEIL",
             "name": "Salle du conseil",
             "description": "Une table de douze mètres, des gens très chers autour. Les clients paient plus. L'ambiance, elle, part en réunion.",
             "look": "glass",
@@ -136,6 +146,7 @@
           },
           {
             "id": "stream_studio",
+            "sign": "EN DIRECT 24 H / 24",
             "name": "Studio de stream 24 h sur 24",
             "description": "On vous regarde coder, manger, pleurer. Énorme hype, dignité en option.",
             "look": "screens",
@@ -145,6 +156,7 @@
           },
           {
             "id": "legal_floor",
+            "sign": "MAÎTRES & MAÎTRES",
             "name": "Quatre-vingts avocats",
             "description": "Ils relisent tout, même les bêtises des robots. Presque plus d'incidents, moins de pannes, moins de spontanéité.",
             "look": "stone",
@@ -162,6 +174,7 @@
         "options": [
           {
             "id": "pigeon_aviary",
+            "sign": "VOLIÈRE ROUCOUL",
             "name": "Volière de Maître Roucoul",
             "description": "La paix avec les pigeons, enfin signée. La ville vous aime, le nettoyage vous ruine.",
             "look": "jungle",
@@ -171,6 +184,7 @@
           },
           {
             "id": "hydro_servers",
+            "sign": "SERVEURS & TOMATES",
             "name": "Serveurs hydroponiques",
             "description": "Des baies de calcul et des tomates, dans la même eau. Peu de courant, peu de pannes, un labo qui jardine.",
             "look": "servers",
@@ -180,6 +194,7 @@
           },
           {
             "id": "ai_theme_park",
+            "sign": "OVERFITLAND",
             "name": "Parc d'attractions de l'IA",
             "description": "Le grand huit s'appelle « la courbe de loss ». La caisse déborde, vos robots aussi.",
             "look": "arcade",
@@ -197,6 +212,7 @@
         "options": [
           {
             "id": "vertical_factory",
+            "sign": "USINE À ROBOTS",
             "name": "Usine à robots verticale",
             "description": "Les robots sortent par la fenêtre, avec un parachute. Bien moins chers, bien plus de clients, compteur électrique en larmes.",
             "look": "robots",
@@ -206,6 +222,7 @@
           },
           {
             "id": "secret_lab",
+            "sign": "LABO SECRET",
             "name": "Labo secret (il y a un panneau)",
             "description": "Le labo explose, au sens figuré la plupart du temps. Le compteur électrique, lui, au sens propre.",
             "look": "servers",
@@ -215,6 +232,7 @@
           },
           {
             "id": "private_exchange",
+            "sign": "NASDOQ PRIVÉ",
             "name": "Votre propre Bourse",
             "description": "Une seule action cotée : la vôtre. Elle monte. Les régulateurs aussi, par l'ascenseur.",
             "look": "stone",
@@ -232,6 +250,7 @@
         "options": [
           {
             "id": "antenna_7g",
+            "sign": "7G",
             "name": "Antenne 7G",
             "description": "Tout le continent vous capte, y compris les fours. Des offres à la pelle, et un peu de friture sur la ligne.",
             "look": "antenna",
@@ -241,6 +260,7 @@
           },
           {
             "id": "client_telescope",
+            "sign": "ON VOUS VOIT",
             "name": "Télescope à gros clients",
             "description": "On les repère à 400 km, on choisit les plus riches. Moins d'offres, bien mieux payées.",
             "look": "dome",
@@ -250,6 +270,7 @@
           },
           {
             "id": "robot_hotel",
+            "sign": "HÔTEL CAPSULE",
             "name": "Hôtel capsule pour robots",
             "description": "Une nuit de charge, un massage au lubrifiant. Des robots reposés que l'on s'arrache.",
             "look": "capsules",
@@ -267,6 +288,7 @@
         "options": [
           {
             "id": "helipad",
+            "sign": "HÉLIPORT",
             "name": "Héliport (hélicoptère non fourni)",
             "description": "Les clients paient beaucoup plus quand on leur dit « on se retrouve à l'héliport ». Ils viennent en bus.",
             "look": "helipad",
@@ -276,6 +298,7 @@
           },
           {
             "id": "golden_pigeon",
+            "sign": "ROU.",
             "name": "Pigeon doré de douze mètres",
             "description": "On le voit de Belgique. Gloire totale, bon goût discutable, lustrage quotidien.",
             "look": "pigeon",
@@ -285,6 +308,7 @@
           },
           {
             "id": "just_in_case_rocket",
+            "sign": "AU CAS OÙ",
             "name": "Fusée « au cas où »",
             "description": "Au cas où quoi ? On ne sait pas. Mais les robots, eux, ont déjà réservé leurs places.",
             "look": "rocket",

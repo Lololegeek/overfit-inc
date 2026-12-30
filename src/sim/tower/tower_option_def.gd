@@ -12,6 +12,8 @@ const DAILY: Array[StringName] = [&"cash_eur", &"hype", &"reputation"]
 var id: StringName
 var name: String
 var description: String
+## Enseigne de l'étage, dans la rue.
+var sign_text: String
 ## Allure de l'étage dans la rue (`TowerFloorModel`).
 var look: StringName
 var color: Color
@@ -25,6 +27,7 @@ static func from_dict(data: Dictionary, context: String, reader: DataReader) -> 
 	var own: String = "%s.%s" % [context, option.id]
 	option.name = reader.read_string(data, "name", own)
 	option.description = reader.read_string(data, "description", own)
+	option.sign_text = reader.read_string(data, "sign", own)
 	option.look = StringName(reader.read_string(data, "look", own))
 	var color_text: String = reader.read_string(data, "color", own)
 	if not Color.html_is_valid(color_text):

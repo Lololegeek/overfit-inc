@@ -59,7 +59,7 @@ static func build(parent: Node3D, bounds: Rect2, ground_size: Vector2, road_widt
 		instance.mesh = bodies[kind].commit()
 		instance.material_override = SurfaceLibrary.vertex_tinted(kind)
 		skyline.add_child(instance)
-	skyline.add_child(_colored_multimesh("Details", details))
+	skyline.add_child(colored_multimesh("Details", details))
 	skyline.add_child(_frame_multimesh(frames))
 	skyline.add_child(_pane_multimesh(panes))
 	return skyline
@@ -231,11 +231,12 @@ static func _box(details: Array[Array], placement: Transform3D, center: Vector3,
 	details.append([placement * Transform3D(Basis.IDENTITY.scaled(size), center), color])
 
 
-static func _colored_multimesh(node_name: String, entries: Array[Array]) -> MultiMeshInstance3D:
+## Un appel de dessin pour toutes ces pièces : [place et taille, couleur].
+static func colored_multimesh(node_name: String, entries: Array[Array], shape: Mesh = null) -> MultiMeshInstance3D:
 	var multimesh: MultiMesh = MultiMesh.new()
 	multimesh.transform_format = MultiMesh.TRANSFORM_3D
 	multimesh.use_colors = true
-	multimesh.mesh = MeshCache.mesh(&"box", Vector3.ONE)
+	multimesh.mesh = shape if shape != null else MeshCache.mesh(&"box", Vector3.ONE)
 	multimesh.instance_count = entries.size()
 	for index: int in entries.size():
 		multimesh.set_instance_transform(index, entries[index][0])
@@ -255,7 +256,7 @@ static func _frame_multimesh(frames: Array[Transform3D]) -> MultiMeshInstance3D:
 	var entries: Array[Array] = []
 	for frame: Transform3D in frames:
 		entries.append([frame, FRAME_COLOR])
-	var instance: MultiMeshInstance3D = _colored_multimesh("Frames", entries)
+	var instance: MultiMeshInstance3D = colored_multimesh("Frames", entries)
 	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	return instance
 
