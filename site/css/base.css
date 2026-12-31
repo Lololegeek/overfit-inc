@@ -10,6 +10,7 @@ h2 { font-size: clamp(38px, 6.4vw, 84px); line-height: 1; }
 em { font-style: normal; white-space: nowrap; color: var(--cyan); background: var(--degrade); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; padding-right: 0.05em; }
 a { color: inherit; }
 :focus-visible { outline: 3px solid var(--jaune); outline-offset: 4px; }
+.insecable { white-space: nowrap; }
 [hidden] { display: none !important; }
 .note { color: var(--texte-doux); font-size: 15px; max-width: 46ch; }
 [id] { scroll-margin-top: 88px; }
