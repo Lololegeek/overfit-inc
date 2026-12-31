@@ -36,14 +36,40 @@ static func create(session: GameSession, line: RobotLine, on_message: Callable) 
 	var quality: float = company.robots.quality_of(company, line)
 	rows.add_child(OsStyle.label("%s · %s · cerveau %s (%s), qualité %.0f, réussite %d %%" % [fleet,
 			job.name if job != null else "?", model.name if model != null else "disparu",
-			quant.label if quant != null else "?", quality, roundi(job.success(quality) * 100.0) if job != null else 0],
+			quant.label if quant != null else "?", quality, roundi(RobotYield.success(company, job, quality) * 100.0) if job != null else 0],
 			OsStyle.SIZE_SMALL, OsStyle.TEXT_MUTED, true))
+	if job != null and chassis != null:
+		rows.add_child(_career(company, line, chassis, job, quality))
 	var crowd: int = company.robots.units_on_job(line.job_id)
-	if job != null and crowd > job.market:
+	var places: int = RobotYield.market(company, job) if job != null else 0
+	if job != null and crowd > places:
 		rows.add_child(OsStyle.label("Le marché « %s » sature : %d robots pour %d places. Changez de métier ou de gamme." % [
-				job.name, crowd, job.market], OsStyle.SIZE_SMALL, OsStyle.WARNING, true))
+				job.name, crowd, places], OsStyle.SIZE_SMALL, OsStyle.WARNING, true))
 	rows.add_child(_actions(session, line, chassis, on_message))
 	return card
+
+
+## Grade de la gamme, chemin jusqu'au suivant, et ce que vaut un robot de plus.
+static func _career(company: Company, line: RobotLine, chassis: RobotChassis, job: RobotJob, quality: float) -> VBoxContainer:
+	var settings: RobotSettings = company.data.robots
+	var rank: RobotRank = RobotCareer.rank(settings, line)
+	var next: RobotRank = RobotCareer.next_rank(settings, line)
+	var box: VBoxContainer = OsStyle.column(4)
+	box.name = "Career_%d" % line.id
+	if next != null:
+		box.add_child(OsMeter.create("Grade « %s » · paie %+.0f %%" % [rank.name, (rank.pay - 1.0) * 100.0],
+				"%d jours avant « %s »" % [next.days - line.experience, next.name],
+				float(line.experience - rank.days) / float(maxi(next.days - rank.days, 1)), OsStyle.WARNING))
+	else:
+		box.add_child(OsMeter.create("Grade « %s » · paie %+.0f %%" % [rank.name, (rank.pay - 1.0) * 100.0], "au sommet", 1.0, OsStyle.WARNING))
+	var days: int = RobotYield.payback_days(company, chassis, job, quality, rank)
+	var room: int = RobotYield.market(company, job) - company.robots.units_on_job(job.id)
+	var advice: String = "Un robot de plus : %s par jour, remboursé en %d jours. Encore %d place%s." % [
+			Money.format_signed(RobotYield.net_cents(company, job, quality, rank)), days, room, "s" if room > 1 else ""]
+	if room <= 0:
+		advice = "Plus de place pour ce métier : un robot de plus ne rapporterait rien (sauf en commande de flotte)."
+	box.add_child(OsStyle.label(advice, OsStyle.SIZE_SMALL, OsStyle.SUCCESS if room > 0 else OsStyle.TEXT_MUTED, true))
+	return box
 
 
 static func _actions(session: GameSession, line: RobotLine, chassis: RobotChassis, on_message: Callable) -> HBoxContainer:
@@ -62,7 +88,7 @@ static func _actions(session: GameSession, line: RobotLine, chassis: RobotChassi
 	if not line.prototype and not session.company.sandbox:
 		footer.add_child(_prototype_button(session, line, chassis, on_message))
 	for count: int in BATCHES if line.prototype or session.company.sandbox else [] as Array[int]:
-		var price: String = Money.format(chassis.price_cents * count) if chassis != null else ""
+		var price: String = Money.format(RobotYield.price_cents(session.company, chassis) * count) if chassis != null else ""
 		var build: Button = OsStyle.button("+%d (%s)" % [count, price], count == 1)
 		build.name = "Build_%d_%d" % [line.id, count]
 		build.pressed.connect(func() -> void:

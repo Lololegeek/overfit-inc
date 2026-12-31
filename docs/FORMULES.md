@@ -176,6 +176,13 @@ La machine d'un produit est vérifiée avec toute sa charge (contrats, API, chat
 
 **Robots** (`Robots`, `RobotJob`, `data/robots.json`) : mémoire du cerveau = paramètres (milliards) × bits / 8 × 1,1 Go, doit tenir dans la puce du corps. Réussite = clamp(0,6 + (q − qualité minimale du métier) / 40, 0,05, 0,97). Revenu du soir = paie × robots × réussite × part de marché, moins l'entretien (`upkeep_share`).
 
+- Paie = paie du métier × grade × agences (`pay`) × Gratte-Cloud (`robot_pay`). Places = marché du métier × agences (`market`) × Gratte-Cloud (`robot_market`). Remboursement = prix du robot / (paie × réussite × (1 − entretien)).
+- Expérience : +1 par jour travaillé ; ×0,7 après un nouveau cerveau, ×0,4 après un nouveau métier.
+- Fermer une agence rend 25 % de son prix.
+- Pour les investisseurs, la recette des robots est plafonnée à `robot_revenue_cap_eur` par jour et celle du Gratte-Cloud ne compte pas.
+
+**Gratte-Cloud** (`Tower`, `data/tower.json`) : les effets des étages ouverts se multiplient (`factor`) ou s'ajoutent chaque soir (`daily`). Refaire un étage = prix × `refit_share`, fermé `refit_days` jours.
+
 **Agents employés** (`AgentTeam`, `data/agents.json`) : rendement = réussite du rôle (clamp(0,6 + (q − min) / 35, 0,05, 0,97)) × autonomie × (1 + bonus des outils). Les montants suivent √(échelle d'argent du palier des événements). Chaque agent prend `slots_per_agent` requêtes et `context_tokens` de cache sur sa machine.
 
 **Assistants vendus au public** (`ConsumerMarket`, `AssistantDesk`, `data/consumer.json`, section `assistants`) :

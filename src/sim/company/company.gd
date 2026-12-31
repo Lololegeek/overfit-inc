@@ -54,6 +54,8 @@ var agents: AgentTeam
 var store: ConsumerStore
 ## Mégaprojets de fin de partie (effets permanents).
 var megaprojects: Megaprojects = Megaprojects.new()
+## Le Gratte-Cloud : le siège, construit étage par étage.
+var tower: Tower = Tower.new()
 ## Prologue guidé d'une nouvelle partie (fini d'office en Sandbox).
 var prologue: Prologue = Prologue.new()
 ## Trophées débloqués (succès drôles, hors campagne).
@@ -91,6 +93,7 @@ static func create(game_data: GameData, seed_value: int) -> Company:
 	company.street = StreetMarket.create(seed_value)
 	company.products = Products.create(game_data.products, seed_value)
 	company.robots = Robots.create(seed_value)
+	company.tower = Tower.create(seed_value)
 	company.workshop = Workshop.create(game_data.workshop, seed_value)
 	company.agents = AgentTeam.create(seed_value)
 	company.store = ConsumerStore.create(seed_value)
@@ -107,7 +110,8 @@ static func create(game_data: GameData, seed_value: int) -> Company:
 
 
 ## Argent qui compte pour les paliers : la trésorerie, sans l'argent levé ni
-## les prêts encore dus, plus ce qui a été investi (labo, lieux, matériel).
+## les prêts encore dus, plus ce qui a été investi (labo, lieux, matériel,
+## Gratte-Cloud ; les robots et leurs agences pour ce qu'ils valent à la revente).
 ## On grandit avec ce qu'on gagne ; dépenser l'argent des VC dans des GPU ne
 ## fait pas reculer, l'empocher ne fait pas avancer.
 func tier_progress_cents() -> int:
@@ -216,10 +220,18 @@ func side_kv_tokens(deployment_id: StringName) -> int:
 ## Revenu journalier si tous les contrats actifs tiennent leur SLA, plus l'API
 ## (dernière journée) et les abonnements en cours.
 func daily_revenue_cents() -> int:
-	var total: int = products.daily_revenue_cents() + robots.daily_revenue_cents() + store.daily_revenue_cents()
+	var total: int = products.daily_revenue_cents() + robots.daily_revenue_cents() + tower.daily_income_cents(data.tower) + store.daily_revenue_cents()
 	for contract: Contract in active_contracts():
 		total += contract.daily_pay_cents
 	return total
+
+
+## Chiffre d'affaires quotidien vu par les investisseurs : sans les recettes du
+## Gratte-Cloud, et avec des robots plafonnés (ils n'y croient qu'à moitié).
+func investor_revenue_cents() -> int:
+	var workshop_part: int = robots.daily_revenue_cents()
+	return daily_revenue_cents() - tower.daily_income_cents(data.tower) - workshop_part \
+			+ mini(workshop_part, data.funding.robot_revenue_cap_cents)
 
 
 ## Charges prévues d'une journée : loyer du garage, électricité, serveurs loués,
@@ -232,7 +244,7 @@ func daily_costs_cents() -> int:
 			total += deployment.rental.price_per_day_cents
 	for site_id: StringName in infra.sites:
 		total += data.infra.find_site(site_id).upkeep_cents_per_day
-	return total + staff.payroll_cents()
+	return total + staff.payroll_cents() + robots.agencies.rent_cents(data.robots) + tower.daily_charges_cents(data.tower)
 
 
 # --- Matériel possédé ---------------------------------------------------------
@@ -540,10 +552,11 @@ func post_on_feed(id: StringName, day: int) -> String:
 	return feed.post_as_player(data.feed, self, id, day)
 
 
-## Multiplicateur des mégaprojets achetés pour cet effet, et de ce que les
+## Multiplicateur des mégaprojets achetés et des étages du Gratte-Cloud, et de ce que les
 ## agents IA ont apporté la veille (offres, paie, électricité, labo).
 func megaproject_factor(effect: StringName) -> float:
-	return megaprojects.factor(data.megaprojects, effect) * agents.factor(effect)
+	return megaprojects.factor(data.megaprojects, effect) * agents.factor(effect) \
+			* tower.factor(data.tower, effect)
 
 
 ## Tokens de contexte gardés en mémoire sur une machine : contrats, produits, agents.
@@ -674,6 +687,7 @@ func end_day(day: int, tick: int) -> DayReport:
 	agents.end_day(self, tick, report)
 	store.end_day(self, day, tick, report)
 	robots.end_day(self, day, tick, report)
+	tower.end_day(self, day, tick, report)
 	_pay_fixed_costs(day, tick, report)
 	RentalDesk.charge(_deployments, data.providers, rng, ledger, tick, report)
 	RentalDesk.clear_outages(_deployments)

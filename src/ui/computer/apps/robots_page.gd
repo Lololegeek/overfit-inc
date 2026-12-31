@@ -27,6 +27,7 @@ func refresh() -> void:
 	add_child(_form)
 	_form.rebuild()
 	_add_fleet(robots)
+	_add_agencies(robots)
 	add_child(OsStyle.section("Vos gammes (%d / %d)" % [robots.lines.size(), _session.data.robots.max_lines]))
 	if robots.lines.is_empty():
 		add_child(OsStyle.label("Aucun robot pour l'instant. Le garage est calme. Trop calme.", OsStyle.SIZE_SMALL, OsStyle.TEXT_MUTED))
@@ -47,6 +48,24 @@ func _add_fleet(robots: Robots) -> void:
 		add_child(OsStyle.label(hint, OsStyle.SIZE_SMALL, OsStyle.TEXT_MUTED, true))
 	for order: FleetOrder in fleet.offers() + fleet.active():
 		add_child(FleetOrderCard.create(_session, order, func(text: String, is_error: bool) -> void: message.emit(text, is_error)))
+
+
+## Agences dans d'autres villes : plus de clients, chacune avec son caractère.
+func _add_agencies(robots: Robots) -> void:
+	var company: Company = _session.company
+	if not CompanyLevel.has(company, RobotAgencies.FEATURE) and robots.agencies.open.is_empty():
+		return
+	var settings: RobotSettings = _session.data.robots
+	add_child(OsStyle.section("Agences (%d / %d ouvertes)" % [robots.agencies.open.size(), settings.max_agencies]))
+	add_child(OsStyle.label("Chaque ville change les règles pour tout l'atelier. Vous n'en gardez que %d à la fois : choisissez votre style." % settings.max_agencies,
+			OsStyle.SIZE_SMALL, OsStyle.TEXT_MUTED, true))
+	var gallery: HFlowContainer = HFlowContainer.new()
+	gallery.name = "Agencies"
+	gallery.add_theme_constant_override("h_separation", 12)
+	gallery.add_theme_constant_override("v_separation", 12)
+	for agency: AgencyDef in settings.agencies:
+		gallery.add_child(AgencyCard.create(_session, agency, func(text: String, is_error: bool) -> void: message.emit(text, is_error)))
+	add_child(gallery)
 
 
 func _exit_tree() -> void:

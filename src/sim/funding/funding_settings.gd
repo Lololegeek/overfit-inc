@@ -12,6 +12,9 @@ var hype_per_model_release: float
 var hype_per_season_podium: float
 ## Valorisation = chiffre d'affaires annuel × ce multiple (au moins le plancher de la levée).
 var revenue_multiple: float
+## Recette quotidienne des robots que les investisseurs veulent bien croire :
+## au-delà, l'atelier enrichit la boîte sans gonfler les levées.
+var robot_revenue_cap_cents: int
 ## La valorisation ne dépasse jamais le plancher de la levée multiplié par ceci (avant hype et style).
 var max_premium: float
 var success_cooldown_days: int
@@ -39,6 +42,7 @@ static func from_dict(data: Dictionary, context: String, reader: DataReader) -> 
 	settings.hype_per_model_release = reader.read_float(data, "hype_per_model_release", context, 0.0, 100.0)
 	settings.hype_per_season_podium = reader.read_float(data, "hype_per_season_podium", context, 0.0, 100.0)
 	settings.revenue_multiple = reader.read_float(data, "revenue_multiple", context, 0.0, 1000.0)
+	settings.robot_revenue_cap_cents = roundi(reader.read_float(data, "robot_revenue_cap_eur", context, 0.0) * Provider.CENTS_PER_EURO)
 	settings.max_premium = reader.read_float(data, "max_premium", context, 1.0, 100.0)
 	settings.success_cooldown_days = reader.read_int(data, "success_cooldown_days", context, 0, 365)
 	settings.failure_cooldown_days = reader.read_int(data, "failure_cooldown_days", context, 0, 365)

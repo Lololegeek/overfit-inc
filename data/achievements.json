@@ -312,6 +312,30 @@
         "name": "Deux ans de garage",
         "description": "Tenir 730 jours. Le pigeon a fondé une famille sur la baie de serveurs.",
         "condition": {"type": "days", "value": 730}
+      },
+      {
+        "id": "tower_ground",
+        "name": "Première pierre",
+        "description": "Ouvrir le rez-de-chaussée du Gratte-Cloud. Il reste à construire tout ce qu'il y a au-dessus, un détail.",
+        "condition": {"type": "tower_floors", "value": 1}
+      },
+      {
+        "id": "tower_half",
+        "name": "Vertige",
+        "description": "Monter le Gratte-Cloud à 4 étages. Le pigeon le trouve « correct ».",
+        "condition": {"type": "tower_floors", "value": 4}
+      },
+      {
+        "id": "tower_top",
+        "name": "La tête dans le cloud",
+        "description": "Finir les 8 étages du Gratte-Cloud. L'ascenseur sera livré plus tard.",
+        "condition": {"type": "tower_floors", "value": 8}
+      },
+      {
+        "id": "three_agencies",
+        "name": "Trois fuseaux horaires",
+        "description": "Avoir 3 agences de robots ouvertes en même temps. Aucune ne sait à quelle heure est la réunion.",
+        "condition": {"type": "agencies", "value": 3}
       }
     ]
   }

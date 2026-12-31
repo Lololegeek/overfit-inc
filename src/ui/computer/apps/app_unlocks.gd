@@ -56,6 +56,8 @@ static func in_use(app_id: StringName, company: Company) -> bool:
 			return not company.robots.lines.is_empty()
 		&"pitchr":
 			return company.funding.rounds_done() > 0 or company.funding.is_public
+		&"gratte_cloud":
+			return company.tower.height() > 0 or company.tower.is_building()
 		&"folies":
 			return not company.megaprojects.owned.is_empty()
 	return false

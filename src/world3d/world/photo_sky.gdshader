@@ -17,11 +17,21 @@ uniform vec3 night_tint = vec3(0.45, 0.58, 1.0);
 uniform float turn = 0.0;
 uniform vec3 ground_color : source_color = vec3(0.18, 0.2, 0.17);
 
+// Lecture sans couture : là où le tour se referme, la dérivée saute d'un tour
+// entier et le ciel était lu dans sa plus petite version (un trait pointillé).
+vec3 seamless(sampler2D panorama, vec2 uv, vec2 dx, vec2 dy) {
+	return textureGrad(panorama, uv, dx, dy).rgb;
+}
+
 void sky() {
 	vec2 uv = SKY_COORDS + vec2(turn, 0.0);
-	vec3 day = texture(day_sky, uv).rgb;
-	vec3 dusk = texture(dusk_sky, uv).rgb;
-	vec3 night = texture(night_sky, uv).rgb;
+	vec2 dx = dFdx(SKY_COORDS);
+	vec2 dy = dFdy(SKY_COORDS);
+	dx.x -= round(dx.x);
+	dy.x -= round(dy.x);
+	vec3 day = seamless(day_sky, uv, dx, dy);
+	vec3 dusk = seamless(dusk_sky, uv, dx, dy);
+	vec3 night = seamless(night_sky, uv, dx, dy);
 	night = night * night * night_tint * night_energy;
 	vec3 lit = mix(day, dusk, dusk_amount) * energy;
 	vec3 color = mix(night, lit, day_amount);

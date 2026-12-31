@@ -18,6 +18,8 @@ var built_total: int = 0
 var incidents_total: int = 0
 ## Commandes de flotte des grandes entreprises.
 var fleet: FleetOrders
+## Agences ouvertes dans d'autres villes.
+var agencies: RobotAgencies = RobotAgencies.new()
 
 
 static func create(seed_value: int) -> Robots:
@@ -87,7 +89,7 @@ func expected_pay_cents(company: Company, line: RobotLine) -> int:
 	var job: RobotJob = company.data.robots.find_job(line.job_id)
 	if job == null:
 		return 0
-	return roundi(job.pay_cents * job.success(quality_of(company, line)) * (1.0 - company.data.robots.upkeep_share))
+	return RobotYield.net_cents(company, job, quality_of(company, line), RobotCareer.rank(company.data.robots, line))
 
 
 ## Un nom de robot au hasard, pour le joueur qui manque d'inspiration.
@@ -145,27 +147,34 @@ func build(company: Company, line_id: int, count: int, day: int, tick: int) -> S
 	var room: int = company.data.robots.max_units_per_line - line.units - line.building()
 	if count > room:
 		return "Pas plus de %d robots par gamme." % company.data.robots.max_units_per_line
-	var cost: int = chassis.price_cents * count
+	var cost: int = RobotYield.price_cents(company, chassis) * count
 	if not company.sandbox and not company.ledger.can_afford(cost):
 		return "Pas assez d'argent : il faut %s." % Money.format(cost)
 	company.ledger.debit(cost, &"robots", "Fabrication : %d × %s « %s »" % [count, chassis.name, line.name], tick)
+	company.stats.invested_cents += roundi(cost * SCRAP_SHARE)
 	for index: int in count:
 		line.pending.append(day + chassis.build_days)
 	built_total += count
 	return ""
 
 
-## Change le métier d'une gamme (le corps doit savoir le faire).
+## Change le métier d'une gamme (le corps doit savoir le faire). Elle repart
+## presque de zéro : passer la serpillière n'apprend pas à piloter un drone.
 func set_job(company: Company, line_id: int, job_id: StringName) -> String:
 	var line: RobotLine = find(line_id)
 	var chassis: RobotChassis = company.data.robots.find_chassis(line.chassis_id) if line != null else null
 	if chassis == null or not chassis.jobs.has(job_id):
 		return "Ce robot ne sait pas faire ce métier."
+	if line.job_id != job_id:
+		if fleet.reserved_on(line.id) > 0:
+			return "« %s » honore une commande de flotte : son métier attendra la fin." % line.name
+		RobotCareer.forget(line, RobotCareer.NEW_JOB_KEEP)
 	line.job_id = job_id
 	return ""
 
 
-## Flashe un nouveau cerveau sur toute la gamme (gratuit, mais il doit tenir).
+## Flashe un nouveau cerveau sur toute la gamme (gratuit, mais il doit
+## tenir, et la gamme oublie une partie de son métier).
 func reflash(company: Company, line_id: int, model_id: StringName, quant_id: StringName) -> String:
 	var line: RobotLine = find(line_id)
 	if line == null:
@@ -175,6 +184,8 @@ func reflash(company: Company, line_id: int, model_id: StringName, quant_id: Str
 	var quant: Quantization = company.data.quantizations.find(quant_id)
 	if not RobotBrain.fits(chassis, model, quant):
 		return "Ce cerveau ne tient pas dans la puce."
+	if line.model_id != model_id and line.units > 0:
+		RobotCareer.forget(line, RobotCareer.REFLASH_KEEP)
 	line.model_id = model_id
 	line.quant_id = quant_id
 	return ""
@@ -189,6 +200,7 @@ func scrap(company: Company, line_id: int, tick: int) -> String:
 	var refund: int = roundi(chassis.price_cents * (line.units + line.building()) * SCRAP_SHARE) if chassis != null else 0
 	if refund > 0:
 		company.ledger.credit(refund, &"robots", "Robots « %s » revendus en pièces détachées" % line.name, tick)
+		company.stats.invested_cents = maxi(0, company.stats.invested_cents - refund)
 	lines.erase(line)
 	return ""
 
@@ -203,6 +215,7 @@ func end_day(company: Company, day: int, tick: int, report: DayReport) -> void:
 	for line: RobotLine in lines.duplicate():
 		if line.units > 0:
 			_work(company, line, tick, report)
+	agencies.end_day(company, tick, rng, report)
 
 
 func _deliver(line: RobotLine, ready_day: int, settings: RobotSettings, report: DayReport) -> void:
@@ -226,11 +239,12 @@ func _work(company: Company, line: RobotLine, tick: int, report: DayReport) -> v
 		line.last_revenue_cents = 0
 		return
 	var quality: float = quality_of(company, line)
-	var success: float = job.success(quality)
+	var success: float = RobotYield.success(company, job, quality)
+	var rank: RobotRank = RobotCareer.rank(settings, line)
 	var crowd: int = units_on_job(job.id)
-	var share: float = minf(1.0, float(job.market) / float(maxi(crowd, 1)))
-	var revenue: int = roundi(job.pay_cents * market_units(line) * success * share)
-	var upkeep: int = roundi(revenue * settings.upkeep_share)
+	var share: float = minf(1.0, float(RobotYield.market(company, job)) / float(maxi(crowd, 1)))
+	var revenue: int = roundi(RobotYield.pay_cents(company, job, rank) * market_units(line) * success * share)
+	var upkeep: int = roundi(revenue * RobotYield.upkeep_share(company))
 	line.last_success = success
 	line.last_revenue_cents = revenue - upkeep
 	line.earned_cents += revenue - upkeep
@@ -244,11 +258,15 @@ func _work(company: Company, line: RobotLine, tick: int, report: DayReport) -> v
 	if rng.chance(STORY_CHANCE) and not job.lines.is_empty():
 		report.lines.append(_fill(Provider.pick_line(job.lines, rng), line, chassis, 0))
 	_maybe_incident(company, line, job, chassis, success, tick, report)
+	var promoted: RobotRank = RobotCareer.work_day(settings, line)
+	if promoted != null:
+		report.lines.append("RoboFab : « %s » passe « %s » (paie %+.0f %%, moins de bêtises)." % [line.name, promoted.name,
+				(promoted.pay - 1.0) * 100.0])
 
 
 func _maybe_incident(company: Company, line: RobotLine, job: RobotJob, chassis: RobotChassis,
 		success: float, tick: int, report: DayReport) -> void:
-	var weight: float = (1.0 + 2.0 * (1.0 - success)) * clampf(line.units / 5.0, 0.4, 2.0) * company.street.robot_factor() * line.care
+	var weight: float = (1.0 + 2.0 * (1.0 - success)) * clampf(line.units / 5.0, 0.4, 2.0) * RobotYield.incident_factor(company, line)
 	for incident: RobotIncident in job.incidents:
 		if not rng.chance(minf(0.6, incident.chance * weight)):
 			continue
@@ -281,7 +299,8 @@ func to_dict() -> Dictionary:
 	for line: RobotLine in lines:
 		raw.append(line.to_dict())
 	return {"lines": raw, "next_id": _next_id, "rng": rng.to_dict(), "built_total": built_total,
-			"incidents_total": incidents_total, "fleet": fleet.to_dict()}
+			"incidents_total": incidents_total, "fleet": fleet.to_dict(),
+			"agencies": agencies.to_dict()}
 
 
 func load_dict(data: Dictionary) -> void:
@@ -295,3 +314,4 @@ func load_dict(data: Dictionary) -> void:
 	incidents_total = SaveRead.int_of(data, "incidents_total")
 	if data.has("fleet"):
 		fleet.load_dict(SaveRead.dict(data, "fleet"))
+	agencies.load_dict(SaveRead.dict(data, "agencies"))

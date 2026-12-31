@@ -6,6 +6,7 @@
     "hype_per_model_release": 12,
     "hype_per_season_podium": 10,
     "revenue_multiple": 4.0,
+    "robot_revenue_cap_eur": 35000,
     "max_premium": 2.0,
     "success_cooldown_days": 10,
     "failure_cooldown_days": 5,

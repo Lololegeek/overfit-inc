@@ -25,6 +25,8 @@ var season_rank: int = 0
 var events: Array[StringName] = []
 ## Index du palier atteint ce soir-là, ou -1.
 var tier_reached: int = -1
+## Étage du Gratte-Cloud livré ce soir-là, ou null.
+var tower_opened: TowerOptionDef = null
 ## Objectifs validés ce soir-là.
 var goals_completed: Array[GoalDef] = []
 ## Vrai le soir où le dernier objectif est atteint.

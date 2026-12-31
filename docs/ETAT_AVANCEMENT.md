@@ -2,7 +2,7 @@
 
 Document de passation : il permet à un agent (ou un humain) qui reprend le projet sur une autre machine de continuer sans rien re-découvrir. À mettre à jour à chaque fin de session de travail.
 
-Dernière mise à jour : 25/12/2026 (modèles 3D refaits, établi, version Quest 3S : voir la fin de la section 4 ; avant cela, grosse mise à jour vers la 1.0 : robots, agents IA, assistant IA et gadgets IA vendus au public, objets à attraper ; nuit du 23 au 24 : parties complètes jouées par un bot, écrans de fin, notifications, vitrine et écran de bord du garage, saison 9). Tout est sur `main` et **publié** : la CI refonctionne depuis le 24/12 (le blocage de facturation du compte GitHub est levé), chaque push redonne une release (v0.227.0 et suivantes).
+Dernière mise à jour : 31/12/2026 (robots rentables, agences, Gratte-Cloud et Folies visibles dans la rue, sur la branche `feat/robots-et-gratte-cloud` : voir la fin de la section 4). Avant : 25/12/2026 (modèles 3D refaits, établi, version Quest 3S : voir la fin de la section 4 ; avant cela, grosse mise à jour vers la 1.0 : robots, agents IA, assistant IA et gadgets IA vendus au public, objets à attraper ; nuit du 23 au 24 : parties complètes jouées par un bot, écrans de fin, notifications, vitrine et écran de bord du garage, saison 9). Tout est sur `main` et **publié** : la CI refonctionne depuis le 24/12 (le blocage de facturation du compte GitHub est levé), chaque push redonne une release (v0.227.0 et suivantes).
 
 ## 1. Le jeu en bref
 
@@ -44,7 +44,7 @@ Décisions de design complètes, jalons et arborescence : `docs/PLAN_MVP.md`. Fo
    godot --headless --path . -s addons/gut/gut_cmdln.gd
    ```
 
-   Résultat attendu : **plus de 700 tests, tous verts** (784 le 24/12), et aucune ligne `SCRIPT ERROR`. GUT 9.7.1 est inclus dans `addons/gut`. Pendant `--import`, une erreur « No loader found for resource Inter-Medium.otf » peut apparaître : elle est sans gravité (la police n'est pas encore importée à ce moment-là).
+   Résultat attendu : **plus de 800 tests, tous verts** (866 le 31/12), et aucune ligne `SCRIPT ERROR`. GUT 9.7.1 est inclus dans `addons/gut`. Pendant `--import`, une erreur « No loader found for resource Inter-Medium.otf » peut apparaître : elle est sans gravité (la police n'est pas encore importée à ce moment-là).
 4. Lancer le jeu : `godot --path .`. La scène principale est `src/game/boot.tscn` (écran titre), qui charge ensuite `src/game/main.tscn`.
 5. Équilibrage des contrats en console :
 
@@ -480,6 +480,21 @@ Demande de Loévan : un vrai tutoriel prologue comme dans les vrais jeux, le tod
 - **Texte lisible sur le Quest seul** (retour du joueur : « limite illisible, surtout sur le PC ») : le PC, les menus et la montre sont affichés par le casque lui-même (`VrGlass`), tous les textes sont environ 40 % plus gros, l'image du jeu est plus fine. Vérifié avec le casque simulé Monado en rendu Compatibilité (netteté, objets devant et derrière l'écran). À confirmer sur un Quest : la netteté réelle et la cadence dans la rue (`VrGame.DEFINITION`, 1,2 ; à baisser si ça saccade).
 - Pas vérifié : la fluidité, le dosage de l'anti-nausée et la prise du levier dans un vrai casque.
 
+### 31/12/2026 : des robots rentables et de vrais trucs où mettre son argent
+
+Constat de départ, mesuré avec des bots sur 180 jours : l'atelier de robots rapportait environ 1 M€ par mois, presque tout avec les méga-mechas, et 35 à 50 M€ dormaient en banque après l'entrée en Bourse. Les levées de fonds n'ont pas changé (demande du joueur).
+
+- **Robots** (`src/sim/robots/`, `data/robots.json`) : prix et paies revus, RoboFab arrive au niveau 8 (au lieu de 10). `RobotYield` calcule tout au même endroit (gain net, places, jours pour se rembourser) pour la simulation et les écrans. `RobotCareer` : une gamme prend de l'expérience et monte en grade ; changer son cerveau ou son métier lui en fait oublier une partie. Après une commande de flotte, une gamme retrouve son métier.
+- **Agences** (`RobotAgencies`, niveau 10) : 7 villes, 3 ouvertes au plus, un loyer et un caractère chacune.
+- **Gratte-Cloud** (`src/sim/tower/`, `data/tower.json`, appli Gratte-Cloud, niveau 11) : 8 étages, 3 aménagements au choix par étage, chacun avec un défaut ; 50,75 M€ en tout ; refaire un étage coûte la moitié et le ferme 3 jours.
+- **Investisseurs** : `Company.investor_revenue_cents()` plafonne les robots (`robot_revenue_cap_eur` dans `data/funding.json`) et ignore la tour, pour que les levées gardent leur taille.
+- **Dehors** : `src/world3d/tower/` (`TowerSite`, étages, grue, enseignes, sommet) et `src/world3d/follies/` (`StreetFollies`, un décor par Folie, dont un dirigeable, un essaim et des satellites animés). Tout passe par `TowerKit`, qui regroupe les pièces en multimeshes. Ajouter une Folie demande un décor dans `FollyModels` (testé).
+- **Ciel** : le trait pointillé vertical venait de la couture du panorama (`photo_sky.gdshader`), corrigé.
+- Contenu : 4 trophées, 4 posts Pioupiou.
+- **Bots** : `tests/sim/balance/robot_bot.gd` tient un atelier comme un joueur attentif ; `test_robot_balance.gd` garde l'équilibre.
+- À savoir : miser toute la tour sur la réputation peut faire gagner dès la première saison (jour 90 sur 2 graines sur 4), contre le jour 180 sinon.
+- Pas testé : vrai casque, vrai téléphone, partie jouée par un humain. Dans la vue la plus chargée essayée, 4 étages et toutes les Folies ajoutent 10 % d'appels de dessin (1 683 → 1 851).
+
 ## 5. Tâche en cours
 
 Essayer l'APK Quest dans un vrai casque (`docs/VR.md`) et régler ce qui gêne : hauteur des écrans, sensibilité du pincement (`VrGesture`), force des lancers, cadence dans la rue et au volant (`VrDetail`), force de l'anti-nausée (`VrVignette`), course du levier (`VrDrive`).
@@ -513,7 +528,7 @@ Publier la grosse mise à jour du 23/12 dès que GitHub Actions remarche (factur
 | `src/game/` | Orchestration : `boot.gd` (démarrage, `BootHandoff`), `main.gd`, `GameTime`, `GameSession`, `EventBus` (autoload), `InputActions` |
 | `src/ui/ui_kit.gd` | Palette et composants communs de l'interface |
 | `src/ui/hud/`, `src/ui/menus/` | HUD en cartes, écran titre, menus pause, victoire, faillite, panneau Graphismes |
-| `src/ui/computer/` | Bureau du PC : `desktop/` (fenêtres, barre des tâches) et `apps/` (20 applis, dont Matos, LinkedOut, Pitchr, Overfit Cloud, Pioupiou, Folies, AgentOps, RoboFab, Persona et Bidule) |
+| `src/ui/computer/` | Bureau du PC : `desktop/` (fenêtres, barre des tâches) et `apps/` (21 applis, dont Gratte-Cloud, Matos, LinkedOut, Pitchr, Overfit Cloud, Pioupiou, Folies, AgentOps, RoboFab, Persona et Bidule) |
 | `src/ui/touch/` | Commandes tactiles du téléphone |
 | `src/game/settings/` | Paramètres graphiques |
 | `src/vr/` | Version casque : corps, mains, écrans flottants, établi, conduite (voir `docs/VR.md`) |

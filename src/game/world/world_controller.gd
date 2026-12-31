@@ -65,6 +65,10 @@ var _machine_board: MachineBoard = MachineBoard.new()
 var _garage_robots: GarageRobots = GarageRobots.new()
 var _assistant_tv: AssistantTv = AssistantTv.new()
 var _chalk_todo: ChalkTodo = ChalkTodo.new()
+## Le Gratte-Cloud, derrière le square (null tant que la rue n'est pas construite).
+var _tower_site: TowerSite = null
+## Folies achetées, visibles dans la rue et au-dessus.
+var _follies: StreetFollies = null
 ## Établi du garage, où l'on monte machines et robots.
 var bench: AssemblyBench = AssemblyBench.new()
 
@@ -420,6 +424,13 @@ func _on_zone_built(root: Node3D) -> void:
 	_car.exit_requested.connect(stop_driving)
 	_car.view_changed.connect(func(_inside: bool) -> void: _hint_left = HINT_SECONDS)
 	_add_street_robots(root)
+	_tower_site = TowerSite.create(zones.data.props)
+	root.add_child(_tower_site)
+	_follies = StreetFollies.create(zones.data.props)
+	root.add_child(_follies)
+	if _session.is_ready():
+		_tower_site.sync(_session.company)
+		_follies.sync(_session.company)
 	root.add_child(LooseProps.create(zones.data.loose.street))
 	var buildings: Node = root.get_node("Buildings")
 	for building: BuildingDef in zones.data.street.buildings:
@@ -464,6 +475,14 @@ func garage_robots() -> GarageRobots:
 
 func chalk_todo() -> ChalkTodo:
 	return _chalk_todo
+
+
+func tower_site() -> TowerSite:
+	return _tower_site
+
+
+func follies() -> StreetFollies:
+	return _follies
 
 
 func assistant_tv() -> AssistantTv:
@@ -531,6 +550,9 @@ func _on_session_changed() -> void:
 		_assistant_tv.sync(_session.company)
 		_chalk_todo.sync(_session.company)
 		bench.sync(_session.company)
+	if _tower_site != null and _session.is_ready():
+		_tower_site.sync(_session.company)
+		_follies.sync(_session.company)
 	var robots: StreetRobots = street_robots()
 	if robots != null and _session.is_ready():
 		robots.sync(_session.company)

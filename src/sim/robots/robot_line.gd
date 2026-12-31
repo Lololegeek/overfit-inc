@@ -22,6 +22,10 @@ var last_success: float = 0.0
 var prototype: bool = false
 ## Soin du prototype : multiplie les bêtises de toute la gamme (1 : normal).
 var care: float = 1.0
+## Jours de travail : le métier qui rentre (`RobotCareer`).
+var experience: int = 0
+## Métier sur le marché libre, quand une commande de flotte l'en a détournée.
+var home_job_id: StringName = &""
 
 
 func building() -> int:
@@ -34,6 +38,7 @@ func to_dict() -> Dictionary:
 		"model": String(model_id), "quant": String(quant_id), "units": units, "pending": pending.duplicate(),
 		"lost": lost, "earned_cents": earned_cents, "last_revenue_cents": last_revenue_cents,
 		"last_success": last_success, "prototype": prototype, "care": care,
+		"experience": experience, "home_job": String(home_job_id),
 	}
 
 
@@ -56,4 +61,6 @@ static func from_dict(data: Dictionary) -> RobotLine:
 	var proven: bool = line.units > 0 or line.building() > 0 or line.lost > 0 or line.earned_cents > 0
 	line.prototype = SaveRead.bool_of(data, "prototype", proven)
 	line.care = SaveRead.float_of(data, "care", 1.0)
+	line.experience = maxi(0, SaveRead.int_of(data, "experience"))
+	line.home_job_id = SaveRead.id(data, "home_job")
 	return line

@@ -85,11 +85,12 @@
         ]
       },
       {
-        "title": "Dresseur d'assistants",
+        "title": "Dresseur d'assistants (et de robots)",
         "xp": 4300,
-        "text": "Vendre un assistant IA au grand public. Qu'est-ce qui pourrait mal tourner ?",
+        "text": "Vendre un assistant IA au grand public, et vos premiers robots. Qu'est-ce qui pourrait mal tourner ?",
         "unlocks": [
-          "persona"
+          "persona",
+          "robofab"
         ]
       },
       {
@@ -102,19 +103,20 @@
         ]
       },
       {
-        "title": "Roboticien",
+        "title": "Roboticien sans frontières",
         "xp": 8500,
-        "text": "Des robots qui tournent avec vos modèles. L'idée du pote, enfin.",
+        "text": "Vos robots peuvent s'installer ailleurs : Lille, Vegas, la Lune. L'idée du pote est allée un peu loin.",
         "unlocks": [
-          "robofab"
+          "agencies"
         ]
       },
       {
         "title": "Vendeur de bidules",
         "xp": 11500,
-        "text": "Des gadgets IA dans les rayons. Avec ou sans bouton off.",
+        "text": "Des gadgets IA dans les rayons, et un terrain pour bâtir le Gratte-Cloud. Mamie veut le dernier étage.",
         "unlocks": [
-          "bidule"
+          "bidule",
+          "gratte_cloud"
         ]
       },
       {

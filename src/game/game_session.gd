@@ -151,6 +151,10 @@ func buy_megaproject(id: StringName) -> String:
 	return _notify(company.buy_megaproject(id, time.clock.tick()))
 
 
+func build_tower_floor(index: int, option_id: StringName) -> String:
+	return _notify(company.tower.start(company, index, option_id, time.clock.day(), time.clock.tick()))
+
+
 # --- Atelier de robots ---------------------------------------------------------
 
 func design_robot(name: String, chassis_id: StringName, job_id: StringName, model_id: StringName, quant_id: StringName) -> String:
@@ -183,6 +187,14 @@ func accept_fleet_order(order_id: int, line_id: int) -> String:
 
 func decline_fleet_order(order_id: int) -> String:
 	return _notify(company.robots.fleet.decline(order_id))
+
+
+func open_agency(id: StringName) -> String:
+	return _notify(company.robots.agencies.open_agency(company, id, time.clock.tick()))
+
+
+func close_agency(id: StringName) -> String:
+	return _notify(company.robots.agencies.close_agency(company, id, time.clock.tick()))
 
 
 func scrap_robots(line_id: int) -> String:
