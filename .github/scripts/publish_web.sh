@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Pousse le build Web d'une version sur la branche orpheline `web`, que Vercel
+# Pousse le site d'une version (page d'accueil et build Web du jeu) sur la branche orpheline `web`, que Vercel
 # déploie à chaque push (voir docs/DEPLOIEMENT_WEB.md).
 # Usage : publish_web.sh <sha du commit> <version>
 set -euo pipefail
@@ -25,11 +25,11 @@ if [[ "$main_head" != "$sha" ]]; then
 fi
 
 work="$(mktemp -d)"
-cp -r "${build_dir}/." "$work/"
+bash .github/scripts/assemble_web.sh "$build_dir" "$work/public" "$version" dist
 cp .github/web/vercel.json .github/web/vercel_build.sh .github/web/README.md "$work/"
 
-# Empreinte du jeu : si rien n'a changé (commit de doc), on ne repousse pas 100 Mo.
-build_id="$(cd "${build_dir}" && find . -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -c1-16)"
+# Empreinte du site : si rien n'a changé, on ne repousse pas 100 Mo.
+build_id="$(cd "$work/public" && find . -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -c1-16)"
 echo "$build_id" > "$work/BUILD_ID"
 echo "$version" > "$work/VERSION"
 if git fetch -q --depth 1 origin "refs/heads/${branch}" 2>/dev/null \

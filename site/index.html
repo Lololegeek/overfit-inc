@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Overfit Inc. : deviens n°1 mondial de l'IA depuis le garage de Mamie</title>
+  <meta name="description" content="Un garage, une carte graphique empruntée à Kévin, 1 500 € et un canard. Le jeu de gestion où tu montes ta boîte d'IA de travers. Gratuit, dans le navigateur.">
+  <meta name="theme-color" content="#0b0820">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:url" content="https://overfit-inc.vercel.app/">
+  <meta property="og:title" content="Overfit Inc.">
+  <meta property="og:description" content="Deviens n°1 mondial de l'IA. Depuis le garage de Mamie.">
+  <meta property="og:image" content="https://overfit-inc.vercel.app/img/partage.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="img/icone.png">
+  <link rel="apple-touch-icon" href="img/icone.png">
+  <link rel="preload" href="fonts/InterDisplay-Black.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/jetons.css">
+  <link rel="stylesheet" href="css/polices.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/boutons.css">
+  <link rel="stylesheet" href="css/etiquette.css">
+  <link rel="stylesheet" href="css/entete.css">
+  <link rel="stylesheet" href="css/accroche.css">
+  <link rel="stylesheet" href="css/bande-annonce.css">
+  <link rel="stylesheet" href="css/depart.css">
+  <link rel="stylesheet" href="css/paliers.css">
+  <link rel="stylesheet" href="css/journees.css">
+  <link rel="stylesheet" href="css/gratte-cloud.css">
+  <link rel="stylesheet" href="css/annonces.css">
+  <link rel="stylesheet" href="css/jouer.css">
+  <link rel="stylesheet" href="css/pied.css">
+  <link rel="stylesheet" href="css/appareils.css">
+  <script type="module" src="js/principal.js"></script>
+</head>
+<body>
+  <header class="entete">
+    <a class="entete__logo" href="#haut"><img src="img/logo.webp" width="501" height="110" alt="Overfit Inc."></a>
+    <a class="bouton bouton--petit" href="#jouer">Jouer</a>
+  </header>
+
+  <main id="haut">
+    <section class="accroche">
+      <div class="accroche__courbe" aria-hidden="true">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M2 6 C 18 62, 34 96, 54 96 S 86 60, 95 16"/></svg>
+        <span class="accroche__balle"></span>
+      </div>
+
+      <div class="accroche__texte">
+        <h1>Deviens <em>n°1</em> mondial de&nbsp;l'IA.</h1>
+        <p class="etiquette etiquette--grande">depuis le garage de Mamie</p>
+
+        <div class="accroche__actions sur-ordi">
+          <a class="bouton bouton--geant" href="jouer/">Jouer maintenant</a>
+          <p class="note">Gratuit, dans ton navigateur. Plus de 100&nbsp;Mo à charger la première fois&nbsp;: lance la bande-annonce en attendant.</p>
+        </div>
+        <div class="accroche__actions sur-android">
+          <a class="bouton bouton--geant" href="{{LIEN_ANDROID}}">Installer sur Android</a>
+          <p class="note">Gratuit, {{TAILLE_ANDROID}}. Sur téléphone, c'est l'appli qu'il te faut&nbsp;: la version navigateur se joue au clavier et à la souris.</p>
+        </div>
+        <div class="accroche__actions sur-tactile">
+          <button class="bouton bouton--geant" type="button" data-partager>Envoyer le lien à ton ordi</button>
+          <p class="note" data-partage-etat aria-live="polite">Le jeu se lance dans le navigateur, mais il lui faut un clavier et une souris. En attendant, il y a la bande-annonce.</p>
+        </div>
+      </div>
+
+      <figure class="lecteur" data-lecteur>
+        <video class="lecteur__video" controls playsinline preload="none" poster="img/affiche-large.webp" aria-label="Bande-annonce d'Overfit Inc., 49 secondes">
+          <source src="media/bande-annonce-verticale.mp4" type="video/mp4" media="(max-width: 700px) and (orientation: portrait)">
+          <source src="media/bande-annonce-large.mp4" type="video/mp4">
+        </video>
+        <button class="lecteur__affiche" type="button" data-lecteur-bouton hidden>
+          <picture>
+            <source srcset="img/affiche-verticale.webp" media="(max-width: 700px) and (orientation: portrait)">
+            <img src="img/affiche-large.webp" width="1430" height="802" alt="" fetchpriority="high">
+          </picture>
+          <span class="lecteur__invite">
+            <span class="lecteur__triangle" aria-hidden="true"></span>
+            <span class="lecteur__mots">Voir la bande-annonce <small>49 secondes, avec le son</small></span>
+          </span>
+        </button>
+      </figure>
+    </section>
+
+    <section class="depart" aria-labelledby="titre-depart">
+      <h2 id="titre-depart">Au départ, tu as&nbsp;:</h2>
+      <ul class="depart__objets">
+        <li class="objet objet--garage">
+          <img src="img/depart-garage.webp" width="1400" height="406" loading="lazy" alt="Un garage en briques, un bureau sous une lampe et un tableau noir">
+          <h3>Un garage.</h3><p class="etiquette">celui de Mamie</p>
+        </li>
+        <li class="objet objet--rx">
+          <img src="img/depart-rx.webp" width="1000" height="464" loading="lazy" alt="Une carte graphique violette à deux ventilateurs">
+          <h3>Une RX&nbsp;6600.</h3><p class="etiquette">empruntée à Kévin</p>
+        </li>
+        <li class="objet objet--canard">
+          <img src="img/depart-canard.webp" width="900" height="726" loading="lazy" alt="Un canard en plastique jaune, bec grand ouvert">
+          <h3>Un CTO.</h3><p class="etiquette">il écoute très bien</p>
+        </li>
+        <li class="objet objet--objectif">
+          <img src="img/depart-objectif.webp" width="1000" height="500" loading="lazy" alt="Une affiche : objectif AGI, d'ici vendredi, si le Wi-Fi tient">
+          <h3>Un objectif.</h3>
+        </li>
+      </ul>
+      <p class="depart__caisse">Et <strong>1&nbsp;500&nbsp;€</strong>. Le loyer est de 15&nbsp;€ par jour, Mamie est gentille mais pas à ce point.</p>
+    </section>
+
+    <section class="paliers" aria-labelledby="titre-paliers">
+      <div class="paliers__intro">
+        <h2 id="titre-paliers">Ensuite, tu <em>scales</em>.</h2>
+        <p>Tu fais tourner des modèles, tu signes des clients, tu tiens tes promesses. Ou pas. Cinq paliers, à franchir avec l'argent en caisse.</p>
+      </div>
+      <ol class="paliers__liste">
+        <li class="palier">
+          <img src="img/palier-garage.webp" width="900" height="234" loading="lazy" alt="Le garage vu de l'entrée">
+          <div><p class="palier__somme">0&nbsp;€</p><h3>Garage</h3>
+          <blockquote>Siège social&nbsp;: le garage. Salle de pause&nbsp;: le garage. Data center&nbsp;: le garage.</blockquote></div>
+        </li>
+        <li class="palier">
+          <img src="img/palier-startup.webp" width="900" height="319" loading="lazy" alt="Un coworking avec table de ping-pong et ballons de yoga">
+          <div><p class="palier__somme">5&nbsp;000&nbsp;€</p><h3>Startup</h3>
+          <blockquote>Vous avez un logo. Il a coûté plus cher que la RX&nbsp;6600.</blockquote></div>
+        </li>
+        <li class="palier">
+          <img src="img/palier-scaleup.webp" width="900" height="323" loading="lazy" alt="L'intérieur d'une péniche avec un hamac et une baie de serveurs">
+          <div><p class="palier__somme">25&nbsp;000&nbsp;€</p><h3>Scale-up</h3>
+          <blockquote>Vous dites «&nbsp;on scale&nbsp;» en réunion. Il n'y a pas de réunion, vous êtes seul.</blockquote></div>
+        </li>
+        <li class="palier">
+          <img src="img/palier-licorne.webp" width="900" height="323" loading="lazy" alt="Un bunker sombre rempli de serveurs">
+          <div><p class="palier__somme">120&nbsp;000&nbsp;€</p><h3>Licorne en carton</h3>
+          <blockquote>Un fonds vous appelle «&nbsp;visionnaire&nbsp;». Il appelle aussi le livreur de pizzas «&nbsp;visionnaire&nbsp;».</blockquote></div>
+        </li>
+        <li class="palier">
+          <img src="img/palier-hyperscaler.webp" width="900" height="323" loading="lazy" alt="Un datacenter blanc avec des rangées de baies noires">
+          <div><p class="palier__somme">1&nbsp;200&nbsp;000&nbsp;€</p><h3>Hyperscaler</h3>
+          <blockquote>Le garage est classé monument historique. Le voisin a enfin récupéré sa place de parking.</blockquote></div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="journees" aria-labelledby="titre-journees">
+      <h2 id="titre-journees">Tes journées de PDG</h2>
+      <article class="journee journee--robots">
+        <img src="img/journee-robots.webp" width="1200" height="562" loading="lazy" alt="Un grand robot rouge dans la rue, la nuit">
+        <div><h3>Lâche tes <em>robots</em>.</h3>
+        <p>De l'aspirateur qui a beaucoup de confiance en lui au Méga-Mécha de Démo, trois mètres de haut, conçu pour les keynotes. Personne ne sait vraiment à quoi il sert.</p></div>
+      </article>
+      <article class="journee journee--assistant">
+        <img src="img/journee-assistant.webp" width="1200" height="790" loading="lazy" alt="Une vieille télé rose où sourit Brioche, un assistant aux yeux en cœur">
+        <div><h3>Vends un <em>assistant</em> attachant.</h3>
+        <p>«&nbsp;Tu m'as manqué. Ça fait 6&nbsp;minutes. C'est long, 6&nbsp;minutes.&nbsp;»</p>
+        <p class="etiquette">Brioche, un peu trop attachante</p></div>
+      </article>
+      <article class="journee journee--gadgets">
+        <img src="img/journee-gadgets.webp" width="1200" height="481" loading="lazy" alt="Une étagère avec un porte-clés à visage et des lunettes connectées">
+        <div><h3>Fabrique des <em>gadgets</em>.</h3>
+        <p>Une breloque qui réclame des câlins, une peluche qui connaît ton code Wi-Fi, des lunettes qui commentent tout ce que tu vois. Tout le temps.</p></div>
+      </article>
+    </section>
+
+    <section class="tour" aria-labelledby="titre-tour">
+      <picture>
+        <source srcset="img/gratte-cloud-tel.webp" media="(max-width: 700px)">
+        <img src="img/gratte-cloud.webp" width="1600" height="900" loading="lazy" alt="Le Gratte-Cloud de nuit, avec sa grue, ses enseignes, des drones et un dirigeable">
+      </picture>
+      <div class="tour__texte">
+        <h2 id="titre-tour">Puis construis le <em>Gratte&#8209;Cloud</em>.</h2>
+        <p>Huit étages, un seul choix par étage. Quatre cents stagiaires en hamac ou l'étage du silence&nbsp;? Au sommet, un héliport, un pigeon doré de douze mètres ou une fusée «&nbsp;au cas où&nbsp;».</p>
+      </div>
+    </section>
+
+    <section class="annonces" aria-labelledby="titre-annonces">
+      <h2 id="titre-annonces">Le matos, c'est du sérieux.</h2>
+      <ul class="annonces__liste">
+        <li><p class="annonce__prix">199&nbsp;€</p><h3>Super Dragon Turbo AI Max Pro+ (lot de&nbsp;1)</h3><p>Livrée en 47&nbsp;jours dans une boîte de chaussures. Le dissipateur est en carton peint couleur métal. 4,9&nbsp;étoiles sur 3&nbsp;avis, tous du même compte.</p></li>
+        <li><p class="annonce__prix">220&nbsp;€</p><h3>CMP 170HX «&nbsp;jamais minée&nbsp;»</h3><p>«&nbsp;Jamais minée&nbsp;», jure le vendeur. Elle sent l'ozone et murmure des adresses de portefeuille pendant la nuit.</p></li>
+        <li><p class="annonce__prix">600&nbsp;€</p><h3>Baozi BX-100 AI Accelerator</h3><p>«&nbsp;128&nbsp;Go HBM9&nbsp;», d'après la boîte. La HBM9 n'existe pas. Le manuel est un QR&nbsp;code vers un groupe WeChat de trois personnes, dont un chat.</p></li>
+        <li><p class="annonce__prix">1&nbsp;900&nbsp;€</p><h3>GeFarce RTX 4090</h3><p>Le connecteur d'alimentation fond parfois. Nvidio appelle ça le «&nbsp;mode barbecue&nbsp;».</p></li>
+      </ul>
+    </section>
+
+    <section class="jouer" id="jouer" aria-labelledby="titre-jouer">
+      <h2 id="titre-jouer">Allez, le garage est ouvert.</h2>
+      <div class="jouer__principal">
+        <a class="bouton bouton--geant" href="jouer/">Jouer dans le navigateur</a>
+        <p class="note">Sur ordinateur, au clavier et à la souris. Rien à installer, tes parties sont gardées dans ce navigateur.</p>
+      </div>
+      <ul class="jouer__versions">
+        <li><h3><a href="{{LIEN_WINDOWS}}">Windows</a></h3><p>La plus belle, {{TAILLE_WINDOWS}}. Un casque VR branché au PC marche aussi.</p></li>
+        <li><h3><a href="{{LIEN_ANDROID}}">Android</a></h3><p>Commandes tactiles, {{TAILLE_ANDROID}}. Pour passer à une nouvelle version, il faut désinstaller l'ancienne, et la partie part avec.</p></li>
+        <li><h3><a href="{{LIEN_VERSIONS}}">Meta Quest</a></h3><p>Le fichier qui finit par «&nbsp;quest.apk&nbsp;». Il faut le mode développeur du casque.</p></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <img src="img/logo.webp" width="501" height="110" loading="lazy" alt="">
+    <p>Version {{VERSION}}. Jeu parodique, sans lien avec les entreprises dont il se moque.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,26 @@
+.accroche {
+  position: relative; isolation: isolate;
+  padding: clamp(36px, 6vw, 84px) var(--marge) var(--rythme);
+  background: linear-gradient(180deg, var(--nuit) 0%, #2b1a7d 46%, #1d2b7c 72%, var(--nuit) 100%);
+}
+.accroche__texte { max-width: var(--large); margin: 0 auto; display: grid; justify-items: start; }
+.accroche h1 { font-size: clamp(50px, 9.6vw, 138px); line-height: 0.93; letter-spacing: -0.045em; max-width: 9.5em; }
+.accroche .etiquette { margin-top: clamp(16px, 2vw, 26px); }
+.accroche__actions { margin-top: clamp(26px, 3.4vw, 44px); }
+.accroche__actions .note { margin-top: 16px; color: #d5d6f3; }
+
+/* La courbe de perte du logo : elle descend, puis remonte. C'est ça, l'overfit. */
+.accroche__courbe { position: absolute; inset: 9% 0 5%; z-index: -1; pointer-events: none; animation: tracer 1.9s cubic-bezier(0.5, 0, 0.2, 1) both; }
+.accroche__courbe svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.accroche__courbe path { fill: none; stroke: var(--rose); stroke-width: clamp(7px, 0.8vw, 12px); stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.accroche__balle {
+  position: absolute; left: 95%; top: 16%; width: clamp(22px, 2.6vw, 38px); aspect-ratio: 1; border-radius: 50%;
+  translate: -50% -50%; background: var(--or); border: 3px solid #fff; box-shadow: 0 0 34px 8px rgb(255 214 102 / 0.55);
+  animation: poser 0.45s 1.6s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+@keyframes tracer { from { clip-path: inset(-10% 100% -10% -5%); } to { clip-path: inset(-10% -5% -10% -5%); } }
+@keyframes poser { from { scale: 0; } }
+
+@media (max-width: 700px) {
+  .accroche__courbe { inset: 3% 0 6%; opacity: 0.55; }
+}

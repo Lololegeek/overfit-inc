@@ -1,0 +1,19 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; background: var(--nuit); }
+body { margin: 0; color: var(--texte); background: var(--nuit); font: 500 17px/1.55 var(--courant); overflow-x: clip; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, p, ul, ol, figure, blockquote { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 { font-family: var(--titre); font-weight: 900; letter-spacing: -0.035em; text-wrap: balance; }
+h2 { font-size: clamp(38px, 6.4vw, 84px); line-height: 1; }
+em { font-style: normal; color: var(--cyan); background: var(--degrade); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; padding-right: 0.05em; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--jaune); outline-offset: 4px; }
+[hidden] { display: none !important; }
+.note { color: var(--texte-doux); font-size: 15px; max-width: 46ch; }
+[id] { scroll-margin-top: 88px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,10 @@
+.annonces { max-width: calc(var(--large) + 2 * var(--marge)); margin: 0 auto; padding: var(--rythme) var(--marge); }
+.annonces__liste { margin-top: clamp(28px, 4vw, 56px); border-top: 1px solid rgb(155 132 255 / 0.35); }
+.annonces__liste li { display: grid; grid-template-columns: 7.5em minmax(0, 5fr) minmax(0, 7fr); gap: 8px clamp(18px, 3vw, 44px); align-items: baseline; padding: clamp(22px, 2.4vw, 32px) 0; border-bottom: 1px solid rgb(155 132 255 / 0.35); }
+.annonces__liste h3 { font-size: clamp(21px, 2vw, 28px); line-height: 1.15; letter-spacing: -0.025em; }
+.annonces__liste p { color: var(--texte-doux); }
+.annonces__liste .annonce__prix { font: 700 20px/1 var(--courant); color: var(--or); font-variant-numeric: tabular-nums; }
+
+@media (max-width: 860px) {
+  .annonces__liste li { grid-template-columns: minmax(0, 1fr); }
+}

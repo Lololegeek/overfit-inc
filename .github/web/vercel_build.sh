@@ -1,19 +1,12 @@
 #!/usr/bin/env bash
-# Build Vercel de la branche `web` : recolle les fichiers découpés par
-# publish_web.sh et range le jeu dans site/, le dossier servi.
+# Build Vercel de la branche `web` : recolle sur place, dans public/ (le dossier
+# servi), les gros fichiers découpés par publish_web.sh.
 set -euo pipefail
 
-rm -rf site
-mkdir site
-for file in *; do
-  case "$file" in
-    site | vercel.json | vercel_build.sh | README.md | *.part[0-9][0-9]) ;;
-    *) cp "$file" site/ ;;
-  esac
-done
-for first in *.part00; do
-  [[ -e "$first" ]] || continue
-  name="${first%.part00}"
-  cat "${name}".part[0-9][0-9] > "site/${name}"
-done
-ls -la site
+while IFS= read -r -d '' first; do
+  whole="${first%.part00}"
+  cat "${whole}".part[0-9][0-9] > "$whole"
+  rm "${whole}".part[0-9][0-9]
+  echo "Recollé : ${whole}"
+done < <(find public -type f -name '*.part00' -print0)
+du -sh public public/jouer
