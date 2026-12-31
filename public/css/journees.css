@@ -1,0 +1,14 @@
+.journees { max-width: calc(var(--large) + 2 * var(--marge)); margin: 0 auto; padding: 0 var(--marge) var(--rythme); display: grid; gap: clamp(44px, 6vw, 84px); }
+.journee { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: center; gap: clamp(20px, 3.4vw, 52px); }
+.journee img { grid-column: span 7; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 20px; }
+.journee > div { grid-column: span 5; }
+.journee h3 { font-size: clamp(31px, 3.7vw, 52px); line-height: 1.02; }
+.journee p { margin-top: 16px; color: var(--texte-doux); font-size: 18px; max-width: 40ch; }
+.journee .etiquette { color: var(--encre); font-size: 15px; }
+.journee--robots img { object-position: 12% 40%; }
+.journee--assistant img { order: 2; object-position: 60% 50%; }
+.journee--gadgets img { aspect-ratio: 11 / 5; object-position: 30% 50%; }
+
+@media (max-width: 860px) {
+  .journee img, .journee > div { grid-column: 1 / -1; order: 0; }
+}

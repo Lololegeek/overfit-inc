@@ -1,0 +1,6 @@
+/* Un seul gros bouton, celui qui marche sur l'appareil du visiteur :
+   ordinateur = jeu web, Android = appli, iPhone et autres tactiles = partage du lien.
+   data-appareil est posé par js/appareil.js ; sans JavaScript, on voit la version ordinateur. */
+.sur-android, .sur-tactile { display: none; }
+[data-appareil="android"] .sur-android, [data-appareil="tactile"] .sur-tactile { display: block; }
+[data-appareil="android"] .sur-ordi, [data-appareil="tactile"] .sur-ordi { display: none; }

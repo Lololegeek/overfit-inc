@@ -1,0 +1,2 @@
+.pied { max-width: calc(var(--large) + 2 * var(--marge)); margin: 0 auto; padding: 48px var(--marge) max(48px, env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 40px; color: var(--texte-doux); font-size: 15px; }
+.pied img { width: 150px; }

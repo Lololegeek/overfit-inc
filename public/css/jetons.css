@@ -1,0 +1,20 @@
+/* Palette du jeu (src/ui/ui_kit.gd) et de la bande-annonce. */
+:root {
+  --nuit: #0b0820;
+  --nuit-haute: #151035;
+  --violet: #6e45fa;
+  --violet-clair: #9b84ff;
+  --cyan: #46cdf5;
+  --rose: #ff5c8a;
+  --or: #ffd666;
+  --jaune: #ffd21f;
+  --texte: #f5f5ff;
+  --texte-doux: #bcc0e0;
+  --encre: #14102b;
+  --degrade: linear-gradient(100deg, var(--violet-clair), var(--cyan));
+  --titre: "Inter Display", system-ui, sans-serif;
+  --courant: "Inter", system-ui, sans-serif;
+  --marge: clamp(20px, 5vw, 72px);
+  --large: 1240px;
+  --rythme: clamp(88px, 13vw, 176px);
+}

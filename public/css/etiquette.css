@@ -1,0 +1,7 @@
+/* Le bout de scotch jaune de la bande-annonce. */
+.etiquette {
+  display: inline-block; width: fit-content; transform: rotate(-2deg);
+  background: var(--jaune); color: var(--encre);
+  font: 700 15px/1.2 var(--courant); padding: 6px 11px;
+}
+.etiquette--grande { font-size: clamp(18px, 2vw, 25px); padding: 9px 16px; }

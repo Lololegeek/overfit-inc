@@ -1,0 +1,23 @@
+.depart { max-width: calc(var(--large) + 2 * var(--marge)); margin: 0 auto; padding: 0 var(--marge) var(--rythme); }
+.depart__objets { margin-top: clamp(28px, 4vw, 56px); display: grid; gap: clamp(12px, 1.4vw, 20px); grid-template-columns: repeat(12, 1fr); }
+.objet { position: relative; overflow: hidden; border-radius: 20px; background: #000; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: clamp(18px, 2.2vw, 32px); min-height: clamp(270px, 29vw, 400px); }
+.objet img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.objet::before { content: ""; position: absolute; z-index: 1; inset: 40% 0 0; background: linear-gradient(0deg, rgb(8 5 22 / 0.88), rgb(8 5 22 / 0)); }
+.objet h3, .objet .etiquette { position: relative; z-index: 1; }
+.objet h3 { font-size: clamp(34px, 4.4vw, 60px); line-height: 1; }
+.objet .etiquette { margin-top: 10px; }
+.objet--garage { grid-column: span 7; }
+.objet--garage img { object-position: 92% 50%; }
+.objet--rx { grid-column: span 5; }
+.objet--canard { grid-column: span 5; }
+.objet--canard img { object-position: 85% 20%; }
+.objet--objectif { grid-column: span 7; }
+.objet--objectif img { object-position: 100% 0; }
+.depart__caisse { margin-top: clamp(26px, 3.4vw, 46px); font-size: clamp(20px, 2.1vw, 28px); line-height: 1.4; max-width: 34em; color: var(--texte-doux); }
+.depart__caisse strong { font-family: var(--titre); font-weight: 900; color: var(--texte); }
+
+@media (max-width: 700px) {
+  .objet { grid-column: 1 / -1; min-height: 250px; }
+  .objet--canard { min-height: 330px; }
+  .objet--objectif { min-height: 300px; }
+}

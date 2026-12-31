@@ -1,0 +1,13 @@
+.jouer { padding: var(--rythme) var(--marge); background: linear-gradient(180deg, var(--nuit), #2b1a7d 45%, #1d2b7c 78%, var(--nuit)); }
+.jouer > * { max-width: var(--large); margin-inline: auto; }
+.jouer__principal { margin-top: clamp(28px, 3.6vw, 48px); }
+.jouer__principal .note { margin-top: 16px; color: #d5d6f3; }
+.jouer__versions { margin-top: clamp(48px, 6vw, 84px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(26px, 4vw, 60px); }
+.jouer__versions h3 { font-size: 26px; }
+.jouer__versions a { display: inline-block; padding: 6px 0; text-decoration: underline; text-decoration-color: var(--jaune); text-decoration-thickness: 4px; text-underline-offset: 7px; }
+.jouer__versions a:hover { color: var(--jaune); }
+.jouer__versions p { margin-top: 8px; color: #d5d6f3; font-size: 16px; }
+
+@media (max-width: 860px) {
+  .jouer__versions { grid-template-columns: minmax(0, 1fr); }
+}
