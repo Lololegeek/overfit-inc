@@ -9,6 +9,8 @@ export function brancherLecteur(lecteur) {
     // Même image dessous que dessus, le temps que la vidéo arrive.
     video.poster = affiche.querySelector("img").currentSrc;
     affiche.hidden = true;
+    // Relit les sources : l'écran a pu tourner depuis l'arrivée sur la page.
+    video.load();
     video.controls = true;
     video.focus({ preventScroll: true });
     // Si le navigateur refuse, les commandes de la vidéo restent là.

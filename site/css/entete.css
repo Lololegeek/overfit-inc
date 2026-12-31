@@ -1,7 +1,7 @@
 .entete {
   position: sticky; top: 0; z-index: 10;
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  padding: 12px max(var(--marge), env(safe-area-inset-left));
+  padding: 12px max(var(--marge), calc((100% - var(--large)) / 2));
   background: rgb(11 8 32 / 0.82); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
 }
 .entete__logo img { width: clamp(150px, 15vw, 190px); }

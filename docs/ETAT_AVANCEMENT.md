@@ -292,6 +292,7 @@ Piège : un script lancé avec `-s` n'a pas les autoloads (`EventBus`). Pour tes
 
 ### Version web sur Vercel (en ligne : https://overfit-inc.vercel.app)
 
+- **Page d'accueil depuis le 31/12/2026** : `site/` (bande-annonce, présentation, téléchargements) est servie à la racine, le jeu est passé dans `/jouer/`. Les sauvegardes suivent. Détails : `docs/DEPLOIEMENT_WEB.md`.
 - Chaque release pousse le build Web sur la branche orpheline `web`, que le projet Vercel `overfit-inc` (équipe « Loévan's projects ») déploie. Détails et raisons : `docs/DEPLOIEMENT_WEB.md`.
 - Les textures extraites des modèles sont passées de « Lossless » à « Lossy » (WebP 0.8) : build web 268 → 117 Mo (`.pck` 236 → 85 Mo), APK 263 → 112 Mo, zip Windows 257 → 108 Mo.
 - La branche de production du projet Vercel est `web` : chaque release met le jeu à jour sur `https://overfit-inc.vercel.app`, public.

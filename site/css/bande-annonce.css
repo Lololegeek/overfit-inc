@@ -17,5 +17,8 @@
 .lecteur__mots small { display: block; margin-top: 7px; font: 500 15px/1.3 var(--courant); letter-spacing: 0; color: #dfe0f5; }
 
 @media (max-width: 700px) and (orientation: portrait) {
-  .lecteur { aspect-ratio: 9 / 16; max-height: 82svh; margin-inline: auto; }
+  .lecteur { aspect-ratio: 9 / 16; }
+  /* En haut de l'affiche, pour que le bouton se voie dès l'arrivée. */
+  .lecteur__invite { top: 20px; bottom: auto; }
+  .lecteur__affiche::after { background: linear-gradient(180deg, rgb(11 8 32 / 0.85), rgb(11 8 32 / 0) 34%); }
 }

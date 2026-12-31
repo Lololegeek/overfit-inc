@@ -7,7 +7,7 @@
 .journee .etiquette { color: var(--encre); font-size: 15px; }
 .journee--robots img { object-position: 12% 40%; }
 .journee--assistant img { order: 2; object-position: 60% 50%; }
-.journee--gadgets img { object-position: 20% 50%; }
+.journee--gadgets img { aspect-ratio: 11 / 5; object-position: 30% 50%; }
 
 @media (max-width: 860px) {
   .journee img, .journee > div { grid-column: 1 / -1; order: 0; }

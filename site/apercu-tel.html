@@ -1,0 +1,19 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Aperçu téléphone</title>
+<style>body{margin:0;background:#888;display:flex;gap:12px}iframe{border:0;width:390px;height:960px;flex:none}</style></head><body>
+<script>
+// Page d'essai provisoire : la page d'accueil dans quatre écrans de téléphone.
+const q = new URLSearchParams(location.search);
+const y = Number(q.get("y") || 0);
+for (let i = 0; i < 4; i++) {
+  const f = document.createElement("iframe");
+  f.src = "./";
+  f.onload = () => {
+    const d = f.contentDocument;
+    if (q.get("a")) d.documentElement.dataset.appareil = q.get("a");
+    d.querySelectorAll("img").forEach((m) => { m.loading = "eager"; });
+    d.documentElement.style.scrollBehavior = "auto";
+    setTimeout(() => f.contentWindow.scrollTo(0, y + i * 880), 1500);
+  };
+  document.body.append(f);
+}
+</script></body></html>

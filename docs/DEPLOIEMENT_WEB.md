@@ -3,13 +3,38 @@
 Le jeu se joue dans le navigateur grâce à l'export Web de Godot (renderer
 Compatibility, sans threads, donc sans en-têtes COOP/COEP).
 
+## Adresses
+
+- `/` : la page d'accueil, avec la bande-annonce (dossier `site/`).
+- `/jouer/` : le jeu. Jusqu'à la v0.239.0 il s'ouvrait directement à la racine.
+
+Les sauvegardes du navigateur (IndexedDB `/userfs`) sont rangées par domaine et
+non par page : une partie commencée quand le jeu était à la racine se retrouve
+dans `/jouer/`. Changer de domaine, en revanche, les ferait disparaître.
+
+## Page d'accueil (`site/`)
+
+- HTML, CSS et JavaScript sans outil de build, un fichier par responsabilité.
+  `.gdignore` la cache à Godot, donc elle n'entre pas dans les exports du jeu.
+- `assemble_web.sh` copie `site/` à la racine et le jeu dans `jouer/`, puis
+  `render_site.py` remplit les `{{REPÈRES}}` (version, liens et tailles des
+  téléchargements) et `check_site.py` arrête la publication s'il manque un
+  fichier. Le site en ligne reste alors celui d'avant.
+- Bande-annonce : H.264, 1080p large (15 Mo) et 864 × 1536 verticale (11 Mo),
+  réencodées depuis les exports d'origine. Rien n'est téléchargé avant l'appui
+  sur le bouton.
+- `js/appareil.js` choisit le gros bouton : jeu web sur ordinateur, APK sur
+  Android, partage du lien sur iPhone. La version web n'a pas de commandes
+  tactiles (`TouchInput.is_enabled()` est faux dans un navigateur).
+- Les textes citent le jeu (`data/*.json`) : les relire si ces données changent.
+
 ## Chaîne de publication
 
 1. Chaque push sur `main` lance la CI (`.github/workflows/release.yml`), qui
    exporte le build Web dans `build/web/`.
-2. `.github/scripts/publish_web.sh` pousse ce build sur la branche orpheline
+2. `.github/scripts/publish_web.sh` assemble la page et le jeu, puis les pousse sur la branche orpheline
    `web` (un seul commit, écrasé à chaque fois). Il saute la publication si le
-   commit n'est plus en tête de `main` ou si le build est identique à celui en
+   commit n'est plus en tête de `main` ou si le site est identique à celui en
    ligne. GitHub refuse les fichiers de plus de 100 Mo : les gros fichiers sont
    découpés en morceaux de 90 Mo (`index.pck.part00`, `part01`…).
 3. Le projet Vercel `overfit-inc` (équipe « Loévan's projects ») est relié au
@@ -20,8 +45,8 @@ Compatibility, sans threads, donc sans en-têtes COOP/COEP).
    `main` créait un déploiement annulé qui comptait dans la limite de
    100 déploiements par jour de l'offre Hobby : le 17/12/2026, la limite a été
    atteinte et la version en ligne est restée en v0.141.0 jusqu'au lendemain.
-4. Sur `web`, Vercel lance `bash vercel_build.sh`, qui recolle les morceaux et
-   range le jeu dans `site/`, le dossier servi. Les fichiers de la branche
+4. Sur `web`, Vercel lance `bash vercel_build.sh`, qui recolle les morceaux
+   dans `public/`, le dossier servi. Les fichiers de la branche
    viennent de `.github/web/`.
 
 ## Pourquoi pas un `vercel deploy` depuis la CI
