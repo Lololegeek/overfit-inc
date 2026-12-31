@@ -117,6 +117,8 @@ func _triggers(company: Company, report: DayReport, day: int) -> Array[StringNam
 		result.append(&"podium" if report.season_rank <= PODIUM_SIZE else &"season_flop")
 	if company.staff.morale.last_party_day == day:
 		result.append(&"party")
+	if report.tower_opened != null:
+		result.append(&"tower")
 	if report.staff_quits > 0:
 		result.append(&"team_quit")
 	if company.saga.last_day == day:

@@ -53,13 +53,16 @@ const AGENT_INCIDENTS: StringName = &"agent_incidents"
 const ASSISTANT_USERS: StringName = &"assistant_users"
 const GADGETS_SOLD: StringName = &"gadgets_sold"
 const GADGET_DESIGNS: StringName = &"gadget_designs"
+## Étages ouverts du Gratte-Cloud, agences de robots ouvertes en ce moment.
+const TOWER_FLOORS: StringName = &"tower_floors"
+const AGENCIES: StringName = &"agencies"
 const TYPES: Array[StringName] = [
 	CONTRACTS_SIGNED, CONTRACTS_COMPLETED, DAYS, RENTALS, TIER, REPUTATION, CASH_EUR, BENCH_RANK, SEASON_RANK,
 	TRAINED_MODELS, STAFF_HIRED, SERVERS_BUILT, FUNDING_ROUNDS, PUBLIC,
 	OUTAGES, STAFF_FIRED, STREET_PURCHASES, MEGAPROJECTS, SITES, HYPE, FEED_POSTS, FEED_BACKFIRES,
 	PARTIES, MORALE, SAGA_MAILS, SOLD, BUYOUTS_REFUSED, CHALLENGES, LISTED_SEASON_RANK,
 	ROBOTS_BUILT, ROBOTS_WORKING, ROBOTS_LOST, ROBOT_INCIDENTS, AGENTS, YOLO_CARDS, AGENT_INCIDENTS,
-	ASSISTANT_USERS, GADGETS_SOLD, GADGET_DESIGNS,
+	ASSISTANT_USERS, GADGETS_SOLD, GADGET_DESIGNS, TOWER_FLOORS, AGENCIES,
 ]
 
 var type: StringName
@@ -130,6 +133,10 @@ func measure(company: Company) -> float:
 			return MachineStats.measure(company, type)
 		MEGAPROJECTS:
 			return company.megaprojects.owned.size()
+		TOWER_FLOORS:
+			return company.tower.height()
+		AGENCIES:
+			return company.robots.agencies.open.size()
 		SITES:
 			return company.infra.sites.size()
 		HYPE:

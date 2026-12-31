@@ -203,6 +203,12 @@
         {"account": "groquette", "text": "{company} achète des trucs absurdes avec son argent ? Enfin quelqu'un qui me comprend."},
         {"account": "gazette", "text": "Folie des grandeurs : {company} vient de s'offrir quelque chose que personne n'a demandé. Les actionnaires applaudissent nerveusement."}
       ],
+      "tower": [
+        {"account": "gazette", "text": "Un étage de plus au Gratte-Cloud de {company}. La mairie dit avoir signé le permis « sans lire, comme d'habitude »."},
+        {"account": "kevin", "text": "Le Gratte-Cloud de {company} me cache le soleil. Je vends des lampes. Coïncidence."},
+        {"account": "wei", "text": "Très bel immeuble {company} ! Nous aussi avons immeuble. Il est en maintenance."},
+        {"account": "groquette", "text": "{company} construit un gratte-ciel au milieu d'un square. J'en veux un plus haut. Pour la science."}
+      ],
       "launch": [
         {"account": "gazette", "text": "Une nouvelle startup d'IA, {company}, ouvre dans un garage. Capital : une carte graphique et beaucoup d'optimisme."},
         {"account": "wei", "text": "Bienvenue à {company} ! Chez Alibubba nous avons serveurs pas chers pour vous. Presque toujours allumés. Presque."},

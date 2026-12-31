@@ -9,7 +9,7 @@ const GLYPHS: Dictionary[StringName, StringName] = {
 	&"outages": &"gpu_manager", &"feed_posts": &"pioupiou", &"cash_eur": &"bank",
 	&"reputation": &"leaderboard", &"street_purchases": &"cloud_shop", &"hype": &"pitchr",
 	&"parties": &"linkedout", &"servers_built": &"matos", &"staff_hired": &"linkedout",
-	&"megaprojects": &"folies", &"sites": &"matos", &"trained_models": &"lab",
+	&"megaprojects": &"folies", &"tower_floors": &"gratte_cloud", &"agencies": &"robofab", &"sites": &"matos", &"trained_models": &"lab",
 	&"rentals": &"cloud_shop", &"robots_built": &"robofab", &"robots_lost": &"robofab",
 	&"agent_incidents": &"agentops", &"assistant_users": &"persona",
 	&"gadgets_sold": &"bidule", &"gadget_designs": &"bidule",
